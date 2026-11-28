@@ -4,19 +4,27 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import type { PromoSceneId } from "@/lib/promo";
 
-export function PromoScene({ scene }: { scene: PromoSceneId }) {
+export function PromoScene({
+  scene,
+  instanceId = "default",
+}: {
+  scene: PromoSceneId;
+  instanceId?: string;
+}) {
   return (
     <AnimatePresence mode="wait">
       <motion.div
         key={scene}
-        className="absolute inset-0"
+        className="absolute inset-0 overflow-hidden"
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -8 }}
         transition={{ duration: 0.35 }}
       >
         {scene === "translation" ? <TranslationScene /> : null}
-        {scene === "turnovers" ? <TurnoverScene /> : null}
+        {scene === "turnovers" ? (
+          <TurnoverScene instanceId={instanceId} />
+        ) : null}
         {scene === "openlobby" ? <OpenLobbyScene /> : null}
         {scene === "accounting" ? <AccountingScene /> : null}
       </motion.div>
@@ -82,7 +90,7 @@ function TranslationScene() {
   );
 }
 
-function TurnoverScene() {
+function TurnoverScene({ instanceId }: { instanceId: string }) {
   const stages = ["Inspection", "Cleaning", "Ready for Move-In"];
   const [stage, setStage] = useState(0);
 
@@ -109,13 +117,13 @@ function TurnoverScene() {
             key={label}
             className="rounded-2xl border border-zinc-200/70 bg-white p-2 md:p-3"
           >
-            <p className="mb-2 text-[10px] font-semibold uppercase tracking-wide text-zinc-500">
+            <p className="mb-2 truncate text-[10px] font-semibold uppercase tracking-wide text-zinc-500">
               {label}
             </p>
-            <div className="relative min-h-24 md:min-h-32">
+            <div className="relative min-h-20 md:min-h-32">
               {stage === index ? (
                 <motion.div
-                  layoutId="unit-1204-card"
+                  layoutId={`unit-1204-card-${instanceId}`}
                   className="rounded-xl border border-brand bg-brand-tint p-2.5 text-xs shadow-sm"
                   transition={{ type: "spring", stiffness: 280, damping: 24 }}
                 >

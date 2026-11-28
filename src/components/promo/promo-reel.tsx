@@ -2,7 +2,7 @@
 
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { Pause, Play } from "lucide-react";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useState } from "react";
 import { PromoScene } from "@/components/promo/promo-scenes";
 import {
   PROMO_SCENE_DURATION_MS,
@@ -21,6 +21,7 @@ export function PromoReel({
   autoPlay?: boolean;
   compact?: boolean;
 }) {
+  const instanceId = useId();
   const [sceneIndex, setSceneIndex] = useState(0);
   const [playing, setPlaying] = useState(autoPlay);
   const [progress, setProgress] = useState(0);
@@ -85,9 +86,9 @@ export function PromoReel({
         className,
       )}
     >
-      <div className="flex items-center justify-between gap-3 border-b border-zinc-800 px-3 py-3 md:px-4">
-        <LayoutGroup id="promo-scene-pills">
-          <div className="flex min-w-0 flex-1 gap-1 overflow-x-auto">
+      <div className="flex items-center justify-between gap-2 border-b border-zinc-800 px-3 py-3 md:gap-3 md:px-4">
+        <LayoutGroup id={`promo-scene-pills-${instanceId}`}>
+          <div className="flex min-w-0 flex-1 gap-1 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {promoScenes.map((item, index) => {
               const active = index === sceneIndex;
               return (
@@ -105,9 +106,13 @@ export function PromoReel({
                 >
                   {active ? (
                     <motion.span
-                      layoutId="promo-active-pill"
+                      layoutId={`promo-active-pill-${instanceId}`}
                       className="absolute inset-0 rounded-xl bg-brand"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 380,
+                        damping: 30,
+                      }}
                     />
                   ) : null}
                   <span className="relative z-10">{item.label}</span>
@@ -130,13 +135,20 @@ export function PromoReel({
         </button>
       </div>
 
-      <div className={cn("relative w-full", compact ? "aspect-[16/10]" : "aspect-video")}>
-        <PromoScene scene={sceneId} />
+      <div
+        className={cn(
+          "relative w-full overflow-hidden",
+          compact ? "aspect-[16/10]" : "aspect-video",
+        )}
+      >
+        <PromoScene scene={sceneId} instanceId={instanceId} />
       </div>
 
       <div className="border-t border-zinc-800 px-4 py-3">
         <div className="mb-2 flex items-center justify-between gap-3 text-xs text-zinc-500">
-          <span className="truncate font-medium text-zinc-300">{scene.title}</span>
+          <span className="truncate font-medium text-zinc-300">
+            {scene.title}
+          </span>
           <span className="metric shrink-0">
             {String(sceneIndex + 1).padStart(2, "0")} / 04 · 20s
           </span>
@@ -181,11 +193,20 @@ export function PromoModalShell({
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [open]);
+
   return (
     <AnimatePresence>
       {open ? (
         <motion.div
-          className="fixed inset-0 z-[60] flex items-center justify-center p-4"
+          className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto p-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -197,16 +218,14 @@ export function PromoModalShell({
             onClick={() => onOpenChange(false)}
           />
           <motion.div
-            className="relative z-10 w-full max-w-4xl"
+            className="relative z-10 my-auto w-full max-w-4xl"
             initial={{ opacity: 0, y: 18, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ type: "spring", stiffness: 280, damping: 24 }}
           >
             <div className="mb-3 flex items-center justify-between">
-              <p className="text-sm font-medium text-white">
-                Watch 20s Promo
-              </p>
+              <p className="text-sm font-medium text-white">Watch 20s Promo</p>
               <button
                 type="button"
                 onClick={() => onOpenChange(false)}

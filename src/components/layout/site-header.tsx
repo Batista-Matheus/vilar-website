@@ -15,9 +15,9 @@ const DEMO_URL = "https://vilar-os.vercel.app";
 
 const navLinks = [
   { href: "/platform", label: "Platform" },
-  { href: "/automations", label: "AI & Automations" },
-  { href: "/compliance", label: "Ontario Compliance" },
-  { href: "/residents", label: "Resident App" },
+  { href: "/automations", label: "Automations" },
+  { href: "/compliance", label: "Compliance" },
+  { href: "/residents", label: "Residents" },
   { href: "/pricing", label: "Pricing" },
 ];
 
@@ -42,11 +42,11 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-zinc-800/80 bg-obsidian/95 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 lg:h-[4.25rem] lg:px-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 lg:h-[4.25rem] lg:gap-4 lg:px-8">
         <Logo />
 
         <LayoutGroup id="site-nav">
-          <nav className="hidden items-center gap-1 lg:flex">
+          <nav className="hidden items-center gap-0.5 lg:flex">
             {navLinks.map((link) => {
               const active = pathname === link.href;
               return (
@@ -54,7 +54,7 @@ export function SiteHeader() {
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "relative rounded-xl px-3 py-2 text-sm transition-colors duration-150",
+                    "relative whitespace-nowrap rounded-xl px-2.5 py-2 text-sm transition-colors duration-150",
                     active
                       ? "text-white"
                       : "text-zinc-400 hover:bg-white/5 hover:text-white",
@@ -74,11 +74,11 @@ export function SiteHeader() {
           </nav>
         </LayoutGroup>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <Button
             variant="ghost-dark"
             size="sm"
-            className="hidden lg:inline-flex"
+            className="hidden whitespace-nowrap xl:inline-flex"
             onClick={openPromo}
           >
             Watch Promo
@@ -90,13 +90,13 @@ export function SiteHeader() {
             }
             variant="outline-dark"
             size="sm"
-            className="hidden xl:inline-flex"
+            className="hidden whitespace-nowrap 2xl:inline-flex"
           >
             Live Interactive Demo
           </Button>
           <Button
             size="sm"
-            className="hidden sm:inline-flex"
+            className="hidden whitespace-nowrap sm:inline-flex"
             onClick={openBooking}
           >
             Start 30-Day Pilot
@@ -120,92 +120,90 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div
-        className={cn(
-          "fixed inset-0 z-50 lg:hidden",
-          open ? "pointer-events-auto" : "pointer-events-none",
-        )}
-        aria-hidden={!open}
-      >
-        <button
-          type="button"
-          className={cn(
-            "absolute inset-0 bg-black/50 transition-opacity duration-200",
-            open ? "opacity-100" : "opacity-0",
-          )}
-          aria-label="Close menu"
-          onClick={() => setOpen(false)}
-        />
+      {/* Keep closed drawer out of layout so it cannot widen the viewport */}
+      {open ? (
         <div
-          id="mobile-nav"
-          className={cn(
-            "absolute inset-y-0 right-0 flex w-[min(100%,20rem)] flex-col border-l border-zinc-800 bg-obsidian shadow-2xl transition-transform duration-200 ease-out",
-            open ? "translate-x-0" : "translate-x-full",
-          )}
+          className="fixed inset-0 z-50 overflow-hidden lg:hidden"
+          aria-hidden={false}
         >
-          <div className="flex h-16 items-center justify-between border-b border-zinc-800 px-5">
-            <Logo />
-            <Button
-              type="button"
-              variant="ghost-dark"
-              size="icon"
-              aria-label="Close menu"
-              onClick={() => setOpen(false)}
-            >
-              <X className="size-5" strokeWidth={1.75} />
-            </Button>
-          </div>
-          <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-4 py-4">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  "rounded-xl px-3 py-3 text-sm transition-colors",
-                  pathname === link.href
-                    ? "bg-white/10 text-white"
-                    : "text-zinc-300 hover:bg-white/5 hover:text-white",
-                )}
+          <button
+            type="button"
+            className="absolute inset-0 bg-black/50"
+            aria-label="Close menu"
+            onClick={() => setOpen(false)}
+          />
+          <div
+            id="mobile-nav"
+            className="absolute inset-y-0 right-0 flex w-[min(100%,20rem)] max-w-full flex-col border-l border-zinc-800 bg-obsidian shadow-2xl transition-transform duration-200 ease-out"
+          >
+            <div className="flex h-16 items-center justify-between border-b border-zinc-800 px-5">
+              <Logo />
+              <Button
+                type="button"
+                variant="ghost-dark"
+                size="icon"
+                aria-label="Close menu"
                 onClick={() => setOpen(false)}
               >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-          <div className="grid gap-2 border-t border-zinc-800 p-4">
-            <Button
-              variant="outline-dark"
-              className="w-full"
-              onClick={() => {
-                setOpen(false);
-                openPromo();
-              }}
-            >
-              Watch Promo
-            </Button>
-            <Button
-              nativeButton={false}
-              render={
-                <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" />
-              }
-              variant="outline-dark"
-              className="w-full"
-              onClick={() => setOpen(false)}
-            >
-              Live Interactive Demo
-            </Button>
-            <Button
-              className="w-full"
-              onClick={() => {
-                setOpen(false);
-                openBooking();
-              }}
-            >
-              Start 30-Day Pilot
-            </Button>
+                <X className="size-5" strokeWidth={1.75} />
+              </Button>
+            </div>
+            <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-4 py-4">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={cn(
+                    "rounded-xl px-3 py-3 text-sm transition-colors",
+                    pathname === link.href
+                      ? "bg-white/10 text-white"
+                      : "text-zinc-300 hover:bg-white/5 hover:text-white",
+                  )}
+                  onClick={() => setOpen(false)}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+            <div className="grid gap-2 border-t border-zinc-800 p-4">
+              <Button
+                variant="outline-dark"
+                className="w-full"
+                onClick={() => {
+                  setOpen(false);
+                  openPromo();
+                }}
+              >
+                Watch Promo
+              </Button>
+              <Button
+                nativeButton={false}
+                render={
+                  <a
+                    href={DEMO_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  />
+                }
+                variant="outline-dark"
+                className="w-full"
+                onClick={() => setOpen(false)}
+              >
+                Live Interactive Demo
+              </Button>
+              <Button
+                className="w-full"
+                onClick={() => {
+                  setOpen(false);
+                  openBooking();
+                }}
+              >
+                Start 30-Day Pilot
+              </Button>
+            </div>
           </div>
         </div>
-      </div>
+      ) : null}
     </header>
   );
 }

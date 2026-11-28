@@ -50,31 +50,58 @@ const samples = [
 function detectSample(phrase: string) {
   const lower = phrase.toLowerCase();
   if (/[\u0600-\u06FF]/.test(phrase)) return samples.find((s) => s.id === "ar");
-  if (/[\u4e00-\u9fff]/.test(phrase)) return samples.find((s) => s.id === "zh");
+  if (/[\u4e00-\u9fff]/.test(phrase) || /包裹|取件|快递/.test(phrase)) {
+    return samples.find((s) => s.id === "zh");
+  }
   if (
-    /torneira|pingando|obrigado|cozinha/.test(lower) ||
+    /torneira|pingando|obrigado|cozinha|vazamento|aquecedor/.test(lower) ||
     /[ãáàâéêíóôõúç]/.test(lower)
   ) {
     return samples.find((s) => s.id === "pt");
   }
-  if (/elevador|ruido|ruido|estacionamiento|gracias/.test(lower)) {
+  if (
+    /elevador|ruido|ruído|estacionamiento|gracias|fuga|calefacci/.test(lower)
+  ) {
     return samples.find((s) => s.id === "es");
   }
   return null;
+}
+
+function heuristicEnglish(phrase: string) {
+  const lower = phrase.toLowerCase();
+  if (/faucet|drip|leak|kitchen/.test(lower)) {
+    return "The kitchen faucet has been dripping / leaking.";
+  }
+  if (/elevator|garage|noise|loud/.test(lower)) {
+    return "The parking garage elevator is making a loud noise.";
+  }
+  if (/parcel|locker|pickup|package|expedibox/.test(lower)) {
+    return "My parcel is in the locker — please send the pickup code.";
+  }
+  if (/heat|hot water|furnace|boiler/.test(lower)) {
+    return "No heat / hot water reported — please dispatch maintenance.";
+  }
+  return `Work order request: “${phrase.trim()}”`;
 }
 
 function synthesizeEnglish(phrase: string) {
   const hit = detectSample(phrase);
   if (hit) return hit.english;
   if (!phrase.trim()) return "Waiting for resident message…";
-  return `Translated ticket: “${phrase.trim()}”`;
+  return heuristicEnglish(phrase);
 }
 
 function synthesizeReply(phrase: string, native: boolean) {
   const hit = detectSample(phrase);
   if (hit) return native ? hit.replyNative : hit.replyEn;
+  const lower = phrase.toLowerCase();
+  if (/parcel|locker|包裹|取件|expedibox/.test(lower)) {
+    return native
+      ? "包裹已登记。取件码已发送到住户应用。"
+      : "Parcel logged. Pickup code sent to the resident app.";
+  }
   return native
-    ? "Recebemos sua solicitação e abriremos um chamado."
+    ? "Recebemos sua solicitação e abrimos um chamado."
     : "Thanks — we logged your request and opened a work order.";
 }
 

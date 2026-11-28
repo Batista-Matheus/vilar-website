@@ -23,7 +23,7 @@ export function SpotlightCard({
     mouseY.set(event.clientY - rect.top);
   }
 
-  const background = useMotionTemplate`radial-gradient(420px circle at ${mouseX}px ${mouseY}px, rgba(132, 204, 22, 0.16), transparent 55%)`;
+  const background = useMotionTemplate`radial-gradient(420px circle at ${mouseX}px ${mouseY}px, rgba(132, 204, 22, 0.32), transparent 55%)`;
 
   return (
     <motion.div
