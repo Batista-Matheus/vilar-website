@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Logo } from "@/components/brand/logo";
 import { useBooking } from "@/components/booking/booking-context";
 import { Button } from "@/components/ui/button";
@@ -23,6 +23,19 @@ export function SiteHeader() {
   const pathname = usePathname();
   const { openBooking } = useBooking();
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [open]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-zinc-800/80 bg-obsidian/95 backdrop-blur-md">
@@ -84,12 +97,42 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {open ? (
+      <div
+        className={cn(
+          "fixed inset-0 z-50 lg:hidden",
+          open ? "pointer-events-auto" : "pointer-events-none",
+        )}
+        aria-hidden={!open}
+      >
+        <button
+          type="button"
+          className={cn(
+            "absolute inset-0 bg-black/50 transition-opacity duration-200",
+            open ? "opacity-100" : "opacity-0",
+          )}
+          aria-label="Close menu"
+          onClick={() => setOpen(false)}
+        />
         <div
           id="mobile-nav"
-          className="border-t border-zinc-800 bg-obsidian px-5 pb-5 lg:hidden"
+          className={cn(
+            "absolute inset-y-0 right-0 flex w-[min(100%,20rem)] flex-col border-l border-zinc-800 bg-obsidian shadow-2xl transition-transform duration-200 ease-out",
+            open ? "translate-x-0" : "translate-x-full",
+          )}
         >
-          <nav className="flex flex-col gap-1 pt-3">
+          <div className="flex h-16 items-center justify-between border-b border-zinc-800 px-5">
+            <Logo />
+            <Button
+              type="button"
+              variant="ghost-dark"
+              size="icon"
+              aria-label="Close menu"
+              onClick={() => setOpen(false)}
+            >
+              <X className="size-5" strokeWidth={1.75} />
+            </Button>
+          </div>
+          <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-4 py-4">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -106,7 +149,7 @@ export function SiteHeader() {
               </Link>
             ))}
           </nav>
-          <div className="mt-3 grid gap-2">
+          <div className="grid gap-2 border-t border-zinc-800 p-4">
             <Button
               nativeButton={false}
               render={
@@ -129,7 +172,7 @@ export function SiteHeader() {
             </Button>
           </div>
         </div>
-      ) : null}
+      </div>
     </header>
   );
 }
