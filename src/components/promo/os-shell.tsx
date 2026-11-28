@@ -15,7 +15,7 @@ const nav = [
   { icon: Wrench, label: "Work Orders" },
   { icon: Building2, label: "Turnovers" },
   { icon: DoorOpen, label: "OpenLobby" },
-  { icon: RefreshCw, label: "Yardi Sync" },
+  { icon: RefreshCw, label: "ERP Sync" },
   { icon: Settings, label: "Settings" },
 ] as const;
 

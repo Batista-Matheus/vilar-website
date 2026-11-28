@@ -25,8 +25,8 @@ export const promoScenes = [
   },
   {
     id: "accounting",
-    label: "Yardi Sync",
-    title: "Cheques, Slips & Yardi Sync",
+    label: "ERP Sync",
+    title: "Cheques, Slips & ERP Sync",
     durationMs: PROMO_SCENE_DURATION_MS,
   },
 ] as const;

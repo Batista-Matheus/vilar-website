@@ -6,7 +6,7 @@ import { SpringButton } from "@/components/motion/spring-button";
 
 export function ConversionBanner({
   title = "Run your next building on Vilar.",
-  subtitle = "Start a 30-day pilot with Yardi import included — zero setup fee, Canadian billing.",
+  subtitle = "Start a 30-day pilot with ERP import included — zero setup fee, Canadian billing.",
 }: {
   title?: string;
   subtitle?: string;

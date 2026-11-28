@@ -62,7 +62,7 @@ const tiers = [
     features: [
       "Everything in Pro",
       "Head Office portfolio dashboards",
-      "Yardi / QuickBooks / Sage export",
+      "Bi-directional ERP Sync (Yardi, MRI, AppFolio, Entrata & GL)",
       "Site-level accounting & escrow",
       "White-label resident experience",
       "Dedicated Canadian success manager",
@@ -74,15 +74,15 @@ const tiers = [
 const faqs = [
   {
     q: "What is included in the 30-day free pilot?",
-    a: "Zero setup fee, Yardi CSV/API import, full Pro Operations modules for one building, Resident App access, and Canadian billing configuration for HST/GST/PST and PAD.",
+    a: "Zero setup fee, ERP CSV/API import, full Pro Operations modules for one building, Resident App access, and Canadian billing configuration for HST/GST/PST and PAD.",
   },
   {
     q: "How does Canadian billing work?",
     a: "Invoices support HST/GST/PST by province and PAD settlement. Refundable deposits for elevators and fobs are tracked in a separate escrow ledger.",
   },
   {
-    q: "Can we sync with Yardi during the pilot?",
-    a: "Yes. The pilot includes CSV template import and optional API/webhook relay setup for residents, leases, work orders, and fob deposit ledgers.",
+    q: "Can we sync with our ERP during the pilot?",
+    a: "Yes. The pilot includes CSV template import and optional API/webhook relay for Yardi, MRI, AppFolio, Entrata, and GL ledgers — residents, leases, work orders, and deposits.",
   },
   {
     q: "Is resident translation available in every tier?",
@@ -113,7 +113,7 @@ export function PricingPage() {
       <PageHero
         eyebrow="Pricing"
         title="Transparent pricing for Canadian portfolios."
-        description="Estimate monthly cost by unit count, then start a 30-day free pilot with Yardi import included."
+        description="Estimate monthly cost by unit count, then start a 30-day free pilot with ERP import included."
         visual={
           <PricingHoursVisual units={units} onUnitsChange={setUnits} />
         }
@@ -197,14 +197,14 @@ export function PricingPage() {
               30-Day Free Pilot
             </h3>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-600 md:text-base">
-              Zero setup fee. Yardi CSV/API import included. Canadian billing
+              Zero setup fee. ERP CSV/API import included. Canadian billing
               with HST/GST/PST and PAD support. Keep your data if you continue —
               no hostage worksheets.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               {[
                 "Zero setup fee",
-                "Yardi import included",
+                "ERP import included",
                 "Canadian tax + PAD",
                 "Cancel anytime in pilot",
               ].map((item) => (

@@ -39,7 +39,7 @@ const pillars = [
   },
   {
     title: "Head Office / Portfolio Directors",
-    copy: "Portfolio KPIs, invoice audit, fire/AODA tracking, renewal radar, and Yardi/ERP sync across every building.",
+    copy: "Portfolio KPIs, invoice audit, fire/AODA tracking, renewal radar, and bi-directional ERP sync across every building.",
     icon: ShieldCheck,
   },
 ];
@@ -82,7 +82,8 @@ export function HomePage() {
               <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-zinc-400 md:text-lg">
                 Ontario residential operations with bidirectional resident
                 translation, OpenLobby access, building accounting, and
-                Yardi/ERP sync — for managers, residents, and head office.
+                bi-directional ERP sync — for managers, residents, and head
+                office.
               </p>
             </Reveal>
             <Reveal delay={0.24}>
@@ -142,17 +143,17 @@ export function HomePage() {
               portfolio oversight on one property truth.
             </p>
           </Reveal>
-          <Stagger className="mt-12 grid gap-8 md:grid-cols-3">
+          <Stagger className="mt-12 grid items-stretch gap-8 md:grid-cols-3">
             {pillars.map((pillar) => (
-              <StaggerItem key={pillar.title}>
-                <article className="rounded-3xl border border-zinc-200/70 bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] md:p-8">
+              <StaggerItem key={pillar.title} className="h-full">
+                <article className="flex h-full flex-col rounded-3xl border border-zinc-200/70 bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] md:p-8">
                   <div className="mb-5 flex size-11 items-center justify-center rounded-2xl bg-brand-tint text-brand-text">
                     <pillar.icon className="size-5" strokeWidth={1.75} />
                   </div>
                   <h3 className="text-xl font-semibold tracking-tight text-obsidian">
                     {pillar.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-600 md:text-base">
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-600 md:text-base">
                     {pillar.copy}
                   </p>
                 </article>

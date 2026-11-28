@@ -208,7 +208,7 @@ export default function PlatformPage() {
           "Cheque and POS debit slip intake with photo capture",
           "Batch submission to Head Office with attestation",
           "Refundable deposits escrow for elevators and fobs",
-          "GL-mapped export to Yardi, QuickBooks, and Sage",
+          "Bi-directional ERP Sync (Yardi, MRI, AppFolio, Entrata & GL)",
         ]}
       >
         <MockFrame title="Accounting · Batch intake">
@@ -236,7 +236,7 @@ export default function PlatformPage() {
               </div>
             </div>
             <p className="text-xs text-zinc-500">
-              Export targets: Yardi · QuickBooks · Sage
+              Reconciled · ERP Ledger Synced
             </p>
           </div>
         </MockFrame>

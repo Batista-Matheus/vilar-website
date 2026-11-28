@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: "%s | Vilar",
   },
   description:
-    "Vilar is the operating system for modern residential buildings — built in Canada for Ontario operations, resident translation, OpenLobby access, and Yardi/ERP sync.",
+    "Vilar is the operating system for modern residential buildings — built in Canada for Ontario operations, resident translation, OpenLobby access, and bi-directional ERP sync.",
   icons: {
     icon: "/vilar-mark.svg",
   },

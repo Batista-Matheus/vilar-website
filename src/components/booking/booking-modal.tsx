@@ -50,7 +50,7 @@ export function BookingModal() {
               </DialogTitle>
               <DialogDescription className="max-w-sm text-center">
                 Our Canadian onboarding team will reply within one business day
-                with your 30-day pilot schedule and Yardi import checklist.
+                with your 30-day pilot schedule and ERP import checklist.
               </DialogDescription>
             </DialogHeader>
             <Button className="mt-6" onClick={() => handleOpenChange(false)}>
@@ -64,7 +64,7 @@ export function BookingModal() {
                 Start your 30-day pilot
               </DialogTitle>
               <DialogDescription>
-                Zero setup fee. Yardi CSV/API import included. Canadian billing
+                Zero setup fee. ERP CSV/API import included. Canadian billing
                 with HST/GST/PST and PAD.
               </DialogDescription>
             </DialogHeader>
@@ -121,7 +121,7 @@ export function BookingModal() {
                 <Textarea
                   id="notes"
                   name="notes"
-                  placeholder="Alderwynn Place · Corvath Heights · Yardi Voyager"
+                  placeholder="Alderwynn Place · Corvath Heights · ERP (Yardi/MRI)"
                   className="min-h-24 rounded-xl"
                 />
               </div>

@@ -8,7 +8,7 @@ import { FeatureBlock, MockFrame } from "@/components/shared/feature-block";
 export const metadata: Metadata = {
   title: "AI & Automations | Vilar",
   description:
-    "Bidirectional resident translation, Outlook triage, AI Central Call with Kill Switch, and Yardi/ERP sync.",
+    "Bidirectional resident translation, Outlook triage, AI Central Call with Kill Switch, and bi-directional ERP sync.",
 };
 
 export default function AutomationsPage() {
@@ -129,21 +129,21 @@ export default function AutomationsPage() {
       </FeatureBlock>
 
       <FeatureBlock
-        eyebrow="ERP / Yardi Sync"
+        eyebrow="ERP Sync"
         title="Import once. Reconcile continuously."
-        description="Property-scoped connections for residents, lease dates, work orders, amenity fees, and fob deposit ledgers — with CSV templates and two-way webhook sync."
+        description="Property-scoped connections for residents, lease dates, work orders, amenity fees, and fob deposit ledgers — with CSV templates and two-way webhook sync across major property ERPs."
         bullets={[
-          "Yardi CSV/API import included in the 30-day pilot",
+          "Bi-directional ERP Sync (Yardi, MRI, AppFolio, Entrata & GL)",
+          "CSV/API import included in the 30-day pilot",
           "Stable record IDs for reconciliation",
           "Webhook sync posts versioned JSON to your relay",
-          "Email-to-WorkOrder for subject/body paste or relay mail",
         ]}
       >
         <MockFrame title="ERP Integrations & Sync">
           <div className="space-y-3">
             {[
-              { name: "Yardi Voyager", status: "Connected", detail: "Last sync 4m ago" },
-              { name: "Webhook Relay", status: "Ready", detail: "CORS + bearer" },
+              { name: "Yardi · MRI · AppFolio · Entrata", status: "Connected", detail: "Last sync 4m ago" },
+              { name: "GL Ledger", status: "Reconciled", detail: "ERP Ledger Synced" },
               { name: "CSV Template", status: "v1", detail: "Residents · Leases · WOs" },
             ].map((row) => (
               <div

@@ -17,7 +17,7 @@ const sceneNav = {
   translation: "Work Orders",
   turnovers: "Turnovers",
   openlobby: "OpenLobby",
-  accounting: "Yardi Sync",
+  accounting: "ERP Sync",
 } as const;
 
 export function PromoScene({ scene }: { scene: PromoSceneId }) {
@@ -379,7 +379,7 @@ function AccountingScene() {
   ];
 
   return (
-    <OsShell moduleLabel="Yardi Sync" activeNav={sceneNav.accounting}>
+    <OsShell moduleLabel="ERP Sync" activeNav={sceneNav.accounting}>
       <div className="flex h-full flex-col justify-between gap-3 p-3 md:p-4">
         <div className="flex items-end justify-between gap-2">
           <div>
@@ -387,7 +387,7 @@ function AccountingScene() {
               OTC batch
             </p>
             <p className="text-sm font-semibold text-obsidian">
-              Head Office · Yardi sync
+              Head Office · ERP sync
             </p>
           </div>
           <span className="rounded-full border border-zinc-200 bg-white px-2.5 py-1 text-[10px] text-zinc-500">
@@ -417,10 +417,10 @@ function AccountingScene() {
           <div className="mb-2 flex items-center justify-between gap-2">
             <div>
               <p className="text-sm font-medium text-obsidian">
-                Synced to Yardi / Head Office
+                Bi-directional ERP Sync
               </p>
               <p className="text-xs text-zinc-500">
-                Photo attestation · GL mapping
+                Yardi, MRI, AppFolio, Entrata & GL
               </p>
             </div>
             <motion.span
@@ -429,7 +429,7 @@ function AccountingScene() {
               transition={{ delay: 1.7, duration: 0.3, ease: "easeOut" }}
               className="rounded-full bg-[#65A30D] px-3 py-1 text-xs font-semibold text-obsidian"
             >
-              Reconciled
+              Reconciled · ERP Ledger Synced
             </motion.span>
           </div>
           <div className="h-1.5 overflow-hidden rounded-full bg-zinc-100">
