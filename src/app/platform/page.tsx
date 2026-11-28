@@ -244,7 +244,7 @@ export default function PlatformPage() {
 
       <ConversionBanner
         title="See every module in the live demo."
-        subtitle="Walk The Grove’s Manager OS, Resident, Vendor, and Head Office portals in one workspace."
+        subtitle="Walk Alderwynn Place and Corvath Heights — Manager OS, Resident, Vendor, and Head Office portals in one workspace."
       />
     </>
   );

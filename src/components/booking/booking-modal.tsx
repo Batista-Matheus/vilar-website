@@ -99,7 +99,7 @@ export function BookingModal() {
                     id="company"
                     name="company"
                     required
-                    placeholder="Tricar Group"
+                    placeholder="Vexora Residential Group"
                     className="h-11 rounded-xl"
                   />
                 </div>
@@ -121,7 +121,7 @@ export function BookingModal() {
                 <Textarea
                   id="notes"
                   name="notes"
-                  placeholder="London, ON · Yardi Voyager · 2 buildings"
+                  placeholder="Alderwynn Place · Corvath Heights · Yardi Voyager"
                   className="min-h-24 rounded-xl"
                 />
               </div>
