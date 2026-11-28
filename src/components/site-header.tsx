@@ -89,7 +89,7 @@ export function SiteHeader() {
       {open ? (
         <div
           id="mobile-nav"
-          className="border-b border-white/10 bg-obsidian/95 px-5 pb-5 backdrop-blur-md md:hidden"
+          className="border-b border-white/10 bg-obsidian px-5 pb-5 md:hidden"
         >
           <nav className="flex flex-col gap-1 pt-1">
             {navLinks.map((link) => (
