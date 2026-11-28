@@ -22,7 +22,7 @@ export function PlatformNetworkVisual() {
         </span>
       </div>
 
-      <div className="relative aspect-[4/3] w-full">
+      <div className="relative aspect-[5/3.2] w-full sm:aspect-[16/10]">
         <svg
           viewBox="0 0 100 100"
           className="absolute inset-0 h-full w-full"

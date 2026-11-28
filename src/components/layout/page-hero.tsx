@@ -19,7 +19,7 @@ export function PageHero({
       <div className="hero-grid absolute inset-0" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_-10%,rgba(132,204,22,0.18),transparent_55%)]" />
       <div className="relative mx-auto max-w-6xl px-5 pb-12 pt-8 md:px-8 md:pb-16 md:pt-10">
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-6">
             <Reveal>
               <p className="mb-2 text-sm font-medium text-brand">{eyebrow}</p>
