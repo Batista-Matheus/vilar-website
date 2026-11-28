@@ -8,14 +8,31 @@ import { cn } from "@/lib/utils";
 
 const samples = [
   {
-    id: "pt",
-    short: "PT",
-    label: "Português",
-    resident: "A torneira da cozinha está pingando desde ontem à noite.",
+    id: "en",
+    short: "EN",
+    label: "English",
+    resident: "The kitchen faucet has been dripping since last night.",
     english: "The kitchen faucet has been dripping since last night.",
     replyEn: "Thanks — we've opened WO-1842 and will visit tomorrow 10–12.",
-    replyNative:
-      "Obrigado — abrimos a OS-1842 e visitaremos amanhã das 10 às 12.",
+    replyNative: "Thanks — we've opened WO-1842 and will visit tomorrow 10–12.",
+  },
+  {
+    id: "zh",
+    short: "ZH",
+    label: "中文",
+    resident: "厨房水龙头从昨晚开始一直在滴水。",
+    english: "The kitchen faucet has been dripping since last night.",
+    replyEn: "Thanks — work order WO-1842 is open for unit 604.",
+    replyNative: "谢谢 — 已为 604 单元创建工单 WO-1842。",
+  },
+  {
+    id: "hi",
+    short: "HI",
+    label: "हिन्दी",
+    resident: "कल रात से किचन का नल टपका रहा है।",
+    english: "The kitchen faucet has been dripping since last night.",
+    replyEn: "Thanks — we've opened WO-1842 for your unit.",
+    replyNative: "धन्यवाद — हमने आपके यूनिट के लिए WO-1842 खोला है।",
   },
   {
     id: "es",
@@ -28,6 +45,15 @@ const samples = [
       "Registrado como prioridad. Proveedor enviado al elevador del garage.",
   },
   {
+    id: "fr",
+    short: "FR",
+    label: "Français",
+    resident: "Le robinet de la cuisine goutte depuis hier soir.",
+    english: "The kitchen faucet has been dripping since last night.",
+    replyEn: "Thanks — WO-1842 is open. Visit window tomorrow 10–12.",
+    replyNative: "Merci — OS-1842 ouverte. Visite demain de 10 h à 12 h.",
+  },
+  {
     id: "ar",
     short: "AR",
     label: "العربية",
@@ -37,22 +63,56 @@ const samples = [
     replyNative: "شكرًا — تم فتح أمر العمل WO-1842 للوحدة 604.",
   },
   {
-    id: "zh",
-    short: "ZH",
-    label: "中文",
-    resident: "包裹已经到快递柜了，请告诉我取件码。",
-    english: "My parcel is in the locker — please send the pickup code.",
-    replyEn: "Parcel A-14 is ready. Pickup code sent to your resident app.",
-    replyNative: "包裹 A-14 已就绪。取件码已发送到您的住户应用。",
+    id: "bn",
+    short: "BN",
+    label: "বাংলা",
+    resident: "গতাল রাত থেকে রান্নাঘরের কল থেকে পানি পড়ছে।",
+    english: "The kitchen faucet has been dripping since last night.",
+    replyEn: "Thanks — we've opened WO-1842 for your unit.",
+    replyNative: "ধন্যবাদ — আপনার ইউনিটের জন্য WO-1842 খোলা হয়েছে।",
+  },
+  {
+    id: "pt",
+    short: "PT",
+    label: "Português",
+    resident: "A torneira da cozinha está pingando desde ontem à noite.",
+    english: "The kitchen faucet has been dripping since last night.",
+    replyEn: "Thanks — we've opened WO-1842 and will visit tomorrow 10–12.",
+    replyNative:
+      "Obrigado — abrimos a OS-1842 e visitaremos amanhã das 10 às 12.",
+  },
+  {
+    id: "ru",
+    short: "RU",
+    label: "Русский",
+    resident: "Кухонный кран течёт со вчерашнего вечера.",
+    english: "The kitchen faucet has been dripping since last night.",
+    replyEn: "Thanks — WO-1842 is open for your unit.",
+    replyNative: "Спасибо — мы открыли заявку WO-1842 по вашей квартире.",
+  },
+  {
+    id: "ur",
+    short: "UR",
+    label: "اردو",
+    resident: "کل رات سے کچن کا نل ٹپک رہا ہے۔",
+    english: "The kitchen faucet has been dripping since last night.",
+    replyEn: "Thanks — we've opened WO-1842 for your unit.",
+    replyNative: "شکریہ — ہم نے آپ کی یونٹ کے لیے WO-1842 کھول دیا ہے۔",
   },
 ];
 
 function detectSample(phrase: string) {
   const lower = phrase.toLowerCase();
-  if (/[\u0600-\u06FF]/.test(phrase)) return samples.find((s) => s.id === "ar");
-  if (/[\u4e00-\u9fff]/.test(phrase) || /包裹|取件|快递/.test(phrase)) {
+  if (/[\u0600-\u06FF]/.test(phrase)) {
+    if (/ٹپک|نل|کچن/.test(phrase)) return samples.find((s) => s.id === "ur");
+    return samples.find((s) => s.id === "ar");
+  }
+  if (/[\u4e00-\u9fff]/.test(phrase) || /包裹|取件|快递|厨房/.test(phrase)) {
     return samples.find((s) => s.id === "zh");
   }
+  if (/[\u0900-\u097F]/.test(phrase)) return samples.find((s) => s.id === "hi");
+  if (/[\u0980-\u09FF]/.test(phrase)) return samples.find((s) => s.id === "bn");
+  if (/[\u0400-\u04FF]/.test(phrase)) return samples.find((s) => s.id === "ru");
   if (
     /torneira|pingando|obrigado|cozinha|vazamento|aquecedor/.test(lower) ||
     /[ãáàâéêíóôõúç]/.test(lower)
@@ -63,6 +123,12 @@ function detectSample(phrase: string) {
     /elevador|ruido|ruído|estacionamiento|gracias|fuga|calefacci/.test(lower)
   ) {
     return samples.find((s) => s.id === "es");
+  }
+  if (/robinet|goutte|cuisine|merci/.test(lower)) {
+    return samples.find((s) => s.id === "fr");
+  }
+  if (/faucet|dripping|kitchen/.test(lower)) {
+    return samples.find((s) => s.id === "en");
   }
   return null;
 }
@@ -165,7 +231,7 @@ export function TranslationDemo() {
         <Input
           value={customPhrase}
           onChange={(event) => setCustomPhrase(event.target.value)}
-          placeholder="Try Portuguese, Spanish, Arabic, or Chinese…"
+          placeholder="Try English, 中文, हिन्दी, Español, Français, العربية, বাংলা, Português, Русский, or اردو…"
           className="h-11 rounded-xl"
         />
       </div>

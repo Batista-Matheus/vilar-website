@@ -182,7 +182,7 @@ export function HomePage() {
               Canadian-ready from day one.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-zinc-400 md:text-lg">
-              Translation, compliance paperwork, and offline mechanical rooms —
+              Translation, compliance paperwork, and No Wi-Fi / LTE coverage —
               designed for how Ontario buildings actually operate.
             </p>
           </Reveal>
@@ -200,7 +200,7 @@ export function HomePage() {
               },
               {
                 icon: WifiOff,
-                title: "Offline mechanical queue",
+                title: "No Wi-Fi / LTE coverage",
                 copy: "Garage and elevator sync when connectivity returns.",
               },
             ].map((item) => (

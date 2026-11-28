@@ -88,7 +88,7 @@ const features = [
   },
   {
     title: "Native-Language Maintenance Chat",
-    copy: "Residents write in Portuguese, Spanish, Mandarin, Arabic, French, or English — managers still work in English.",
+    copy: "Residents write in English, Mandarin Chinese (中文), Hindi (हिन्दी), Spanish (Español), French (Français), Arabic (العربية), Bengali (বাংলা), Portuguese (Português), Russian (Русский), or Urdu (اردو) — managers still work in English.",
     screen: (
       <>
         <p className="text-xs text-zinc-500">Ask Vilar</p>

@@ -8,7 +8,7 @@ import { FeatureBlock, MockFrame } from "@/components/shared/feature-block";
 export const metadata: Metadata = {
   title: "Ontario & Canadian Compliance | Vilar",
   description:
-    "LTB forms N1, N5, N9, 24h Notice of Entry, digital move-in reports, Fire/AODA tracking, HST/GST/PST, and offline mechanical queues.",
+    "LTB forms N1, N5, N9, 24h Notice of Entry, digital move-in reports, Fire/AODA tracking, HST/GST/PST, and No Wi-Fi / LTE coverage.",
 };
 
 export default function CompliancePage() {
@@ -17,7 +17,7 @@ export default function CompliancePage() {
       <PageHero
         eyebrow="Ontario Compliance"
         title="LTB paperwork that keeps pace with the building."
-        description="Ontario Landlord and Tenant Board forms, digital move-in inspections, Fire Safety & AODA tracking, Canadian tax rules, and offline mechanical room queues — built for Canadian operators."
+        description="Ontario Landlord and Tenant Board forms, digital move-in inspections, Fire Safety & AODA tracking, Canadian tax rules, and No Wi-Fi / LTE coverage — built for Canadian operators."
         visual={<ComplianceStatusVisual />}
       />
 
@@ -100,16 +100,16 @@ export default function CompliancePage() {
 
       <FeatureBlock
         eyebrow="Canadian Tax & Offline"
-        title="HST/GST/PST, PAD, and mechanical rooms without Wi‑Fi."
+        title="HST/GST/PST, PAD, and No Wi-Fi / LTE coverage."
         description="Amenity pricing and deposits follow Canadian tax rules. Offline queues capture garage and elevator work until connectivity returns."
         bullets={[
           "HST/GST/PST-aware amenity and deposit math",
           "PAD settlement states in the booking demo",
           "Canadian billing for the 30-day pilot",
-          "Offline mechanical room queue with later sync",
+          "No Wi-Fi / LTE coverage",
         ]}
       >
-        <MockFrame title="Offline Mechanical Queue" dark>
+        <MockFrame title="No Wi-Fi / LTE coverage" dark>
           <div className="space-y-3">
             <div className="rounded-2xl border border-zinc-800 bg-elevated p-4">
               <p className="text-xs text-zinc-500">Connectivity</p>
