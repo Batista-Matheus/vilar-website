@@ -15,7 +15,6 @@ import { AnimatedMetric } from "@/components/motion/count-up";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 import { SpotlightCard } from "@/components/motion/spotlight-card";
 import { SpringButton } from "@/components/motion/spring-button";
-import { ProductShowcase } from "@/components/home/product-showcase";
 import { PromoReel } from "@/components/promo/promo-reel";
 import { usePromo } from "@/components/promo/promo-context";
 import { Button } from "@/components/ui/button";
@@ -104,18 +103,14 @@ export function HomePage() {
             </Reveal>
           </div>
 
-          <Reveal delay={0.3} className="mt-10 md:mt-14">
-            <PromoReel />
-          </Reveal>
-
-          <Reveal delay={0.12} className="mt-10 md:mt-14">
-            <ProductShowcase />
+          <Reveal delay={0.3} className="mt-8 md:mt-10">
+            <PromoReel onRequestTheater={openPromo} />
           </Reveal>
         </div>
       </section>
 
       <section className="border-b border-zinc-200/70 bg-white">
-        <Stagger className="mx-auto grid max-w-6xl gap-6 px-5 py-10 sm:grid-cols-2 lg:grid-cols-4 lg:px-8 lg:py-12">
+        <Stagger className="mx-auto grid max-w-6xl gap-6 px-5 py-8 sm:grid-cols-2 lg:grid-cols-4 lg:px-8 lg:py-10">
           {benchmarks.map((item) => (
             <StaggerItem key={item.label}>
               <AnimatedMetric value={item.value} label={item.label} />
