@@ -2,30 +2,34 @@
 
 import {
   Building2,
-  CalendarDays,
+  DoorOpen,
   LayoutDashboard,
-  Package,
+  RefreshCw,
   Settings,
   Wrench,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const nav = [
-  { icon: LayoutDashboard, label: "Overview", active: false },
-  { icon: Wrench, label: "Work Orders", active: false },
-  { icon: Building2, label: "Turnovers", active: true },
-  { icon: CalendarDays, label: "Calendar", active: false },
-  { icon: Package, label: "Parcels", active: false },
-  { icon: Settings, label: "Settings", active: false },
-];
+  { icon: LayoutDashboard, label: "Overview" },
+  { icon: Wrench, label: "Work Orders" },
+  { icon: Building2, label: "Turnovers" },
+  { icon: DoorOpen, label: "OpenLobby" },
+  { icon: RefreshCw, label: "Yardi Sync" },
+  { icon: Settings, label: "Settings" },
+] as const;
+
+export type OsNavLabel = (typeof nav)[number]["label"];
 
 export function OsShell({
   children,
   moduleLabel = "Manager OS",
+  activeNav,
   className,
 }: {
   children: React.ReactNode;
   moduleLabel?: string;
+  activeNav: OsNavLabel;
   className?: string;
 }) {
   return (
@@ -62,20 +66,26 @@ export function OsShell({
             </p>
           </div>
           <nav className="flex flex-1 flex-col gap-0.5 px-1.5">
-            {nav.map((item) => (
-              <div
-                key={item.label}
-                className={cn(
-                  "flex items-center gap-2 rounded-lg px-2 py-2 text-[11px]",
-                  item.active
-                    ? "bg-[#65A30D]/15 text-[#65A30D]"
-                    : "text-zinc-500",
-                )}
-              >
-                <item.icon className="size-3.5 shrink-0" strokeWidth={1.75} />
-                <span className="hidden truncate md:inline">{item.label}</span>
-              </div>
-            ))}
+            {nav.map((item) => {
+              const active = item.label === activeNav;
+              return (
+                <div
+                  key={item.label}
+                  className={cn(
+                    "flex items-center gap-2 rounded-lg px-2 py-2 text-[11px] transition-colors",
+                    active
+                      ? "bg-[#65A30D]/15 text-[#65A30D]"
+                      : "text-zinc-500",
+                  )}
+                >
+                  <item.icon
+                    className="size-3.5 shrink-0"
+                    strokeWidth={1.75}
+                  />
+                  <span className="hidden truncate md:inline">{item.label}</span>
+                </div>
+              );
+            })}
           </nav>
         </aside>
         <div className="min-h-0 min-w-0 flex-1 overflow-hidden bg-zinc-surface text-obsidian">

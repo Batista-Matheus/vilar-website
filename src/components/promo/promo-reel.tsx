@@ -64,7 +64,7 @@ export function PromoReel({
           className,
         )}
       >
-        <div className="relative min-h-[420px] w-full aspect-video">
+        <div className="relative h-[460px] w-full">
           <iframe
             src={PROMO_VIDEO_URL}
             title="Vilar product promo"
@@ -175,8 +175,10 @@ export function PromoReel({
 
       <div
         className={cn(
-          "relative w-full overflow-hidden min-h-[420px]",
-          theater ? "aspect-[16/9] max-h-[min(78vh,52rem)]" : "aspect-video",
+          "relative w-full overflow-hidden",
+          theater
+            ? "h-[min(78vh,52rem)] aspect-[16/9]"
+            : "h-[460px]",
         )}
       >
         <PromoScene scene={sceneId} />

@@ -115,31 +115,7 @@ export function HomePage() {
             </Reveal>
           </div>
 
-          <Reveal delay={0.3} className="relative mt-8 md:mt-10">
-            <div className="pointer-events-none absolute -left-4 top-1/3 z-10 hidden xl:flex">
-              <div className="rounded-2xl border border-white/15 bg-obsidian/90 px-3.5 py-3 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-sm">
-                <p className="text-[10px] uppercase tracking-[0.08em] text-zinc-500">
-                  OpenLobby
-                </p>
-                <p className="mt-1 text-xs font-medium text-white">
-                  Guest pass verified
-                </p>
-                <span className="mt-2 inline-flex rounded-full bg-[#65A30D]/15 px-2 py-0.5 text-[10px] font-medium text-[#65A30D]">
-                  Live
-                </span>
-              </div>
-            </div>
-            <div className="pointer-events-none absolute -right-4 top-[42%] z-10 hidden xl:flex">
-              <div className="rounded-2xl border border-white/15 bg-obsidian/90 px-3.5 py-3 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-sm">
-                <p className="text-[10px] uppercase tracking-[0.08em] text-zinc-500">
-                  24h Notice of Entry
-                </p>
-                <p className="mt-1 text-xs font-medium text-white">Signed</p>
-                <span className="mt-2 inline-flex rounded-full bg-[#65A30D]/15 px-2 py-0.5 text-[10px] font-medium text-[#65A30D]">
-                  Acknowledged
-                </span>
-              </div>
-            </div>
+          <Reveal delay={0.3} className="mt-8 md:mt-10">
             <PromoReel onRequestTheater={openPromo} />
           </Reveal>
         </div>
