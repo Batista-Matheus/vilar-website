@@ -72,9 +72,9 @@ export function LandingPage() {
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,rgba(132,204,22,0.22),transparent_55%)]" />
           <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-obsidian to-transparent" />
 
-          <div className="relative mx-auto max-w-6xl px-5 pb-16 pt-28 md:px-8 md:pb-24 md:pt-36">
+          <div className="relative mx-auto max-w-6xl px-5 pb-12 pt-24 md:px-8 md:pb-24 md:pt-36">
             <div className="mx-auto max-w-3xl text-center">
-              <p className="animate-rise delay-100 mb-5 inline-flex items-center gap-2 text-sm font-medium text-brand">
+              <p className="animate-rise delay-100 mb-4 inline-flex items-center gap-2 text-sm font-medium text-brand md:mb-5">
                 <Image
                   src="/vilar-mark.svg"
                   alt=""
@@ -88,11 +88,11 @@ export function LandingPage() {
               <h1 className="animate-rise delay-200 text-4xl font-semibold tracking-tight text-white sm:text-5xl md:text-6xl">
                 Vilar
               </h1>
-              <p className="animate-rise delay-300 mx-auto mt-5 max-w-xl text-base leading-relaxed text-zinc-300 md:text-lg">
+              <p className="animate-rise delay-300 mx-auto mt-4 max-w-xl text-base leading-relaxed text-zinc-300 md:mt-5 md:text-lg">
                 The operating system for multifamily buildings — access,
                 residents, turnovers, and head-office control in one workspace.
               </p>
-              <div className="animate-rise delay-400 mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <div className="animate-rise delay-400 mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row md:mt-8">
                 <Button
                   nativeButton={false}
                   render={
@@ -119,7 +119,7 @@ export function LandingPage() {
               </div>
             </div>
 
-            <div className="animate-rise delay-500 mt-14 md:mt-20">
+            <div className="animate-rise delay-500 mt-8 md:mt-20">
               <ProductMock />
             </div>
           </div>
