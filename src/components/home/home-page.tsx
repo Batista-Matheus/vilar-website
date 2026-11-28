@@ -24,7 +24,7 @@ const benchmarks = [
   { value: "220+", label: "Units per Manager" },
   { value: "100%", label: "Auto-Translated Resident Threads" },
   { value: "10s", label: "LTB-Ready Notices" },
-  { value: "Offline", label: "No Wi-Fi / LTE Sync" },
+  { value: "Offline", label: "Garage/Elevator Sync" },
 ];
 
 const pillars = [
@@ -165,8 +165,8 @@ export function HomePage() {
               Zero-friction bidirectional translation.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-zinc-600 md:text-lg">
-              Click a top-10 language pill or type a quick phrase — watch the
-              English manager ticket and translated resident reply update live.
+              Click a language pill or type a quick phrase — watch the English
+              manager ticket and translated resident reply update live.
             </p>
           </Reveal>
           <Reveal>
@@ -182,8 +182,8 @@ export function HomePage() {
               Canadian-ready from day one.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-zinc-400 md:text-lg">
-              Translation, compliance paperwork, and No Wi-Fi / LTE coverage
-              queues — designed for how Ontario buildings actually operate.
+              Translation, compliance paperwork, and offline mechanical rooms —
+              designed for how Ontario buildings actually operate.
             </p>
           </Reveal>
           <Stagger className="mt-10 grid gap-4 sm:grid-cols-3">
@@ -200,8 +200,8 @@ export function HomePage() {
               },
               {
                 icon: WifiOff,
-                title: "No Wi-Fi / LTE coverage",
-                copy: "Local queue in the mechanical room — syncs automatically when signal returns.",
+                title: "Offline mechanical queue",
+                copy: "Garage and elevator sync when connectivity returns.",
               },
             ].map((item) => (
               <StaggerItem key={item.title}>

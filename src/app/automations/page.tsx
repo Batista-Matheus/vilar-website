@@ -31,9 +31,8 @@ export default function AutomationsPage() {
               Residents type naturally. Managers get clean English.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-zinc-600">
-              Click any of the top 10 language pills — or type a quick phrase —
-              and watch the English manager ticket plus translated resident
-              reply update live.
+              Click PT, ES, AR, or ZH — or type a quick phrase — and watch the
+              English manager ticket plus translated resident reply update live.
             </p>
           </div>
           <TranslationDemo />
