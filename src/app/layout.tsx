@@ -4,6 +4,8 @@ import { BookingProvider } from "@/components/booking/booking-context";
 import { BookingModal } from "@/components/booking/booking-modal";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { PromoProvider } from "@/components/promo/promo-context";
+import { PromoModal } from "@/components/promo/promo-modal";
 import "./globals.css";
 
 const inter = Inter({
@@ -43,10 +45,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col font-sans">
         <BookingProvider>
-          <SiteHeader />
-          <main className="flex-1">{children}</main>
-          <SiteFooter />
-          <BookingModal />
+          <PromoProvider>
+            <SiteHeader />
+            <main className="flex-1">{children}</main>
+            <SiteFooter />
+            <BookingModal />
+            <PromoModal />
+          </PromoProvider>
         </BookingProvider>
       </body>
     </html>

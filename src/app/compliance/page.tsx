@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ComplianceFormGrid } from "@/components/compliance/form-grid";
 import { ConversionBanner } from "@/components/layout/conversion-banner";
 import { PageHero } from "@/components/layout/page-hero";
 import { FeatureBlock, MockFrame } from "@/components/shared/feature-block";
@@ -9,29 +10,6 @@ export const metadata: Metadata = {
     "LTB forms N1, N5, N9, 24h Notice of Entry, digital move-in reports, Fire/AODA tracking, HST/GST/PST, and offline mechanical queues.",
 };
 
-const forms = [
-  {
-    code: "24h",
-    title: "Notice of Entry",
-    copy: "Eligible calendar appointments prepare a 24-hour Notice of Entry with delivery and acknowledgment history.",
-  },
-  {
-    code: "N1",
-    title: "Form N1",
-    copy: "Rent increase workflows with printable Ontario letterhead and audit-ready timestamps.",
-  },
-  {
-    code: "N5",
-    title: "Form N5",
-    copy: "Linked to Quiet Hours logs — draft noise details for review on the official N5.",
-  },
-  {
-    code: "N9",
-    title: "Form N9",
-    copy: "Move-out workflow from tenant notice through elevator slot and deposit reconciliation.",
-  },
-];
-
 export default function CompliancePage() {
   return (
     <>
@@ -41,38 +19,7 @@ export default function CompliancePage() {
         description="Ontario Landlord and Tenant Board forms, digital move-in inspections, Fire Safety & AODA tracking, Canadian tax rules, and offline mechanical room queues — built for Canadian operators."
       />
 
-      <section className="border-b border-zinc-200/70 bg-white py-16 md:py-24">
-        <div className="mx-auto max-w-6xl px-5 lg:px-8">
-          <div className="max-w-2xl">
-            <h2 className="text-3xl font-semibold tracking-tight text-obsidian md:text-4xl">
-              Ontario LTB forms, linked to live operations.
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-zinc-600">
-              Notices pull from calendar appointments, Quiet Hours evidence, and
-              move-out checklists — so drafts are ready in seconds, not rebuilt
-              from email threads.
-            </p>
-          </div>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2">
-            {forms.map((form) => (
-              <article
-                key={form.code}
-                className="rounded-3xl border border-zinc-200/70 bg-zinc-surface p-6"
-              >
-                <span className="inline-flex rounded-full bg-brand px-2.5 py-1 text-xs font-semibold text-obsidian">
-                  {form.code}
-                </span>
-                <h3 className="mt-4 text-xl font-semibold tracking-tight text-obsidian">
-                  {form.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-600">
-                  {form.copy}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ComplianceFormGrid />
 
       <FeatureBlock
         eyebrow="Move-In Inspections"

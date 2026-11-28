@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -24,29 +25,55 @@ export function ProductShowcase() {
             <span className="size-2.5 rounded-full bg-zinc-700" />
             <span className="size-2.5 rounded-full bg-zinc-700" />
           </div>
-          <div className="flex flex-1 gap-1 overflow-x-auto">
-            {tabs.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setTab(item.id)}
-                className={cn(
-                  "shrink-0 rounded-xl px-3 py-2 text-xs font-medium transition-all duration-150 md:text-sm",
-                  tab === item.id
-                    ? "bg-brand text-obsidian"
-                    : "text-zinc-400 hover:bg-white/5 hover:text-white",
-                )}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
+          <LayoutGroup id="product-showcase-tabs">
+            <div className="flex flex-1 gap-1 overflow-x-auto">
+              {tabs.map((item) => {
+                const active = tab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setTab(item.id)}
+                    className={cn(
+                      "relative shrink-0 rounded-xl px-3 py-2 text-xs font-medium md:text-sm",
+                      active
+                        ? "text-obsidian"
+                        : "text-zinc-400 hover:text-white",
+                    )}
+                  >
+                    {active ? (
+                      <motion.span
+                        layoutId="showcase-active-pill"
+                        className="absolute inset-0 rounded-xl bg-brand"
+                        transition={{
+                          type: "spring",
+                          stiffness: 380,
+                          damping: 30,
+                        }}
+                      />
+                    ) : null}
+                    <span className="relative z-10">{item.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </LayoutGroup>
         </div>
 
         <div className="bg-zinc-surface p-4 md:p-6">
-          {tab === "manager" ? <ManagerPreview /> : null}
-          {tab === "resident" ? <ResidentPreview /> : null}
-          {tab === "headoffice" ? <HeadOfficePreview /> : null}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={tab}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.28 }}
+            >
+              {tab === "manager" ? <ManagerPreview /> : null}
+              {tab === "resident" ? <ResidentPreview /> : null}
+              {tab === "headoffice" ? <HeadOfficePreview /> : null}
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </div>

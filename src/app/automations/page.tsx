@@ -23,15 +23,14 @@ export default function AutomationsPage() {
         <div className="mx-auto max-w-6xl px-5 lg:px-8">
           <div className="mb-10 max-w-2xl">
             <p className="mb-2 text-sm font-medium text-brand-text">
-              Bidirectional translation
+              Hands-on mini-demo
             </p>
             <h2 className="text-3xl font-semibold tracking-tight text-obsidian md:text-4xl">
               Residents type naturally. Managers get clean English.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-zinc-600">
-              No language dropdown for residents. Building managers receive
-              English by default, switch languages on demand, and send replies
-              that auto-translate back.
+              Click PT, ES, AR, or ZH — or type a quick phrase — and watch the
+              English manager ticket plus translated resident reply update live.
             </p>
           </div>
           <TranslationDemo />

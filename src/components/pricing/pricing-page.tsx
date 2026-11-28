@@ -1,10 +1,13 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { useMemo, useState } from "react";
 import { Check } from "lucide-react";
 import { useBooking } from "@/components/booking/booking-context";
 import { ConversionBanner } from "@/components/layout/conversion-banner";
-import { Button } from "@/components/ui/button";
+import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
+import { SpringButton } from "@/components/motion/spring-button";
+import { SpringNumber } from "@/components/motion/spring-number";
 import {
   Accordion,
   AccordionContent,
@@ -93,6 +96,7 @@ const faqs = [
 export function PricingPage() {
   const { openBooking } = useBooking();
   const [units, setUnits] = useState(220);
+  const [openFaq, setOpenFaq] = useState<string | null>(faqs[0]?.q ?? null);
 
   const prices = useMemo(
     () =>
@@ -118,19 +122,23 @@ export function PricingPage() {
             with Yardi import included.
           </p>
 
-          <div className="mt-10 max-w-xl rounded-3xl border border-zinc-800 bg-elevated p-6">
+          <Reveal className="mt-10 max-w-xl rounded-3xl border border-zinc-800 bg-elevated p-6">
             <div className="flex items-end justify-between gap-4">
               <div>
                 <p className="text-xs uppercase tracking-[0.08em] text-zinc-500">
                   Portfolio units
                 </p>
-                <p className="metric mt-1 text-3xl font-semibold tracking-tight text-white">
-                  {units.toLocaleString("en-CA")}
+                <p className="mt-1 text-3xl font-semibold tracking-tight text-white">
+                  <SpringNumber value={units} />
                 </p>
               </div>
               <p className="text-sm text-zinc-400">50 – 2,000+</p>
             </div>
-            <div className="mt-6">
+            <motion.div
+              className="mt-6"
+              whileHover={{ scale: 1.01 }}
+              transition={{ type: "spring", stiffness: 300, damping: 24 }}
+            >
               <Slider
                 value={[units]}
                 min={50}
@@ -142,67 +150,70 @@ export function PricingPage() {
                 }}
                 className="w-full"
               />
-            </div>
-          </div>
+            </motion.div>
+          </Reveal>
         </div>
       </section>
 
       <section className="border-b border-zinc-200/70 bg-zinc-surface py-16 md:py-24">
-        <div className="mx-auto grid max-w-6xl gap-6 px-5 lg:grid-cols-3 lg:px-8">
+        <Stagger className="mx-auto grid max-w-6xl gap-6 px-5 lg:grid-cols-3 lg:px-8">
           {prices.map((tier) => (
-            <article
-              key={tier.id}
-              className={cn(
-                "flex flex-col rounded-3xl border bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] md:p-8",
-                tier.popular
-                  ? "border-brand ring-1 ring-brand"
-                  : "border-zinc-200/70",
-              )}
-            >
-              {tier.popular ? (
-                <span className="mb-4 inline-flex w-fit rounded-full bg-brand px-2.5 py-1 text-[10px] font-semibold text-obsidian">
-                  Most Popular
-                </span>
-              ) : (
-                <span className="mb-4 inline-flex h-6" />
-              )}
-              <h2 className="text-xl font-semibold tracking-tight text-obsidian">
-                {tier.name}
-              </h2>
-              <p className="mt-2 text-sm text-zinc-600">{tier.blurb}</p>
-              <div className="mt-6">
-                <p className="metric text-4xl font-semibold tracking-tight text-obsidian">
-                  ${tier.monthly.toLocaleString("en-CA")}
-                </p>
-                <p className="mt-1 text-sm text-zinc-500">
-                  CAD / month · estimate for {units.toLocaleString("en-CA")}{" "}
-                  units
-                </p>
-              </div>
-              <ul className="mt-6 flex-1 space-y-3">
-                {tier.features.map((feature) => (
-                  <li
-                    key={feature}
-                    className="flex gap-2 text-sm text-zinc-700"
-                  >
-                    <Check
-                      className="mt-0.5 size-4 shrink-0 text-brand-text"
-                      strokeWidth={1.75}
-                    />
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-              <Button
-                className="mt-8 w-full"
-                variant={tier.popular ? "lime" : "graphite"}
-                onClick={openBooking}
+            <StaggerItem key={tier.id}>
+              <motion.article
+                className={cn(
+                  "flex h-full flex-col rounded-3xl border bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] md:p-8",
+                  tier.popular
+                    ? "border-brand ring-1 ring-brand"
+                    : "border-zinc-200/70",
+                )}
+                whileHover={{ y: -4 }}
+                transition={{ type: "spring", stiffness: 320, damping: 24 }}
               >
-                Start 30-Day Pilot
-              </Button>
-            </article>
+                {tier.popular ? (
+                  <span className="mb-4 inline-flex w-fit rounded-full bg-brand px-2.5 py-1 text-[10px] font-semibold text-obsidian">
+                    Most Popular
+                  </span>
+                ) : (
+                  <span className="mb-4 inline-flex h-6" />
+                )}
+                <h2 className="text-xl font-semibold tracking-tight text-obsidian">
+                  {tier.name}
+                </h2>
+                <p className="mt-2 text-sm text-zinc-600">{tier.blurb}</p>
+                <div className="mt-6">
+                  <p className="text-4xl font-semibold tracking-tight text-obsidian">
+                    <SpringNumber value={tier.monthly} prefix="$" />
+                  </p>
+                  <p className="mt-1 text-sm text-zinc-500">
+                    CAD / month · estimate for{" "}
+                    <SpringNumber value={units} /> units
+                  </p>
+                </div>
+                <ul className="mt-6 flex-1 space-y-3">
+                  {tier.features.map((feature) => (
+                    <li
+                      key={feature}
+                      className="flex gap-2 text-sm text-zinc-700"
+                    >
+                      <Check
+                        className="mt-0.5 size-4 shrink-0 text-brand-text"
+                        strokeWidth={1.75}
+                      />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+                <SpringButton
+                  className="mt-8 w-full"
+                  variant={tier.popular ? "lime" : "graphite"}
+                  onClick={openBooking}
+                >
+                  Start 30-Day Pilot
+                </SpringButton>
+              </motion.article>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
 
         <div className="mx-auto mt-10 max-w-6xl px-5 lg:px-8">
           <div className="rounded-3xl border border-zinc-200/70 bg-white p-6 md:p-8">
@@ -238,14 +249,34 @@ export function PricingPage() {
           <h2 className="text-3xl font-semibold tracking-tight text-obsidian">
             B2B FAQ
           </h2>
-          <Accordion className="mt-8">
+          <Accordion
+            className="mt-8"
+            value={openFaq ? [openFaq] : []}
+            onValueChange={(value) => {
+              const next = Array.isArray(value) ? value[0] : value;
+              setOpenFaq(typeof next === "string" ? next : null);
+            }}
+          >
             {faqs.map((faq) => (
-              <AccordionItem key={faq.q} value={faq.q}>
-                <AccordionTrigger className="py-4 text-base text-obsidian hover:no-underline">
+              <AccordionItem key={faq.q} value={faq.q} className="relative">
+                <AccordionTrigger className="relative py-4 text-base text-obsidian hover:no-underline data-panel-open:text-brand-text">
+                  {openFaq === faq.q ? (
+                    <motion.span
+                      layoutId="faq-active-pill"
+                      className="pointer-events-none absolute -inset-x-2 -inset-y-1 -z-10 rounded-xl bg-brand-tint"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    />
+                  ) : null}
                   {faq.q}
                 </AccordionTrigger>
                 <AccordionContent className="text-sm leading-relaxed text-zinc-600">
-                  {faq.a}
+                  <motion.div
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.25 }}
+                  >
+                    {faq.a}
+                  </motion.div>
                 </AccordionContent>
               </AccordionItem>
             ))}

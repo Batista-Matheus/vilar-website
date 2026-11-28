@@ -1,7 +1,8 @@
 "use client";
 
 import { useBooking } from "@/components/booking/booking-context";
-import { Button } from "@/components/ui/button";
+import { Reveal } from "@/components/motion/reveal";
+import { SpringButton } from "@/components/motion/spring-button";
 
 export function ConversionBanner({
   title = "Run your next building on Vilar.",
@@ -14,7 +15,7 @@ export function ConversionBanner({
 
   return (
     <section className="bg-obsidian py-16 text-white md:py-20">
-      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-5 md:flex-row md:items-center lg:px-8">
+      <Reveal className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-5 md:flex-row md:items-center lg:px-8">
         <div className="max-w-xl">
           <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
             {title}
@@ -24,10 +25,10 @@ export function ConversionBanner({
           </p>
         </div>
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-          <Button size="lg" onClick={openBooking}>
+          <SpringButton size="lg" onClick={openBooking}>
             Start 30-Day Pilot
-          </Button>
-          <Button
+          </SpringButton>
+          <SpringButton
             nativeButton={false}
             render={
               <a
@@ -40,9 +41,9 @@ export function ConversionBanner({
             variant="outline-dark"
           >
             Live Interactive Demo
-          </Button>
+          </SpringButton>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

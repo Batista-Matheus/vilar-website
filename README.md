@@ -21,7 +21,15 @@ Live product demo: [vilar-os.vercel.app](https://vilar-os.vercel.app)
 - TypeScript
 - Tailwind CSS
 - shadcn/ui
-- Inter + Vilar Graphite / Lime design system
+- Framer Motion (scroll reveals, promo reel, interactive demos)
+- Inter + Vilar Graphite (`#09090B`) / Lime (`#84CC16`) design system
+
+## Motion & promo
+
+- Scroll-triggered reveals, lime spotlight cards, spring CTAs, and metric count-ups
+- Interactive translation demo on `/` and `/automations` (language pills + typed phrases)
+- 20-second animated product promo reel in the home hero and via **Watch Promo** in the navbar
+- Optional custom video: set `PROMO_VIDEO_URL` in `src/lib/promo.ts` to a Loom / Screen Studio / `.mp4` URL
 
 ## Local development
 

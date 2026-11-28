@@ -1,3 +1,6 @@
+"use client";
+
+import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
 export function FeatureBlock({
@@ -23,7 +26,7 @@ export function FeatureBlock({
           reverse && "lg:[&>*:first-child]:order-2",
         )}
       >
-        <div>
+        <Reveal>
           <p className="mb-2 text-sm font-medium text-brand-text">{eyebrow}</p>
           <h2 className="text-3xl font-semibold tracking-tight text-obsidian md:text-4xl">
             {title}
@@ -39,8 +42,8 @@ export function FeatureBlock({
               </li>
             ))}
           </ul>
-        </div>
-        <div>{children}</div>
+        </Reveal>
+        <Reveal delay={0.1}>{children}</Reveal>
       </div>
     </section>
   );
