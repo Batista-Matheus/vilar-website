@@ -122,8 +122,13 @@ export default function CompliancePage() {
               </p>
             </div>
             <div className="rounded-2xl border border-zinc-800 p-4 text-sm">
-              <p className="font-medium">HST on Guest Suite</p>
-              <p className="metric mt-1 text-brand">$125 + 13% = $141.25</p>
+              <p className="font-medium">Amenity tax rules</p>
+              <p className="mt-1 text-xs text-zinc-400">
+                Custom rate & local tax rules
+              </p>
+              <p className="metric mt-1 text-brand">
+                Property-defined rate + applicable tax (HST/GST)
+              </p>
             </div>
           </div>
         </MockFrame>

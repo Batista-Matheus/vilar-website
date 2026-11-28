@@ -158,12 +158,12 @@ export default function PlatformPage() {
       <FeatureBlock
         reverse
         eyebrow="Operations Calendar & Amenities"
-        title="Moves, suites, and simulators on one schedule."
-        description="Service elevator bookings with deposits, Guest Suite, Lounge, and Golf Simulator share inventory with the Operations Calendar and turnover cleaning queue."
+        title="Moves and bookable amenities on one schedule."
+        description="Service elevator bookings with deposits and any bookable building amenity share inventory with the Operations Calendar and turnover cleaning queue — using custom property rates and automated local tax totals."
         bullets={[
           "Service elevator move bookings with refundable deposits",
-          "Guest Suite CAD $125/night + 13% Ontario HST",
-          "Lounge and Golf Simulator blocks with conflict locks",
+          "Property-defined rate + applicable tax (HST/GST)",
+          "Custom amenity blocks with conflict locks",
           "iCalendar export for Month, Week, or Agenda ranges",
         ]}
       >
@@ -175,7 +175,13 @@ export default function PlatformPage() {
             {Array.from({ length: 28 }, (_, i) => {
               const day = i + 1;
               const event =
-                day === 12 ? "Move" : day === 18 ? "Suite" : day === 22 ? "Golf" : null;
+                day === 12
+                  ? "Move"
+                  : day === 18
+                    ? "Amenity"
+                    : day === 22
+                      ? "Amenity"
+                      : null;
               return (
                 <div
                   key={day}

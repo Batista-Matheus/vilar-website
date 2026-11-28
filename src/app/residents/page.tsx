@@ -38,12 +38,12 @@ const features = [
   },
   {
     title: "Instant Amenity Booking",
-    copy: "Guest Suite, Lounge, and Golf Simulator with live inventory and Ontario tax-ready totals.",
+    copy: "Any bookable building amenity — configured with custom property rates, live availability, and automated local tax totals.",
     screen: (
       <>
         <p className="text-xs text-zinc-500">Amenities</p>
         <p className="mt-1 text-lg font-semibold tracking-tight text-obsidian">
-          Guest Suite
+          Amenity Space
         </p>
         <div className="mt-4 space-y-2">
           {["Fri Mar 14", "Sat Mar 15", "Sun Mar 16"].map((day, i) => (
@@ -55,11 +55,15 @@ const features = [
                   : "border-zinc-200/70 bg-zinc-surface"
               }`}
             >
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-2">
                 <span className="font-medium">{day}</span>
-                <span className="metric text-zinc-600">$141.25</span>
+                <span className="text-right text-[11px] font-medium text-zinc-600">
+                  Property-defined rate
+                </span>
               </div>
-              <p className="mt-1 text-xs text-zinc-500">incl. 13% HST</p>
+              <p className="mt-1 text-xs text-zinc-500">
+                Custom rate & local tax rules
+              </p>
             </div>
           ))}
         </div>

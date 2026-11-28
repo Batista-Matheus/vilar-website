@@ -154,7 +154,10 @@ function ResidentPreview() {
         {[
           { title: "OpenLobby PIN", meta: "Guest pass · expires 9 PM" },
           { title: "Parcel ready", meta: "Expedibox A-14" },
-          { title: "Lounge booking", meta: "Sat 5–11 PM confirmed" },
+          {
+            title: "Amenity booking",
+            meta: "Custom rate & local tax rules",
+          },
         ].map((item) => (
           <div
             key={item.title}
