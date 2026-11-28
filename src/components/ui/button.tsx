@@ -7,21 +7,28 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default:
-          "bg-primary text-primary-foreground shadow-xs hover:brightness-95",
+        default: "bg-brand text-obsidian shadow-xs hover:brightness-95",
+        lime: "bg-brand text-obsidian shadow-xs hover:brightness-95",
+        graphite:
+          "bg-obsidian text-white border border-zinc-800 hover:bg-zinc-900",
         outline:
-          "border-border bg-white text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:bg-zinc-50",
+          "border-zinc-200/70 bg-white text-obsidian shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:bg-zinc-50",
+        "outline-dark":
+          "border-white/15 bg-white/5 text-white hover:bg-white/10",
         secondary:
-          "bg-secondary text-secondary-foreground border border-border hover:bg-zinc-50",
+          "bg-zinc-surface text-obsidian border border-zinc-200/70 hover:bg-zinc-100",
         ghost: "hover:bg-muted hover:text-foreground",
-        dark: "bg-zinc-900 text-white border border-zinc-800 hover:bg-zinc-800/90",
-        link: "text-brand-text underline-offset-4 hover:underline hover:text-brand-text",
+        "ghost-dark": "text-zinc-300 hover:bg-white/10 hover:text-white",
+        link: "text-brand-text underline-offset-4 hover:underline",
+        destructive:
+          "bg-destructive/10 text-destructive hover:bg-destructive/20",
       },
       size: {
         default: "h-11 min-h-11 gap-2 px-5 md:h-10",
         sm: "h-9 gap-1.5 px-3.5 text-sm",
         lg: "h-12 min-h-12 gap-2 px-6 text-base",
         icon: "size-10",
+        "icon-sm": "size-8",
       },
     },
     defaultVariants: {
