@@ -51,19 +51,31 @@ export function HomePage() {
   return (
     <>
       <section className="relative overflow-hidden bg-obsidian text-white">
-        <div className="hero-grid absolute inset-0" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,rgba(132,204,22,0.2),transparent_55%)]" />
+        <div
+          className="pointer-events-none absolute inset-0 opacity-100"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)",
+            backgroundSize: "64px 64px",
+            maskImage:
+              "radial-gradient(ellipse 70% 60% at 50% 40%, black, transparent)",
+          }}
+        />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_50%_58%,rgba(101,163,13,0.18),transparent_70%)]" />
         <div className="relative mx-auto max-w-6xl px-5 pb-12 pt-14 md:px-8 md:pb-20 md:pt-20">
           <div className="mx-auto max-w-3xl text-center">
             <Reveal>
-              <p className="mb-4 text-sm font-medium text-brand">
+              <p className="mb-4 text-sm font-medium text-[#65A30D]">
                 The Operating System for Modern Residential Buildings — Built in
                 Canada
               </p>
             </Reveal>
             <Reveal delay={0.08}>
               <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
-                Run every building on one intelligent operating system.
+                <span className="text-white">Run every building on one </span>
+                <span className="bg-gradient-to-r from-white via-zinc-200 to-lime-300 bg-clip-text text-transparent">
+                  intelligent operating system.
+                </span>
               </h1>
             </Reveal>
             <Reveal delay={0.16}>
@@ -103,7 +115,31 @@ export function HomePage() {
             </Reveal>
           </div>
 
-          <Reveal delay={0.3} className="mt-8 md:mt-10">
+          <Reveal delay={0.3} className="relative mt-8 md:mt-10">
+            <div className="pointer-events-none absolute -left-4 top-1/3 z-10 hidden xl:flex">
+              <div className="rounded-2xl border border-white/15 bg-obsidian/90 px-3.5 py-3 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-sm">
+                <p className="text-[10px] uppercase tracking-[0.08em] text-zinc-500">
+                  OpenLobby
+                </p>
+                <p className="mt-1 text-xs font-medium text-white">
+                  Guest pass verified
+                </p>
+                <span className="mt-2 inline-flex rounded-full bg-[#65A30D]/15 px-2 py-0.5 text-[10px] font-medium text-[#65A30D]">
+                  Live
+                </span>
+              </div>
+            </div>
+            <div className="pointer-events-none absolute -right-4 top-[42%] z-10 hidden xl:flex">
+              <div className="rounded-2xl border border-white/15 bg-obsidian/90 px-3.5 py-3 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-sm">
+                <p className="text-[10px] uppercase tracking-[0.08em] text-zinc-500">
+                  24h Notice of Entry
+                </p>
+                <p className="mt-1 text-xs font-medium text-white">Signed</p>
+                <span className="mt-2 inline-flex rounded-full bg-[#65A30D]/15 px-2 py-0.5 text-[10px] font-medium text-[#65A30D]">
+                  Acknowledged
+                </span>
+              </div>
+            </div>
             <PromoReel onRequestTheater={openPromo} />
           </Reveal>
         </div>

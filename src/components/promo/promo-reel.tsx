@@ -15,13 +15,11 @@ import { cn } from "@/lib/utils";
 export function PromoReel({
   className,
   autoPlay = true,
-  compact = false,
   theater = false,
   onRequestTheater,
 }: {
   className?: string;
   autoPlay?: boolean;
-  compact?: boolean;
   theater?: boolean;
   onRequestTheater?: () => void;
 }) {
@@ -33,9 +31,10 @@ export function PromoReel({
   const scene = promoScenes[sceneIndex];
   const sceneId = scene.id as PromoSceneId;
 
-  const goTo = useCallback((index: number) => {
+  const selectTab = useCallback((index: number) => {
     setSceneIndex(index);
     setProgress(0);
+    setPlaying(false);
   }, []);
 
   useEffect(() => {
@@ -61,11 +60,11 @@ export function PromoReel({
     return (
       <div
         className={cn(
-          "overflow-hidden rounded-3xl border border-white/10 bg-obsidian shadow-[0_40px_80px_-24px_rgba(0,0,0,0.7)]",
+          "overflow-hidden rounded-3xl border border-white/15 bg-obsidian shadow-[0_24px_80px_-15px_rgba(0,0,0,0.9)]",
           className,
         )}
       >
-        <div className="relative aspect-video w-full">
+        <div className="relative min-h-[420px] w-full aspect-video">
           <iframe
             src={PROMO_VIDEO_URL}
             title="Vilar product promo"
@@ -81,22 +80,18 @@ export function PromoReel({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-3xl border border-white/10 bg-obsidian shadow-[0_40px_80px_-24px_rgba(0,0,0,0.75)]",
-        theater && "rounded-2xl border-[#65A30D]/30 shadow-[0_0_0_1px_rgba(101,163,13,0.2)]",
+        "overflow-hidden rounded-3xl border border-white/15 bg-obsidian shadow-[0_24px_80px_-15px_rgba(0,0,0,0.9)]",
+        theater && "rounded-2xl border-[#65A30D]/25",
         className,
       )}
     >
-      {/* Segmented progress — top */}
       <div className="flex gap-1 bg-[#0a0a0c] px-3 pt-3">
         {promoScenes.map((item, index) => (
           <button
             key={item.id}
             type="button"
             aria-label={`Go to ${item.label}`}
-            onClick={() => {
-              goTo(index);
-              setPlaying(true);
-            }}
+            onClick={() => selectTab(index)}
             className="h-1 flex-1 overflow-hidden rounded-full bg-zinc-800"
           >
             <motion.div
@@ -106,7 +101,9 @@ export function PromoReel({
                   index < sceneIndex
                     ? "100%"
                     : index === sceneIndex
-                      ? `${progress * 100}%`
+                      ? playing
+                        ? `${progress * 100}%`
+                        : "100%"
                       : "0%",
               }}
               transition={{ duration: 0.08, ease: "linear" }}
@@ -124,10 +121,7 @@ export function PromoReel({
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => {
-                    goTo(index);
-                    setPlaying(true);
-                  }}
+                  onClick={() => selectTab(index)}
                   className={cn(
                     "relative shrink-0 rounded-xl px-2.5 py-1.5 text-[11px] font-medium transition-colors md:px-3 md:text-xs",
                     active ? "text-obsidian" : "text-zinc-400 hover:text-white",
@@ -181,19 +175,11 @@ export function PromoReel({
 
       <div
         className={cn(
-          "relative w-full overflow-hidden",
-          theater
-            ? "aspect-[16/9] max-h-[min(78vh,52rem)]"
-            : compact
-              ? "aspect-[16/10]"
-              : "aspect-video",
+          "relative w-full overflow-hidden min-h-[420px]",
+          theater ? "aspect-[16/9] max-h-[min(78vh,52rem)]" : "aspect-video",
         )}
       >
-        <PromoScene
-          scene={sceneId}
-          instanceId={instanceId}
-          progress={progress}
-        />
+        <PromoScene scene={sceneId} />
       </div>
 
       <div className="flex items-center justify-between gap-3 border-t border-white/10 px-4 py-2.5 text-xs text-zinc-500">
@@ -237,19 +223,17 @@ export function PromoModalShell({
           />
           <motion.div
             className="relative z-10 w-full max-w-6xl"
-            initial={{ opacity: 0, y: 22, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 14, scale: 0.98 }}
-            transition={{ type: "spring", stiffness: 260, damping: 24 }}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 10 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
           >
             <div className="mb-3 flex items-center justify-between gap-3">
               <div>
                 <p className="text-sm font-semibold text-white">
                   Fullscreen Theater · 20s Promo
                 </p>
-                <p className="text-xs text-zinc-400">
-                  Camera zoom · live cursor · Vilar OS
-                </p>
+                <p className="text-xs text-zinc-400">Vilar OS product walkthrough</p>
               </div>
               <button
                 type="button"
