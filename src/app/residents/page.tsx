@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ResidentsMobileVisual } from "@/components/heroes/residents-mobile";
 import { ConversionBanner } from "@/components/layout/conversion-banner";
 import { PageHero } from "@/components/layout/page-hero";
 import { PhoneMock } from "@/components/residents/phone-mock";
@@ -117,6 +118,7 @@ export default function ResidentsPage() {
         eyebrow="Resident App"
         title="A resident experience that feels native — in every language."
         description="Mobile-first access, amenities, parcels, and maintenance chat designed for how people actually live in the building."
+        visual={<ResidentsMobileVisual />}
       />
 
       <div className="bg-zinc-surface">

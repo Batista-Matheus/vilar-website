@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ComplianceFormGrid } from "@/components/compliance/form-grid";
+import { ComplianceStatusVisual } from "@/components/heroes/compliance-status";
 import { ConversionBanner } from "@/components/layout/conversion-banner";
 import { PageHero } from "@/components/layout/page-hero";
 import { FeatureBlock, MockFrame } from "@/components/shared/feature-block";
@@ -17,6 +18,7 @@ export default function CompliancePage() {
         eyebrow="Ontario Compliance"
         title="LTB paperwork that keeps pace with the building."
         description="Ontario Landlord and Tenant Board forms, digital move-in inspections, Fire Safety & AODA tracking, Canadian tax rules, and offline mechanical room queues — built for Canadian operators."
+        visual={<ComplianceStatusVisual />}
       />
 
       <ComplianceFormGrid />

@@ -4,7 +4,9 @@ import { motion } from "framer-motion";
 import { useMemo, useState } from "react";
 import { Check } from "lucide-react";
 import { useBooking } from "@/components/booking/booking-context";
+import { PricingHoursVisual } from "@/components/heroes/pricing-hours";
 import { ConversionBanner } from "@/components/layout/conversion-banner";
+import { PageHero } from "@/components/layout/page-hero";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 import { SpringButton } from "@/components/motion/spring-button";
 import { SpringNumber } from "@/components/motion/spring-number";
@@ -14,7 +16,6 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Slider } from "@/components/ui/slider";
 import { cn } from "@/lib/utils";
 
 function estimatePrice(units: number, perUnit: number, floor: number) {
@@ -109,53 +110,28 @@ export function PricingPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-obsidian text-white">
-        <div className="hero-grid absolute inset-0" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_-10%,rgba(132,204,22,0.18),transparent_55%)]" />
-        <div className="relative mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
-          <p className="mb-3 text-sm font-medium text-brand">Pricing</p>
-          <h1 className="max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">
-            Transparent pricing for Canadian portfolios.
-          </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-zinc-400 md:text-lg">
-            Estimate monthly cost by unit count, then start a 30-day free pilot
-            with Yardi import included.
-          </p>
-
-          <Reveal className="mt-10 max-w-xl rounded-3xl border border-zinc-800 bg-elevated p-6">
-            <div className="flex items-end justify-between gap-4">
-              <div>
-                <p className="text-xs uppercase tracking-[0.08em] text-zinc-500">
-                  Portfolio units
-                </p>
-                <p className="mt-1 text-3xl font-semibold tracking-tight text-white">
-                  <SpringNumber value={units} />
-                </p>
-              </div>
-              <p className="text-sm text-zinc-400">50 – 2,000+</p>
-            </div>
-            <motion.div
-              className="mt-6"
-              whileHover={{ scale: 1.01 }}
-              transition={{ type: "spring", stiffness: 300, damping: 24 }}
-            >
-              <Slider
-                value={[units]}
-                min={50}
-                max={2000}
-                step={10}
-                onValueChange={(value) => {
-                  const next = Array.isArray(value) ? value[0] : units;
-                  setUnits(next);
-                }}
-                className="w-full"
-              />
-            </motion.div>
-          </Reveal>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Pricing"
+        title="Transparent pricing for Canadian portfolios."
+        description="Estimate monthly cost by unit count, then start a 30-day free pilot with Yardi import included."
+        visual={
+          <PricingHoursVisual units={units} onUnitsChange={setUnits} />
+        }
+      />
 
       <section className="border-b border-zinc-200/70 bg-zinc-surface py-16 md:py-24">
+        <div className="mx-auto mb-8 flex max-w-6xl flex-wrap items-end justify-between gap-3 px-5 lg:px-8">
+          <div>
+            <p className="text-sm font-medium text-brand-text">Tier estimate</p>
+            <p className="mt-1 text-sm text-zinc-600">
+              CAD / month for{" "}
+              <span className="font-semibold text-obsidian">
+                <SpringNumber value={units} />
+              </span>{" "}
+              units — adjust the hero slider to recalculate.
+            </p>
+          </div>
+        </div>
         <Stagger className="mx-auto grid max-w-6xl gap-6 px-5 lg:grid-cols-3 lg:px-8">
           {prices.map((tier) => (
             <StaggerItem key={tier.id}>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { TranslationDemo } from "@/components/automations/translation-demo";
+import { AutomationsPipelineVisual } from "@/components/heroes/automations-pipeline";
 import { ConversionBanner } from "@/components/layout/conversion-banner";
 import { PageHero } from "@/components/layout/page-hero";
 import { FeatureBlock, MockFrame } from "@/components/shared/feature-block";
@@ -17,6 +18,7 @@ export default function AutomationsPage() {
         eyebrow="AI & Automations"
         title="Automation that respects how buildings actually run."
         description="Zero-friction translation, one central inbox, 24/7 voice triage with a Kill Switch, and ERP sync — with humans always in control."
+        visual={<AutomationsPipelineVisual />}
       />
 
       <section className="border-b border-zinc-200/70 bg-zinc-surface py-16 md:py-24">

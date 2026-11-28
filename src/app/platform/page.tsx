@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PlatformNetworkVisual } from "@/components/heroes/platform-network";
 import { ConversionBanner } from "@/components/layout/conversion-banner";
 import { PageHero } from "@/components/layout/page-hero";
 import { FeatureBlock, MockFrame } from "@/components/shared/feature-block";
@@ -16,6 +17,7 @@ export default function PlatformPage() {
         eyebrow="Platform"
         title="Every operational module on one property truth."
         description="From turnover Kanban and AI vision inspections to OpenLobby, amenities, and GL-mapped accounting — Manager OS, Resident, Vendor, and Head Office stay in sync."
+        visual={<PlatformNetworkVisual />}
       />
 
       <FeatureBlock
