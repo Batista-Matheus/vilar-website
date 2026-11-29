@@ -59,7 +59,7 @@ const tiers = [
     priceSuffix: "/ unit / month",
     taxNote: "+ applicable tax",
     estimate: (units: number) =>
-      Math.max(650, Math.round(units * ENTERPRISE_PER_UNIT)),
+      Math.max(499, Math.round(units * ENTERPRISE_PER_UNIT)),
     features: [
       "Everything in AI Operations",
       "Real-time AI Voice Triage & Call Routing",
@@ -99,7 +99,7 @@ const tiers = [
 const faqs = [
   {
     q: "What is the minimum monthly commitment?",
-    a: "A minimum monthly commitment of CAD $650 per building applies. Unit-rate pricing (e.g. CAD $5.50 on AI Operations) is calculated per unit, then floored at that building minimum.",
+    a: "A minimum monthly commitment of CAD $499 per building applies. Unit-rate pricing (e.g. CAD $5.50 on AI Operations) is calculated per unit, then floored at that building minimum.",
   },
   {
     q: "Is there an onboarding or setup fee?",
@@ -265,7 +265,7 @@ export function PricingPage() {
 
         <div className="mx-auto mt-8 max-w-6xl px-5 lg:px-8">
           <p className="text-center text-xs leading-relaxed text-zinc-500 md:text-sm">
-            Minimum monthly commitment of CAD $650/building applies. Standard
+            Minimum monthly commitment of CAD $499/building applies. Standard
             one-time onboarding &amp; building setup fee (CAD $550) is 100%
             waived on annual agreements. All prices in CAD before applicable
             provincial taxes (HST/GST).

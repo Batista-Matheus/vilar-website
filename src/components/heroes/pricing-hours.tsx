@@ -7,7 +7,7 @@ import { SpringNumber } from "@/components/motion/spring-number";
 /** AI Operations list price — CAD / unit / month before tax */
 export const AI_OPS_PER_UNIT = 5.5;
 /** Minimum monthly commitment per building (CAD) */
-export const MIN_BUILDING_COMMITMENT = 650;
+export const MIN_BUILDING_COMMITMENT = 499;
 /** Rough fragmented-stack cost (access + portal + triage + inspection) */
 const FRAGMENTED_PER_UNIT = 9.25;
 
