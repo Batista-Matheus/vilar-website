@@ -4,7 +4,7 @@ import { PricingPage } from "@/components/pricing/pricing-page";
 export const metadata: Metadata = {
   title: "Pricing & 30-Day Pilot | Vilar",
   description:
-    "Interactive portfolio unit calculator, Essential / Pro / Enterprise tiers, and a 30-day free pilot with ERP import and Canadian billing.",
+    "CAD pricing for Canadian multifamily: AI Operations from $5.50/unit, Enterprise + Voice, and Portfolio volume tiers — with interactive ROI estimate and a 30-day pilot.",
 };
 
 export default function Page() {

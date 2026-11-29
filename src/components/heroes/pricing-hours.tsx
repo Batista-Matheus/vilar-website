@@ -4,9 +4,19 @@ import { useMemo, useState } from "react";
 import { Slider } from "@/components/ui/slider";
 import { SpringNumber } from "@/components/motion/spring-number";
 
-function hoursSaved(units: number) {
-  // Rough ops model: ~0.35 manager-hours/unit/month recovered via automation
-  return Math.round(units * 0.35);
+/** AI Operations list price — CAD / unit / month before tax */
+export const AI_OPS_PER_UNIT = 5.5;
+/** Minimum monthly commitment per building (CAD) */
+export const MIN_BUILDING_COMMITMENT = 650;
+/** Rough fragmented-stack cost (access + portal + triage + inspection) */
+const FRAGMENTED_PER_UNIT = 9.25;
+
+export function estimateAiOpsMonthly(units: number) {
+  return Math.max(MIN_BUILDING_COMMITMENT, Math.round(units * AI_OPS_PER_UNIT));
+}
+
+function estimateFragmentedMonthly(units: number) {
+  return Math.round(units * FRAGMENTED_PER_UNIT);
 }
 
 export function PricingHoursVisual({
@@ -19,20 +29,23 @@ export function PricingHoursVisual({
   const [localUnits, setLocalUnits] = useState(220);
   const units = controlledUnits ?? localUnits;
   const setUnits = onUnitsChange ?? setLocalUnits;
-  const hours = useMemo(() => hoursSaved(units), [units]);
+
+  const vilar = useMemo(() => estimateAiOpsMonthly(units), [units]);
+  const fragmented = useMemo(() => estimateFragmentedMonthly(units), [units]);
+  const savings = Math.max(0, fragmented - vilar);
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-white/10 bg-elevated p-4 md:p-5">
+    <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#0F172A] p-4 md:p-5">
       <div className="mb-4 flex items-center justify-between gap-2">
         <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-zinc-500">
-          Ops time recovered
+          ROI estimate · CAD
         </p>
-        <span className="rounded-full border border-white/10 px-2.5 py-1 text-[10px] text-[#65A30D]">
-          Live estimate
+        <span className="rounded-full border border-[#65A30D]/40 bg-[#65A30D]/10 px-2.5 py-1 text-[10px] text-[#65A30D]">
+          AI Ops · $5.50 / unit
         </span>
       </div>
 
-      <div className="rounded-2xl border border-white/10 bg-obsidian p-4">
+      <div className="rounded-2xl border border-white/10 bg-black/40 p-4">
         <div className="flex items-end justify-between gap-3">
           <div>
             <p className="text-xs text-zinc-500">Portfolio units</p>
@@ -41,12 +54,9 @@ export function PricingHoursVisual({
             </p>
           </div>
           <div className="text-right">
-            <p className="text-xs text-zinc-500">Hours saved / month</p>
+            <p className="text-xs text-zinc-500">Vilar AI Ops / mo</p>
             <p className="mt-1 text-2xl font-semibold tracking-tight text-[#65A30D]">
-              <SpringNumber value={hours} />
-              <span className="ml-1 text-sm font-medium text-[#65A30D]/80">
-                h
-              </span>
+              <SpringNumber value={vilar} prefix="$" />
             </p>
           </div>
         </div>
@@ -69,9 +79,31 @@ export function PricingHoursVisual({
           </div>
         </div>
 
+        <div className="mt-4 grid grid-cols-2 gap-2 text-xs">
+          <div className="rounded-xl border border-white/10 bg-white/5 px-3 py-2.5">
+            <p className="text-zinc-500">Fragmented tools</p>
+            <p className="mt-1 font-semibold tabular-nums text-zinc-300">
+              <SpringNumber value={fragmented} prefix="$" />
+              <span className="ml-1 text-[10px] font-normal text-zinc-500">
+                / mo
+              </span>
+            </p>
+          </div>
+          <div className="rounded-xl border border-[#65A30D]/30 bg-[#65A30D]/10 px-3 py-2.5">
+            <p className="text-[#65A30D]/80">Est. savings</p>
+            <p className="mt-1 font-semibold tabular-nums text-[#65A30D]">
+              <SpringNumber value={savings} prefix="$" />
+              <span className="ml-1 text-[10px] font-normal text-[#65A30D]/70">
+                / mo
+              </span>
+            </p>
+          </div>
+        </div>
+
         <p className="mt-4 text-xs leading-relaxed text-zinc-400">
-          Based on translation, triage, and LTB paperwork automation across your
-          portfolio.
+          Default: 220 units × CAD $5.50 = CAD $1,210/mo. Compared against a
+          fragmented stack (access control, resident portal, AI triage,
+          inspection tools). Before applicable provincial tax.
         </p>
       </div>
     </div>
