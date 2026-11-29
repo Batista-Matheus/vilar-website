@@ -35,7 +35,7 @@ export function PricingHoursVisual({
   const savings = Math.max(0, fragmented - vilar);
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#0F172A] p-4 md:p-5">
+    <div className="overflow-hidden rounded-3xl border border-white/10 bg-elevated p-4 md:p-5">
       <div className="mb-4 flex items-center justify-between gap-2">
         <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-zinc-500">
           ROI estimate · CAD
@@ -45,7 +45,7 @@ export function PricingHoursVisual({
         </span>
       </div>
 
-      <div className="rounded-2xl border border-white/10 bg-black/40 p-4">
+      <div className="rounded-2xl border border-zinc-800 bg-zinc-900/80 p-4">
         <div className="flex items-end justify-between gap-3">
           <div>
             <p className="text-xs text-zinc-500">Portfolio units</p>

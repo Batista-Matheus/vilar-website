@@ -156,7 +156,7 @@ export function PricingPage() {
             </p>
             <p className="mt-1 text-sm text-zinc-600">
               Estimates for{" "}
-              <span className="font-semibold text-[#0F172A]">
+              <span className="font-semibold text-obsidian">
                 <SpringNumber value={units} />
               </span>{" "}
               units — adjust the hero slider to recalculate. AI Ops default: 220
@@ -180,13 +180,13 @@ export function PricingPage() {
               >
                 <div>
                   {tier.popular ? (
-                    <span className="mb-4 inline-flex w-fit rounded-full bg-[#65A30D] px-2.5 py-1 text-[10px] font-semibold text-[#0F172A]">
+                    <span className="mb-4 inline-flex w-fit rounded-full bg-[#65A30D] px-2.5 py-1 text-[10px] font-semibold text-obsidian">
                       Most Popular
                     </span>
                   ) : (
                     <span className="mb-4 inline-flex h-6" />
                   )}
-                  <h2 className="text-xl font-semibold tracking-tight text-[#0F172A]">
+                  <h2 className="text-xl font-semibold tracking-tight text-obsidian">
                     {tier.name}
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-zinc-600">
@@ -196,7 +196,7 @@ export function PricingPage() {
                   <div className="mt-6">
                     {"custom" in tier && tier.custom ? (
                       <>
-                        <p className="text-2xl font-semibold tracking-tight text-[#0F172A] md:text-3xl">
+                        <p className="text-2xl font-semibold tracking-tight text-obsidian md:text-3xl">
                           {tier.priceLabel}
                         </p>
                         <p className="mt-1 text-sm text-zinc-500">
@@ -205,7 +205,7 @@ export function PricingPage() {
                         <p className="mt-2 text-sm text-zinc-600">
                           Illustrative mid-scale estimate for{" "}
                           <SpringNumber value={units} /> units:{" "}
-                          <span className="font-semibold text-[#0F172A]">
+                          <span className="font-semibold text-obsidian">
                             <SpringNumber value={tier.monthly} prefix="CAD $" />
                           </span>
                           /mo
@@ -213,7 +213,7 @@ export function PricingPage() {
                       </>
                     ) : (
                       <>
-                        <p className="text-4xl font-semibold tracking-tight text-[#0F172A]">
+                        <p className="text-4xl font-semibold tracking-tight text-obsidian">
                           {tier.priceLabel}
                         </p>
                         <p className="mt-1 text-sm text-zinc-500">
@@ -221,7 +221,7 @@ export function PricingPage() {
                         </p>
                         <p className="mt-2 text-sm text-zinc-600">
                           Est.{" "}
-                          <span className="font-semibold text-[#0F172A]">
+                          <span className="font-semibold text-obsidian">
                             <SpringNumber value={tier.monthly} prefix="CAD $" />
                           </span>
                           /mo for <SpringNumber value={units} /> units
@@ -274,7 +274,7 @@ export function PricingPage() {
 
         <div className="mx-auto mt-10 max-w-6xl px-5 lg:px-8">
           <div className="rounded-3xl border border-zinc-200/70 bg-white p-6 md:p-8">
-            <h3 className="text-xl font-semibold tracking-tight text-[#0F172A]">
+            <h3 className="text-xl font-semibold tracking-tight text-obsidian">
               30-Day Free Pilot
             </h3>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-600 md:text-base">
@@ -303,7 +303,7 @@ export function PricingPage() {
 
       <section className="border-b border-zinc-200/70 bg-white py-16 md:py-24">
         <div className="mx-auto max-w-3xl px-5 lg:px-8">
-          <h2 className="text-3xl font-semibold tracking-tight text-[#0F172A]">
+          <h2 className="text-3xl font-semibold tracking-tight text-obsidian">
             Pricing FAQ
           </h2>
           <Accordion
@@ -316,7 +316,7 @@ export function PricingPage() {
           >
             {faqs.map((faq) => (
               <AccordionItem key={faq.q} value={faq.q} className="relative">
-                <AccordionTrigger className="relative py-4 text-base text-[#0F172A] hover:no-underline data-panel-open:text-[#65A30D]">
+                <AccordionTrigger className="relative py-4 text-base text-obsidian hover:no-underline data-panel-open:text-[#65A30D]">
                   {openFaq === faq.q ? (
                     <motion.span
                       layoutId="faq-active-pill"
