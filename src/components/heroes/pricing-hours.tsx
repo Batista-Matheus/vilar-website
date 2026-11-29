@@ -26,7 +26,7 @@ export function PricingHoursVisual({
   units?: number;
   onUnitsChange?: (units: number) => void;
 } = {}) {
-  const [localUnits, setLocalUnits] = useState(220);
+  const [localUnits, setLocalUnits] = useState(200);
   const units = controlledUnits ?? localUnits;
   const setUnits = onUnitsChange ?? setLocalUnits;
 
@@ -101,7 +101,7 @@ export function PricingHoursVisual({
         </div>
 
         <p className="mt-4 text-xs leading-relaxed text-zinc-400">
-          Default: 220 units × CAD $5.50 = CAD $1,210/mo. Compared against a
+          Default: 200 units × CAD $5.50 = CAD $1,100/mo. Compared against a
           fragmented stack (access control, resident portal, AI triage,
           inspection tools). Before applicable provincial tax.
         </p>

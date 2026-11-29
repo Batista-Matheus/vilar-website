@@ -22,19 +22,22 @@ import {
 } from "@/components/ui/accordion";
 import { cn } from "@/lib/utils";
 
+const DEFAULT_UNITS = 200;
 const ENTERPRISE_PER_UNIT = 7;
 const PORTFOLIO_FROM = 3.9;
 const PORTFOLIO_TO = 4.5;
+const PORTFOLIO_MID = (PORTFOLIO_FROM + PORTFOLIO_TO) / 2;
 
 const tiers = [
   {
     id: "ai-operations",
+    badge: "Most Popular",
+    badgeTone: "popular" as const,
     name: "AI Operations",
     blurb:
       "Complete building operating system for single properties and regional managers (150–300+ units).",
-    priceLabel: "CAD $5.50",
-    priceSuffix: "/ unit / month",
-    taxNote: "+ applicable tax",
+    priceValue: "CAD $5.50",
+    priceSub: "/ unit / month · + applicable tax",
     estimate: (units: number) => estimateAiOpsMonthly(units),
     features: [
       "Bidirectional Resident Translation (Top 10 languages)",
@@ -52,12 +55,13 @@ const tiers = [
   },
   {
     id: "enterprise-voice",
+    badge: "Full Voice AI",
+    badgeTone: "muted" as const,
     name: "Enterprise + Voice",
     blurb:
       "Full AI Operations suite plus 24/7 real-time AI Voice Triage & custom workflows.",
-    priceLabel: "CAD $7.00",
-    priceSuffix: "/ unit / month",
-    taxNote: "+ applicable tax",
+    priceValue: "CAD $7.00",
+    priceSub: "/ unit / month · + applicable tax",
     estimate: (units: number) =>
       Math.max(499, Math.round(units * ENTERPRISE_PER_UNIT)),
     features: [
@@ -74,14 +78,14 @@ const tiers = [
   },
   {
     id: "portfolio",
+    badge: "1,000+ Units",
+    badgeTone: "muted" as const,
     name: "Portfolio & Multi-Building",
     blurb:
       "Tailored rollout for multi-property residential groups and REITs (1,000+ units).",
-    priceLabel: "Custom Volume Pricing",
-    priceSuffix: "",
-    taxNote: "Starting from CAD $3.90 – $4.50 / unit at scale",
-    estimate: (units: number) =>
-      Math.round(units * ((PORTFOLIO_FROM + PORTFOLIO_TO) / 2)),
+    priceValue: "From CAD $3.90",
+    priceSub: "Volume pricing for 1,000+ units",
+    estimate: (units: number) => Math.round(units * PORTFOLIO_MID),
     features: [
       "Volume unit tiers",
       "Portfolio-wide Head Office Command Center",
@@ -92,7 +96,6 @@ const tiers = [
       "Example portfolio path: Alderwynn Place → Corvath Heights under Vexora Residential Group — phased, zero-fee building adds.",
     popular: false,
     cta: "Request Volume Pricing",
-    custom: true,
   },
 ] as const;
 
@@ -125,7 +128,7 @@ const faqs = [
 
 export function PricingPage() {
   const { openBooking } = useBooking();
-  const [units, setUnits] = useState(220);
+  const [units, setUnits] = useState(DEFAULT_UNITS);
   const [openFaq, setOpenFaq] = useState<string | null>(faqs[0]?.q ?? null);
 
   const prices = useMemo(
@@ -136,6 +139,8 @@ export function PricingPage() {
       })),
     [units],
   );
+
+  const defaultAiOps = estimateAiOpsMonthly(DEFAULT_UNITS);
 
   return (
     <>
@@ -159,18 +164,19 @@ export function PricingPage() {
               <span className="font-semibold text-obsidian">
                 <SpringNumber value={units} />
               </span>{" "}
-              units — adjust the hero slider to recalculate. AI Ops default: 220
-              × ${AI_OPS_PER_UNIT.toFixed(2)} = CAD $1,210/mo.
+              units — adjust the hero slider to recalculate. AI Ops default:{" "}
+              {DEFAULT_UNITS} × ${AI_OPS_PER_UNIT.toFixed(2)} = CAD $
+              {defaultAiOps.toLocaleString("en-CA")}/mo.
             </p>
           </div>
         </div>
 
-        <Stagger className="mx-auto grid items-stretch gap-6 px-5 lg:grid-cols-3 lg:px-8 max-w-6xl">
+        <Stagger className="mx-auto grid max-w-6xl items-stretch gap-6 px-5 lg:grid-cols-3 lg:px-8">
           {prices.map((tier) => (
             <StaggerItem key={tier.id} className="h-full">
               <motion.article
                 className={cn(
-                  "flex h-full flex-col justify-between rounded-3xl border bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] md:p-8",
+                  "flex h-full flex-col rounded-3xl border bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] md:p-8",
                   tier.popular
                     ? "border-[#65A30D] ring-1 ring-[#65A30D]"
                     : "border-zinc-200/70",
@@ -178,86 +184,68 @@ export function PricingPage() {
                 whileHover={{ y: -4 }}
                 transition={{ type: "spring", stiffness: 320, damping: 24 }}
               >
-                <div>
-                  {tier.popular ? (
-                    <span className="mb-4 inline-flex w-fit rounded-full bg-[#65A30D] px-2.5 py-1 text-[10px] font-semibold text-obsidian">
-                      Most Popular
-                    </span>
-                  ) : (
-                    <span className="mb-4 inline-flex h-6" />
-                  )}
-                  <h2 className="text-xl font-semibold tracking-tight text-obsidian">
-                    {tier.name}
-                  </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-600">
-                    {tier.blurb}
-                  </p>
-
-                  <div className="mt-6">
-                    {"custom" in tier && tier.custom ? (
-                      <>
-                        <p className="text-2xl font-semibold tracking-tight text-obsidian md:text-3xl">
-                          {tier.priceLabel}
-                        </p>
-                        <p className="mt-1 text-sm text-zinc-500">
-                          {tier.taxNote}
-                        </p>
-                        <p className="mt-2 text-sm text-zinc-600">
-                          Illustrative mid-scale estimate for{" "}
-                          <SpringNumber value={units} /> units:{" "}
-                          <span className="font-semibold text-obsidian">
-                            <SpringNumber value={tier.monthly} prefix="CAD $" />
-                          </span>
-                          /mo
-                        </p>
-                      </>
-                    ) : (
-                      <>
-                        <p className="text-4xl font-semibold tracking-tight text-obsidian">
-                          {tier.priceLabel}
-                        </p>
-                        <p className="mt-1 text-sm text-zinc-500">
-                          {tier.priceSuffix} {tier.taxNote}
-                        </p>
-                        <p className="mt-2 text-sm text-zinc-600">
-                          Est.{" "}
-                          <span className="font-semibold text-obsidian">
-                            <SpringNumber value={tier.monthly} prefix="CAD $" />
-                          </span>
-                          /mo for <SpringNumber value={units} /> units
-                        </p>
-                      </>
+                <div className="mb-3 flex h-7 items-center">
+                  <span
+                    className={cn(
+                      "inline-flex h-7 items-center rounded-full px-2.5 text-[10px] font-semibold",
+                      tier.badgeTone === "popular"
+                        ? "bg-[#65A30D] text-obsidian"
+                        : "border border-zinc-200 bg-zinc-50 text-zinc-600",
                     )}
-                  </div>
-
-                  <ul className="mt-6 space-y-3">
-                    {tier.features.map((feature) => (
-                      <li
-                        key={feature}
-                        className="flex gap-2 text-sm text-zinc-700"
-                      >
-                        <Check
-                          className="mt-0.5 size-4 shrink-0 text-[#65A30D]"
-                          strokeWidth={1.75}
-                        />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  >
+                    {tier.badge}
+                  </span>
                 </div>
 
-                <div className="mt-8">
-                  <p className="mb-4 text-xs leading-relaxed text-zinc-500">
+                <h2 className="text-xl font-semibold tracking-tight text-obsidian">
+                  {tier.name}
+                </h2>
+                <p className="mt-2 min-h-[60px] text-sm leading-relaxed text-zinc-600">
+                  {tier.blurb}
+                </p>
+
+                <div className="mt-6 flex min-h-[115px] flex-col justify-start">
+                  <p className="text-4xl font-bold tracking-tight whitespace-nowrap text-obsidian">
+                    {tier.priceValue}
+                  </p>
+                  <p className="mt-1 text-sm text-zinc-500">{tier.priceSub}</p>
+                  <p className="mt-2 text-sm text-zinc-600">
+                    Est.{" "}
+                    <span className="font-semibold text-obsidian">
+                      <SpringNumber value={tier.monthly} prefix="CAD $" />
+                    </span>
+                    /mo at <SpringNumber value={units} />-unit tier
+                  </p>
+                </div>
+
+                <ul className="mt-6 flex-1 space-y-3">
+                  {tier.features.map((feature) => (
+                    <li
+                      key={feature}
+                      className="flex gap-2 text-sm text-zinc-700"
+                    >
+                      <Check
+                        className="mt-0.5 size-4 shrink-0 text-[#65A30D]"
+                        strokeWidth={1.75}
+                      />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-auto min-h-[64px] border-t border-zinc-200/70 pt-4">
+                  <p className="text-xs leading-relaxed text-zinc-500">
                     {tier.footer}
                   </p>
-                  <SpringButton
-                    className="w-full"
-                    variant={tier.popular ? "lime" : "graphite"}
-                    onClick={openBooking}
-                  >
-                    {tier.cta}
-                  </SpringButton>
                 </div>
+
+                <SpringButton
+                  className="mt-4 w-full"
+                  variant={tier.popular ? "lime" : "graphite"}
+                  onClick={openBooking}
+                >
+                  {tier.cta}
+                </SpringButton>
               </motion.article>
             </StaggerItem>
           ))}
