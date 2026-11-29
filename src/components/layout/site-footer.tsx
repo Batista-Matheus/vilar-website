@@ -16,9 +16,9 @@ const companyLinks = [
 ];
 
 const legalLinks = [
-  { href: "#", label: "Privacy" },
-  { href: "#", label: "Terms" },
-  { href: "#", label: "Security" },
+  { href: "/privacy", label: "Privacy" },
+  { href: "/terms", label: "Terms" },
+  { href: "/security", label: "Security" },
 ];
 
 export function SiteFooter() {
@@ -91,9 +91,12 @@ export function SiteFooter() {
           <ul className="space-y-2 text-sm">
             {legalLinks.map((link) => (
               <li key={link.label}>
-                <a href={link.href} className="transition-colors hover:text-white">
+                <Link
+                  href={link.href}
+                  className="transition-colors hover:text-white"
+                >
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
