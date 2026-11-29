@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 
 const nodes = [
   { id: "manager", label: "Manager OS", x: 18, y: 18 },
@@ -10,6 +11,12 @@ const nodes = [
 ] as const;
 
 export function PlatformNetworkVisual() {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   return (
     <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-elevated p-4 md:p-5">
       <div className="mb-3 flex items-center justify-between gap-2">
@@ -28,7 +35,7 @@ export function PlatformNetworkVisual() {
           className="absolute inset-0 h-full w-full"
           aria-hidden
         >
-          {nodes.map((node) => (
+          {nodes.map((node, index) => (
             <g key={node.id}>
               <line
                 x1="50"
@@ -38,37 +45,43 @@ export function PlatformNetworkVisual() {
                 stroke="rgba(255,255,255,0.12)"
                 strokeWidth="0.6"
               />
-              <motion.circle
-                r="1.4"
-                fill="#65A30D"
-                initial={{ cx: 50, cy: 50, opacity: 0.2 }}
-                animate={{
-                  cx: [50, node.x],
-                  cy: [50, node.y],
-                  opacity: [0.15, 1, 0.15],
-                }}
-                transition={{
-                  duration: 2.4,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: nodes.findIndex((n) => n.id === node.id) * 0.35,
-                }}
-              />
+              {mounted ? (
+                <motion.circle
+                  r="1.4"
+                  fill="#65A30D"
+                  initial={{ cx: 50, cy: 50, opacity: 0.2 }}
+                  animate={{
+                    cx: [50, node.x],
+                    cy: [50, node.y],
+                    opacity: [0.15, 1, 0.15],
+                  }}
+                  transition={{
+                    duration: 2.4,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                    delay: index * 0.35,
+                  }}
+                />
+              ) : (
+                <circle
+                  cx={node.x}
+                  cy={node.y}
+                  r="1.4"
+                  fill="#65A30D"
+                  opacity="0.35"
+                />
+              )}
             </g>
           ))}
         </svg>
 
         <div className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2">
-          <motion.div
-            className="rounded-2xl border border-[#65A30D]/40 bg-obsidian px-3 py-2 text-center shadow-[0_0_24px_rgba(101,163,13,0.2)]"
-            animate={{ scale: [1, 1.03, 1] }}
-            transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
-          >
+          <div className="rounded-2xl border border-[#65A30D]/40 bg-obsidian px-3 py-2 text-center shadow-[0_0_24px_rgba(101,163,13,0.2)]">
             <p className="text-[10px] uppercase tracking-[0.08em] text-zinc-500">
               Core
             </p>
             <p className="text-sm font-semibold text-white">Vilar Core</p>
-          </motion.div>
+          </div>
         </div>
 
         {nodes.map((node) => (

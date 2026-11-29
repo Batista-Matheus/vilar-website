@@ -33,31 +33,54 @@ export default function PlatformPage() {
       >
         <MockFrame title="Manager OS · Turnovers">
           <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
-            {["Vacant", "Make Ready", "Inspect", "Lease Ready"].map(
-              (stage, index) => (
-                <div
-                  key={stage}
-                  className="rounded-2xl border border-zinc-200/70 bg-zinc-surface p-3"
-                >
-                  <p className="mb-2 text-[10px] font-semibold uppercase tracking-wide text-zinc-500">
-                    {stage}
-                  </p>
-                  <div className="space-y-2">
-                    <div className="rounded-xl border border-zinc-200/70 bg-white p-2.5 text-xs">
-                      <p className="font-medium tabular-nums">Unit {604 - index * 12}</p>
-                      <p className="mt-1 text-zinc-500">
-                        {index === 2 ? "AI: 2 defects" : "On track"}
-                      </p>
-                    </div>
-                    {index < 2 ? (
-                      <div className="rounded-xl border border-dashed border-zinc-300 p-2.5 text-xs text-zinc-400">
-                        Drop card
-                      </div>
-                    ) : null}
+            {(
+              [
+                {
+                  stage: "Vacant",
+                  unit: "Unit 604",
+                  meta: "On track",
+                  dropSlot: true,
+                },
+                {
+                  stage: "Make Ready",
+                  unit: "Unit 592",
+                  meta: "On track",
+                  dropSlot: true,
+                },
+                {
+                  stage: "Inspect",
+                  unit: "Unit 580",
+                  meta: "AI: 2 defects",
+                  dropSlot: false,
+                },
+                {
+                  stage: "Lease Ready",
+                  unit: "Unit 568",
+                  meta: "On track",
+                  dropSlot: false,
+                },
+              ] as const
+            ).map((column) => (
+              <div
+                key={column.stage}
+                className="rounded-2xl border border-zinc-200/70 bg-zinc-surface p-3"
+              >
+                <p className="mb-2 text-[10px] font-semibold uppercase tracking-wide text-zinc-500">
+                  {column.stage}
+                </p>
+                <div className="space-y-2">
+                  <div className="rounded-xl border border-zinc-200/70 bg-white p-2.5 text-xs">
+                    <p className="font-medium tabular-nums">{column.unit}</p>
+                    <p className="mt-1 text-zinc-500">{column.meta}</p>
                   </div>
+                  {column.dropSlot ? (
+                    <div className="rounded-xl border border-dashed border-zinc-300 p-2.5 text-xs text-zinc-400">
+                      Drop card
+                    </div>
+                  ) : null}
                 </div>
-              ),
-            )}
+              </div>
+            ))}
           </div>
         </MockFrame>
       </FeatureBlock>
@@ -172,30 +195,50 @@ export default function PlatformPage() {
             {["M", "T", "W", "T", "F", "S", "S"].map((d, idx) => (
               <span key={`${d}-${idx}`}>{d}</span>
             ))}
-            {Array.from({ length: 28 }, (_, i) => {
-              const day = i + 1;
-              const event =
-                day === 12
-                  ? "Move"
-                  : day === 18
-                    ? "Amenity"
-                    : day === 22
-                      ? "Amenity"
-                      : null;
-              return (
-                <div
-                  key={day}
-                  className="min-h-12 rounded-xl border border-zinc-200/70 bg-zinc-surface p-1"
-                >
-                  <span className="tabular-nums text-zinc-700">{day}</span>
-                  {event ? (
-                    <div className="mt-1 truncate rounded bg-brand/20 px-1 py-0.5 text-[9px] font-medium text-brand-text">
-                      {event}
-                    </div>
-                  ) : null}
-                </div>
-              );
-            })}
+            {(
+              [
+                { day: 1 },
+                { day: 2 },
+                { day: 3 },
+                { day: 4 },
+                { day: 5 },
+                { day: 6 },
+                { day: 7 },
+                { day: 8 },
+                { day: 9 },
+                { day: 10 },
+                { day: 11 },
+                { day: 12, event: "Move" },
+                { day: 13 },
+                { day: 14 },
+                { day: 15 },
+                { day: 16 },
+                { day: 17 },
+                { day: 18, event: "Amenity" },
+                { day: 19 },
+                { day: 20 },
+                { day: 21 },
+                { day: 22, event: "Amenity" },
+                { day: 23 },
+                { day: 24 },
+                { day: 25 },
+                { day: 26 },
+                { day: 27 },
+                { day: 28 },
+              ] as const
+            ).map((cell) => (
+              <div
+                key={cell.day}
+                className="min-h-12 rounded-xl border border-zinc-200/70 bg-zinc-surface p-1"
+              >
+                <span className="tabular-nums text-zinc-700">{cell.day}</span>
+                {"event" in cell ? (
+                  <div className="mt-1 truncate rounded bg-brand/20 px-1 py-0.5 text-[9px] font-medium text-brand-text">
+                    {cell.event}
+                  </div>
+                ) : null}
+              </div>
+            ))}
           </div>
         </MockFrame>
       </FeatureBlock>
