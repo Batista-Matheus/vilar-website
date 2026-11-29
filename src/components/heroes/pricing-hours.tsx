@@ -5,9 +5,9 @@ import { Slider } from "@/components/ui/slider";
 import { SpringNumber } from "@/components/motion/spring-number";
 
 /** AI Operations list price — CAD / unit / month before tax */
-export const AI_OPS_PER_UNIT = 5.5;
+export const AI_OPS_PER_UNIT = 5.45;
 /** Minimum monthly commitment per building (CAD) */
-export const MIN_BUILDING_COMMITMENT = 499;
+export const MIN_BUILDING_COMMITMENT = 650;
 /** Rough fragmented-stack cost (access + portal + triage + inspection) */
 const FRAGMENTED_PER_UNIT = 9.25;
 
@@ -41,7 +41,7 @@ export function PricingHoursVisual({
           ROI estimate · CAD
         </p>
         <span className="rounded-full border border-[#65A30D]/40 bg-[#65A30D]/10 px-2.5 py-1 text-[10px] text-[#65A30D]">
-          AI Ops · $5.50 / unit
+          AI Ops · $5.45 / unit
         </span>
       </div>
 
@@ -101,9 +101,10 @@ export function PricingHoursVisual({
         </div>
 
         <p className="mt-4 text-xs leading-relaxed text-zinc-400">
-          Default: 200 units × CAD $5.50 = CAD $1,100/mo. Compared against a
-          fragmented stack (access control, resident portal, AI triage,
-          inspection tools). Before applicable provincial tax.
+          Example: 220 units × CAD $5.45 = CAD $1,199/mo. Default slider: 200
+          units = CAD $1,090/mo. Compared against a fragmented stack (access
+          control, resident portal, AI triage, inspection tools). Before
+          applicable provincial tax.
         </p>
       </div>
     </div>

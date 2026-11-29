@@ -23,10 +23,8 @@ import {
 import { cn } from "@/lib/utils";
 
 const DEFAULT_UNITS = 200;
-const ENTERPRISE_PER_UNIT = 7;
-const PORTFOLIO_FROM = 3.9;
-const PORTFOLIO_TO = 4.5;
-const PORTFOLIO_MID = (PORTFOLIO_FROM + PORTFOLIO_TO) / 2;
+const ENTERPRISE_PER_UNIT = 6.95;
+const PORTFOLIO_PER_UNIT = 3.95;
 
 const tiers = [
   {
@@ -36,7 +34,7 @@ const tiers = [
     name: "AI Operations",
     blurb:
       "Complete building operating system for single properties and regional managers (150–300+ units).",
-    priceValue: "CAD $5.50",
+    priceValue: "CAD $5.45",
     priceSub: "/ unit / month · + applicable tax",
     estimate: (units: number) => estimateAiOpsMonthly(units),
     features: [
@@ -49,7 +47,7 @@ const tiers = [
       "Bi-directional ERP Sync",
     ],
     footer:
-      "Guided onboarding & ERP mapping included on annual plans — or CAD $750 one-time setup waived on annual commitment.",
+      "Guided onboarding & ERP mapping included on annual plans — CAD $549 one-time setup waived on annual commitment.",
     popular: true,
     cta: "Start 30-Day Pilot",
   },
@@ -60,10 +58,10 @@ const tiers = [
     name: "Enterprise + Voice",
     blurb:
       "Full AI Operations suite plus 24/7 real-time AI Voice Triage & custom workflows.",
-    priceValue: "CAD $7.00",
+    priceValue: "CAD $6.95",
     priceSub: "/ unit / month · + applicable tax",
     estimate: (units: number) =>
-      Math.max(499, Math.round(units * ENTERPRISE_PER_UNIT)),
+      Math.max(650, Math.round(units * ENTERPRISE_PER_UNIT)),
     features: [
       "Everything in AI Operations",
       "Real-time AI Voice Triage & Call Routing",
@@ -83,9 +81,9 @@ const tiers = [
     name: "Portfolio & Multi-Building",
     blurb:
       "Tailored rollout for multi-property residential groups and REITs (1,000+ units).",
-    priceValue: "From CAD $3.90",
-    priceSub: "Volume pricing for 1,000+ units",
-    estimate: (units: number) => Math.round(units * PORTFOLIO_MID),
+    priceValue: "From CAD $3.95",
+    priceSub: "/ unit / month at scale",
+    estimate: (units: number) => Math.round(units * PORTFOLIO_PER_UNIT),
     features: [
       "Volume unit tiers",
       "Portfolio-wide Head Office Command Center",
@@ -102,11 +100,11 @@ const tiers = [
 const faqs = [
   {
     q: "What is the minimum monthly commitment?",
-    a: "A minimum monthly commitment of CAD $499 per building applies. Unit-rate pricing (e.g. CAD $5.50 on AI Operations) is calculated per unit, then floored at that building minimum.",
+    a: "A minimum monthly commitment of CAD $650 per building applies. Unit-rate pricing (e.g. CAD $5.45 on AI Operations) is calculated per unit, then floored at that building minimum.",
   },
   {
     q: "Is there an onboarding or setup fee?",
-    a: "The standard one-time onboarding & building setup fee is CAD $550 and is 100% waived on annual agreements. Guided onboarding and ERP mapping are included on annual AI Operations plans (or CAD $750 one-time setup is waived with annual commitment).",
+    a: "The standard one-time onboarding & building setup fee is CAD $549 and is 100% waived on annual agreements. Guided onboarding and ERP mapping are included on annual AI Operations plans.",
   },
   {
     q: "Are prices inclusive of tax?",
@@ -147,7 +145,7 @@ export function PricingPage() {
       <PageHero
         eyebrow="Pricing"
         title="Transparent CAD pricing for Canadian portfolios."
-        description="AI Operations starts at CAD $5.50 / unit / month. Estimate cost for your unit count, then start a 30-day pilot with ERP import included."
+        description="AI Operations starts at CAD $5.45 / unit / month. Estimate cost for your unit count, then start a 30-day pilot with ERP import included."
         visual={
           <PricingHoursVisual units={units} onUnitsChange={setUnits} />
         }
@@ -253,9 +251,9 @@ export function PricingPage() {
 
         <div className="mx-auto mt-8 max-w-6xl px-5 lg:px-8">
           <p className="text-center text-xs leading-relaxed text-zinc-500 md:text-sm">
-            Minimum monthly commitment of CAD $499/building applies. Standard
-            one-time onboarding &amp; building setup fee (CAD $550) is 100%
-            waived on annual agreements. All prices in CAD before applicable
+            Standard one-time onboarding &amp; building setup fee (CAD $549) is
+            100% waived on annual agreements. Minimum monthly commitment of CAD
+            $650/building applies. All prices in CAD before applicable
             provincial taxes (HST/GST).
           </p>
         </div>
@@ -274,7 +272,7 @@ export function PricingPage() {
               {[
                 "CAD pricing before tax",
                 "ERP import included",
-                "$550 setup waived on annual",
+                "$549 setup waived on annual",
                 "Cancel anytime in pilot",
               ].map((item) => (
                 <span
