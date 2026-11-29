@@ -11,7 +11,6 @@ import {
 } from "@/components/heroes/pricing-hours";
 import { ConversionBanner } from "@/components/layout/conversion-banner";
 import { PageHero } from "@/components/layout/page-hero";
-import { Stagger, StaggerItem } from "@/components/motion/reveal";
 import { SpringButton } from "@/components/motion/spring-button";
 import { SpringNumber } from "@/components/motion/spring-number";
 import {
@@ -164,23 +163,22 @@ export function PricingPage() {
               </span>{" "}
               units — adjust the hero slider to recalculate. AI Ops default:{" "}
               {DEFAULT_UNITS} × ${AI_OPS_PER_UNIT.toFixed(2)} = CAD $
-              {defaultAiOps.toLocaleString("en-CA")}/mo.
+              {defaultAiOps}/mo.
             </p>
           </div>
         </div>
 
-        <Stagger className="mx-auto grid max-w-6xl items-stretch gap-6 px-5 lg:grid-cols-3 lg:px-8">
+        <div className="mx-auto grid max-w-6xl items-stretch gap-6 px-5 lg:grid-cols-3 lg:px-8">
           {prices.map((tier) => (
-            <StaggerItem key={tier.id} className="h-full">
-              <motion.article
+              <article
+                key={tier.id}
                 className={cn(
-                  "flex h-full flex-col rounded-3xl border bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] md:p-8",
+                  "flex h-full flex-col rounded-3xl border bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-transform duration-200 hover:-translate-y-1 md:p-8",
                   tier.popular
                     ? "border-[#65A30D] ring-1 ring-[#65A30D]"
                     : "border-zinc-200/70",
                 )}
-                whileHover={{ y: -4 }}
-                transition={{ type: "spring", stiffness: 320, damping: 24 }}
+                suppressHydrationWarning
               >
                 <div className="mb-3 flex h-7 items-center">
                   <span
@@ -244,10 +242,9 @@ export function PricingPage() {
                 >
                   {tier.cta}
                 </SpringButton>
-              </motion.article>
-            </StaggerItem>
+              </article>
           ))}
-        </Stagger>
+        </div>
 
         <div className="mx-auto mt-8 max-w-6xl px-5 lg:px-8">
           <p className="text-center text-xs leading-relaxed text-zinc-500 md:text-sm">

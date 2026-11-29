@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Inter } from "next/font/google";
+import Script from "next/script";
 import { BookingProvider } from "@/components/booking/booking-context";
 import { BookingModal } from "@/components/booking/booking-modal";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -7,6 +8,9 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { PromoProvider } from "@/components/promo/promo-context";
 import { PromoModal } from "@/components/promo/promo-modal";
 import "./globals.css";
+
+/** Browser extensions (e.g. Bitdefender) inject bis_skin_checked before React hydrates. */
+const STRIP_EXTENSION_ATTRS = `(function(){try{var A=["bis_skin_checked","bis_register"];function s(r){if(!r||!r.querySelectorAll)return;for(var i=0;i<A.length;i++){r.querySelectorAll("["+A[i]+"]").forEach(function(el){el.removeAttribute(A[i]);});}}s(document.documentElement);new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==="attributes"&&A.indexOf(m.attributeName)!==-1)m.target.removeAttribute(m.attributeName);}}).observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:A});}catch(e){}})();`;
 
 const inter = Inter({
   variable: "--font-inter",
@@ -48,6 +52,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         className="flex min-h-full flex-col font-sans"
         suppressHydrationWarning
       >
+        <Script
+          id="strip-extension-attrs"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: STRIP_EXTENSION_ATTRS }}
+        />
         <BookingProvider>
           <PromoProvider>
             <SiteHeader />
