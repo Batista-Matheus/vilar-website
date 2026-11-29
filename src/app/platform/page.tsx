@@ -33,54 +33,56 @@ export default function PlatformPage() {
       >
         <MockFrame title="Manager OS · Turnovers">
           <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
-            {(
-              [
-                {
-                  stage: "Vacant",
-                  unit: "Unit 604",
-                  meta: "On track",
-                  dropSlot: true,
-                },
-                {
-                  stage: "Make Ready",
-                  unit: "Unit 592",
-                  meta: "On track",
-                  dropSlot: true,
-                },
-                {
-                  stage: "Inspect",
-                  unit: "Unit 580",
-                  meta: "AI: 2 defects",
-                  dropSlot: false,
-                },
-                {
-                  stage: "Lease Ready",
-                  unit: "Unit 568",
-                  meta: "On track",
-                  dropSlot: false,
-                },
-              ] as const
-            ).map((column) => (
-              <div
-                key={column.stage}
-                className="rounded-2xl border border-zinc-200/70 bg-zinc-surface p-3"
-              >
-                <p className="mb-2 text-[10px] font-semibold uppercase tracking-wide text-zinc-500">
-                  {column.stage}
-                </p>
-                <div className="space-y-2">
-                  <div className="rounded-xl border border-zinc-200/70 bg-white p-2.5 text-xs">
-                    <p className="font-medium tabular-nums">{column.unit}</p>
-                    <p className="mt-1 text-zinc-500">{column.meta}</p>
-                  </div>
-                  {column.dropSlot ? (
-                    <div className="rounded-xl border border-dashed border-zinc-300 p-2.5 text-xs text-zinc-400">
-                      Drop card
-                    </div>
-                  ) : null}
+            <div className="rounded-2xl border border-zinc-200/70 bg-zinc-surface p-3">
+              <p className="mb-2 text-[10px] font-semibold uppercase tracking-wide text-zinc-500">
+                Vacant
+              </p>
+              <div className="space-y-2">
+                <div className="rounded-xl border border-zinc-200/70 bg-white p-2.5 text-xs">
+                  <p className="font-medium tabular-nums">Unit 604</p>
+                  <p className="mt-1 text-zinc-500">On track</p>
+                </div>
+                <div className="rounded-xl border border-dashed border-zinc-300 p-2.5 text-xs text-zinc-400">
+                  Drop card
                 </div>
               </div>
-            ))}
+            </div>
+            <div className="rounded-2xl border border-zinc-200/70 bg-zinc-surface p-3">
+              <p className="mb-2 text-[10px] font-semibold uppercase tracking-wide text-zinc-500">
+                Make Ready
+              </p>
+              <div className="space-y-2">
+                <div className="rounded-xl border border-zinc-200/70 bg-white p-2.5 text-xs">
+                  <p className="font-medium tabular-nums">Unit 592</p>
+                  <p className="mt-1 text-zinc-500">On track</p>
+                </div>
+                <div className="rounded-xl border border-dashed border-zinc-300 p-2.5 text-xs text-zinc-400">
+                  Drop card
+                </div>
+              </div>
+            </div>
+            <div className="rounded-2xl border border-zinc-200/70 bg-zinc-surface p-3">
+              <p className="mb-2 text-[10px] font-semibold uppercase tracking-wide text-zinc-500">
+                Inspect
+              </p>
+              <div className="space-y-2">
+                <div className="rounded-xl border border-zinc-200/70 bg-white p-2.5 text-xs">
+                  <p className="font-medium tabular-nums">Unit 580</p>
+                  <p className="mt-1 text-zinc-500">AI: 2 defects</p>
+                </div>
+              </div>
+            </div>
+            <div className="rounded-2xl border border-zinc-200/70 bg-zinc-surface p-3">
+              <p className="mb-2 text-[10px] font-semibold uppercase tracking-wide text-zinc-500">
+                Lease Ready
+              </p>
+              <div className="space-y-2">
+                <div className="rounded-xl border border-zinc-200/70 bg-white p-2.5 text-xs">
+                  <p className="font-medium tabular-nums">Unit 568</p>
+                  <p className="mt-1 text-zinc-500">On track</p>
+                </div>
+              </div>
+            </div>
           </div>
         </MockFrame>
       </FeatureBlock>
@@ -192,53 +194,106 @@ export default function PlatformPage() {
       >
         <MockFrame title="Operations Calendar">
           <div className="grid grid-cols-7 gap-1 text-center text-[10px] text-zinc-500">
-            {["M", "T", "W", "T", "F", "S", "S"].map((d, idx) => (
-              <span key={`${d}-${idx}`}>{d}</span>
-            ))}
-            {(
-              [
-                { day: 1 },
-                { day: 2 },
-                { day: 3 },
-                { day: 4 },
-                { day: 5 },
-                { day: 6 },
-                { day: 7 },
-                { day: 8 },
-                { day: 9 },
-                { day: 10 },
-                { day: 11 },
-                { day: 12, event: "Move" },
-                { day: 13 },
-                { day: 14 },
-                { day: 15 },
-                { day: 16 },
-                { day: 17 },
-                { day: 18, event: "Amenity" },
-                { day: 19 },
-                { day: 20 },
-                { day: 21 },
-                { day: 22, event: "Amenity" },
-                { day: 23 },
-                { day: 24 },
-                { day: 25 },
-                { day: 26 },
-                { day: 27 },
-                { day: 28 },
-              ] as const
-            ).map((cell) => (
-              <div
-                key={cell.day}
-                className="min-h-12 rounded-xl border border-zinc-200/70 bg-zinc-surface p-1"
-              >
-                <span className="tabular-nums text-zinc-700">{cell.day}</span>
-                {"event" in cell ? (
-                  <div className="mt-1 truncate rounded bg-brand/20 px-1 py-0.5 text-[9px] font-medium text-brand-text">
-                    {cell.event}
-                  </div>
-                ) : null}
+            <span>M</span>
+            <span>T</span>
+            <span>W</span>
+            <span>T</span>
+            <span>F</span>
+            <span>S</span>
+            <span>S</span>
+            <div className="min-h-12 rounded-xl border border-zinc-200/70 bg-zinc-surface p-1">
+              <span className="tabular-nums text-zinc-700">1</span>
+            </div>
+            <div className="min-h-12 rounded-xl border border-zinc-200/70 bg-zinc-surface p-1">
+              <span className="tabular-nums text-zinc-700">2</span>
+            </div>
+            <div className="min-h-12 rounded-xl border border-zinc-200/70 bg-zinc-surface p-1">
+              <span className="tabular-nums text-zinc-700">3</span>
+            </div>
+            <div className="min-h-12 rounded-xl border border-zinc-200/70 bg-zinc-surface p-1">
+              <span className="tabular-nums text-zinc-700">4</span>
+            </div>
+            <div className="min-h-12 rounded-xl border border-zinc-200/70 bg-zinc-surface p-1">
+              <span className="tabular-nums text-zinc-700">5</span>
+            </div>
+            <div className="min-h-12 rounded-xl border border-zinc-200/70 bg-zinc-surface p-1">
+              <span className="tabular-nums text-zinc-700">6</span>
+            </div>
+            <div className="min-h-12 rounded-xl border border-zinc-200/70 bg-zinc-surface p-1">
+              <span className="tabular-nums text-zinc-700">7</span>
+            </div>
+            <div className="min-h-12 rounded-xl border border-zinc-200/70 bg-zinc-surface p-1">
+              <span className="tabular-nums text-zinc-700">8</span>
+            </div>
+            <div className="min-h-12 rounded-xl border border-zinc-200/70 bg-zinc-surface p-1">
+              <span className="tabular-nums text-zinc-700">9</span>
+            </div>
+            <div className="min-h-12 rounded-xl border border-zinc-200/70 bg-zinc-surface p-1">
+              <span className="tabular-nums text-zinc-700">10</span>
+            </div>
+            <div className="min-h-12 rounded-xl border border-zinc-200/70 bg-zinc-surface p-1">
+              <span className="tabular-nums text-zinc-700">11</span>
+            </div>
+            <div className="min-h-12 rounded-xl border border-zinc-200/70 bg-zinc-surface p-1">
+              <span className="tabular-nums text-zinc-700">12</span>
+              <div className="mt-1 truncate rounded bg-brand/20 px-1 py-0.5 text-[9px] font-medium text-brand-text">
+                Move
               </div>
-            ))}
+            </div>
+            <div className="min-h-12 rounded-xl border border-zinc-200/70 bg-zinc-surface p-1">
+              <span className="tabular-nums text-zinc-700">13</span>
+            </div>
+            <div className="min-h-12 rounded-xl border border-zinc-200/70 bg-zinc-surface p-1">
+              <span className="tabular-nums text-zinc-700">14</span>
+            </div>
+            <div className="min-h-12 rounded-xl border border-zinc-200/70 bg-zinc-surface p-1">
+              <span className="tabular-nums text-zinc-700">15</span>
+            </div>
+            <div className="min-h-12 rounded-xl border border-zinc-200/70 bg-zinc-surface p-1">
+              <span className="tabular-nums text-zinc-700">16</span>
+            </div>
+            <div className="min-h-12 rounded-xl border border-zinc-200/70 bg-zinc-surface p-1">
+              <span className="tabular-nums text-zinc-700">17</span>
+            </div>
+            <div className="min-h-12 rounded-xl border border-zinc-200/70 bg-zinc-surface p-1">
+              <span className="tabular-nums text-zinc-700">18</span>
+              <div className="mt-1 truncate rounded bg-brand/20 px-1 py-0.5 text-[9px] font-medium text-brand-text">
+                Amenity
+              </div>
+            </div>
+            <div className="min-h-12 rounded-xl border border-zinc-200/70 bg-zinc-surface p-1">
+              <span className="tabular-nums text-zinc-700">19</span>
+            </div>
+            <div className="min-h-12 rounded-xl border border-zinc-200/70 bg-zinc-surface p-1">
+              <span className="tabular-nums text-zinc-700">20</span>
+            </div>
+            <div className="min-h-12 rounded-xl border border-zinc-200/70 bg-zinc-surface p-1">
+              <span className="tabular-nums text-zinc-700">21</span>
+            </div>
+            <div className="min-h-12 rounded-xl border border-zinc-200/70 bg-zinc-surface p-1">
+              <span className="tabular-nums text-zinc-700">22</span>
+              <div className="mt-1 truncate rounded bg-brand/20 px-1 py-0.5 text-[9px] font-medium text-brand-text">
+                Amenity
+              </div>
+            </div>
+            <div className="min-h-12 rounded-xl border border-zinc-200/70 bg-zinc-surface p-1">
+              <span className="tabular-nums text-zinc-700">23</span>
+            </div>
+            <div className="min-h-12 rounded-xl border border-zinc-200/70 bg-zinc-surface p-1">
+              <span className="tabular-nums text-zinc-700">24</span>
+            </div>
+            <div className="min-h-12 rounded-xl border border-zinc-200/70 bg-zinc-surface p-1">
+              <span className="tabular-nums text-zinc-700">25</span>
+            </div>
+            <div className="min-h-12 rounded-xl border border-zinc-200/70 bg-zinc-surface p-1">
+              <span className="tabular-nums text-zinc-700">26</span>
+            </div>
+            <div className="min-h-12 rounded-xl border border-zinc-200/70 bg-zinc-surface p-1">
+              <span className="tabular-nums text-zinc-700">27</span>
+            </div>
+            <div className="min-h-12 rounded-xl border border-zinc-200/70 bg-zinc-surface p-1">
+              <span className="tabular-nums text-zinc-700">28</span>
+            </div>
           </div>
         </MockFrame>
       </FeatureBlock>

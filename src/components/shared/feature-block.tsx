@@ -1,41 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { useEffect, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
-
-function SafeReveal({
-  children,
-  className,
-  delay = 0,
-}: {
-  children: ReactNode;
-  className?: string;
-  delay?: number;
-}) {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  // SSR + first client paint stay identical (fully visible).
-  // Motion starts only after hydration.
-  if (!mounted) {
-    return <div className={cn(className)}>{children}</div>;
-  }
-
-  return (
-    <motion.div
-      className={cn(className)}
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay }}
-    >
-      {children}
-    </motion.div>
-  );
-}
 
 export function FeatureBlock({
   eyebrow,
@@ -60,7 +23,7 @@ export function FeatureBlock({
           reverse && "lg:[&>*:first-child]:order-2",
         )}
       >
-        <SafeReveal>
+        <div>
           <p className="mb-2 text-sm font-medium text-brand-text">{eyebrow}</p>
           <h2 className="text-3xl font-semibold tracking-tight text-obsidian md:text-4xl">
             {title}
@@ -76,8 +39,8 @@ export function FeatureBlock({
               </li>
             ))}
           </ul>
-        </SafeReveal>
-        <SafeReveal delay={0.1}>{children}</SafeReveal>
+        </div>
+        <div>{children}</div>
       </div>
     </section>
   );
