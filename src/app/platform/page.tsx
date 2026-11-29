@@ -169,8 +169,8 @@ export default function PlatformPage() {
       >
         <MockFrame title="Operations Calendar">
           <div className="grid grid-cols-7 gap-1 text-center text-[10px] text-zinc-500">
-            {["M", "T", "W", "T", "F", "S", "S"].map((d) => (
-              <span key={d}>{d}</span>
+            {["M", "T", "W", "T", "F", "S", "S"].map((d, idx) => (
+              <span key={`${d}-${idx}`}>{d}</span>
             ))}
             {Array.from({ length: 28 }, (_, i) => {
               const day = i + 1;
