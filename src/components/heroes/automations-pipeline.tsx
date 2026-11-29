@@ -24,10 +24,62 @@ const steps = [
   },
 ] as const;
 
+function StepPanel({
+  active,
+  animate,
+}: {
+  active: (typeof steps)[number];
+  animate: boolean;
+}) {
+  return (
+    <div>
+      <p className="text-[10px] uppercase tracking-[0.08em] text-zinc-500">
+        {active.label}
+      </p>
+      <p className="mt-2 text-sm font-semibold text-white">{active.title}</p>
+      <p className="mt-1 text-xs text-zinc-400">{active.detail}</p>
+      {active.id === "wo" ? (
+        animate ? (
+          <motion.div
+            className="mt-4 inline-flex rounded-full bg-[#65A30D] px-3 py-1 text-[11px] font-semibold text-obsidian"
+            initial={{ scale: 0.9, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ type: "spring", stiffness: 320, damping: 18 }}
+          >
+            Work Order ready
+          </motion.div>
+        ) : (
+          <div className="mt-4 inline-flex rounded-full bg-[#65A30D] px-3 py-1 text-[11px] font-semibold text-obsidian">
+            Work Order ready
+          </div>
+        )
+      ) : (
+        <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-zinc-800">
+          {animate ? (
+            <motion.div
+              className="h-full rounded-full bg-[#65A30D]"
+              initial={{ width: "12%" }}
+              animate={{ width: active.id === "ai" ? "72%" : "38%" }}
+              transition={{ duration: 1.6, ease: "easeInOut" }}
+            />
+          ) : (
+            <div
+              className="h-full rounded-full bg-[#65A30D]"
+              style={{ width: active.id === "ai" ? "72%" : "38%" }}
+            />
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function AutomationsPipelineVisual() {
   const [step, setStep] = useState(0);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
     const id = window.setInterval(() => {
       setStep((current) => (current + 1) % steps.length);
     }, 2200);
@@ -60,9 +112,9 @@ export function AutomationsPipelineVisual() {
               {item.label}
             </div>
             {index < steps.length - 1 ? (
-              <motion.span
+              <span
                 className="hidden size-1.5 shrink-0 rounded-full bg-[#65A30D] sm:block"
-                animate={{ opacity: index < step ? 1 : 0.25 }}
+                style={{ opacity: index < step ? 1 : 0.25 }}
               />
             ) : null}
           </div>
@@ -70,40 +122,21 @@ export function AutomationsPipelineVisual() {
       </div>
 
       <div className="relative min-h-[9.5rem] overflow-hidden rounded-2xl border border-white/10 bg-obsidian p-4">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={active.id}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.28 }}
-          >
-            <p className="text-[10px] uppercase tracking-[0.08em] text-zinc-500">
-              {active.label}
-            </p>
-            <p className="mt-2 text-sm font-semibold text-white">{active.title}</p>
-            <p className="mt-1 text-xs text-zinc-400">{active.detail}</p>
-            {active.id === "wo" ? (
-              <motion.div
-                className="mt-4 inline-flex rounded-full bg-[#65A30D] px-3 py-1 text-[11px] font-semibold text-obsidian"
-                initial={{ scale: 0.9, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ type: "spring", stiffness: 320, damping: 18 }}
-              >
-                Work Order ready
-              </motion.div>
-            ) : (
-              <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-zinc-800">
-                <motion.div
-                  className="h-full rounded-full bg-[#65A30D]"
-                  initial={{ width: "12%" }}
-                  animate={{ width: active.id === "ai" ? "72%" : "38%" }}
-                  transition={{ duration: 1.6, ease: "easeInOut" }}
-                />
-              </div>
-            )}
-          </motion.div>
-        </AnimatePresence>
+        {!mounted ? (
+          <StepPanel active={steps[0]} animate={false} />
+        ) : (
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={active.id}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.28 }}
+            >
+              <StepPanel active={active} animate />
+            </motion.div>
+          </AnimatePresence>
+        )}
       </div>
     </div>
   );

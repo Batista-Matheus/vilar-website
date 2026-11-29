@@ -1,7 +1,41 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { Reveal } from "@/components/motion/reveal";
+import { motion } from "framer-motion";
+import { useEffect, useState, type ReactNode } from "react";
+import { cn } from "@/lib/utils";
+
+function HeroReveal({
+  children,
+  className,
+  delay = 0,
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+}) {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // SSR + first client paint stay identical (fully visible, no transform).
+  // Motion only runs after mount to avoid hydration attribute mismatches.
+  if (!mounted) {
+    return <div className={cn(className)}>{children}</div>;
+  }
+
+  return (
+    <motion.div
+      className={cn(className)}
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay }}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
 export function PageHero({
   eyebrow,
@@ -21,24 +55,24 @@ export function PageHero({
       <div className="relative mx-auto max-w-6xl px-5 pb-12 pt-10 md:px-8 md:pb-16 md:pt-12">
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-6">
-            <Reveal>
+            <HeroReveal>
               <p className="mb-2 text-sm font-medium text-brand">{eyebrow}</p>
-            </Reveal>
-            <Reveal delay={0.06}>
+            </HeroReveal>
+            <HeroReveal delay={0.06}>
               <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl md:text-[2.75rem] md:leading-[1.12]">
                 {title}
               </h1>
-            </Reveal>
-            <Reveal delay={0.12}>
+            </HeroReveal>
+            <HeroReveal delay={0.12}>
               <p className="mt-3 max-w-xl text-base leading-relaxed text-zinc-400 md:text-lg">
                 {description}
               </p>
-            </Reveal>
+            </HeroReveal>
           </div>
           {visual ? (
-            <Reveal delay={0.1} className="lg:col-span-6">
+            <HeroReveal delay={0.1} className="lg:col-span-6">
               {visual}
-            </Reveal>
+            </HeroReveal>
           ) : null}
         </div>
       </div>
