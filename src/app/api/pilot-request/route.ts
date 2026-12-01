@@ -47,10 +47,36 @@ function parse(body: Record<string, unknown>): PilotRequest | string {
   return { name, email, company, units, notes };
 }
 
+/** Read an env var tolerating paste mistakes: surrounding spaces, newlines, quotes. */
+function env(name: string): string {
+  return String(process.env[name] ?? "")
+    .trim()
+    .replace(/^["']|["']$/g, "")
+    .trim();
+}
+
+/** Project URL only: drops a pasted /rest/v1 suffix and trailing slashes. */
+function supabaseUrl(): string {
+  const url = env("SUPABASE_URL").replace(/\/rest\/v1\/?$/, "").replace(/\/+$/, "");
+  return /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url) ? url : "";
+}
+
+/** Log a failure without ever writing a key into the logs. */
+function logFailure(step: string, error: unknown) {
+  const message = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
+  console.error(
+    `[pilot-request] ${step} failed:`,
+    message.replace(/(eyJ[\w-]+\.[\w-]+\.[\w-]+|sb_secret_\w+|re_\w+)/g, "[redacted]").slice(0, 300),
+  );
+}
+
 async function store(request: PilotRequest): Promise<string | null> {
-  const url = process.env.SUPABASE_URL?.replace(/\/$/, "");
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) return null;
+  const url = supabaseUrl();
+  const key = env("SUPABASE_SERVICE_ROLE_KEY");
+  if (!url || !key) {
+    console.error("[pilot-request] storage not configured:", !url ? "SUPABASE_URL missing or invalid" : "SUPABASE_SERVICE_ROLE_KEY missing");
+    return null;
+  }
   const response = await fetch(`${url}/rest/v1/pilot_requests`, {
     method: "POST",
     headers: {
@@ -70,8 +96,8 @@ async function store(request: PilotRequest): Promise<string | null> {
 }
 
 async function markNotified(id: string) {
-  const url = process.env.SUPABASE_URL?.replace(/\/$/, "");
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const url = supabaseUrl();
+  const key = env("SUPABASE_SERVICE_ROLE_KEY");
   if (!url || !key) return;
   await fetch(`${url}/rest/v1/pilot_requests?id=eq.${encodeURIComponent(id)}`, {
     method: "PATCH",
@@ -85,10 +111,13 @@ async function markNotified(id: string) {
 }
 
 async function notify(request: PilotRequest): Promise<boolean> {
-  const key = process.env.RESEND_API_KEY;
-  const from = process.env.PILOT_NOTIFY_FROM;
-  if (!key || !from) return false;
-  const to = process.env.PILOT_NOTIFY_TO || "support@vilar.ca";
+  const key = env("RESEND_API_KEY");
+  const from = env("PILOT_NOTIFY_FROM");
+  if (!key || !from) {
+    console.error("[pilot-request] email not configured:", !key ? "RESEND_API_KEY missing" : "PILOT_NOTIFY_FROM missing");
+    return false;
+  }
+  const to = env("PILOT_NOTIFY_TO") || "support@vilar.ca";
   const text = [
     "New pilot request from vilar website",
     "",
@@ -141,9 +170,17 @@ export async function POST(req: Request) {
   const parsed = parse(body);
   if (typeof parsed === "string") return Response.json({ error: parsed }, { status: 400 });
 
-  const storedId = await store(parsed);
-  const emailed = await notify(parsed);
-  if (storedId && emailed) await markNotified(storedId);
+  // Each step is isolated: one failing (bad key, network, provider outage) never
+  // takes the route down, and the other can still deliver the request.
+  const storedId = await store(parsed).catch((error) => {
+    logFailure("store", error);
+    return null;
+  });
+  const emailed = await notify(parsed).catch((error) => {
+    logFailure("email", error);
+    return false;
+  });
+  if (storedId && emailed) await markNotified(storedId).catch(() => undefined);
 
   if (!storedId && !emailed) {
     return Response.json(
