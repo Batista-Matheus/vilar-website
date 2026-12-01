@@ -11,7 +11,7 @@ const productLinks = [
 
 const companyLinks = [
   { href: "/pricing", label: "30-Day Pilot" },
-  { href: "https://vilar-os.vercel.app", label: "Live Demo", external: true },
+  { href: "https://app.vilar.ca", label: "Live Demo", external: true },
   { href: "mailto:hello@vilar.app", label: "Contact" },
 ];
 

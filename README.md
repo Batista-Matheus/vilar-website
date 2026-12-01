@@ -2,7 +2,7 @@
 
 Multi-page B2B PropTech marketing site for **Vilar** — *The Operating System for Modern Residential Buildings — Built in Canada*.
 
-Live product demo: [vilar-os.vercel.app](https://vilar-os.vercel.app)
+Live product demo: [app.vilar.ca](https://app.vilar.ca)
 
 ## Pages
 

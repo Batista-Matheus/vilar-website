@@ -102,7 +102,7 @@ export function HomePage() {
                   nativeButton={false}
                   render={
                     <a
-                      href="https://vilar-os.vercel.app"
+                      href="https://app.vilar.ca"
                       target="_blank"
                       rel="noopener noreferrer"
                     />

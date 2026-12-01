@@ -12,7 +12,7 @@ import { usePromo } from "@/components/promo/promo-context";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-const DEMO_URL = "https://vilar-os.vercel.app";
+const DEMO_URL = "https://app.vilar.ca";
 
 const navLinks = [
   { href: "/platform", label: "Platform" },
