@@ -61,6 +61,43 @@ function supabaseUrl(): string {
   return /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url) ? url : "";
 }
 
+/**
+ * Supabase server key, taken as the first valid token in the value so pasted
+ * extras (arrows, labels, spaces) are ignored. Accepts the legacy service_role
+ * JWT or the newer sb_secret_ key.
+ */
+function supabaseKey(): string {
+  const raw = env("SUPABASE_SERVICE_ROLE_KEY");
+  const key = raw.match(/eyJ[\w-]+\.[\w-]+\.[\w-]+|sb_secret_[\w-]+/)?.[0] ?? "";
+  if (raw && !key)
+    console.error("[pilot-request] SUPABASE_SERVICE_ROLE_KEY is not a service_role JWT or sb_secret_ key");
+  if (key.startsWith("eyJ")) {
+    try {
+      const role = JSON.parse(Buffer.from(key.split(".")[1], "base64url").toString()).role;
+      if (role !== "service_role")
+        console.error(`[pilot-request] SUPABASE_SERVICE_ROLE_KEY has role "${role}", expected "service_role"`);
+    } catch {
+      console.error("[pilot-request] SUPABASE_SERVICE_ROLE_KEY is not a readable JWT");
+    }
+  }
+  return key;
+}
+
+/** sb_secret_ keys go only in `apikey`; legacy JWT keys also go in Authorization. */
+function supabaseHeaders(key: string): Record<string, string> {
+  return key.startsWith("eyJ")
+    ? { apikey: key, Authorization: `Bearer ${key}` }
+    : { apikey: key };
+}
+
+/** Resend API key: the first re_ token, ignoring anything pasted around it. */
+function resendKey(): string {
+  const raw = env("RESEND_API_KEY");
+  const key = raw.match(/re_[A-Za-z0-9_]+/)?.[0] ?? "";
+  if (raw && !key) console.error("[pilot-request] RESEND_API_KEY does not contain an re_ key");
+  return key;
+}
+
 /** Log a failure without ever writing a key into the logs. */
 function logFailure(step: string, error: unknown) {
   const message = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
@@ -72,7 +109,7 @@ function logFailure(step: string, error: unknown) {
 
 async function store(request: PilotRequest): Promise<string | null> {
   const url = supabaseUrl();
-  const key = env("SUPABASE_SERVICE_ROLE_KEY");
+  const key = supabaseKey();
   if (!url || !key) {
     console.error("[pilot-request] storage not configured:", !url ? "SUPABASE_URL missing or invalid" : "SUPABASE_SERVICE_ROLE_KEY missing");
     return null;
@@ -80,8 +117,7 @@ async function store(request: PilotRequest): Promise<string | null> {
   const response = await fetch(`${url}/rest/v1/pilot_requests`, {
     method: "POST",
     headers: {
-      apikey: key,
-      Authorization: `Bearer ${key}`,
+      ...supabaseHeaders(key),
       "Content-Type": "application/json",
       Prefer: "return=representation",
     },
@@ -97,13 +133,12 @@ async function store(request: PilotRequest): Promise<string | null> {
 
 async function markNotified(id: string) {
   const url = supabaseUrl();
-  const key = env("SUPABASE_SERVICE_ROLE_KEY");
+  const key = supabaseKey();
   if (!url || !key) return;
   await fetch(`${url}/rest/v1/pilot_requests?id=eq.${encodeURIComponent(id)}`, {
     method: "PATCH",
     headers: {
-      apikey: key,
-      Authorization: `Bearer ${key}`,
+      ...supabaseHeaders(key),
       "Content-Type": "application/json",
     },
     body: JSON.stringify({ notified_at: new Date().toISOString() }),
@@ -111,7 +146,7 @@ async function markNotified(id: string) {
 }
 
 async function notify(request: PilotRequest): Promise<boolean> {
-  const key = env("RESEND_API_KEY");
+  const key = resendKey();
   const from = env("PILOT_NOTIFY_FROM");
   if (!key || !from) {
     console.error("[pilot-request] email not configured:", !key ? "RESEND_API_KEY missing" : "PILOT_NOTIFY_FROM missing");
