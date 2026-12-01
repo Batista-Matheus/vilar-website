@@ -2,17 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutGroup, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Logo } from "@/components/brand/logo";
 import { useBooking } from "@/components/booking/booking-context";
-import { usePromo } from "@/components/promo/promo-context";
 import { Button } from "@/components/ui/button";
+import { APP_URL } from "@/lib/links";
 import { cn } from "@/lib/utils";
-
-const DEMO_URL = "https://app.vilar.ca";
 
 const navLinks = [
   { href: "/platform", label: "Platform" },
@@ -22,10 +20,12 @@ const navLinks = [
   { href: "/pricing", label: "Pricing" },
 ];
 
+const springy =
+  "transition-[transform,background-color,color,border-color,box-shadow,filter] duration-[150ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-px active:not-aria-[haspopup]:scale-[0.97]";
+
 export function SiteHeader() {
   const pathname = usePathname();
   const { openBooking } = useBooking();
-  const { openPromo } = usePromo();
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
 
@@ -49,21 +49,18 @@ export function SiteHeader() {
   const drawer =
     open && mounted
       ? createPortal(
-          <div
-            className="fixed inset-0 z-50 overflow-hidden lg:hidden"
-            aria-hidden={false}
-          >
+          <div className="fixed inset-0 z-50 overflow-hidden lg:hidden">
             <button
               type="button"
-              className="absolute inset-0 bg-black/50"
+              className="absolute inset-0 bg-black/60"
               aria-label="Close menu"
               onClick={() => setOpen(false)}
             />
             <div
               id="mobile-nav"
-              className="absolute inset-y-0 right-0 flex h-dvh w-[min(100%,20rem)] max-w-full flex-col border-l border-zinc-800 bg-obsidian shadow-2xl"
+              className="absolute inset-y-0 right-0 flex h-dvh w-[min(100%,20rem)] max-w-full flex-col border-l border-white/[0.08] bg-obsidian shadow-2xl"
             >
-              <div className="flex h-16 shrink-0 items-center justify-between border-b border-zinc-800 px-5">
+              <div className="flex h-14 shrink-0 items-center justify-between border-b border-white/[0.08] px-5">
                 <Logo />
                 <Button
                   type="button"
@@ -83,8 +80,8 @@ export function SiteHeader() {
                     className={cn(
                       "rounded-xl px-3 py-3 text-sm transition-colors",
                       pathname === link.href
-                        ? "bg-white/10 text-white"
-                        : "text-zinc-300 hover:bg-white/5 hover:text-white",
+                        ? "bg-white/10 text-[#FAFAFA]"
+                        : "text-[#A1A1AA] hover:bg-white/5 hover:text-[#FAFAFA]",
                     )}
                     onClick={() => setOpen(false)}
                   >
@@ -92,31 +89,17 @@ export function SiteHeader() {
                   </Link>
                 ))}
               </nav>
-              <div className="grid shrink-0 gap-2 border-t border-zinc-800 p-4">
-                <Button
-                  variant="outline-dark"
-                  className="w-full"
-                  onClick={() => {
-                    setOpen(false);
-                    openPromo();
-                  }}
-                >
-                  Watch Promo
-                </Button>
+              <div className="grid shrink-0 gap-2 border-t border-white/[0.08] p-4">
                 <Button
                   nativeButton={false}
                   render={
-                    <a
-                      href={DEMO_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    />
+                    <a href={APP_URL} target="_blank" rel="noopener noreferrer" />
                   }
                   variant="outline-dark"
                   className="w-full"
                   onClick={() => setOpen(false)}
                 >
-                  Live Interactive Demo
+                  Explore Vilar AI
                 </Button>
                 <Button
                   className="w-full"
@@ -125,7 +108,7 @@ export function SiteHeader() {
                     openBooking();
                   }}
                 >
-                  Start 30-Day Pilot
+                  Book a Live Walkthrough
                 </Button>
               </div>
             </div>
@@ -136,69 +119,57 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-zinc-800/80 bg-obsidian/95 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 lg:h-[4.25rem] lg:gap-4 lg:px-8">
-          <Logo />
+      <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-obsidian/90 backdrop-blur-md">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-8 px-5 lg:h-16 lg:px-8">
+          <div className="shrink-0">
+            <Logo />
+          </div>
 
-          <LayoutGroup id="site-nav">
-            <nav className="hidden items-center gap-0.5 lg:flex">
-              {navLinks.map((link) => {
-                const active = pathname === link.href;
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className={cn(
-                      "relative whitespace-nowrap rounded-xl px-2.5 py-2 text-sm transition-colors duration-150",
-                      active
-                        ? "text-white"
-                        : "text-zinc-400 hover:bg-white/5 hover:text-white",
-                    )}
-                  >
-                    {active ? (
-                      <motion.span
-                        layoutId="nav-active-pill"
-                        className="absolute inset-0 rounded-xl bg-white/10"
-                        transition={{
-                          type: "spring",
-                          stiffness: 380,
-                          damping: 30,
-                        }}
-                      />
-                    ) : null}
-                    <span className="relative z-10">{link.label}</span>
-                  </Link>
-                );
-              })}
-            </nav>
-          </LayoutGroup>
+          <nav className="hidden min-w-0 items-center justify-center gap-8 lg:flex">
+            {navLinks.map((link) => {
+              const active = pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={cn(
+                    "relative whitespace-nowrap pb-1 text-sm transition-colors duration-150 ease-[cubic-bezier(0.2,0.8,0.2,1)]",
+                    active
+                      ? "text-[#FAFAFA]"
+                      : "text-[#A1A1AA] hover:text-[#FAFAFA]",
+                  )}
+                >
+                  {link.label}
+                  {active ? (
+                    <motion.span
+                      layoutId="nav-underline"
+                      className="absolute inset-x-0 -bottom-px h-px bg-[#84CC16]"
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    />
+                  ) : null}
+                </Link>
+              );
+            })}
+          </nav>
 
-          <div className="flex shrink-0 items-center gap-2">
-            <Button
-              variant="ghost-dark"
-              size="sm"
-              className="hidden whitespace-nowrap xl:inline-flex"
-              onClick={openPromo}
-            >
-              Watch Promo
-            </Button>
+          <div className="flex shrink-0 items-center gap-3">
             <Button
               nativeButton={false}
               render={
-                <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" />
+                <a href={APP_URL} target="_blank" rel="noopener noreferrer" />
               }
-              variant="outline-dark"
+              variant="ghost-dark"
               size="sm"
-              className="hidden whitespace-nowrap 2xl:inline-flex"
+              className={cn("hidden whitespace-nowrap lg:inline-flex", springy)}
             >
-              Live Interactive Demo
+              Explore Vilar AI
             </Button>
             <Button
               size="sm"
-              className="hidden whitespace-nowrap sm:inline-flex"
+              className={cn("hidden whitespace-nowrap lg:inline-flex", springy)}
               onClick={openBooking}
             >
-              Start 30-Day Pilot
+              Book a Live Walkthrough
             </Button>
             <Button
               type="button"

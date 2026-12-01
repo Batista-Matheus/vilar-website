@@ -25,19 +25,25 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Vilar | The Operating System for Modern Residential Buildings",
-    template: "%s | Vilar",
+    default: "Vilar AI — Building Operations OS",
+    template: "%s | Vilar AI",
   },
   description:
-    "Vilar is the operating system for modern residential buildings — built in Canada for Ontario operations, resident translation, OpenLobby access, and bi-directional ERP sync.",
+    "Vilar AI is the Building Operations OS for Canadian multifamily — ten operational pillars from Unit Turnover to Portfolio Analytics. Go live from CSV in five minutes or sync your ERP. Hosted in ca-central-1.",
   icons: {
     icon: "/vilar-mark.svg",
   },
   openGraph: {
-    title: "Vilar | Property operations OS",
+    title: "Vilar AI — Building Operations OS",
     description:
-      "Built in Canada. Run Manager OS, Resident App, and Head Office on one intelligent operating system.",
+      "Built in Canada. Ten operational pillars — CSV in five minutes or ERP sync. Hosted in ca-central-1.",
     type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Vilar AI — Building Operations OS",
+    description:
+      "Built in Canada. Ten operational pillars — CSV in five minutes or ERP sync. Hosted in ca-central-1.",
   },
 };
 
@@ -57,6 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: STRIP_EXTENSION_ATTRS }}
         />
+        <div className="site-grain" aria-hidden="true" />
         <BookingProvider>
           <PromoProvider>
             <SiteHeader />

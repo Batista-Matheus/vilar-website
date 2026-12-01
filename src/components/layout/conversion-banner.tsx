@@ -1,5 +1,6 @@
 "use client";
 
+import { APP_URL } from "@/lib/links";
 import { useBooking } from "@/components/booking/booking-context";
 import { SpringButton } from "@/components/motion/spring-button";
 
@@ -34,7 +35,7 @@ export function ConversionBanner({
             nativeButton={false}
             render={
               <a
-                href="https://app.vilar.ca"
+                href={APP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
               />
@@ -42,7 +43,7 @@ export function ConversionBanner({
             size="lg"
             variant="outline-dark"
           >
-            Live Interactive Demo
+            Explore Vilar AI
           </SpringButton>
         </div>
       </div>

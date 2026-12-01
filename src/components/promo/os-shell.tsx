@@ -47,7 +47,7 @@ export function OsShell({
         </div>
         <div className="mx-auto flex min-w-0 max-w-md flex-1 items-center justify-center rounded-lg border border-white/10 bg-obsidian px-3 py-1">
           <span className="truncate text-[11px] text-zinc-400">
-            app.vilaros.ca/{moduleLabel.toLowerCase().replace(/\s+/g, "-")}
+            app.vilar.ca/{moduleLabel.toLowerCase().replace(/\s+/g, "-")}
           </span>
         </div>
         <span className="hidden text-[10px] font-medium text-[#65A30D] sm:inline">

@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
+import { APP_URL } from "@/lib/links";
 
-const productLinks = [
+type FooterLink = { href: string; label: string; external?: boolean };
+
+const productLinks: FooterLink[] = [
   { href: "/platform", label: "Platform" },
   { href: "/automations", label: "AI & Automations" },
   { href: "/compliance", label: "Ontario Compliance" },
@@ -9,104 +12,86 @@ const productLinks = [
   { href: "/pricing", label: "Pricing" },
 ];
 
-const companyLinks = [
+const companyLinks: FooterLink[] = [
+  { href: "https://vilar.ca", label: "vilar.ca", external: true },
   { href: "/pricing", label: "30-Day Pilot" },
-  { href: "https://app.vilar.ca", label: "Live Demo", external: true },
+  { href: APP_URL, label: "App Login", external: true },
   { href: "mailto:hello@vilar.app", label: "Contact" },
 ];
 
-const legalLinks = [
+const legalLinks: FooterLink[] = [
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },
   { href: "/security", label: "Security" },
 ];
 
+const linkClass = "transition-colors hover:text-[#FAFAFA]";
+
+function FooterColumn({ title, links }: { title: string; links: FooterLink[] }) {
+  return (
+    <div>
+      <p className="tech-label mb-4 text-[#A1A1AA]">{title}</p>
+      <ul className="space-y-2.5 text-sm">
+        {links.map((link) => (
+          <li key={link.label}>
+            {link.external ? (
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClass}
+              >
+                {link.label}
+              </a>
+            ) : (
+              <Link href={link.href} className={linkClass}>
+                {link.label}
+              </Link>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function SiteFooter() {
   return (
-    <footer className="border-t border-zinc-800 bg-obsidian text-zinc-400">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr] lg:px-8">
+    <footer className="border-t border-white/[0.08] bg-obsidian text-[#A1A1AA]">
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-[1.6fr_1fr_1fr_1fr] lg:px-8">
         <div>
           <Logo />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed">
-            The operating system for modern residential buildings — built in
-            Canada for Ontario operations teams.
+          <p className="mt-5 max-w-xs text-sm leading-relaxed text-[#A1A1AA]">
+            Vilar AI — Building Operations OS for Canadian multifamily
+            portfolios. Built by Vilar Technologies Inc.
           </p>
-          <div className="mt-5 inline-flex items-center rounded-full border border-zinc-800 bg-elevated px-3 py-1.5 text-xs text-zinc-300">
-            <span className="mr-2 size-1.5 rounded-full bg-brand" />
-            Hosted in Canada · PIPEDA & AODA Ready
-          </div>
+          <dl className="mt-6 space-y-2.5">
+            {[
+              ["Region", "ca-central-1"],
+              ["Compliance", "PIPEDA + AODA"],
+              ["AI Ops", "CAD $5.45 / unit"],
+            ].map(([term, value]) => (
+              <div key={term} className="flex flex-wrap gap-x-3 gap-y-1">
+                <dt className="tech-label text-[#65A30D]">{term}</dt>
+                <dd className="tech-label text-[#A1A1AA]">{value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
-        <div>
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.08em] text-zinc-500">
-            Product
-          </p>
-          <ul className="space-y-2 text-sm">
-            {productLinks.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="transition-colors hover:text-white"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.08em] text-zinc-500">
-            Company
-          </p>
-          <ul className="space-y-2 text-sm">
-            {companyLinks.map((link) => (
-              <li key={link.label}>
-                {"external" in link && link.external ? (
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="transition-colors hover:text-white"
-                  >
-                    {link.label}
-                  </a>
-                ) : (
-                  <Link
-                    href={link.href}
-                    className="transition-colors hover:text-white"
-                  >
-                    {link.label}
-                  </Link>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.08em] text-zinc-500">
-            Legal
-          </p>
-          <ul className="space-y-2 text-sm">
-            {legalLinks.map((link) => (
-              <li key={link.label}>
-                <Link
-                  href={link.href}
-                  className="transition-colors hover:text-white"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <FooterColumn title="Product" links={productLinks} />
+        <FooterColumn title="Company" links={companyLinks} />
+        <FooterColumn title="Legal" links={legalLinks} />
       </div>
 
-      <div className="border-t border-zinc-800">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between lg:px-8">
-          <p>© 2026 Vilar. Built in Canada.</p>
-          <p>Property operations for multifamily portfolios.</p>
+      <div className="border-t border-white/[0.08]">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-5 sm:flex-row sm:items-center sm:justify-between lg:px-8">
+          <p className="tech-label text-zinc-600">
+            © 2026 Vilar Technologies Inc. · Ontario, Canada
+          </p>
+          <p className="tech-label text-zinc-600">
+            Setup CAD $549 · waived annual
+          </p>
         </div>
       </div>
     </footer>

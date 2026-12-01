@@ -186,7 +186,7 @@ export function PromoReel({
 
       <div className="flex items-center justify-between gap-3 border-t border-white/10 px-4 py-2.5 text-xs text-zinc-500">
         <span className="truncate font-medium text-zinc-300">{scene.title}</span>
-        <span className="shrink-0 text-[#65A30D]">app.vilaros.ca</span>
+        <span className="shrink-0 text-[#65A30D]">app.vilar.ca</span>
       </div>
     </div>
   );
