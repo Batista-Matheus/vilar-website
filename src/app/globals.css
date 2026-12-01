@@ -60,9 +60,9 @@
   --brand-obsidian: #09090b;
   --brand-elevated: #111114;
   --brand-border-dark: #ffffff14;
-  --brand-green: #65a30d;
-  --brand-green-hover: #84cc16;
-  --brand-green-text: #65a30d;
+  --brand-green: #84cc16;
+  --brand-green-hover: #9be12c;
+  --brand-green-text: #4d7c0f;
   --brand-green-tint: #f7fee7;
   --brand-workspace: #fafafa;
   --brand-zinc: #f4f4f5;
@@ -87,7 +87,7 @@
   --card-foreground: #09090b;
   --popover: #fff;
   --popover-foreground: #09090b;
-  --primary: #65a30d;
+  --primary: #84cc16;
   --primary-foreground: #09090b;
   --secondary: #f4f4f5;
   --secondary-foreground: #09090b;
@@ -98,8 +98,8 @@
   --destructive: #e40014;
   --border: #e4e4e7b3;
   --input: #e4e4e7b3;
-  --ring: #65a30d;
-  --chart-1: #65a30d;
+  --ring: #84cc16;
+  --chart-1: #84cc16;
   --chart-2: #09090b;
   --chart-3: #71717a;
   --chart-4: #fcbb00;
@@ -107,12 +107,12 @@
   --radius: 0.75rem;
   --sidebar: #09090b;
   --sidebar-foreground: #fff;
-  --sidebar-primary: #65a30d;
+  --sidebar-primary: #84cc16;
   --sidebar-primary-foreground: #09090b;
   --sidebar-accent: #111114;
   --sidebar-accent-foreground: #fff;
   --sidebar-border: #ffffff14;
-  --sidebar-ring: #65a30d;
+  --sidebar-ring: #84cc16;
   --hairline: #ffffff14;
   --paper: #fafafa;
 }

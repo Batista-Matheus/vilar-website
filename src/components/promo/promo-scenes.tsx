@@ -64,7 +64,7 @@ function UnitCard({
         layoutId={layoutId}
         className={`rounded-xl border p-2 text-[11px] ${
           accent
-            ? "border-[#65A30D]/50 bg-[#65A30D]/10"
+            ? "border-[#84CC16]/50 bg-[#84CC16]/10"
             : "border-zinc-200/70 bg-white"
         }`}
         transition={{ type: "spring", stiffness: 280, damping: 26 }}
@@ -78,7 +78,7 @@ function UnitCard({
     <div
       className={`rounded-xl border p-2 text-[11px] ${
         accent
-          ? "border-[#65A30D]/50 bg-[#65A30D]/10"
+          ? "border-[#84CC16]/50 bg-[#84CC16]/10"
           : "border-zinc-200/70 bg-white"
       }`}
     >
@@ -100,7 +100,7 @@ function TranslationScene() {
               Resident thread · Unit 604
             </p>
           </div>
-          <span className="rounded-full bg-[#65A30D]/15 px-2.5 py-1 text-[10px] font-medium text-[#65A30D]">
+          <span className="rounded-full bg-[#84CC16]/15 px-2.5 py-1 text-[10px] font-medium text-[#84CC16]">
             PT / AR → EN
           </span>
         </div>
@@ -137,7 +137,7 @@ function TranslationScene() {
               initial={{ opacity: 0, scale: 0.85 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 1.0, duration: 0.35, ease: "easeOut" }}
-              className="mt-4 inline-flex rounded-xl bg-[#65A30D] px-3 py-2 text-xs font-semibold text-obsidian"
+              className="mt-4 inline-flex rounded-xl bg-[#84CC16] px-3 py-2 text-xs font-semibold text-obsidian"
             >
               WO-1842 opened · Unit 604
             </motion.div>
@@ -164,7 +164,7 @@ function TranslationScene() {
             </span>
             <span>
               <span className="text-zinc-500">Suggested tech: </span>
-              <span className="font-medium text-[#65A30D]">R. Chen · Floor 6</span>
+              <span className="font-medium text-[#84CC16]">R. Chen · Floor 6</span>
             </span>
           </div>
         </motion.div>
@@ -269,7 +269,7 @@ function TurnoverScene() {
               Defect flagged · sent to Cleaning
             </p>
           </div>
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#65A30D]/15 px-2.5 py-1 text-[10px] font-medium text-[#65A30D]">
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#84CC16]/15 px-2.5 py-1 text-[10px] font-medium text-[#84CC16]">
             <CheckCircle2 className="size-3" strokeWidth={2} />
             Approved
           </span>
@@ -306,7 +306,7 @@ function OpenLobbyScene() {
             className="flex flex-col justify-center rounded-2xl border border-white/10 bg-obsidian p-4 text-white md:p-5"
           >
             <p className="text-xs text-zinc-500">1× Guest Pass</p>
-            <p className="metric mt-2 text-4xl font-semibold tracking-tight text-[#65A30D] md:text-5xl">
+            <p className="metric mt-2 text-4xl font-semibold tracking-tight text-[#84CC16] md:text-5xl">
               4826
             </p>
             <div className="mt-3">
@@ -316,14 +316,14 @@ function OpenLobbyScene() {
               </div>
               <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
                 <motion.div
-                  className="h-full rounded-full bg-[#65A30D]"
+                  className="h-full rounded-full bg-[#84CC16]"
                   initial={{ width: "100%" }}
                   animate={{ width: "28%" }}
                   transition={{ delay: 0.4, duration: 1.6, ease: "easeOut" }}
                 />
               </div>
             </div>
-            <span className="mt-4 w-fit rounded-full bg-[#65A30D] px-2.5 py-1 text-[10px] font-semibold text-obsidian">
+            <span className="mt-4 w-fit rounded-full bg-[#84CC16] px-2.5 py-1 text-[10px] font-semibold text-obsidian">
               PIN issued
             </span>
           </motion.div>
@@ -341,7 +341,7 @@ function OpenLobbyScene() {
               Parcel ready · Locker A-14
             </p>
             <p className="mt-1 text-xs text-zinc-500">Amazon · just arrived</p>
-            <div className="mt-4 rounded-xl bg-[#65A30D]/15 px-3 py-2 text-xs font-medium text-[#65A30D]">
+            <div className="mt-4 rounded-xl bg-[#84CC16]/15 px-3 py-2 text-xs font-medium text-[#84CC16]">
               Pickup code sent to resident app
             </div>
           </motion.div>
@@ -427,14 +427,14 @@ function AccountingScene() {
               initial={{ opacity: 0.35, scale: 0.92 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 1.7, duration: 0.3, ease: "easeOut" }}
-              className="rounded-full bg-[#65A30D] px-3 py-1 text-xs font-semibold text-obsidian"
+              className="rounded-full bg-[#84CC16] px-3 py-1 text-xs font-semibold text-obsidian"
             >
               Reconciled · ERP Ledger Synced
             </motion.span>
           </div>
           <div className="h-1.5 overflow-hidden rounded-full bg-zinc-100">
             <motion.div
-              className="h-full rounded-full bg-[#65A30D]"
+              className="h-full rounded-full bg-[#84CC16]"
               initial={{ width: "0%" }}
               animate={{ width: "100%" }}
               transition={{ delay: 0.9, duration: 0.9, ease: "easeOut" }}

@@ -158,7 +158,7 @@ export function SiteHeader() {
                     {active ? (
                       <motion.span
                         layoutId="nav-underline"
-                        className="absolute inset-x-0 -bottom-0.5 h-0.5 bg-[#65A30D]"
+                        className="absolute inset-x-0 -bottom-0.5 h-0.5 bg-[#84CC16]"
                         transition={
                           reduce
                             ? { duration: 0 }

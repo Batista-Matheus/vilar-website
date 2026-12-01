@@ -60,7 +60,7 @@ export function DemoPage() {
                 className="h-1 flex-1 overflow-hidden rounded-full bg-white/[0.08]"
               >
                 <motion.span
-                  className="block h-full rounded-full bg-[#65A30D]"
+                  className="block h-full rounded-full bg-[#84CC16]"
                   animate={{ width: index <= step ? "100%" : "0%" }}
                   transition={reduce ? { duration: 0.12 } : SPRING}
                 />
@@ -79,7 +79,7 @@ export function DemoPage() {
               transition={{ duration: reduce ? 0.15 : 0.26, ease: EASE }}
               className="mt-3"
             >
-              <p className="tech-label text-[#65A30D]">{current.label}</p>
+              <p className="tech-label text-[#84CC16]">{current.label}</p>
               <h2 className="mt-2 font-display text-3xl font-semibold tracking-display leading-monument text-[#FAFAFA]">
                 {current.title}
               </h2>

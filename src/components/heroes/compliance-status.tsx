@@ -31,7 +31,7 @@ export function ComplianceStatusVisual() {
         <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-zinc-500">
           Ontario compliance board
         </p>
-        <span className="rounded-full border border-white/10 px-2.5 py-1 text-[10px] text-[#65A30D]">
+        <span className="rounded-full border border-white/10 px-2.5 py-1 text-[10px] text-[#84CC16]">
           3 / 3 verified
         </span>
       </div>
@@ -54,7 +54,7 @@ export function ComplianceStatusVisual() {
               </p>
             </div>
             <motion.span
-              className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#65A30D]/35 bg-[#65A30D]/10 px-2.5 py-1 text-[10px] font-semibold text-[#65A30D]"
+              className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#84CC16]/35 bg-[#84CC16]/10 px-2.5 py-1 text-[10px] font-semibold text-[#84CC16]"
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{

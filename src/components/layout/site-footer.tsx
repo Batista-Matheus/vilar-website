@@ -72,7 +72,7 @@ export function SiteFooter() {
               ["AI Ops", "CAD $5.45 / unit"],
             ].map(([term, value]) => (
               <div key={term} className="flex flex-wrap gap-x-3 gap-y-1">
-                <dt className="tech-label text-[#65A30D]">{term}</dt>
+                <dt className="tech-label text-[#84CC16]">{term}</dt>
                 <dd className="tech-label text-[#A1A1AA]">{value}</dd>
               </div>
             ))}

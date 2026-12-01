@@ -151,7 +151,7 @@ const sections = [
           arbitration clause in the Customer Agreement. Contact{" "}
           <a
             href="mailto:legal@vilar.ca"
-            className="font-medium text-[#65A30D] underline-offset-2 hover:underline"
+            className="font-medium text-[#84CC16] underline-offset-2 hover:underline"
           >
             legal@vilar.ca
           </a>{" "}
@@ -181,7 +181,7 @@ export default function TermsPage() {
               Governed by the laws of the Province of Ontario, Canada ·{" "}
               <a
                 href="mailto:legal@vilar.ca"
-                className="font-medium text-[#65A30D] underline-offset-2 hover:underline"
+                className="font-medium text-[#84CC16] underline-offset-2 hover:underline"
               >
                 legal@vilar.ca
               </a>
@@ -191,7 +191,7 @@ export default function TermsPage() {
               {sections.map((section) => (
                 <article key={section.number} id={`section-${section.number}`}>
                   <div className="flex items-baseline gap-3">
-                    <span className="font-mono text-sm font-semibold text-[#65A30D]">
+                    <span className="font-mono text-sm font-semibold text-[#84CC16]">
                       {section.number}.
                     </span>
                     <h2 className="text-xl font-semibold tracking-tight text-obsidian">

@@ -78,7 +78,7 @@ function SectionIntro({
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.7, ease: EASE }}
     >
-      <p className="tech-label text-[#65A30D]">{eyebrow}</p>
+      <p className="tech-label text-[#84CC16]">{eyebrow}</p>
       <h2 className="mt-3 font-display text-3xl font-semibold tracking-display leading-monument text-[#FAFAFA] md:text-5xl">
         {title}
       </h2>
@@ -105,7 +105,7 @@ function BentoCell({
     mouseY.set(event.clientY - rect.top);
   }
 
-  const glow = useMotionTemplate`radial-gradient(380px circle at ${mouseX}px ${mouseY}px, rgba(101, 163, 13, 0.16), transparent 55%)`;
+  const glow = useMotionTemplate`radial-gradient(380px circle at ${mouseX}px ${mouseY}px, rgba(132, 204, 22, 0.16), transparent 55%)`;
   const ring = useMotionTemplate`radial-gradient(220px circle at ${mouseX}px ${mouseY}px, rgba(132, 204, 22, 0.45), transparent 55%)`;
 
   return (
@@ -202,7 +202,7 @@ function LiveConsole() {
     >
       <div className="flex min-w-0 flex-col gap-2.5 border-b border-white/[0.08] px-3 py-3 sm:px-4">
         <div className="flex min-w-0 items-center gap-2">
-          <span className="size-2 shrink-0 rounded-full bg-[#65A30D]" />
+          <span className="size-2 shrink-0 rounded-full bg-[#84CC16]" />
           <span className="tech-label truncate text-[#A1A1AA]">LIVE OS · VILAR AI</span>
         </div>
         <LayoutGroup id="hero-console">
@@ -224,7 +224,7 @@ function LiveConsole() {
                   {isActive ? (
                     <motion.span
                       layoutId="hero-console-pill"
-                      className="absolute inset-0 rounded-md bg-[#65A30D]/15"
+                      className="absolute inset-0 rounded-md bg-[#84CC16]/15"
                       transition={{ type: "spring", stiffness: 420, damping: 34 }}
                     />
                   ) : null}
@@ -271,7 +271,7 @@ function LiveConsole() {
                   className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-obsidian/70 px-3.5 py-3 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]"
                 >
                   <div className="min-w-0">
-                    <p className="tech-label text-[#65A30D]">{row.tag}</p>
+                    <p className="tech-label text-[#84CC16]">{row.tag}</p>
                     <p className="mt-0.5 truncate text-sm text-[#FAFAFA]">{row.title}</p>
                   </div>
                   <span className="max-w-[40%] shrink-0 text-right font-mono text-[10px] tabular-nums text-[#A1A1AA]">
@@ -297,13 +297,13 @@ function Hero() {
       aria-labelledby="home-hero-h"
     >
       <div className="hero-grid pointer-events-none absolute inset-0 opacity-80" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_40%_at_72%_28%,rgba(101,163,13,0.14),transparent_65%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_40%_at_72%_28%,rgba(132,204,22,0.14),transparent_65%)]" />
 
       <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-5 pb-14 pt-10 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:pb-16 lg:pt-16">
         <div className="min-w-0 lg:col-span-5">
           <BlurIn>
             <div className="mb-5 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2">
-              <span className="tech-label text-[#65A30D]">
+              <span className="tech-label text-[#84CC16]">
                 VILAR AI // BUILDING OPERATIONS OS
               </span>
               <span className="hidden text-white/20 sm:inline">/</span>
@@ -485,7 +485,7 @@ function ScrollStory() {
     <section className="border-t border-white/[0.08] bg-obsidian py-20 md:py-28">
       <div className="relative mx-auto max-w-6xl px-5 lg:px-8">
         <div className="mb-14 max-w-2xl">
-          <p className="tech-label text-[#65A30D]">[ Vilar AI // Building Operations OS ]</p>
+          <p className="tech-label text-[#84CC16]">[ Vilar AI // Building Operations OS ]</p>
           <h2 className="mt-4 font-display text-3xl font-semibold tracking-display leading-monument text-[#FAFAFA] md:text-5xl">
             Ten pillars. One operating system.
           </h2>
@@ -511,7 +511,7 @@ function ScrollStory() {
                 }}
                 transition={{ duration: 0.3, ease: EASE }}
               >
-                <p className="tech-label text-[#65A30D]">
+                <p className="tech-label text-[#84CC16]">
                   0{index + 1} / 0{total}
                 </p>
                 <h3 className="mt-3 font-display text-2xl font-semibold tracking-display leading-monument text-[#FAFAFA]">
@@ -553,7 +553,7 @@ function ScrollStory() {
                         }
                       >
                         <motion.span
-                          className="block h-full rounded-full bg-[#65A30D]"
+                          className="block h-full rounded-full bg-[#84CC16]"
                           animate={{ width: index <= active ? "100%" : "0%" }}
                           transition={{ duration: 0.4, ease: EASE }}
                         />
@@ -642,7 +642,7 @@ function Pillars() {
               transition={{ duration: 0.5, ease: EASE, delay: (index % 5) * 0.06 }}
             >
               <div className="flex h-full flex-col bg-[#111114] p-4 transition-colors duration-200 hover:bg-[#151518] md:p-5">
-                <p className="font-mono text-[10px] tabular-nums text-[#65A30D]">
+                <p className="font-mono text-[10px] tabular-nums text-[#84CC16]">
                   {String(index + 1).padStart(2, "0")}
                 </p>
                 <h3 className="mt-2 font-display text-sm font-semibold tracking-tight text-[#FAFAFA] md:text-[15px]">
@@ -691,7 +691,7 @@ function OfflineCell() {
           onClick={() => setOffline((value) => !value)}
           className={cn(
             "relative h-8 w-14 shrink-0 rounded-full border border-white/[0.08] transition-colors duration-[180ms] ease-[cubic-bezier(0.2,0.8,0.2,1)]",
-            offline ? "bg-[#65A30D]" : "bg-obsidian",
+            offline ? "bg-[#84CC16]" : "bg-obsidian",
           )}
         >
           <motion.span
@@ -709,7 +709,7 @@ function OfflineCell() {
         className={cn(
           "mt-4 rounded-xl border px-4 py-3 font-mono text-xs tabular-nums transition-colors duration-[180ms]",
           offline
-            ? "border-[#65A30D]/40 bg-[#65A30D]/10 text-[#84CC16]"
+            ? "border-[#84CC16]/40 bg-[#84CC16]/10 text-[#84CC16]"
             : "border-white/[0.08] bg-obsidian text-[#A1A1AA]",
         )}
       >
@@ -769,7 +769,7 @@ function KillSwitchCell() {
             "min-w-[9rem] rounded-xl border px-4 py-3.5 text-left shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)] transition-[background-color,border-color,box-shadow] duration-150 ease-[cubic-bezier(0.2,0.8,0.2,1)]",
             killed
               ? "border-red-500/50 bg-red-500/15 text-red-200"
-              : "border-white/[0.08] bg-obsidian text-[#FAFAFA] hover:border-[#65A30D]/40",
+              : "border-white/[0.08] bg-obsidian text-[#FAFAFA] hover:border-[#84CC16]/40",
           )}
         >
           <AnimatePresence mode="wait" initial={false}>
@@ -893,7 +893,7 @@ function OperatorSurface() {
                     key={term}
                     className="flex flex-col justify-center rounded-xl border border-white/[0.08] bg-obsidian px-3.5 py-3"
                   >
-                    <dt className="tech-label text-[#65A30D]">{term}</dt>
+                    <dt className="tech-label text-[#84CC16]">{term}</dt>
                     <dd className="mt-1 text-sm text-[#FAFAFA]">{value}</dd>
                   </div>
                 ))}
@@ -926,7 +926,7 @@ function PricingStrip() {
       <div className="mx-auto max-w-6xl px-5 lg:px-8">
         <RiseIn className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="tech-label text-[#65A30D]">Commercial · CAD before tax</p>
+            <p className="tech-label text-[#84CC16]">Commercial · CAD before tax</p>
             <h2 className="mt-3 font-display text-3xl font-semibold tracking-display leading-monument text-[#FAFAFA] md:text-4xl">
               Transparent list pricing.
             </h2>
@@ -979,7 +979,7 @@ function ClosingCta() {
     <section className="border-t border-white/[0.08] bg-obsidian py-16 text-[#FAFAFA] md:py-20">
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-5 md:flex-row md:items-center lg:px-8">
         <div className="max-w-xl">
-          <p className="tech-label mb-3 text-[#65A30D]">[ Vilar AI // Building OS ]</p>
+          <p className="tech-label mb-3 text-[#84CC16]">[ Vilar AI // Building OS ]</p>
           <h2 className="font-display text-3xl font-semibold tracking-display leading-monument md:text-4xl">
             Walk through Vilar AI on a live building.
           </h2>

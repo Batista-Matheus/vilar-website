@@ -50,7 +50,7 @@ export function OsShell({
             app.vilar.ca/{moduleLabel.toLowerCase().replace(/\s+/g, "-")}
           </span>
         </div>
-        <span className="hidden text-[10px] font-medium text-[#65A30D] sm:inline">
+        <span className="hidden text-[10px] font-medium text-[#84CC16] sm:inline">
           Live
         </span>
       </div>
@@ -59,7 +59,7 @@ export function OsShell({
         <aside className="hidden w-14 shrink-0 flex-col border-r border-white/10 bg-[#101012] py-3 sm:flex md:w-[9.5rem]">
           <div className="mb-3 px-2 md:px-3">
             <p className="text-[10px] font-semibold tracking-tight text-white md:text-xs">
-              vilar<span className="text-[#65A30D]">.</span>
+              vilar<span className="text-[#84CC16]">.</span>
             </p>
             <p className="mt-0.5 hidden text-[10px] text-zinc-500 md:block">
               Alderwynn Place
@@ -74,7 +74,7 @@ export function OsShell({
                   className={cn(
                     "flex items-center gap-2 rounded-lg px-2 py-2 text-[11px] transition-colors",
                     active
-                      ? "bg-[#65A30D]/15 text-[#65A30D]"
+                      ? "bg-[#84CC16]/15 text-[#84CC16]"
                       : "text-zinc-500",
                   )}
                 >

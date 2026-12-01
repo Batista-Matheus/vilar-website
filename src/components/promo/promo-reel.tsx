@@ -81,7 +81,7 @@ export function PromoReel({
     <div
       className={cn(
         "overflow-hidden rounded-3xl border border-white/15 bg-obsidian shadow-[0_24px_80px_-15px_rgba(0,0,0,0.9)]",
-        theater && "rounded-2xl border-[#65A30D]/25",
+        theater && "rounded-2xl border-[#84CC16]/25",
         className,
       )}
     >
@@ -95,7 +95,7 @@ export function PromoReel({
             className="h-1 flex-1 overflow-hidden rounded-full bg-zinc-800"
           >
             <motion.div
-              className="h-full rounded-full bg-[#65A30D]"
+              className="h-full rounded-full bg-[#84CC16]"
               animate={{
                 width:
                   index < sceneIndex
@@ -130,7 +130,7 @@ export function PromoReel({
                   {active ? (
                     <motion.span
                       layoutId={`promo-active-pill-${instanceId}`}
-                      className="absolute inset-0 rounded-xl bg-[#65A30D]"
+                      className="absolute inset-0 rounded-xl bg-[#84CC16]"
                       transition={{
                         type: "spring",
                         stiffness: 380,
@@ -186,7 +186,7 @@ export function PromoReel({
 
       <div className="flex items-center justify-between gap-3 border-t border-white/10 px-4 py-2.5 text-xs text-zinc-500">
         <span className="truncate font-medium text-zinc-300">{scene.title}</span>
-        <span className="shrink-0 text-[#65A30D]">app.vilar.ca</span>
+        <span className="shrink-0 text-[#84CC16]">app.vilar.ca</span>
       </div>
     </div>
   );

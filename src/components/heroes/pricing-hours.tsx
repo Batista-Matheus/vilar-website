@@ -40,7 +40,7 @@ export function PricingHoursVisual({
         <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-zinc-500">
           ROI estimate · CAD
         </p>
-        <span className="rounded-full border border-[#65A30D]/40 bg-[#65A30D]/10 px-2.5 py-1 text-[10px] text-[#65A30D]">
+        <span className="rounded-full border border-[#84CC16]/40 bg-[#84CC16]/10 px-2.5 py-1 text-[10px] text-[#84CC16]">
           AI Ops · $5.45 / unit
         </span>
       </div>
@@ -55,7 +55,7 @@ export function PricingHoursVisual({
           </div>
           <div className="text-right">
             <p className="text-xs text-zinc-500">Vilar AI Ops / mo</p>
-            <p className="mt-1 text-2xl font-semibold tracking-tight text-[#65A30D]">
+            <p className="mt-1 text-2xl font-semibold tracking-tight text-[#84CC16]">
               <SpringNumber value={vilar} prefix="$" />
             </p>
           </div>
@@ -89,11 +89,11 @@ export function PricingHoursVisual({
               </span>
             </p>
           </div>
-          <div className="rounded-xl border border-[#65A30D]/30 bg-[#65A30D]/10 px-3 py-2.5">
-            <p className="text-[#65A30D]/80">Est. savings</p>
-            <p className="mt-1 font-semibold tabular-nums text-[#65A30D]">
+          <div className="rounded-xl border border-[#84CC16]/30 bg-[#84CC16]/10 px-3 py-2.5">
+            <p className="text-[#84CC16]/80">Est. savings</p>
+            <p className="mt-1 font-semibold tabular-nums text-[#84CC16]">
               <SpringNumber value={savings} prefix="$" />
-              <span className="ml-1 text-[10px] font-normal text-[#65A30D]/70">
+              <span className="ml-1 text-[10px] font-normal text-[#84CC16]/70">
                 / mo
               </span>
             </p>

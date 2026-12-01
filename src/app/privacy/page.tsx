@@ -127,7 +127,7 @@ const sections = [
           available on request to{" "}
           <a
             href="mailto:privacy@vilar.ca"
-            className="font-medium text-[#65A30D] underline-offset-2 hover:underline"
+            className="font-medium text-[#84CC16] underline-offset-2 hover:underline"
           >
             privacy@vilar.ca
           </a>
@@ -164,7 +164,7 @@ const sections = [
           Submit privacy requests to{" "}
           <a
             href="mailto:privacy@vilar.ca"
-            className="font-medium text-[#65A30D] underline-offset-2 hover:underline"
+            className="font-medium text-[#84CC16] underline-offset-2 hover:underline"
           >
             privacy@vilar.ca
           </a>
@@ -194,7 +194,7 @@ export default function PrivacyPage() {
               Vilar Technologies Inc. · Ontario, Canada ·{" "}
               <a
                 href="mailto:privacy@vilar.ca"
-                className="font-medium text-[#65A30D] underline-offset-2 hover:underline"
+                className="font-medium text-[#84CC16] underline-offset-2 hover:underline"
               >
                 privacy@vilar.ca
               </a>
@@ -204,7 +204,7 @@ export default function PrivacyPage() {
               {sections.map((section) => (
                 <article key={section.number} id={`section-${section.number}`}>
                   <div className="flex items-baseline gap-3">
-                    <span className="font-mono text-sm font-semibold text-[#65A30D]">
+                    <span className="font-mono text-sm font-semibold text-[#84CC16]">
                       {section.number}.
                     </span>
                     <h2 className="text-xl font-semibold tracking-tight text-obsidian">

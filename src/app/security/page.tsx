@@ -71,7 +71,7 @@ export default function SecurityPage() {
         visual={
           <div className="rounded-2xl border border-zinc-800 bg-elevated p-5 md:p-6">
             <div className="flex items-center gap-2 text-xs text-zinc-400">
-              <ShieldCheck className="size-4 text-[#65A30D]" aria-hidden />
+              <ShieldCheck className="size-4 text-[#84CC16]" aria-hidden />
               Trust posture · November 2026
             </div>
             <dl className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -106,7 +106,7 @@ export default function SecurityPage() {
       <section className="bg-zinc-surface py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-5 lg:px-8">
           <div className="max-w-2xl">
-            <p className="text-sm font-medium text-[#65A30D]">Four pillars</p>
+            <p className="text-sm font-medium text-[#84CC16]">Four pillars</p>
             <h2 className="mt-2 text-3xl font-semibold tracking-tight text-obsidian">
               Controls that sit under every building workflow.
             </h2>
@@ -125,7 +125,7 @@ export default function SecurityPage() {
                   className="flex h-full flex-col rounded-2xl border border-zinc-200/80 bg-white p-6"
                 >
                   <div className="flex size-10 items-center justify-center rounded-xl border border-zinc-800 bg-obsidian">
-                    <Icon className="size-5 text-[#65A30D]" aria-hidden />
+                    <Icon className="size-5 text-[#84CC16]" aria-hidden />
                   </div>
                   <h3 className="mt-5 text-lg font-semibold tracking-tight text-obsidian">
                     {pillar.title}
@@ -143,7 +143,7 @@ export default function SecurityPage() {
       <section className="border-t border-zinc-800 bg-obsidian py-16 text-white md:py-20">
         <div className="mx-auto max-w-6xl px-5 lg:px-8">
           <div className="max-w-2xl">
-            <p className="text-sm font-medium text-[#65A30D]">
+            <p className="text-sm font-medium text-[#84CC16]">
               Compliance & infrastructure transparency
             </p>
             <h2 className="mt-2 text-3xl font-semibold tracking-tight">
@@ -179,7 +179,7 @@ export default function SecurityPage() {
               or infrastructure, contact{" "}
               <a
                 href="mailto:security@vilar.ca"
-                className="font-medium text-[#65A30D] underline-offset-2 hover:underline"
+                className="font-medium text-[#84CC16] underline-offset-2 hover:underline"
               >
                 security@vilar.ca
               </a>

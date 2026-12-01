@@ -24,7 +24,7 @@ export function PageHero({
     >
       <div className="hero-grid absolute inset-0" suppressHydrationWarning />
       <div
-        className="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_-10%,rgba(101,163,13,0.14),transparent_55%)]"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_-10%,rgba(132,204,22,0.14),transparent_55%)]"
         suppressHydrationWarning
       />
       <div
@@ -37,7 +37,7 @@ export function PageHero({
         >
           <HeroStagger className="lg:col-span-6">
             <HeroItem>
-              <p className="tech-label mb-3 text-[#65A30D]">{eyebrow}</p>
+              <p className="tech-label mb-3 text-[#84CC16]">{eyebrow}</p>
             </HeroItem>
             <HeroItem>
               <h1 className="font-display text-3xl font-semibold tracking-display leading-monument sm:text-4xl md:text-[2.75rem]">
