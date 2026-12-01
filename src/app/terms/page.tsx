@@ -194,7 +194,7 @@ export default function TermsPage() {
                     <span className="font-mono text-sm font-semibold text-[#84CC16]">
                       {section.number}.
                     </span>
-                    <h2 className="text-xl font-semibold tracking-tight text-obsidian">
+                    <h2 className="text-xl font-semibold font-display tracking-tight text-obsidian">
                       {section.title}
                     </h2>
                   </div>

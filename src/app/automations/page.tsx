@@ -27,7 +27,7 @@ export default function AutomationsPage() {
             <p className="mb-2 text-sm font-medium text-brand-text">
               Hands-on mini-demo
             </p>
-            <h2 className="text-3xl font-semibold tracking-tight text-obsidian md:text-4xl">
+            <h2 className="text-3xl font-semibold font-display tracking-display leading-monument text-obsidian md:text-4xl">
               Residents type naturally. Managers get clean English.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-zinc-600">

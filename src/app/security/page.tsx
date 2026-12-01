@@ -107,7 +107,7 @@ export default function SecurityPage() {
         <div className="mx-auto max-w-6xl px-5 lg:px-8">
           <div className="max-w-2xl">
             <p className="text-sm font-medium text-[#84CC16]">Four pillars</p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-obsidian">
+            <h2 className="mt-2 text-3xl font-semibold font-display tracking-display leading-monument text-obsidian">
               Controls that sit under every building workflow.
             </h2>
             <p className="mt-3 text-base leading-relaxed text-zinc-600">
@@ -127,7 +127,7 @@ export default function SecurityPage() {
                   <div className="flex size-10 items-center justify-center rounded-xl border border-zinc-800 bg-obsidian">
                     <Icon className="size-5 text-[#84CC16]" aria-hidden />
                   </div>
-                  <h3 className="mt-5 text-lg font-semibold tracking-tight text-obsidian">
+                  <h3 className="mt-5 text-lg font-semibold font-display tracking-tight text-obsidian">
                     {pillar.title}
                   </h3>
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-zinc-600">
@@ -146,7 +146,7 @@ export default function SecurityPage() {
             <p className="text-sm font-medium text-[#84CC16]">
               Compliance & infrastructure transparency
             </p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight">
+            <h2 className="mt-2 text-3xl font-semibold font-display tracking-display leading-monument">
               Clear posture. No unverified seals.
             </h2>
             <p className="mt-3 text-base leading-relaxed text-zinc-400">
@@ -171,7 +171,7 @@ export default function SecurityPage() {
           </ul>
 
           <div className="mt-10 rounded-2xl border border-zinc-800 bg-elevated p-6 md:p-8">
-            <h3 className="text-lg font-semibold tracking-tight">
+            <h3 className="text-lg font-semibold font-display tracking-tight">
               Vulnerability disclosure
             </h3>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-400">

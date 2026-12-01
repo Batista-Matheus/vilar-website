@@ -30,7 +30,7 @@ export function ComplianceFormGrid() {
     <section className="border-b border-zinc-200/70 bg-white py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-5 lg:px-8">
         <Reveal className="max-w-2xl">
-          <h2 className="text-3xl font-semibold tracking-tight text-obsidian md:text-4xl">
+          <h2 className="text-3xl font-semibold font-display tracking-display leading-monument text-obsidian md:text-4xl">
             Ontario LTB forms, linked to live operations.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-zinc-600">
@@ -46,7 +46,7 @@ export function ComplianceFormGrid() {
                 <span className="inline-flex rounded-full bg-brand px-2.5 py-1 text-xs font-semibold text-obsidian">
                   {form.code}
                 </span>
-                <h3 className="mt-4 text-xl font-semibold tracking-tight text-obsidian">
+                <h3 className="mt-4 text-xl font-semibold font-display tracking-tight text-obsidian">
                   {form.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-zinc-600">

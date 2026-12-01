@@ -193,7 +193,7 @@ export function PricingPage() {
                   </span>
                 </div>
 
-                <h2 className="text-xl font-semibold tracking-tight text-obsidian">
+                <h2 className="text-xl font-semibold font-display tracking-tight text-obsidian">
                   {tier.name}
                 </h2>
                 <p className="mt-2 min-h-[60px] text-sm leading-relaxed text-zinc-600">
@@ -257,7 +257,7 @@ export function PricingPage() {
 
         <div className="mx-auto mt-10 max-w-6xl px-5 lg:px-8">
           <div className="rounded-3xl border border-zinc-200/70 bg-white p-6 md:p-8">
-            <h3 className="text-xl font-semibold tracking-tight text-obsidian">
+            <h3 className="text-xl font-semibold font-display tracking-tight text-obsidian">
               30-Day Free Pilot
             </h3>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-600 md:text-base">
@@ -286,7 +286,7 @@ export function PricingPage() {
 
       <section className="border-b border-zinc-200/70 bg-white py-16 md:py-24">
         <div className="mx-auto max-w-3xl px-5 lg:px-8">
-          <h2 className="text-3xl font-semibold tracking-tight text-obsidian">
+          <h2 className="text-3xl font-semibold font-display tracking-display leading-monument text-obsidian">
             Pricing FAQ
           </h2>
           <Accordion
