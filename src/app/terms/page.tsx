@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/page-hero";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | Vilar",
+  title: "Terms of Service",
   description:
     "B2B SaaS terms for Vilar — subscription pricing, 30-day pilots, customer data ownership, statutory notice disclaimer, and Ontario governing law. Last updated November 2026.",
 };
@@ -151,7 +151,7 @@ const sections = [
           arbitration clause in the Customer Agreement. Contact{" "}
           <a
             href="mailto:legal@vilar.ca"
-            className="font-medium text-[#65A30D] underline-offset-2 hover:underline"
+            className="font-medium text-[#84CC16] underline-offset-2 hover:underline"
           >
             legal@vilar.ca
           </a>{" "}
@@ -166,7 +166,7 @@ export default function TermsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Terms of Service"
+        eyebrow="[ Vilar AI // Terms ]"
         title="Terms of Service"
         description="Clear B2B SaaS terms for property operators — Last Updated: November 2026 · Governed by the laws of the Province of Ontario, Canada."
       />
@@ -181,7 +181,7 @@ export default function TermsPage() {
               Governed by the laws of the Province of Ontario, Canada ·{" "}
               <a
                 href="mailto:legal@vilar.ca"
-                className="font-medium text-[#65A30D] underline-offset-2 hover:underline"
+                className="font-medium text-[#84CC16] underline-offset-2 hover:underline"
               >
                 legal@vilar.ca
               </a>
@@ -191,10 +191,10 @@ export default function TermsPage() {
               {sections.map((section) => (
                 <article key={section.number} id={`section-${section.number}`}>
                   <div className="flex items-baseline gap-3">
-                    <span className="font-mono text-sm font-semibold text-[#65A30D]">
+                    <span className="font-mono text-sm font-semibold text-[#84CC16]">
                       {section.number}.
                     </span>
-                    <h2 className="text-xl font-semibold tracking-tight text-obsidian">
+                    <h2 className="text-xl font-semibold font-display tracking-tight text-obsidian">
                       {section.title}
                     </h2>
                   </div>

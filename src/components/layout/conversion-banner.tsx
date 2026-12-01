@@ -2,10 +2,11 @@
 
 import { useBooking } from "@/components/booking/booking-context";
 import { SpringButton } from "@/components/motion/spring-button";
+import { APP_URL } from "@/lib/links";
 
 export function ConversionBanner({
-  title = "Run your next building on Vilar.",
-  subtitle = "Start a 30-day pilot with ERP import included — zero setup fee, Canadian billing.",
+  title = "Walk through Vilar AI on a live building.",
+  subtitle = "Book a Live Walkthrough — CAD billing, hosted in ca-central-1.",
 }: {
   title?: string;
   subtitle?: string;
@@ -14,35 +15,34 @@ export function ConversionBanner({
 
   return (
     <section
-      className="bg-obsidian py-16 text-white md:py-20"
+      className="border-t border-white/[0.08] bg-obsidian py-16 text-[#FAFAFA] md:py-20"
       suppressHydrationWarning
     >
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-5 md:flex-row md:items-center lg:px-8">
         <div className="max-w-xl">
-          <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
+          <p className="tech-label mb-3 text-[#84CC16]">
+            [ Vilar AI // Building OS ]
+          </p>
+          <h2 className="font-display text-3xl font-semibold tracking-display leading-monument md:text-4xl">
             {title}
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-zinc-400">
+          <p className="mt-3 text-base leading-relaxed text-[#A1A1AA]">
             {subtitle}
           </p>
         </div>
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
           <SpringButton size="lg" onClick={openBooking}>
-            Start 30-Day Pilot
+            Book a Live Walkthrough
           </SpringButton>
           <SpringButton
             nativeButton={false}
             render={
-              <a
-                href="https://app.vilar.ca"
-                target="_blank"
-                rel="noopener noreferrer"
-              />
+              <a href={APP_URL} target="_blank" rel="noopener noreferrer" />
             }
             size="lg"
             variant="outline-dark"
           >
-            Live Interactive Demo
+            Explore Vilar AI
           </SpringButton>
         </div>
       </div>

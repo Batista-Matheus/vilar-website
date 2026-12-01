@@ -6,7 +6,7 @@ import { PageHero } from "@/components/layout/page-hero";
 import { FeatureBlock, MockFrame } from "@/components/shared/feature-block";
 
 export const metadata: Metadata = {
-  title: "Ontario & Canadian Compliance | Vilar",
+  title: "Ontario & Canadian Compliance",
   description:
     "LTB forms N1, N5, N9, 24h Notice of Entry, digital move-in reports, Fire/AODA tracking, HST/GST/PST, and No Wi-Fi / LTE coverage.",
 };
@@ -15,7 +15,7 @@ export default function CompliancePage() {
   return (
     <>
       <PageHero
-        eyebrow="Ontario Compliance"
+        eyebrow="[ Vilar AI // Compliance ]"
         title="LTB paperwork that keeps pace with the building."
         description="Ontario Landlord and Tenant Board forms, digital move-in inspections, Fire Safety & AODA tracking, Canadian tax rules, and No Wi-Fi / LTE coverage — built for Canadian operators."
         visual={<ComplianceStatusVisual />}

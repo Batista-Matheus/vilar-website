@@ -23,8 +23,8 @@ export function PlatformNetworkVisual() {
         <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-zinc-500">
           Property truth · live sync
         </p>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-obsidian px-2.5 py-1 text-[10px] text-[#65A30D]">
-          <span className="size-1.5 animate-pulse rounded-full bg-[#65A30D]" />
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-obsidian px-2.5 py-1 text-[10px] text-[#84CC16]">
+          <span className="size-1.5 animate-pulse rounded-full bg-[#84CC16]" />
           Synced
         </span>
       </div>
@@ -48,7 +48,7 @@ export function PlatformNetworkVisual() {
               {mounted ? (
                 <motion.circle
                   r="1.4"
-                  fill="#65A30D"
+                  fill="#84CC16"
                   initial={{ cx: 50, cy: 50, opacity: 0.2 }}
                   animate={{
                     cx: [50, node.x],
@@ -67,7 +67,7 @@ export function PlatformNetworkVisual() {
                   cx={node.x}
                   cy={node.y}
                   r="1.4"
-                  fill="#65A30D"
+                  fill="#84CC16"
                   opacity="0.35"
                 />
               )}
@@ -76,7 +76,7 @@ export function PlatformNetworkVisual() {
         </svg>
 
         <div className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2">
-          <div className="rounded-2xl border border-[#65A30D]/40 bg-obsidian px-3 py-2 text-center shadow-[0_0_24px_rgba(101,163,13,0.2)]">
+          <div className="rounded-2xl border border-[#84CC16]/40 bg-obsidian px-3 py-2 text-center shadow-[0_0_24px_rgba(132,204,22,0.2)]">
             <p className="text-[10px] uppercase tracking-[0.08em] text-zinc-500">
               Core
             </p>

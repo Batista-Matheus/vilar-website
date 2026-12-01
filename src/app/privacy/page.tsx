@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/page-hero";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Vilar",
+  title: "Privacy Policy",
   description:
     "Privacy policy for Vilar Technologies Inc. — data controller vs. processor roles, Canadian storage, AI processing guarantees, and PIPEDA rights. Effective November 2026.",
 };
@@ -127,7 +127,7 @@ const sections = [
           available on request to{" "}
           <a
             href="mailto:privacy@vilar.ca"
-            className="font-medium text-[#65A30D] underline-offset-2 hover:underline"
+            className="font-medium text-[#84CC16] underline-offset-2 hover:underline"
           >
             privacy@vilar.ca
           </a>
@@ -164,7 +164,7 @@ const sections = [
           Submit privacy requests to{" "}
           <a
             href="mailto:privacy@vilar.ca"
-            className="font-medium text-[#65A30D] underline-offset-2 hover:underline"
+            className="font-medium text-[#84CC16] underline-offset-2 hover:underline"
           >
             privacy@vilar.ca
           </a>
@@ -179,7 +179,7 @@ export default function PrivacyPage() {
   return (
     <>
       <PageHero
-        eyebrow="Privacy"
+        eyebrow="[ Vilar AI // Privacy ]"
         title="Privacy Policy"
         description="How Vilar Technologies Inc. processes property operations data as a Canadian Data Processor — Effective Date: November 2026 · Ontario, Canada."
       />
@@ -194,7 +194,7 @@ export default function PrivacyPage() {
               Vilar Technologies Inc. · Ontario, Canada ·{" "}
               <a
                 href="mailto:privacy@vilar.ca"
-                className="font-medium text-[#65A30D] underline-offset-2 hover:underline"
+                className="font-medium text-[#84CC16] underline-offset-2 hover:underline"
               >
                 privacy@vilar.ca
               </a>
@@ -204,10 +204,10 @@ export default function PrivacyPage() {
               {sections.map((section) => (
                 <article key={section.number} id={`section-${section.number}`}>
                   <div className="flex items-baseline gap-3">
-                    <span className="font-mono text-sm font-semibold text-[#65A30D]">
+                    <span className="font-mono text-sm font-semibold text-[#84CC16]">
                       {section.number}.
                     </span>
-                    <h2 className="text-xl font-semibold tracking-tight text-obsidian">
+                    <h2 className="text-xl font-semibold font-display tracking-tight text-obsidian">
                       {section.title}
                     </h2>
                   </div>

@@ -45,7 +45,7 @@ export function BookingModal() {
               <CheckCircle2 className="size-6" strokeWidth={1.75} />
             </div>
             <DialogHeader className="items-center">
-              <DialogTitle className="text-xl tracking-tight">
+              <DialogTitle className="font-display text-xl tracking-tight">
                 Pilot request received
               </DialogTitle>
               <DialogDescription className="max-w-sm text-center">
@@ -60,7 +60,7 @@ export function BookingModal() {
         ) : (
           <>
             <DialogHeader>
-              <DialogTitle className="text-xl tracking-tight">
+              <DialogTitle className="font-display text-xl tracking-tight">
                 Start your 30-day pilot
               </DialogTitle>
               <DialogDescription>
@@ -121,7 +121,7 @@ export function BookingModal() {
                 <Textarea
                   id="notes"
                   name="notes"
-                  placeholder="Alderwynn Place · Corvath Heights · ERP (Yardi/MRI)"
+                  placeholder="Alderwynn Place · Corvath Heights · ERP (MRI/AppFolio)"
                   className="min-h-24 rounded-xl"
                 />
               </div>

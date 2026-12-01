@@ -3,18 +3,18 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-xl border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all duration-150 outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center rounded-xl border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,background-color,color,border-color,box-shadow,filter] duration-[150ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-px active:not-aria-[haspopup]:translate-y-px active:not-aria-[haspopup]:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default: "bg-brand text-obsidian shadow-xs hover:brightness-95",
         lime: "bg-brand text-obsidian shadow-xs hover:brightness-95",
         graphite:
-          "bg-obsidian text-white border border-zinc-800 hover:bg-zinc-900",
+          "bg-obsidian text-[#FAFAFA] border border-white/[0.08] hover:bg-[#111114]",
         outline:
           "border-zinc-200/70 bg-white text-obsidian shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:bg-zinc-50",
         "outline-dark":
-          "border-white/15 bg-white/5 text-white hover:bg-white/10",
+          "border-white/[0.08] bg-white/5 text-[#FAFAFA] hover:bg-white/10 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)]",
         secondary:
           "bg-zinc-surface text-obsidian border border-zinc-200/70 hover:bg-zinc-100",
         ghost: "hover:bg-muted hover:text-foreground",

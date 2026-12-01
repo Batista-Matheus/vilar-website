@@ -2,36 +2,21 @@ import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-export function Logo({
-  className,
-  theme = "dark",
-}: {
-  className?: string;
-  theme?: "dark" | "light";
-}) {
+export function Logo({ className }: { className?: string; theme?: "dark" | "light" }) {
   return (
     <Link
       href="/"
-      className={cn("inline-flex items-center gap-2", className)}
+      className={cn("inline-flex items-center", className)}
       aria-label="Vilar home"
     >
       <Image
-        src="/vilar-mark.svg"
-        alt=""
-        width={28}
-        height={28}
-        className="size-7"
+        src="/vilar-logo.png"
+        alt="vilar."
+        width={226}
+        height={81}
+        className="h-7 w-auto md:h-8"
         priority
       />
-      <span
-        className={cn(
-          "text-lg font-bold tracking-tight lowercase",
-          theme === "dark" ? "text-white" : "text-obsidian",
-        )}
-      >
-        vilar
-        <span className="text-brand">.</span>
-      </span>
     </Link>
   );
 }

@@ -2,17 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutGroup, motion } from "framer-motion";
+import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Logo } from "@/components/brand/logo";
 import { useBooking } from "@/components/booking/booking-context";
-import { usePromo } from "@/components/promo/promo-context";
 import { Button } from "@/components/ui/button";
+import { APP_URL } from "@/lib/links";
 import { cn } from "@/lib/utils";
-
-const DEMO_URL = "https://app.vilar.ca";
 
 const navLinks = [
   { href: "/platform", label: "Platform" },
@@ -22,12 +20,14 @@ const navLinks = [
   { href: "/pricing", label: "Pricing" },
 ];
 
+const EASE = [0.2, 0.8, 0.2, 1] as const;
+
 export function SiteHeader() {
   const pathname = usePathname();
   const { openBooking } = useBooking();
-  const { openPromo } = usePromo();
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const reduce = useReducedMotion();
 
   useEffect(() => {
     setMounted(true);
@@ -46,159 +46,150 @@ export function SiteHeader() {
     };
   }, [open]);
 
-  const drawer =
-    open && mounted
-      ? createPortal(
-          <div
-            className="fixed inset-0 z-50 overflow-hidden lg:hidden"
-            aria-hidden={false}
-          >
-            <button
-              type="button"
-              className="absolute inset-0 bg-black/50"
-              aria-label="Close menu"
-              onClick={() => setOpen(false)}
-            />
+  const drawer = mounted
+    ? createPortal(
+        <AnimatePresence>
+          {open ? (
             <div
-              id="mobile-nav"
-              className="absolute inset-y-0 right-0 flex h-dvh w-[min(100%,20rem)] max-w-full flex-col border-l border-zinc-800 bg-obsidian shadow-2xl"
+              key="mobile-drawer"
+              className="fixed inset-0 z-50 overflow-hidden lg:hidden"
             >
-              <div className="flex h-16 shrink-0 items-center justify-between border-b border-zinc-800 px-5">
-                <Logo />
-                <Button
-                  type="button"
-                  variant="ghost-dark"
-                  size="icon"
-                  aria-label="Close menu"
-                  onClick={() => setOpen(false)}
-                >
-                  <X className="size-5" strokeWidth={1.75} />
-                </Button>
-              </div>
-              <nav className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-4 py-4">
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className={cn(
-                      "rounded-xl px-3 py-3 text-sm transition-colors",
-                      pathname === link.href
-                        ? "bg-white/10 text-white"
-                        : "text-zinc-300 hover:bg-white/5 hover:text-white",
-                    )}
+              <motion.button
+                type="button"
+                className="absolute inset-0 bg-black/60"
+                aria-label="Close menu"
+                onClick={() => setOpen(false)}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.18, ease: EASE }}
+              />
+              <motion.div
+                id="mobile-nav"
+                className="absolute inset-y-0 right-0 flex h-dvh w-[min(100%,20rem)] origin-top-right flex-col border-l border-white/[0.08] bg-obsidian shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)]"
+                initial={reduce ? { opacity: 0 } : { opacity: 0, x: 16 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={reduce ? { opacity: 0 } : { opacity: 0, x: 12 }}
+                transition={{ duration: reduce ? 0.15 : 0.22, ease: EASE }}
+              >
+                <div className="flex h-14 items-center justify-between border-b border-white/[0.08] px-5">
+                  <Logo />
+                  <Button
+                    type="button"
+                    variant="ghost-dark"
+                    size="icon"
+                    aria-label="Close menu"
                     onClick={() => setOpen(false)}
                   >
-                    {link.label}
-                  </Link>
-                ))}
-              </nav>
-              <div className="grid shrink-0 gap-2 border-t border-zinc-800 p-4">
-                <Button
-                  variant="outline-dark"
-                  className="w-full"
-                  onClick={() => {
-                    setOpen(false);
-                    openPromo();
-                  }}
-                >
-                  Watch Promo
-                </Button>
-                <Button
-                  nativeButton={false}
-                  render={
-                    <a
-                      href={DEMO_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    />
-                  }
-                  variant="outline-dark"
-                  className="w-full"
-                  onClick={() => setOpen(false)}
-                >
-                  Live Interactive Demo
-                </Button>
-                <Button
-                  className="w-full"
-                  onClick={() => {
-                    setOpen(false);
-                    openBooking();
-                  }}
-                >
-                  Start 30-Day Pilot
-                </Button>
-              </div>
+                    <X className="size-5" strokeWidth={1.75} />
+                  </Button>
+                </div>
+                <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-3 py-4">
+                  {navLinks.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className={cn(
+                        "rounded-lg px-3 py-3 text-sm transition-colors duration-150",
+                        pathname === link.href
+                          ? "text-[#FAFAFA]"
+                          : "text-[#A1A1AA] hover:text-[#FAFAFA]",
+                      )}
+                      onClick={() => setOpen(false)}
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </nav>
+                <div className="grid gap-2 border-t border-white/[0.08] p-4">
+                  <Button
+                    nativeButton={false}
+                    render={
+                      <a href={APP_URL} target="_blank" rel="noopener noreferrer" />
+                    }
+                    variant="outline-dark"
+                    className="w-full"
+                  >
+                    Explore Vilar AI
+                  </Button>
+                  <Button
+                    className="w-full"
+                    onClick={() => {
+                      setOpen(false);
+                      openBooking();
+                    }}
+                  >
+                    Book a Live Walkthrough
+                  </Button>
+                </div>
+              </motion.div>
             </div>
-          </div>,
-          document.body,
-        )
-      : null;
+          ) : null}
+        </AnimatePresence>,
+        document.body,
+      )
+    : null;
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-zinc-800/80 bg-obsidian/95 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 lg:h-[4.25rem] lg:gap-4 lg:px-8">
-          <Logo />
+      <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-obsidian/90 backdrop-blur-md">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-8 px-5 lg:h-16 lg:px-8">
+          <div className="shrink-0">
+            <Logo />
+          </div>
 
           <LayoutGroup id="site-nav">
-            <nav className="hidden items-center gap-0.5 lg:flex">
+            <nav className="hidden min-w-0 items-center justify-center gap-8 lg:flex">
               {navLinks.map((link) => {
                 const active = pathname === link.href;
                 return (
                   <Link
                     key={link.href}
                     href={link.href}
+                    aria-current={active ? "page" : undefined}
                     className={cn(
-                      "relative whitespace-nowrap rounded-xl px-2.5 py-2 text-sm transition-colors duration-150",
+                      "relative whitespace-nowrap pb-1 text-sm transition-colors duration-150 ease-[cubic-bezier(0.2,0.8,0.2,1)]",
                       active
-                        ? "text-white"
-                        : "text-zinc-400 hover:bg-white/5 hover:text-white",
+                        ? "text-[#FAFAFA]"
+                        : "text-[#A1A1AA] hover:text-[#FAFAFA]",
                     )}
                   >
+                    {link.label}
                     {active ? (
                       <motion.span
-                        layoutId="nav-active-pill"
-                        className="absolute inset-0 rounded-xl bg-white/10"
-                        transition={{
-                          type: "spring",
-                          stiffness: 380,
-                          damping: 30,
-                        }}
+                        layoutId="nav-underline"
+                        className="absolute inset-x-0 -bottom-0.5 h-0.5 bg-[#84CC16]"
+                        transition={
+                          reduce
+                            ? { duration: 0 }
+                            : { type: "spring", stiffness: 420, damping: 34 }
+                        }
                       />
                     ) : null}
-                    <span className="relative z-10">{link.label}</span>
                   </Link>
                 );
               })}
             </nav>
           </LayoutGroup>
 
-          <div className="flex shrink-0 items-center gap-2">
-            <Button
-              variant="ghost-dark"
-              size="sm"
-              className="hidden whitespace-nowrap xl:inline-flex"
-              onClick={openPromo}
-            >
-              Watch Promo
-            </Button>
+          <div className="flex shrink-0 items-center gap-3">
             <Button
               nativeButton={false}
               render={
-                <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" />
+                <a href={APP_URL} target="_blank" rel="noopener noreferrer" />
               }
-              variant="outline-dark"
+              variant="ghost-dark"
               size="sm"
-              className="hidden whitespace-nowrap 2xl:inline-flex"
+              className="hidden whitespace-nowrap lg:inline-flex"
             >
-              Live Interactive Demo
+              Explore Vilar AI
             </Button>
             <Button
               size="sm"
-              className="hidden whitespace-nowrap sm:inline-flex"
+              className="hidden whitespace-nowrap lg:inline-flex"
               onClick={openBooking}
             >
-              Start 30-Day Pilot
+              Book a Live Walkthrough
             </Button>
             <Button
               type="button"

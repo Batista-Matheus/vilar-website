@@ -115,7 +115,7 @@ const faqs = [
   },
   {
     q: "Can we sync with our ERP during the pilot?",
-    a: "Yes. The pilot includes CSV template import and optional API/webhook relay for Yardi, MRI, AppFolio, Entrata, and GL ledgers — residents, leases, work orders, and deposits.",
+    a: "Yes. The pilot includes CSV template import and optional API/webhook relay for MRI, AppFolio, Entrata, and GL ledgers — residents, leases, work orders, and deposits.",
   },
   {
     q: "Where is data hosted?",
@@ -142,7 +142,7 @@ export function PricingPage() {
   return (
     <>
       <PageHero
-        eyebrow="Pricing"
+        eyebrow="[ Vilar AI // Pricing ]"
         title="Transparent CAD pricing for Canadian portfolios."
         description="AI Operations starts at CAD $5.45 / unit / month. Estimate cost for your unit count, then start a 30-day pilot with ERP import included."
         visual={
@@ -153,7 +153,7 @@ export function PricingPage() {
       <section className="border-b border-zinc-200/70 bg-zinc-surface py-16 md:py-24">
         <div className="mx-auto mb-8 flex max-w-6xl flex-wrap items-end justify-between gap-3 px-5 lg:px-8">
           <div>
-            <p className="text-sm font-medium text-[#65A30D]">
+            <p className="text-sm font-medium text-[#4d7c0f]">
               Plans · CAD before tax
             </p>
             <p className="mt-1 text-sm text-zinc-600">
@@ -175,7 +175,7 @@ export function PricingPage() {
                 className={cn(
                   "flex h-full flex-col rounded-3xl border bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-transform duration-200 hover:-translate-y-1 md:p-8",
                   tier.popular
-                    ? "border-[#65A30D] ring-1 ring-[#65A30D]"
+                    ? "border-[#84CC16] ring-1 ring-[#84CC16]"
                     : "border-zinc-200/70",
                 )}
                 suppressHydrationWarning
@@ -185,7 +185,7 @@ export function PricingPage() {
                     className={cn(
                       "inline-flex h-7 items-center rounded-full px-2.5 text-[10px] font-semibold",
                       tier.badgeTone === "popular"
-                        ? "bg-[#65A30D] text-obsidian"
+                        ? "bg-[#84CC16] text-obsidian"
                         : "border border-zinc-200 bg-zinc-50 text-zinc-600",
                     )}
                   >
@@ -193,7 +193,7 @@ export function PricingPage() {
                   </span>
                 </div>
 
-                <h2 className="text-xl font-semibold tracking-tight text-obsidian">
+                <h2 className="text-xl font-semibold font-display tracking-tight text-obsidian">
                   {tier.name}
                 </h2>
                 <p className="mt-2 min-h-[60px] text-sm leading-relaxed text-zinc-600">
@@ -221,7 +221,7 @@ export function PricingPage() {
                       className="flex gap-2 text-sm text-zinc-700"
                     >
                       <Check
-                        className="mt-0.5 size-4 shrink-0 text-[#65A30D]"
+                        className="mt-0.5 size-4 shrink-0 text-[#4d7c0f]"
                         strokeWidth={1.75}
                       />
                       <span>{feature}</span>
@@ -257,7 +257,7 @@ export function PricingPage() {
 
         <div className="mx-auto mt-10 max-w-6xl px-5 lg:px-8">
           <div className="rounded-3xl border border-zinc-200/70 bg-white p-6 md:p-8">
-            <h3 className="text-xl font-semibold tracking-tight text-obsidian">
+            <h3 className="text-xl font-semibold font-display tracking-tight text-obsidian">
               30-Day Free Pilot
             </h3>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-600 md:text-base">
@@ -274,7 +274,7 @@ export function PricingPage() {
               ].map((item) => (
                 <span
                   key={item}
-                  className="rounded-full bg-[#65A30D]/15 px-3 py-1.5 text-xs font-medium text-[#4d7c0f]"
+                  className="rounded-full bg-[#84CC16]/15 px-3 py-1.5 text-xs font-medium text-[#4d7c0f]"
                 >
                   {item}
                 </span>
@@ -286,7 +286,7 @@ export function PricingPage() {
 
       <section className="border-b border-zinc-200/70 bg-white py-16 md:py-24">
         <div className="mx-auto max-w-3xl px-5 lg:px-8">
-          <h2 className="text-3xl font-semibold tracking-tight text-obsidian">
+          <h2 className="text-3xl font-semibold font-display tracking-display leading-monument text-obsidian">
             Pricing FAQ
           </h2>
           <Accordion
@@ -299,11 +299,11 @@ export function PricingPage() {
           >
             {faqs.map((faq) => (
               <AccordionItem key={faq.q} value={faq.q} className="relative">
-                <AccordionTrigger className="relative py-4 text-base text-obsidian hover:no-underline data-panel-open:text-[#65A30D]">
+                <AccordionTrigger className="relative py-4 text-base text-obsidian hover:no-underline data-panel-open:text-[#4d7c0f]">
                   {openFaq === faq.q ? (
                     <motion.span
                       layoutId="faq-active-pill"
-                      className="pointer-events-none absolute -inset-x-2 -inset-y-1 -z-10 rounded-xl bg-[#65A30D]/15"
+                      className="pointer-events-none absolute -inset-x-2 -inset-y-1 -z-10 rounded-xl bg-[#84CC16]/15"
                       transition={{
                         type: "spring",
                         stiffness: 380,

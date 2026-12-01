@@ -125,7 +125,7 @@ export function ResidentsMobileVisual() {
                     {active ? (
                       <motion.span
                         layoutId="residents-lang-pill"
-                        className="absolute inset-0 rounded-lg bg-[#65A30D]"
+                        className="absolute inset-0 rounded-lg bg-[#84CC16]"
                         transition={{
                           type: "spring",
                           stiffness: 380,
@@ -173,7 +173,7 @@ export function ResidentsMobileVisual() {
           <div className="grid gap-2.5 sm:grid-cols-2">
             <motion.div
               key={`ack-${lang.id}`}
-              className="rounded-2xl border border-[#65A30D]/35 bg-[#65A30D]/10 px-3 py-3"
+              className="rounded-2xl border border-[#84CC16]/35 bg-[#84CC16]/10 px-3 py-3"
               initial={{ opacity: 0.4, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{
@@ -185,12 +185,12 @@ export function ResidentsMobileVisual() {
             >
               <div className="flex items-center gap-2">
                 <motion.span
-                  className="size-2 shrink-0 rounded-full bg-[#65A30D]"
+                  className="size-2 shrink-0 rounded-full bg-[#84CC16]"
                   animate={{ scale: [1, 1.35, 1], opacity: [1, 0.55, 1] }}
                   transition={{ duration: 1.5, repeat: Infinity }}
                 />
                 <p
-                  className="text-[11px] font-semibold leading-snug text-[#65A30D]"
+                  className="text-[11px] font-semibold leading-snug text-[#84CC16]"
                   dir={rtl ? "rtl" : "ltr"}
                 >
                   {lang.acknowledged}

@@ -41,7 +41,7 @@ function StepPanel({
       {active.id === "wo" ? (
         animate ? (
           <motion.div
-            className="mt-4 inline-flex rounded-full bg-[#65A30D] px-3 py-1 text-[11px] font-semibold text-obsidian"
+            className="mt-4 inline-flex rounded-full bg-[#84CC16] px-3 py-1 text-[11px] font-semibold text-obsidian"
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ type: "spring", stiffness: 320, damping: 18 }}
@@ -49,7 +49,7 @@ function StepPanel({
             Work Order ready
           </motion.div>
         ) : (
-          <div className="mt-4 inline-flex rounded-full bg-[#65A30D] px-3 py-1 text-[11px] font-semibold text-obsidian">
+          <div className="mt-4 inline-flex rounded-full bg-[#84CC16] px-3 py-1 text-[11px] font-semibold text-obsidian">
             Work Order ready
           </div>
         )
@@ -57,14 +57,14 @@ function StepPanel({
         <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-zinc-800">
           {animate ? (
             <motion.div
-              className="h-full rounded-full bg-[#65A30D]"
+              className="h-full rounded-full bg-[#84CC16]"
               initial={{ width: "12%" }}
               animate={{ width: active.id === "ai" ? "72%" : "38%" }}
               transition={{ duration: 1.6, ease: "easeInOut" }}
             />
           ) : (
             <div
-              className="h-full rounded-full bg-[#65A30D]"
+              className="h-full rounded-full bg-[#84CC16]"
               style={{ width: active.id === "ai" ? "72%" : "38%" }}
             />
           )}
@@ -94,7 +94,7 @@ export function AutomationsPipelineVisual() {
         <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-zinc-500">
           AI triage pipeline
         </p>
-        <span className="rounded-full border border-white/10 px-2.5 py-1 text-[10px] text-[#65A30D]">
+        <span className="rounded-full border border-white/10 px-2.5 py-1 text-[10px] text-[#84CC16]">
           Auto-route on
         </span>
       </div>
@@ -105,7 +105,7 @@ export function AutomationsPipelineVisual() {
             <div
               className={`flex h-8 flex-1 items-center justify-center rounded-xl border text-[10px] font-medium transition-colors ${
                 index <= step
-                  ? "border-[#65A30D]/40 bg-[#65A30D]/10 text-[#65A30D]"
+                  ? "border-[#84CC16]/40 bg-[#84CC16]/10 text-[#84CC16]"
                   : "border-white/10 bg-obsidian text-zinc-500"
               }`}
             >
@@ -113,7 +113,7 @@ export function AutomationsPipelineVisual() {
             </div>
             {index < steps.length - 1 ? (
               <span
-                className="hidden size-1.5 shrink-0 rounded-full bg-[#65A30D] sm:block"
+                className="hidden size-1.5 shrink-0 rounded-full bg-[#84CC16] sm:block"
                 style={{ opacity: index < step ? 1 : 0.25 }}
               />
             ) : null}
