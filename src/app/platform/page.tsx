@@ -90,7 +90,7 @@ export default function PlatformPage() {
               href="/automations"
               className="tech-label text-brand-text underline-offset-4 hover:underline"
             >
-              AI Concierge, analytics and CSV →
+              AI Concierge, analytics & CSV →
             </Link>
           </div>
           <ol className="grid gap-px overflow-hidden rounded-2xl border border-zinc-200/70 bg-zinc-200/70 sm:grid-cols-2 lg:grid-cols-5">
