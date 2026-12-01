@@ -19,20 +19,39 @@ export function BookingModal() {
   const { open, setOpen } = useBooking();
   const [submitted, setSubmitted] = useState(false);
   const [pending, setPending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setPending(true);
-    window.setTimeout(() => {
-      setPending(false);
+    setError(null);
+    const data = Object.fromEntries(new FormData(event.currentTarget));
+    try {
+      const response = await fetch("/api/pilot-request", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      const result = (await response.json().catch(() => ({}))) as { error?: string };
+      if (!response.ok) {
+        setError(result.error || "We could not send your request. Please try again.");
+        return;
+      }
       setSubmitted(true);
-    }, 600);
+    } catch {
+      setError("You appear to be offline. Check your connection and try again.");
+    } finally {
+      setPending(false);
+    }
   }
 
   function handleOpenChange(next: boolean) {
     setOpen(next);
     if (!next) {
-      window.setTimeout(() => setSubmitted(false), 200);
+      window.setTimeout(() => {
+        setSubmitted(false);
+        setError(null);
+      }, 200);
     }
   }
 
@@ -125,6 +144,20 @@ export function BookingModal() {
                   className="min-h-24 rounded-xl"
                 />
               </div>
+              {/* Honeypot: hidden from people and assistive tech; bots fill it. */}
+              <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                <label htmlFor="website">Website</label>
+                <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+              </div>
+              {error ? (
+                <p role="alert" className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-800">
+                  {error} You can also email{" "}
+                  <a href="mailto:support@vilar.ca" className="font-medium underline underline-offset-2">
+                    support@vilar.ca
+                  </a>
+                  .
+                </p>
+              ) : null}
               <Button type="submit" size="lg" disabled={pending} className="w-full">
                 {pending ? "Submitting…" : "Request pilot access"}
               </Button>

@@ -16,7 +16,7 @@ const companyLinks: FooterLink[] = [
   { href: "https://vilar.ca", label: "vilar.ca", external: true },
   { href: "/pricing", label: "30-Day Pilot" },
   { href: APP_URL, label: "App Login", external: true },
-  { href: "mailto:hello@vilar.app", label: "Contact" },
+  { href: "mailto:support@vilar.ca", label: "Contact" },
 ];
 
 const legalLinks: FooterLink[] = [
