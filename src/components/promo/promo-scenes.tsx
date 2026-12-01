@@ -420,7 +420,7 @@ function AccountingScene() {
                 Bi-directional ERP Sync
               </p>
               <p className="text-xs text-zinc-500">
-                Yardi, MRI, AppFolio, Entrata & GL
+                MRI, AppFolio, Entrata & GL
               </p>
             </div>
             <motion.span

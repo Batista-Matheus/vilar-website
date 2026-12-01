@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
 export function FeatureBlock({
@@ -23,12 +24,12 @@ export function FeatureBlock({
           reverse && "lg:[&>*:first-child]:order-2",
         )}
       >
-        <div>
-          <p className="mb-2 text-sm font-medium text-brand-text">{eyebrow}</p>
-          <h2 className="text-3xl font-semibold tracking-tight text-obsidian md:text-4xl">
+        <Reveal variant="rise">
+          <p className="tech-label mb-2 text-brand-text">{eyebrow}</p>
+          <h2 className="font-display text-3xl font-semibold tracking-display leading-monument text-obsidian md:text-4xl">
             {title}
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-zinc-600">
+          <p className="mt-4 max-w-prose text-base leading-relaxed text-zinc-600">
             {description}
           </p>
           <ul className="mt-6 space-y-3">
@@ -39,8 +40,10 @@ export function FeatureBlock({
               </li>
             ))}
           </ul>
-        </div>
-        <div>{children}</div>
+        </Reveal>
+        <Reveal variant="blur" delay={0.08}>
+          {children}
+        </Reveal>
       </div>
     </section>
   );
@@ -60,7 +63,7 @@ export function MockFrame({
       className={cn(
         "overflow-hidden rounded-3xl border shadow-[0_1px_2px_rgba(0,0,0,0.03)]",
         dark
-          ? "border-zinc-800 bg-obsidian text-white"
+          ? "border-white/[0.08] bg-obsidian text-white"
           : "border-zinc-200/70 bg-white text-obsidian",
       )}
     >
@@ -68,7 +71,7 @@ export function MockFrame({
         className={cn(
           "flex items-center gap-2 border-b px-4 py-3 text-xs",
           dark
-            ? "border-zinc-800 text-zinc-500"
+            ? "border-white/[0.08] text-zinc-500"
             : "border-zinc-200/70 text-zinc-500",
         )}
       >

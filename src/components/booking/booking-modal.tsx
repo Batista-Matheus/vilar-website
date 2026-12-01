@@ -121,7 +121,7 @@ export function BookingModal() {
                 <Textarea
                   id="notes"
                   name="notes"
-                  placeholder="Alderwynn Place · Corvath Heights · ERP (Yardi/MRI)"
+                  placeholder="Alderwynn Place · Corvath Heights · ERP (MRI/AppFolio)"
                   className="min-h-24 rounded-xl"
                 />
               </div>

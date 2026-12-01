@@ -6,18 +6,18 @@ import { PageHero } from "@/components/layout/page-hero";
 import { FeatureBlock, MockFrame } from "@/components/shared/feature-block";
 
 export const metadata: Metadata = {
-  title: "AI & Automations | Vilar",
+  title: "AI & Automations",
   description:
-    "Bidirectional resident translation, Outlook triage, AI Central Call with Kill Switch, and bi-directional ERP sync.",
+    "House Rules Concierge, Zero-Touch analytics, certificate chase, vendor gates, multilingual triage, AI Central Call with Kill Switch, and CSV or ERP onboarding.",
 };
 
 export default function AutomationsPage() {
   return (
     <>
       <PageHero
-        eyebrow="AI & Automations"
-        title="Automation that respects how buildings actually run."
-        description="Zero-friction translation, one central inbox, 24/7 voice triage with a Kill Switch, and ERP sync — with humans always in control."
+        eyebrow="[ Vilar AI // Automations ]"
+        title="Automation that runs the building — not a chatbot demo."
+        description="House Rules Concierge, Zero-Touch analytics, certificate chase, vendor gates, and multilingual triage — with a Kill Switch and humans always in control. Hosted in ca-central-1."
         visual={<AutomationsPipelineVisual />}
       />
 
@@ -40,46 +40,103 @@ export default function AutomationsPage() {
       </section>
 
       <FeatureBlock
-        eyebrow="Outlook & Email Triage"
-        title="One building inbox. Automatic routing."
-        description="A central mailbox classifies requests, N9 notices, and Expedibox alerts — then routes them into the right Manager OS workflow."
+        eyebrow="08 · Building Rules AI Concierge"
+        title="Instant answers from that building’s House Rules."
+        description="Residents ask about quiet hours, pets, or amenity deposits — the Concierge answers from the property’s own House Rules, not a generic script."
         bullets={[
-          "Matched resident mail can open work orders automatically",
-          "N9 move-out notices land in the leasing checklist",
-          "Expedibox alerts create parcel queue events",
-          "Vendor confirmations match sender + appointment code",
+          "Grounded on per-building House Rules documents",
+          "Instant Q&A in the Resident App and portal",
+          "Escalates to Manager OS when policy is ambiguous",
+          "Audit log of answers for Head Office review",
         ]}
       >
-        <MockFrame title="Outlook & Automation">
+        <MockFrame title="Rules Concierge · Corvath Heights">
+          <div className="space-y-3">
+            <div className="rounded-2xl border border-zinc-200/70 bg-zinc-surface px-4 py-3">
+              <p className="text-xs text-zinc-500">Resident</p>
+              <p className="mt-1 text-sm">Can I book the party room past 22:00?</p>
+            </div>
+            <div className="rounded-2xl border border-brand/30 bg-brand-tint px-4 py-3">
+              <p className="text-xs text-brand-text">Concierge · House Rules §4.2</p>
+              <p className="mt-1 text-sm text-obsidian">
+                Party Room bookings end at 22:00. Quiet hours start at 23:00
+                building-wide. Deposit refunds after inspection.
+              </p>
+            </div>
+          </div>
+        </MockFrame>
+      </FeatureBlock>
+
+      <FeatureBlock
+        reverse
+        eyebrow="09 · Portfolio Analytics"
+        title="Zero-Touch Resolution Rate and anomaly detection."
+        description="See how much work closes without a human touch, where SLAs drift, and which sites are outliers — before the weekly digest."
+        bullets={[
+          "Zero-Touch Resolution Rate by building and portfolio",
+          "Anomaly detection on volume, cost, and SLA drift",
+          "Executive digest for Head Office Command",
+          "Drill into Work Orders, turnovers, and compliance",
+        ]}
+      >
+        <MockFrame title="Analytics · Portfolio">
+          <div className="space-y-3">
+            <div className="grid grid-cols-3 gap-2 text-center text-xs">
+              {[
+                ["Zero-Touch", "61%"],
+                ["SLA met", "94%"],
+                ["Anomalies", "2"],
+              ].map(([label, value]) => (
+                <div
+                  key={label}
+                  className="rounded-2xl border border-zinc-200/70 bg-zinc-surface p-3"
+                >
+                  <p className="text-zinc-500">{label}</p>
+                  <p className="metric mt-1 text-lg font-semibold text-obsidian">
+                    {value}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <div className="rounded-2xl border border-zinc-200/70 bg-zinc-surface px-4 py-3">
+              <p className="text-sm font-medium">Corvath Heights · WO spike</p>
+              <p className="text-xs text-zinc-500">
+                +38% HVAC tickets vs. 4-week baseline
+              </p>
+            </div>
+          </div>
+        </MockFrame>
+      </FeatureBlock>
+
+      <FeatureBlock
+        eyebrow="Compliance & Vendor automation"
+        title="Certificate chase and COI / WSIB gates that never sleep."
+        description="Ontario Compliance Engine and Vendor Gate automations collect certificates, block expired documents, and keep Master Key audit rows flowing without a spreadsheet chase."
+        bullets={[
+          "Auto chase for Fire Code, TSSA, Backflow, extinguishers",
+          "RTA/LTB notice packets prepared for Ontario workflows",
+          "Expired COI or WSIB blocks vendor dispatch",
+          "Master Key audit synced to Head Office",
+        ]}
+      >
+        <MockFrame title="Automation · Gates">
           <div className="space-y-2">
             {[
-              {
-                from: "ana@resident.ca",
-                subject: "Kitchen leak",
-                route: "→ Work Order",
-              },
-              {
-                from: "noreply@expedibox.com",
-                subject: "Locker A-14 ready",
-                route: "→ Parcels",
-              },
-              {
-                from: "tenant@mail.com",
-                subject: "Form N9 attached",
-                route: "→ Leasing",
-              },
-            ].map((row) => (
+              ["Extinguisher cert chase · Tower A", "compliance@vilar.ca", "→ Compliance"],
+              ["COI expired · HVAC Co. blocked", "vendor-gate", "→ Vendor Gate"],
+              ["Master F6 checkout · logged", "keys", "→ Audit"],
+            ].map(([title, source, route]) => (
               <div
-                key={row.subject}
+                key={title}
                 className="rounded-2xl border border-zinc-200/70 bg-zinc-surface px-4 py-3"
               >
                 <div className="flex items-center justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-medium">{row.subject}</p>
-                    <p className="truncate text-xs text-zinc-500">{row.from}</p>
+                    <p className="truncate text-sm font-medium">{title}</p>
+                    <p className="truncate text-xs text-zinc-500">{source}</p>
                   </div>
                   <span className="shrink-0 rounded-full bg-brand-tint px-2.5 py-1 text-[10px] font-medium text-brand-text">
-                    {row.route}
+                    {route}
                   </span>
                 </div>
               </div>
@@ -92,7 +149,7 @@ export default function AutomationsPage() {
         reverse
         eyebrow="AI Central Call"
         title="24/7 voice triage with a Kill Switch."
-        description="Train after-hours phone workflows with hold-to-acknowledge escalation. Exactly one global AI Kill Switch lives in the header — never buried inside a module."
+        description="After-hours phone workflows escalate with hold-to-acknowledge. Exactly one global AI Kill Switch lives in the header — never buried inside a module."
         bullets={[
           "Critical reports take over Manager OS across the portfolio",
           "Hold acknowledgment for 3 seconds (pointer, Space, or Enter)",
@@ -111,14 +168,14 @@ export default function AutomationsPage() {
                 Critical
               </span>
             </div>
-            <div className="rounded-2xl border border-zinc-800 bg-elevated p-4">
+            <div className="rounded-2xl border border-white/[0.08] bg-elevated p-4">
               <p className="text-xs text-zinc-500">Hold to acknowledge</p>
               <div className="mt-3 h-2 overflow-hidden rounded-full bg-zinc-800">
                 <div className="h-full w-2/3 rounded-full bg-brand" />
               </div>
               <p className="metric mt-2 text-xs text-zinc-400">2.1s / 3.0s</p>
             </div>
-            <div className="flex items-center justify-between rounded-2xl border border-zinc-800 px-4 py-3">
+            <div className="flex items-center justify-between rounded-2xl border border-white/[0.08] px-4 py-3">
               <span className="text-sm">AI Kill Switch</span>
               <span className="rounded-full bg-brand px-2.5 py-1 text-[10px] font-medium text-obsidian">
                 Active
@@ -129,33 +186,33 @@ export default function AutomationsPage() {
       </FeatureBlock>
 
       <FeatureBlock
-        eyebrow="ERP Sync"
-        title="Import once. Reconcile continuously."
-        description="Property-scoped connections for residents, lease dates, work orders, amenity fees, and fob deposit ledgers — with CSV templates and two-way webhook sync across major property ERPs."
+        eyebrow="10 · 5-Minute CSV Onboarding"
+        title="Standalone spreadsheet — or your ERP. Your choice."
+        description="Import once from CSV and run the full OS, or keep a bi-directional sync with MRI, AppFolio, Entrata, and your GL. No lock-in either way."
         bullets={[
-          "Bi-directional ERP Sync (Yardi, MRI, AppFolio, Entrata & GL)",
           "CSV/API import included in the 30-day pilot",
+          "Optional bi-directional ERP sync (MRI, AppFolio, Entrata & GL)",
           "Stable record IDs for reconciliation",
           "Webhook sync posts versioned JSON to your relay",
         ]}
       >
-        <MockFrame title="ERP Integrations & Sync">
+        <MockFrame title="Onboarding · CSV or ERP">
           <div className="space-y-3">
             {[
-              { name: "Yardi · MRI · AppFolio · Entrata", status: "Connected", detail: "Last sync 4m ago" },
-              { name: "GL Ledger", status: "Reconciled", detail: "ERP Ledger Synced" },
-              { name: "CSV Template", status: "v1", detail: "Residents · Leases · WOs" },
-            ].map((row) => (
+              ["CSV Template", "Residents · Leases · WOs", "~5 min"],
+              ["MRI · AppFolio · Entrata", "Last sync 4m ago when connected", "Optional"],
+              ["GL Ledger", "ERP Ledger Synced · or CSV export", "Reconciled"],
+            ].map(([title, meta, pill]) => (
               <div
-                key={row.name}
+                key={title}
                 className="flex items-center justify-between rounded-2xl border border-zinc-200/70 bg-zinc-surface px-4 py-3"
               >
                 <div>
-                  <p className="text-sm font-medium">{row.name}</p>
-                  <p className="text-xs text-zinc-500">{row.detail}</p>
+                  <p className="text-sm font-medium">{title}</p>
+                  <p className="text-xs text-zinc-500">{meta}</p>
                 </div>
                 <span className="rounded-full bg-lime-500/10 px-2.5 py-1 text-[10px] font-medium text-lime-800 ring-1 ring-inset ring-lime-600/20">
-                  {row.status}
+                  {pill}
                 </span>
               </div>
             ))}

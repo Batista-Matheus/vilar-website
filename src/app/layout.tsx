@@ -31,7 +31,10 @@ export const metadata: Metadata = {
   description:
     "Vilar AI is the Building Operations OS for Canadian multifamily — ten operational pillars from Unit Turnover to Portfolio Analytics. Go live from CSV in five minutes or sync your ERP. Hosted in ca-central-1.",
   icons: {
-    icon: "/vilar-mark.svg",
+    icon: [
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/vilar-mark.png", sizes: "64x64", type: "image/png" },
+    ],
   },
   openGraph: {
     title: "Vilar AI — Building Operations OS",

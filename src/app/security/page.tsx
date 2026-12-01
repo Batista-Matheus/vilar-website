@@ -10,7 +10,7 @@ import { ConversionBanner } from "@/components/layout/conversion-banner";
 import { PageHero } from "@/components/layout/page-hero";
 
 export const metadata: Metadata = {
-  title: "Security & Trust | Vilar",
+  title: "Security & Trust",
   description:
     "Enterprise-grade data isolation hosted in Canada—RLS tenant isolation, encryption, immutable audit trails, and Canadian data residency for multifamily operators.",
 };
@@ -65,7 +65,7 @@ export default function SecurityPage() {
   return (
     <>
       <PageHero
-        eyebrow="Security & Trust"
+        eyebrow="[ Vilar AI // Security ]"
         title="Enterprise-grade data isolation, hosted in Canada."
         description="Built from the ground up for multi-family portfolios, REITs, and residential operators across Canada—with strict tenant isolation, immutable audit trails, and zero unverified claims."
         visual={

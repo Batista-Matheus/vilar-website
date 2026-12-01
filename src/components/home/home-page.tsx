@@ -27,12 +27,6 @@ import { cn } from "@/lib/utils";
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
 
-const springy =
-  "transition-[transform,background-color,color,border-color,box-shadow,filter] duration-[150ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-px active:not-aria-[haspopup]:scale-[0.97]";
-
-const ghostDark =
-  "border-white/[0.08] bg-white/5 text-[#FAFAFA] hover:bg-white/10 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)]";
-
 function BlurIn({ children, delay = 0 }: { children: ReactNode; delay?: number }) {
   return (
     <motion.div
@@ -148,19 +142,19 @@ function BentoCell({
 
 const consoleContexts = [
   {
-    id: "head-office",
+    id: "headoffice",
     label: "Head Office",
     title: "Head Office",
     site: "Vexora Residential Group",
-    sub: "Portfolio controls",
+    sub: "12 buildings · 2,840 units",
     rows: [
-      { tag: "Approval", title: "Invoice #4471 · Apex Mechanical", meta: "Matched to WO-1842 · Within authority" },
-      { tag: "CapEx", title: "Boiler B2 · Alderwynn Place", meta: "Replacement window 2028 · Forecast updated" },
-      { tag: "Analytics", title: "Zero-Touch Resolution", meta: "71% this month · +6 pts" },
+      { tag: "Portfolio SLA", title: "98.4% within 24h", meta: "Live" },
+      { tag: "Active Turnovers", title: "19 units in make-ready", meta: "0 overdue keys" },
+      { tag: "Executive Digest", title: "Cheques & debit slips reconciled", meta: "Ready" },
     ],
   },
   {
-    id: "manager-os",
+    id: "manager",
     label: "Manager OS",
     title: "Manager OS",
     site: "Alderwynn Place · 220 Units",
@@ -175,25 +169,25 @@ const consoleContexts = [
     id: "openlobby",
     label: "OpenLobby",
     title: "OpenLobby Access",
-    site: "Corvath Heights · Lobby",
-    sub: "Courier & visitor access",
+    site: "Main Entrance · Lobby",
+    sub: "Access control",
     rows: [
-      { tag: "Courier", title: "Parcel drop · Unit 902", meta: "Intercom answered by AI · Door released" },
-      { tag: "Visitor", title: "Guest for Unit 1210", meta: "Resident approved in app · 2:41 PM" },
-      { tag: "Audit", title: "Lobby door events", meta: "Logged · Immutable trail" },
+      { tag: "Courier Pass", title: "PIN #4829 · Expedibox", meta: "Single-use · Expires in 12m" },
+      { tag: "Self-Guided Tour", title: "Unit 604 · 2:00 PM", meta: "ID verified · Fob active" },
+      { tag: "Move-In Elevator", title: "Service Cab B · Booked", meta: "$250 deposit logged" },
     ],
   },
 ] as const;
 
 function LiveConsole() {
-  const [active, setActive] = useState(1);
+  const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     if (paused) return;
     const timer = window.setInterval(
       () => setActive((value) => (value + 1) % consoleContexts.length),
-      5200,
+      4800,
     );
     return () => window.clearInterval(timer);
   }, [paused]);
@@ -208,10 +202,7 @@ function LiveConsole() {
     >
       <div className="flex min-w-0 flex-col gap-2.5 border-b border-white/[0.08] px-3 py-3 sm:px-4">
         <div className="flex min-w-0 items-center gap-2">
-          <span className="relative flex size-2 shrink-0">
-            <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#65A30D] opacity-60" />
-            <span className="relative inline-flex size-2 rounded-full bg-[#65A30D]" />
-          </span>
+          <span className="size-2 shrink-0 rounded-full bg-[#65A30D]" />
           <span className="tech-label truncate text-[#A1A1AA]">LIVE OS · VILAR AI</span>
         </div>
         <LayoutGroup id="hero-console">
@@ -351,15 +342,16 @@ function Hero() {
             <div className="mt-6 flex w-full min-w-0 flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
               <Button
                 nativeButton={false}
-                render={<a href={APP_URL} target="_blank" rel="noopener noreferrer" />}
+                render={<Link href="/demo" />}
                 size="lg"
-                className={cn("w-full sm:w-auto", springy)}
+                className="w-full sm:w-auto"
               >
                 Explore Interactive Demo
               </Button>
               <Button
                 size="lg"
-                className={cn("w-full border sm:w-auto", ghostDark, springy)}
+                variant="outline-dark"
+                className="w-full sm:w-auto"
                 onClick={openBooking}
               >
                 Start 30-Day Pilot
@@ -421,11 +413,11 @@ const storySteps = [
     title: "Ontario Compliance + Vendor COI / WSIB Gate",
     body: "Fire Code, TSSA, Backflow, extinguishers, and RTA/LTB Notices chase certificates automatically. Expired COI or WSIB blocks vendor dispatch — Master Key checkouts stay auditable.",
     tags: ["Fire Code", "TSSA", "COI · WSIB"],
-    panelTitle: "Compliance · Alderwynn Place",
+    panelTitle: "Compliance · Alderwynn",
     panel: [
-      ["Backflow certificate", "Collected"],
-      ["Apex Mechanical WSIB", "Valid to Mar"],
-      ["Northline Elevator COI", "Dispatch blocked"],
+      ["Extinguisher cert", "Due 14d"],
+      ["Vendor COI", "Blocked"],
+      ["Master F6", "Logged"],
     ],
   },
   {
@@ -435,9 +427,9 @@ const storySteps = [
     tags: ["Budgets", "WO match", "CapEx"],
     panelTitle: "Head Office · Vexora",
     panel: [
-      ["Invoice ↔ WO-1842", "Matched"],
-      ["Cost per unit · Q4", "CAD $412"],
-      ["Boiler B2 replacement", "Forecast 2028"],
+      ["Budget · Tower B", "82% used"],
+      ["Invoice ↔ WO", "Matched"],
+      ["CapEx window", "Q3 HVAC"],
     ],
   },
   {
@@ -445,11 +437,11 @@ const storySteps = [
     title: "Moves, amenities, and House Rules Concierge",
     body: "Elevator bookings with deposits, guest suites with integrated payment, and an AI Concierge that answers from that building’s House Rules — not a generic script.",
     tags: ["Moves", "Amenities", "Rules AI"],
-    panelTitle: "Residents · Corvath Heights",
+    panelTitle: "Resident surface",
     panel: [
-      ["Service elevator · Sat 9–12", "Deposit held"],
-      ["Guest suite · 2 nights", "Paid"],
-      ["“Can I BBQ on my balcony?”", "Answered"],
+      ["Elevator · Sat", "Deposit held"],
+      ["Guest suite", "Paid"],
+      ["Rules Q&A", "Instant"],
     ],
   },
   {
@@ -457,11 +449,11 @@ const storySteps = [
     title: "Analytics + 5-minute CSV onboarding",
     body: "Track Zero-Touch Resolution Rate and anomalies across the portfolio. Import a spreadsheet and go live in five minutes — or connect your ERP. No lock-in either way.",
     tags: ["Zero-Touch", "CSV", "ERP optional"],
-    panelTitle: "Onboarding · units.csv",
+    panelTitle: "Go live · ca-central-1",
     panel: [
-      ["220 units imported", "Done"],
-      ["Residents matched", "98%"],
-      ["Building live", "4 min 41 s"],
+      ["CSV import", "4m 12s"],
+      ["Zero-Touch rate", "61%"],
+      ["ERP sync", "Optional"],
     ],
   },
 ] as const;
@@ -592,10 +584,7 @@ function ScrollStory() {
                         >
                           <span className="text-sm text-[#FAFAFA]">{label}</span>
                           <span
-                            className={cn(
-                              "font-mono text-[10px] tabular-nums",
-                              status.includes("blocked") ? "text-amber-400" : "text-[#84CC16]",
-                            )}
+                            className="font-mono text-[10px] tabular-nums text-[#84CC16]"
                           >
                             {status}
                           </span>
@@ -1000,14 +989,14 @@ function ClosingCta() {
           </p>
         </div>
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-          <Button size="lg" className={springy} onClick={openBooking}>
+          <Button size="lg" onClick={openBooking}>
             Book a Live Walkthrough
           </Button>
           <Button
             nativeButton={false}
             render={<a href={APP_URL} target="_blank" rel="noopener noreferrer" />}
             size="lg"
-            className={cn("border", ghostDark, springy)}
+            variant="outline-dark"
           >
             Explore Vilar AI
           </Button>

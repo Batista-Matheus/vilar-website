@@ -10,7 +10,7 @@ export function PhoneMock({
   return (
     <div
       className={cn(
-        "mx-auto w-full max-w-[280px] rounded-[2.4rem] border border-zinc-800 bg-obsidian p-2 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.45)]",
+        "mx-auto w-full max-w-[280px] rounded-[2.4rem] border border-white/[0.08] bg-obsidian p-2 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.45)]",
         className,
       )}
     >

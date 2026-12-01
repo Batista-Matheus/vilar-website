@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/page-hero";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Vilar",
+  title: "Privacy Policy",
   description:
     "Privacy policy for Vilar Technologies Inc. — data controller vs. processor roles, Canadian storage, AI processing guarantees, and PIPEDA rights. Effective November 2026.",
 };
@@ -179,7 +179,7 @@ export default function PrivacyPage() {
   return (
     <>
       <PageHero
-        eyebrow="Privacy"
+        eyebrow="[ Vilar AI // Privacy ]"
         title="Privacy Policy"
         description="How Vilar Technologies Inc. processes property operations data as a Canadian Data Processor — Effective Date: November 2026 · Ontario, Canada."
       />

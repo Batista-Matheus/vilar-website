@@ -115,7 +115,7 @@ const faqs = [
   },
   {
     q: "Can we sync with our ERP during the pilot?",
-    a: "Yes. The pilot includes CSV template import and optional API/webhook relay for Yardi, MRI, AppFolio, Entrata, and GL ledgers — residents, leases, work orders, and deposits.",
+    a: "Yes. The pilot includes CSV template import and optional API/webhook relay for MRI, AppFolio, Entrata, and GL ledgers — residents, leases, work orders, and deposits.",
   },
   {
     q: "Where is data hosted?",
@@ -142,7 +142,7 @@ export function PricingPage() {
   return (
     <>
       <PageHero
-        eyebrow="Pricing"
+        eyebrow="[ Vilar AI // Pricing ]"
         title="Transparent CAD pricing for Canadian portfolios."
         description="AI Operations starts at CAD $5.45 / unit / month. Estimate cost for your unit count, then start a 30-day pilot with ERP import included."
         visual={

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/page-hero";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | Vilar",
+  title: "Terms of Service",
   description:
     "B2B SaaS terms for Vilar — subscription pricing, 30-day pilots, customer data ownership, statutory notice disclaimer, and Ontario governing law. Last updated November 2026.",
 };
@@ -166,7 +166,7 @@ export default function TermsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Terms of Service"
+        eyebrow="[ Vilar AI // Terms ]"
         title="Terms of Service"
         description="Clear B2B SaaS terms for property operators — Last Updated: November 2026 · Governed by the laws of the Province of Ontario, Canada."
       />

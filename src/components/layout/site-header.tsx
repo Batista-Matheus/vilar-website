@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
+import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
@@ -20,14 +20,14 @@ const navLinks = [
   { href: "/pricing", label: "Pricing" },
 ];
 
-const springy =
-  "transition-[transform,background-color,color,border-color,box-shadow,filter] duration-[150ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-px active:not-aria-[haspopup]:scale-[0.97]";
+const EASE = [0.2, 0.8, 0.2, 1] as const;
 
 export function SiteHeader() {
   const pathname = usePathname();
   const { openBooking } = useBooking();
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const reduce = useReducedMotion();
 
   useEffect(() => {
     setMounted(true);
@@ -46,76 +46,89 @@ export function SiteHeader() {
     };
   }, [open]);
 
-  const drawer =
-    open && mounted
-      ? createPortal(
-          <div className="fixed inset-0 z-50 overflow-hidden lg:hidden">
-            <button
-              type="button"
-              className="absolute inset-0 bg-black/60"
-              aria-label="Close menu"
-              onClick={() => setOpen(false)}
-            />
+  const drawer = mounted
+    ? createPortal(
+        <AnimatePresence>
+          {open ? (
             <div
-              id="mobile-nav"
-              className="absolute inset-y-0 right-0 flex h-dvh w-[min(100%,20rem)] max-w-full flex-col border-l border-white/[0.08] bg-obsidian shadow-2xl"
+              key="mobile-drawer"
+              className="fixed inset-0 z-50 overflow-hidden lg:hidden"
             >
-              <div className="flex h-14 shrink-0 items-center justify-between border-b border-white/[0.08] px-5">
-                <Logo />
-                <Button
-                  type="button"
-                  variant="ghost-dark"
-                  size="icon"
-                  aria-label="Close menu"
-                  onClick={() => setOpen(false)}
-                >
-                  <X className="size-5" strokeWidth={1.75} />
-                </Button>
-              </div>
-              <nav className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-4 py-4">
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className={cn(
-                      "rounded-xl px-3 py-3 text-sm transition-colors",
-                      pathname === link.href
-                        ? "bg-white/10 text-[#FAFAFA]"
-                        : "text-[#A1A1AA] hover:bg-white/5 hover:text-[#FAFAFA]",
-                    )}
+              <motion.button
+                type="button"
+                className="absolute inset-0 bg-black/60"
+                aria-label="Close menu"
+                onClick={() => setOpen(false)}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.18, ease: EASE }}
+              />
+              <motion.div
+                id="mobile-nav"
+                className="absolute inset-y-0 right-0 flex h-dvh w-[min(100%,20rem)] origin-top-right flex-col border-l border-white/[0.08] bg-obsidian shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)]"
+                initial={reduce ? { opacity: 0 } : { opacity: 0, x: 16 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={reduce ? { opacity: 0 } : { opacity: 0, x: 12 }}
+                transition={{ duration: reduce ? 0.15 : 0.22, ease: EASE }}
+              >
+                <div className="flex h-14 items-center justify-between border-b border-white/[0.08] px-5">
+                  <Logo />
+                  <Button
+                    type="button"
+                    variant="ghost-dark"
+                    size="icon"
+                    aria-label="Close menu"
                     onClick={() => setOpen(false)}
                   >
-                    {link.label}
-                  </Link>
-                ))}
-              </nav>
-              <div className="grid shrink-0 gap-2 border-t border-white/[0.08] p-4">
-                <Button
-                  nativeButton={false}
-                  render={
-                    <a href={APP_URL} target="_blank" rel="noopener noreferrer" />
-                  }
-                  variant="outline-dark"
-                  className="w-full"
-                  onClick={() => setOpen(false)}
-                >
-                  Explore Vilar AI
-                </Button>
-                <Button
-                  className="w-full"
-                  onClick={() => {
-                    setOpen(false);
-                    openBooking();
-                  }}
-                >
-                  Book a Live Walkthrough
-                </Button>
-              </div>
+                    <X className="size-5" strokeWidth={1.75} />
+                  </Button>
+                </div>
+                <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-3 py-4">
+                  {navLinks.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className={cn(
+                        "rounded-lg px-3 py-3 text-sm transition-colors duration-150",
+                        pathname === link.href
+                          ? "text-[#FAFAFA]"
+                          : "text-[#A1A1AA] hover:text-[#FAFAFA]",
+                      )}
+                      onClick={() => setOpen(false)}
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </nav>
+                <div className="grid gap-2 border-t border-white/[0.08] p-4">
+                  <Button
+                    nativeButton={false}
+                    render={
+                      <a href={APP_URL} target="_blank" rel="noopener noreferrer" />
+                    }
+                    variant="outline-dark"
+                    className="w-full"
+                  >
+                    Explore Vilar AI
+                  </Button>
+                  <Button
+                    className="w-full"
+                    onClick={() => {
+                      setOpen(false);
+                      openBooking();
+                    }}
+                  >
+                    Book a Live Walkthrough
+                  </Button>
+                </div>
+              </motion.div>
             </div>
-          </div>,
-          document.body,
-        )
-      : null;
+          ) : null}
+        </AnimatePresence>,
+        document.body,
+      )
+    : null;
 
   return (
     <>
@@ -125,32 +138,39 @@ export function SiteHeader() {
             <Logo />
           </div>
 
-          <nav className="hidden min-w-0 items-center justify-center gap-8 lg:flex">
-            {navLinks.map((link) => {
-              const active = pathname === link.href;
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={cn(
-                    "relative whitespace-nowrap pb-1 text-sm transition-colors duration-150 ease-[cubic-bezier(0.2,0.8,0.2,1)]",
-                    active
-                      ? "text-[#FAFAFA]"
-                      : "text-[#A1A1AA] hover:text-[#FAFAFA]",
-                  )}
-                >
-                  {link.label}
-                  {active ? (
-                    <motion.span
-                      layoutId="nav-underline"
-                      className="absolute inset-x-0 -bottom-px h-px bg-[#84CC16]"
-                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                    />
-                  ) : null}
-                </Link>
-              );
-            })}
-          </nav>
+          <LayoutGroup id="site-nav">
+            <nav className="hidden min-w-0 items-center justify-center gap-8 lg:flex">
+              {navLinks.map((link) => {
+                const active = pathname === link.href;
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "relative whitespace-nowrap pb-1 text-sm transition-colors duration-150 ease-[cubic-bezier(0.2,0.8,0.2,1)]",
+                      active
+                        ? "text-[#FAFAFA]"
+                        : "text-[#A1A1AA] hover:text-[#FAFAFA]",
+                    )}
+                  >
+                    {link.label}
+                    {active ? (
+                      <motion.span
+                        layoutId="nav-underline"
+                        className="absolute inset-x-0 -bottom-0.5 h-0.5 bg-[#65A30D]"
+                        transition={
+                          reduce
+                            ? { duration: 0 }
+                            : { type: "spring", stiffness: 420, damping: 34 }
+                        }
+                      />
+                    ) : null}
+                  </Link>
+                );
+              })}
+            </nav>
+          </LayoutGroup>
 
           <div className="flex shrink-0 items-center gap-3">
             <Button
@@ -160,13 +180,13 @@ export function SiteHeader() {
               }
               variant="ghost-dark"
               size="sm"
-              className={cn("hidden whitespace-nowrap lg:inline-flex", springy)}
+              className="hidden whitespace-nowrap lg:inline-flex"
             >
               Explore Vilar AI
             </Button>
             <Button
               size="sm"
-              className={cn("hidden whitespace-nowrap lg:inline-flex", springy)}
+              className="hidden whitespace-nowrap lg:inline-flex"
               onClick={openBooking}
             >
               Book a Live Walkthrough

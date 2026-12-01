@@ -5,7 +5,7 @@ import { PageHero } from "@/components/layout/page-hero";
 import { PhoneMock } from "@/components/residents/phone-mock";
 
 export const metadata: Metadata = {
-  title: "Resident Experience | Vilar",
+  title: "Resident Experience",
   description:
     "Mobile resident portal for OpenLobby PINs, guest passes, amenity booking, parcel alerts, and native-language maintenance chat.",
 };
@@ -119,7 +119,7 @@ export default function ResidentsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Resident App"
+        eyebrow="[ Vilar AI // Residents ]"
         title="A resident experience that feels native — in every language."
         description="Mobile-first access, amenities, parcels, and maintenance chat designed for how people actually live in the building."
         visual={<ResidentsMobileVisual />}
