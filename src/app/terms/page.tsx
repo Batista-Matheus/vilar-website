@@ -35,8 +35,7 @@ const sections = [
         </ul>
         <p>
           Subscriptions are subject to a monthly minimum commitment per
-          building, a one-time implementation fee of CAD $549 (waived on annual
-          plans), and applicable provincial and federal taxes (HST/GST). Exact
+          building and applicable provincial and federal taxes (HST/GST). Exact
           fees, unit counts, and term length are set in the Order Form or
           Customer Agreement.
         </p>

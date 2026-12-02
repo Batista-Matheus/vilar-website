@@ -46,7 +46,7 @@ const tiers = [
       "Bi-directional ERP Sync",
     ],
     footer:
-      "Guided onboarding & ERP mapping included on annual plans — CAD $549 one-time setup waived on annual commitment.",
+      "Guided onboarding & ERP mapping included on annual plans. No setup fee.",
     popular: true,
     cta: "Start 30-Day Pilot",
   },
@@ -103,7 +103,7 @@ const faqs = [
   },
   {
     q: "Is there an onboarding or setup fee?",
-    a: "The standard one-time onboarding & building setup fee is CAD $549 and is 100% waived on annual agreements. Guided onboarding and ERP mapping are included on annual AI Operations plans.",
+    a: "No. There is no onboarding or building setup fee. Guided onboarding and ERP mapping are included on annual AI Operations plans.",
   },
   {
     q: "Are prices inclusive of tax?",
@@ -248,8 +248,7 @@ export function PricingPage() {
 
         <div className="mx-auto mt-8 max-w-6xl px-5 lg:px-8">
           <p className="text-center text-xs leading-relaxed text-zinc-500 md:text-sm">
-            Standard one-time onboarding &amp; building setup fee (CAD $549) is
-            100% waived on annual agreements. Minimum monthly commitment of CAD
+            No setup fee. Minimum monthly commitment of CAD
             $650/building applies. All prices in CAD before applicable
             provincial taxes (HST/GST).
           </p>
@@ -262,14 +261,13 @@ export function PricingPage() {
             </h3>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-600 md:text-base">
               Validate AI Operations on a live building — ERP import included,
-              Canadian billing with HST/GST and PAD. Setup fee waived when you
-              continue on an annual agreement.
+              Canadian billing with HST/GST and PAD. No setup fee.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               {[
                 "CAD pricing before tax",
                 "ERP import included",
-                "$549 setup waived on annual",
+                "No setup fee",
                 "Cancel anytime in pilot",
               ].map((item) => (
                 <span

@@ -960,8 +960,7 @@ function PricingStrip() {
         </div>
 
         <p className="tech-label mt-6 text-[#A1A1AA]">
-          Setup CAD $549 · 100% waived on annual · Enterprise + Voice CAD
-          $6.95/unit
+          Enterprise + Voice CAD $6.95/unit
         </p>
       </div>
     </section>

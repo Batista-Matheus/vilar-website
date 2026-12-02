@@ -89,9 +89,6 @@ export function SiteFooter() {
           <p className="tech-label text-zinc-600">
             © 2026 Vilar Technologies Inc. · Ontario, Canada
           </p>
-          <p className="tech-label text-zinc-600">
-            Setup CAD $549 · waived annual
-          </p>
         </div>
       </div>
     </footer>
