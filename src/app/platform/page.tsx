@@ -130,7 +130,7 @@ export default function PlatformPage() {
           "Filter to translated tickets only",
         ]}
       >
-        <MockFrame title="Work Orders · Alderwynn Place">
+        <MockFrame title="Work Orders · Tower A">
           <div className="space-y-2">
             <PillRow title="Unit 604 · kitchen faucet leaking" meta="WO-244688 · PT → EN" pill="Priority" />
             <PillRow title="Unit 308 · A/C not cooling" meta="WO-944688 · ES → EN" pill="Routine" />
@@ -326,7 +326,7 @@ export default function PlatformPage() {
           "Monthly Executive Digest",
         ]}
       >
-        <MockFrame title="Head Office · Vexora Residential Group">
+        <MockFrame title="Head Office · Portfolio">
           <div className="space-y-3">
             <div className="grid grid-cols-3 gap-2 text-center text-xs">
               {[
@@ -345,7 +345,7 @@ export default function PlatformPage() {
                 </div>
               ))}
             </div>
-            <PillRow title="CapEx · Boiler VRP replacement" meta="Alderwynn Place · Q1 reserve" pill="Review" />
+            <PillRow title="CapEx · Boiler VRP replacement" meta="Tower A · Q1 reserve" pill="Review" />
           </div>
         </MockFrame>
       </FeatureBlock>

@@ -20,7 +20,7 @@ const steps = [
     id: "headoffice",
     label: "Head Office",
     title: "Portfolio SLA and executive digest",
-    body: "See Vexora-scale portfolio health, cheque batches, and debit slips reconciled in one command surface.",
+    body: "See portfolio health, cheque batches, and debit slips reconciled in one command surface.",
   },
   {
     id: "openlobby",

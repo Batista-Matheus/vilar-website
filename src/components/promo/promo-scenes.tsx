@@ -190,7 +190,7 @@ function TurnoverScene() {
               Make-ready board
             </p>
             <p className="text-sm font-semibold text-obsidian">
-              Alderwynn Place · 12 units in flight
+              Tower A · 12 units in flight
             </p>
           </div>
           <span className="rounded-full bg-zinc-200/80 px-2.5 py-1 text-[10px] font-medium text-zinc-600">

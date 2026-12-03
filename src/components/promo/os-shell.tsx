@@ -62,7 +62,7 @@ export function OsShell({
               vilar<span className="text-[#84CC16]">.</span>
             </p>
             <p className="mt-0.5 hidden text-[10px] text-zinc-500 md:block">
-              Alderwynn Place
+              Tower A
             </p>
           </div>
           <nav className="flex flex-1 flex-col gap-0.5 px-1.5">

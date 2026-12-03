@@ -118,7 +118,7 @@ export function BookingModal() {
                     id="company"
                     name="company"
                     required
-                    placeholder="Vexora Residential Group"
+                    placeholder="Your company"
                     className="h-11 rounded-xl"
                   />
                 </div>
@@ -140,7 +140,7 @@ export function BookingModal() {
                 <Textarea
                   id="notes"
                   name="notes"
-                  placeholder="Alderwynn Place · Corvath Heights · ERP (MRI/AppFolio)"
+                  placeholder="Number of buildings · current system (e.g. MRI, AppFolio)"
                   className="min-h-24 rounded-xl"
                 />
               </div>

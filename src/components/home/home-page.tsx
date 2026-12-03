@@ -144,7 +144,7 @@ const consoleContexts = [
     id: "headoffice",
     label: "Head Office",
     title: "Head Office",
-    site: "Vexora Residential Group",
+    site: "Your portfolio",
     sub: "12 buildings · 2,840 units",
     rows: [
       { tag: "Portfolio SLA", title: "98.4% within 24h", meta: "Live" },
@@ -156,7 +156,7 @@ const consoleContexts = [
     id: "manager",
     label: "Manager OS",
     title: "Manager OS",
-    site: "Alderwynn Place · 220 Units",
+    site: "Tower A · 220 Units",
     sub: "Operations console",
     rows: [
       { tag: "AI Triage", title: "Unit 1408 · HVAC leak", meta: "Translated from Mandarin · Notice drafted" },
@@ -411,7 +411,7 @@ const storySteps = [
     title: "Ontario Compliance + Vendor COI / WSIB Gate",
     body: "Fire Code, TSSA, Backflow, extinguishers, and RTA/LTB Notices chase certificates automatically. Expired COI or WSIB blocks vendor dispatch — Master Key checkouts stay auditable.",
     tags: ["Fire Code", "TSSA", "COI · WSIB"],
-    panelTitle: "Compliance · Alderwynn",
+    panelTitle: "Compliance · Tower A",
     panel: [
       ["Extinguisher cert", "Due 14d"],
       ["Vendor COI", "Blocked"],
@@ -421,9 +421,9 @@ const storySteps = [
   {
     id: "finance",
     title: "Head Office controls, CapEx, and cost per unit",
-    body: "Building budgets, authority-based approvals, and invoice-to-Work-Order matching give Vexora true cost per unit — while asset lifecycle feeds CapEx forecasts before surprises hit.",
+    body: "Building budgets, authority-based approvals, and invoice-to-Work-Order matching give Head Office true cost per unit — while asset lifecycle feeds CapEx forecasts before surprises hit.",
     tags: ["Budgets", "WO match", "CapEx"],
-    panelTitle: "Head Office · Vexora",
+    panelTitle: "Head Office · Portfolio",
     panel: [
       ["Budget · Tower B", "82% used"],
       ["Invoice ↔ WO", "Matched"],
@@ -485,7 +485,7 @@ function ScrollStory() {
         <div className="mb-14 max-w-2xl">
           <p className="tech-label text-[#84CC16]">[ Vilar AI // Building Operations OS ]</p>
           <h2 className="mt-4 font-display text-3xl font-semibold tracking-display leading-monument text-[#FAFAFA] md:text-5xl">
-            One shift at Alderwynn Place.
+            One shift in a 220-unit building.
           </h2>
           <p className="mt-4 max-w-prose text-base leading-relaxed text-[#A1A1AA]">
             Five moments from a building manager’s day — and what Vilar does
@@ -590,7 +590,7 @@ function ScrollStory() {
                       ))}
                     </ul>
                     <p className="tech-label mt-6 text-[#A1A1AA]">
-                      Alderwynn Place · Manager OS
+                      Manager OS · live building
                     </p>
                   </motion.div>
                 </AnimatePresence>
@@ -722,7 +722,7 @@ function OfflineCell() {
         </button>
       </div>
       <p className="mt-4 text-sm leading-relaxed text-[#A1A1AA]">
-        Simulate Wi-Fi / LTE drop at Alderwynn Place. Work orders land in an
+        Simulate a Wi-Fi / LTE drop in the mechanical room. Work orders land in an
         encrypted local queue, then sync when the deck reconnects.
       </p>
       <div
@@ -777,7 +777,7 @@ function KillSwitchCell() {
           </h3>
           <p className="mt-2 max-w-md text-sm leading-relaxed text-[#A1A1AA]">
             Industrial hardware feel — pause autonomous triage and voice
-            routing for Vexora Residential Group instantly.
+            routing across the whole portfolio instantly.
           </p>
         </div>
         <motion.button

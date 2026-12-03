@@ -90,7 +90,7 @@ const tiers = [
       "Zero-fee phased building rollout",
     ],
     footer:
-      "Example portfolio path: Alderwynn Place → Corvath Heights under Vexora Residential Group — phased, zero-fee building adds.",
+      "Start with one building and add the rest of the portfolio in phases — no fee per building added.",
     popular: false,
     cta: "Request Volume Pricing",
   },
@@ -111,7 +111,7 @@ const faqs = [
   },
   {
     q: "What is included in the 30-day free pilot?",
-    a: "Full AI Operations modules for one building, Resident App access, ERP CSV/API import, and Canadian billing configuration — so Vexora-style regional teams can validate translation, turnovers, OpenLobby, and compliance before committing.",
+    a: "Full AI Operations modules for one building, Resident App access, ERP CSV/API import, and Canadian billing configuration — so regional teams can validate translation, turnovers, OpenLobby, and compliance before committing.",
   },
   {
     q: "Can we sync with our ERP during the pilot?",

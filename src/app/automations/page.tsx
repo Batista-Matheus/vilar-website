@@ -90,7 +90,7 @@ export default function AutomationsPage() {
           "Turnovers and Fire Code items due",
         ]}
       >
-        <MockFrame title="Ask Vilar · Alderwynn Place">
+        <MockFrame title="Ask Vilar · Shift briefing">
           <div className="space-y-2 text-sm">
             {[
               ["1", "Unit 604 · kitchen leak — priority work order open"],
@@ -157,7 +157,7 @@ export default function AutomationsPage() {
           "Ambiguous questions escalate to the manager",
         ]}
       >
-        <MockFrame title="Ask Vilar · Corvath Heights">
+        <MockFrame title="Ask Vilar · Building Rules">
           <div className="space-y-3">
             <div className="rounded-2xl border border-zinc-200/70 bg-zinc-surface px-4 py-3">
               <p className="text-xs text-zinc-500">Resident</p>

@@ -95,9 +95,8 @@ export default function SecurityPage() {
               ))}
             </dl>
             <p className="mt-4 text-xs leading-relaxed text-zinc-500">
-              Example portfolio scope: Vexora Residential Group operating
-              Alderwynn Place and Corvath Heights — each organization and
-              building isolated at the database policy layer.
+              Each organization, building and unit is isolated at the
+              database policy layer — one portfolio never sees another’s data.
             </p>
           </div>
         }
