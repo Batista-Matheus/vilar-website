@@ -485,7 +485,7 @@ function ScrollStory() {
         <div className="mb-14 max-w-2xl">
           <p className="tech-label text-[#84CC16]">[ Vilar AI // Building Operations OS ]</p>
           <h2 className="mt-4 font-display text-3xl font-semibold tracking-display leading-monument text-[#FAFAFA] md:text-5xl">
-            One shift in a 220-unit building.
+            One shift in a low-, mid- or high-rise building.
           </h2>
           <p className="mt-4 max-w-prose text-base leading-relaxed text-[#A1A1AA]">
             Five moments from a building manager’s day — and what Vilar does
