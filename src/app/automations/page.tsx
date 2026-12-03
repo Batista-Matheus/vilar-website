@@ -8,7 +8,7 @@ import { FeatureBlock, MockFrame } from "@/components/shared/feature-block";
 export const metadata: Metadata = {
   title: "AI & Automations",
   description:
-    "AI Triage on the building phone line, Ask Vilar shift briefings, Outlook inbox drafts, a House Rules concierge, quiet-hours guard and resident translation — with an AI Kill Switch.",
+    "AI Triage on the building phone line, Ask Vilar shift briefings, Outlook inbox drafts, a House Rules concierge, noise complaints with courtesy notices and resident translation — with an AI Kill Switch.",
 };
 
 export default function AutomationsPage() {
@@ -176,35 +176,40 @@ export default function AutomationsPage() {
 
       <FeatureBlock
         eyebrow="Quiet Hours"
-        title="Silence at night, except for emergencies."
-        description="Between 10 PM and 7 AM, non-urgent resident notifications wait until morning. Fire, flood and emergency alerts always go through, and repeat noise reports are merged."
+        title="Noise complaints, handled without a confrontation."
+        description="A resident reports noise from the app. Vilar checks it against the building’s quiet hours and the unit’s history, then sends the neighbour a friendly courtesy notice — no names, no knock on the door."
         bullets={[
-          "Quiet-hours window in Eastern time",
-          "Emergency, fire and flood alerts stay on 24/7",
-          "Repeat reports consolidated into one",
-          "At most one courtesy reminder per unit in 24 hours",
+          "Residents report noise from the Resident App",
+          "AI checks the report against quiet hours and past reports",
+          "Friendly courtesy notice sent to the unit causing the noise",
+          "Repeat reports merged — at most one reminder per unit in 24 hours",
+          "Repeated cases build the noise log for an N5, if it comes to that",
         ]}
       >
-        <MockFrame title="Quiet Hours · 10:00 PM – 7:00 AM">
-          <div className="space-y-2">
-            {[
-              ["Amenity reminder · Unit 308", "Held until 7:00 AM", "Silenced"],
-              ["Flood alert · Level P1", "Sent immediately", "Emergency"],
-              ["Noise report · Unit 705", "3 reports merged", "Consolidated"],
-            ].map(([title, meta, pill]) => (
-              <div
-                key={title}
-                className="flex items-center justify-between gap-3 rounded-2xl border border-zinc-200/70 bg-zinc-surface px-4 py-3"
-              >
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-medium">{title}</p>
-                  <p className="truncate text-xs text-zinc-500">{meta}</p>
-                </div>
-                <span className="shrink-0 rounded-full bg-lime-500/10 px-2.5 py-1 text-[10px] font-medium text-lime-800 ring-1 ring-inset ring-lime-600/20">
-                  {pill}
-                </span>
+        <MockFrame title="Quiet Hours · Noise report">
+          <div className="space-y-3">
+            <div className="rounded-2xl border border-zinc-200/70 bg-zinc-surface px-4 py-3">
+              <p className="text-xs text-zinc-500">Unit 804 · 11:42 PM</p>
+              <p className="mt-1 text-sm">Loud music from the unit above since 11 PM.</p>
+            </div>
+            <div className="flex items-center justify-between gap-3 rounded-2xl border border-zinc-200/70 bg-zinc-surface px-4 py-3">
+              <div className="min-w-0">
+                <p className="truncate text-sm font-medium">AI check · Unit 904</p>
+                <p className="truncate text-xs text-zinc-500">
+                  Inside quiet hours · first report in 30 days
+                </p>
               </div>
-            ))}
+              <span className="shrink-0 rounded-full bg-lime-500/10 px-2.5 py-1 text-[10px] font-medium text-lime-800 ring-1 ring-inset ring-lime-600/20">
+                Courtesy notice
+              </span>
+            </div>
+            <div className="rounded-2xl border border-brand/30 bg-brand-tint px-4 py-3">
+              <p className="text-xs text-brand-text">Sent to Unit 904</p>
+              <p className="mt-1 text-sm text-obsidian">
+                Hi neighbour — a friendly reminder that quiet hours run from
+                10 PM to 7 AM. Thanks for keeping the volume down tonight.
+              </p>
+            </div>
           </div>
         </MockFrame>
       </FeatureBlock>
