@@ -144,7 +144,7 @@ export function PricingPage() {
       <PageHero
         eyebrow="[ Vilar AI // Pricing ]"
         title="Transparent CAD pricing for Canadian portfolios."
-        description="AI Operations starts at CAD $5.45 / unit / month. Estimate cost for your unit count, then start a 30-day pilot with ERP import included."
+        description="AI Operations starts at CAD $5.45 / unit / month. Estimate the monthly cost for your unit count, then start a 30-day pilot."
         visual={
           <PricingHoursVisual units={units} onUnitsChange={setUnits} />
         }
@@ -260,8 +260,8 @@ export function PricingPage() {
               30-Day Free Pilot
             </h3>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-600 md:text-base">
-              Validate AI Operations on a live building — ERP import included,
-              Canadian billing with HST/GST and PAD. No setup fee.
+              Run AI Operations on one live building for 30 days, with
+              Canadian billing (HST/GST and PAD). No setup fee.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               {[
@@ -326,7 +326,10 @@ export function PricingPage() {
         </div>
       </section>
 
-      <ConversionBanner title="Ready when your next building is." />
+      <ConversionBanner
+        title="Ready when your next building is."
+        subtitle="Start with a 30-day pilot on one building, billed in CAD."
+      />
     </>
   );
 }
