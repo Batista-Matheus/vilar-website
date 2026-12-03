@@ -98,7 +98,7 @@ const sections = [
           </strong>{" "}
           Resident messages, inspection photos, and AI triage calls are
           processed only to deliver the contracted service for that Property
-          Operator. Operators retain an AI Kill Switch to pause automated
+          Operator. Operators retain an AI Switch to pause automated
           resident triage or voice routing at any time.
         </p>
       </>

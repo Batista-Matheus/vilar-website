@@ -8,7 +8,7 @@ import { FeatureBlock, MockFrame } from "@/components/shared/feature-block";
 export const metadata: Metadata = {
   title: "Ontario & Canadian Compliance",
   description:
-    "LTB forms N1, N5, N9, 24h Notice of Entry, digital move-in reports, Fire/AODA tracking, HST/GST/PST, and No Wi-Fi / LTE coverage.",
+    "LTB forms N1, N5, N9, 24-hour Notice of Entry, digital move-in reports, and Fire Code, TSSA and AODA inspection cycles.",
 };
 
 export default function CompliancePage() {
@@ -17,7 +17,7 @@ export default function CompliancePage() {
       <PageHero
         eyebrow="[ Vilar AI // Compliance ]"
         title="LTB paperwork that keeps pace with the building."
-        description="Ontario Landlord and Tenant Board forms, digital move-in inspections, Fire Safety & AODA tracking, Canadian tax rules, and No Wi-Fi / LTE coverage — built for Canadian operators."
+        description="Ontario Landlord and Tenant Board forms, RTA entry notices, digital move-in inspections, and Fire Code, TSSA and AODA inspection cycles — with an audit trail for each."
         visual={<ComplianceStatusVisual />}
       />
 
@@ -94,42 +94,6 @@ export default function CompliancePage() {
                 </span>
               </div>
             ))}
-          </div>
-        </MockFrame>
-      </FeatureBlock>
-
-      <FeatureBlock
-        eyebrow="Canadian Tax & Offline"
-        title="HST/GST/PST, PAD, and No Wi-Fi / LTE coverage."
-        description="Amenity pricing and deposits follow Canadian tax rules. Offline queues capture garage and elevator work until connectivity returns."
-        bullets={[
-          "HST/GST/PST-aware amenity and deposit math",
-          "PAD settlement states in the booking demo",
-          "Canadian billing for the 30-day pilot",
-          "No Wi-Fi / LTE coverage",
-        ]}
-      >
-        <MockFrame title="No Wi-Fi / LTE coverage" dark>
-          <div className="space-y-3">
-            <div className="rounded-2xl border border-zinc-800 bg-elevated p-4">
-              <p className="text-xs text-zinc-500">Connectivity</p>
-              <p className="mt-1 font-semibold text-amber-300">Offline · Garage L2</p>
-            </div>
-            <div className="rounded-2xl border border-zinc-800 p-4 text-sm">
-              <p className="font-medium">Elevator #2 · sensor fault</p>
-              <p className="mt-1 text-xs text-zinc-400">
-                Queued locally · will sync when online
-              </p>
-            </div>
-            <div className="rounded-2xl border border-zinc-800 p-4 text-sm">
-              <p className="font-medium">Amenity tax rules</p>
-              <p className="mt-1 text-xs text-zinc-400">
-                Custom rate & local tax rules
-              </p>
-              <p className="metric mt-1 text-brand">
-                Property-defined rate + applicable tax (HST/GST)
-              </p>
-            </div>
           </div>
         </MockFrame>
       </FeatureBlock>

@@ -15,7 +15,6 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
-import { TranslationDemo } from "@/components/automations/translation-demo";
 import { useBooking } from "@/components/booking/booking-context";
 import { Button } from "@/components/ui/button";
 import { APP_URL } from "@/lib/links";
@@ -145,7 +144,7 @@ const consoleContexts = [
     id: "headoffice",
     label: "Head Office",
     title: "Head Office",
-    site: "Vexora Residential Group",
+    site: "Your portfolio",
     sub: "12 buildings · 2,840 units",
     rows: [
       { tag: "Portfolio SLA", title: "98.4% within 24h", meta: "Live" },
@@ -157,7 +156,7 @@ const consoleContexts = [
     id: "manager",
     label: "Manager OS",
     title: "Manager OS",
-    site: "Alderwynn Place · 220 Units",
+    site: "Tower A · 220 Units",
     sub: "Operations console",
     rows: [
       { tag: "AI Triage", title: "Unit 1408 · HVAC leak", meta: "Translated from Mandarin · Notice drafted" },
@@ -330,11 +329,10 @@ function Hero() {
 
           <BlurIn delay={0.12}>
             <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#A1A1AA] sm:mt-5 sm:text-base md:text-lg">
-              Ten operational pillars — turnovers, Ontario compliance, vendor
-              gates, financial controls, CapEx, moves, amenities, Rules
-              Concierge, and portfolio analytics. Import a CSV and go live in
-              five minutes, or connect your existing ERP. Hosted in
-              ca-central-1.
+              One system for the whole building — work orders, turnovers,
+              Ontario compliance, vendor gates, OpenLobby access and a
+              resident app — shared by Head Office, building managers and
+              residents.
             </p>
           </BlurIn>
 
@@ -363,7 +361,7 @@ function Hero() {
             <dl className="mt-8 grid min-w-0 grid-cols-3 gap-2 border-t border-white/[0.08] pt-5 sm:mt-10 sm:gap-3 sm:pt-6">
               {[
                 ["ONBOARDING", "5 min CSV", "Or ERP · no lock-in"],
-                ["PILLARS", "10 ops", "Turnover → Analytics"],
+                ["WORKSPACES", "3 roles", "Head Office · Manager · Resident"],
                 ["SOVEREIGNTY", "Canada", "ca-central-1 · PIPEDA & AODA"],
               ].map(([term, value, sub]) => (
                 <div key={term} className="min-w-0">
@@ -413,7 +411,7 @@ const storySteps = [
     title: "Ontario Compliance + Vendor COI / WSIB Gate",
     body: "Fire Code, TSSA, Backflow, extinguishers, and RTA/LTB Notices chase certificates automatically. Expired COI or WSIB blocks vendor dispatch — Master Key checkouts stay auditable.",
     tags: ["Fire Code", "TSSA", "COI · WSIB"],
-    panelTitle: "Compliance · Alderwynn",
+    panelTitle: "Compliance · Tower A",
     panel: [
       ["Extinguisher cert", "Due 14d"],
       ["Vendor COI", "Blocked"],
@@ -423,9 +421,9 @@ const storySteps = [
   {
     id: "finance",
     title: "Head Office controls, CapEx, and cost per unit",
-    body: "Building budgets, authority-based approvals, and invoice-to-Work-Order matching give Vexora true cost per unit — while asset lifecycle feeds CapEx forecasts before surprises hit.",
+    body: "Building budgets, authority-based approvals, and invoice-to-Work-Order matching give Head Office true cost per unit — while asset lifecycle feeds CapEx forecasts before surprises hit.",
     tags: ["Budgets", "WO match", "CapEx"],
-    panelTitle: "Head Office · Vexora",
+    panelTitle: "Head Office · Portfolio",
     panel: [
       ["Budget · Tower B", "82% used"],
       ["Invoice ↔ WO", "Matched"],
@@ -445,15 +443,15 @@ const storySteps = [
     ],
   },
   {
-    id: "onboarding",
-    title: "Analytics + 5-minute CSV onboarding",
-    body: "Track Zero-Touch Resolution Rate and anomalies across the portfolio. Import a spreadsheet and go live in five minutes — or connect your ERP. No lock-in either way.",
-    tags: ["Zero-Touch", "CSV", "ERP optional"],
-    panelTitle: "Go live · ca-central-1",
+    id: "briefing",
+    title: "A shift briefing before the first coffee",
+    body: "Ask Vilar reads the building’s live data and lists what matters first — open emergencies, vendor arrivals and COI status, 24-hour notices, turnovers and Fire Code items due.",
+    tags: ["Ask Vilar", "Shift briefing", "Outlook drafts"],
+    panelTitle: "Shift briefing · 7:00 AM",
     panel: [
-      ["CSV import", "4m 12s"],
-      ["Zero-Touch rate", "61%"],
-      ["ERP sync", "Optional"],
+      ["Unit 604 · kitchen leak", "Priority"],
+      ["Forest City Mechanical", "ETA 10:30"],
+      ["Fire Code checks", "8 due"],
     ],
   },
 ] as const;
@@ -487,11 +485,11 @@ function ScrollStory() {
         <div className="mb-14 max-w-2xl">
           <p className="tech-label text-[#84CC16]">[ Vilar AI // Building Operations OS ]</p>
           <h2 className="mt-4 font-display text-3xl font-semibold tracking-display leading-monument text-[#FAFAFA] md:text-5xl">
-            Ten pillars. One operating system.
+            One shift in a 220-unit building.
           </h2>
           <p className="mt-4 max-w-prose text-base leading-relaxed text-[#A1A1AA]">
-            Standalone from a CSV in five minutes — or wired into the ERP you
-            already run. Hosted exclusively in ca-central-1.
+            Five moments from a building manager’s day — and what Vilar does
+            before anyone picks up a clipboard.
           </p>
         </div>
 
@@ -592,7 +590,7 @@ function ScrollStory() {
                       ))}
                     </ul>
                     <p className="tech-label mt-6 text-[#A1A1AA]">
-                      Region: ca-central-1 · PIPEDA + AODA
+                      Manager OS · live building
                     </p>
                   </motion.div>
                 </AnimatePresence>
@@ -606,62 +604,84 @@ function ScrollStory() {
 }
 
 /* ────────────────────────────────────────────────────────────────────────── */
-/* 3 · Pillars                                                                */
+/* 3 · Workspaces                                                             */
 /* ────────────────────────────────────────────────────────────────────────── */
 
-const pillars = [
-  ["Unit Turnover (Make-Ready)", "Checklist-driven make-ready with AI visual inspection that grades room photos and opens work orders on defects."],
-  ["Ontario Compliance Engine", "Fire Code, TSSA, Backflow, extinguishers, and RTA/LTB Notices — with automatic certificate collection and chase."],
-  ["Vendor COI & WSIB Gate", "Expired COI or WSIB blocks dispatch automatically. Master Key checkouts stay on an immutable audit trail."],
-  ["Head Office Financial Controls", "Building budgets, authority-based approvals, invoice-to-Work-Order matching, and true cost per unit."],
-  ["Asset Lifecycle & CapEx Forecasting", "Track asset age, warranty, and replacement windows so CapEx is planned — not surprised."],
-  ["Move-In / Move-Out Logistics", "Service elevator bookings, refundable deposits, and move checklists on one operations calendar."],
-  ["Amenities & Guest Suite Booking", "Bookable amenities and guest suites with integrated payment, tax totals, and conflict locks."],
-  ["Building Rules AI Concierge", "Instant resident answers grounded in that building’s House Rules — not generic chatbot filler."],
-  ["Portfolio Analytics", "Zero-Touch Resolution Rate, SLA drift, and anomaly detection across every site you operate."],
-  ["5-Minute CSV Onboarding", "Go live from a spreadsheet in five minutes — or sync your existing ERP. No lock-in either way."],
+const workspaces = [
+  {
+    role: "Head Office",
+    title: "The whole portfolio on one screen",
+    items: [
+      "Occupancy, compliance score and open emergencies per building",
+      "CapEx approvals, finance and the monthly Executive Digest",
+      "Vendor Gate and property-by-property comparison",
+    ],
+    href: "/platform#head-office",
+  },
+  {
+    role: "Manager OS",
+    title: "Everything a building team opens in a day",
+    items: [
+      "Work orders, turnovers, preventive maintenance",
+      "Compliance checks, entry notices, vendors and keys",
+      "Amenities, moves, parking, lockers and supply stock",
+    ],
+    href: "/platform",
+  },
+  {
+    role: "Resident App",
+    title: "What residents actually need from the building",
+    items: [
+      "Maintenance requests in their own language",
+      "OpenLobby PINs, guest passes and parcel alerts",
+      "Amenity bookings, parking and building notices",
+    ],
+    href: "/residents",
+  },
 ] as const;
 
-function Pillars() {
+function Workspaces() {
   return (
-    <section id="pillars" className="border-t border-white/[0.08] bg-obsidian py-20 md:py-28">
+    <section id="workspaces" className="border-t border-white/[0.08] bg-obsidian py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5 lg:px-8">
         <SectionIntro
-          eyebrow="Operational pillars"
-          title="Everything a building needs to run."
-          body="Vilar AI is an independent Building Operations OS — import a CSV and operate in five minutes, or sync the ERP you already trust. No lock-in."
+          eyebrow="Three workspaces"
+          title="One system. Three ways in."
+          body="Head Office, building managers and residents each get their own view of the same building data — nobody re-types what someone else already entered."
         />
 
-        <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] sm:grid-cols-2 lg:grid-cols-5">
-          {pillars.map(([title, body], index) => (
+        <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] md:grid-cols-3">
+          {workspaces.map((space, index) => (
             <motion.div
-              key={title}
+              key={space.role}
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.5, ease: EASE, delay: (index % 5) * 0.06 }}
+              transition={{ duration: 0.5, ease: EASE, delay: index * 0.08 }}
             >
-              <div className="flex h-full flex-col bg-[#111114] p-4 transition-colors duration-200 hover:bg-[#151518] md:p-5">
-                <p className="font-mono text-[10px] tabular-nums text-[#84CC16]">
-                  {String(index + 1).padStart(2, "0")}
-                </p>
-                <h3 className="mt-2 font-display text-sm font-semibold tracking-tight text-[#FAFAFA] md:text-[15px]">
-                  {title}
+              <div className="flex h-full flex-col bg-[#111114] p-5 transition-colors duration-200 hover:bg-[#151518] md:p-6">
+                <p className="tech-label text-[#84CC16]">{space.role}</p>
+                <h3 className="mt-3 font-display text-xl font-semibold tracking-tight text-[#FAFAFA]">
+                  {space.title}
                 </h3>
-                <p className="mt-2 flex-1 text-xs leading-relaxed text-[#A1A1AA]">{body}</p>
+                <ul className="mt-4 flex-1 space-y-2.5">
+                  {space.items.map((item) => (
+                    <li key={item} className="flex gap-2.5 text-sm leading-relaxed text-[#A1A1AA]">
+                      <span className="mt-2 size-1 shrink-0 rounded-full bg-[#84CC16]" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href={space.href}
+                  className="m-link tech-label mt-6 self-start text-[#FAFAFA]"
+                >
+                  See {space.role} →
+                </Link>
               </div>
             </motion.div>
           ))}
         </div>
-
-        <RiseIn className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
-          <Link className="m-link tech-label text-[#FAFAFA]" href="/platform">
-            Platform modules →
-          </Link>
-          <Link className="m-link tech-label text-[#A1A1AA]" href="/automations">
-            AI &amp; automations →
-          </Link>
-        </RiseIn>
       </div>
     </section>
   );
@@ -702,7 +722,7 @@ function OfflineCell() {
         </button>
       </div>
       <p className="mt-4 text-sm leading-relaxed text-[#A1A1AA]">
-        Simulate Wi-Fi / LTE drop at Alderwynn Place. Work orders land in an
+        Simulate a Wi-Fi / LTE drop in the mechanical room. Work orders land in an
         encrypted local queue, then sync when the deck reconnects.
       </p>
       <div
@@ -732,8 +752,9 @@ function OfflineCell() {
   );
 }
 
-function KillSwitchCell() {
-  const [killed, setKilled] = useState(false);
+function AiSwitchCell() {
+  const [aiOn, setAiOn] = useState(true);
+  const killed = !aiOn;
 
   const statuses = killed
     ? [
@@ -749,48 +770,35 @@ function KillSwitchCell() {
 
   return (
     <BentoCell className="p-5 md:col-span-6 md:p-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
+      <div className="flex items-start justify-between gap-3">
         <div>
           <p className="tech-label text-[#A1A1AA]">Operator control</p>
           <h3 className="mt-2 font-display text-xl font-semibold tracking-display leading-monument text-[#FAFAFA] md:text-2xl">
-            AI Kill Switch
+            AI Switch
           </h3>
-          <p className="mt-2 max-w-md text-sm leading-relaxed text-[#A1A1AA]">
-            Industrial hardware feel — pause autonomous triage and voice
-            routing for Vexora Residential Group instantly.
-          </p>
         </div>
-        <motion.button
+        <button
           type="button"
-          aria-pressed={killed}
-          onClick={() => setKilled((value) => !value)}
-          whileTap={{ scale: 0.96 }}
+          role="switch"
+          aria-checked={aiOn}
+          aria-label="AI Switch"
+          onClick={() => setAiOn((value) => !value)}
           className={cn(
-            "min-w-[9rem] rounded-xl border px-4 py-3.5 text-left shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)] transition-[background-color,border-color,box-shadow] duration-150 ease-[cubic-bezier(0.2,0.8,0.2,1)]",
-            killed
-              ? "border-red-500/50 bg-red-500/15 text-red-200"
-              : "border-white/[0.08] bg-obsidian text-[#FAFAFA] hover:border-[#84CC16]/40",
+            "relative h-8 w-14 shrink-0 rounded-full border border-white/[0.08] transition-colors duration-[180ms] ease-[cubic-bezier(0.2,0.8,0.2,1)]",
+            aiOn ? "bg-[#84CC16]" : "bg-obsidian",
           )}
         >
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.span
-              key={killed ? "killed" : "armed"}
-              className="block"
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.18 }}
-            >
-              <span className="tech-label block opacity-70">
-                {killed ? "Engaged" : "Armed"}
-              </span>
-              <span className="mt-1 block text-sm font-semibold">
-                {killed ? "AI paused" : "Kill Switch"}
-              </span>
-            </motion.span>
-          </AnimatePresence>
-        </motion.button>
+          <motion.span
+            className="absolute left-1 top-1 size-5 rounded-full bg-[#FAFAFA] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.35)]"
+            animate={{ x: aiOn ? 24 : 0 }}
+            transition={{ type: "spring", stiffness: 520, damping: 32 }}
+          />
+        </button>
       </div>
+      <p className="mt-4 text-sm leading-relaxed text-[#A1A1AA]">
+        One switch pauses AI triage and voice routing across the whole
+        portfolio. Turn it back on when you are ready — nothing is lost.
+      </p>
       <div className="mt-auto grid gap-2 pt-5 sm:grid-cols-3">
         {statuses.map(([label, value]) => (
           <div key={label} className="rounded-xl border border-white/[0.08] bg-obsidian px-3 py-2.5">
@@ -819,75 +827,33 @@ function OperatorSurface() {
       <div className="mx-auto max-w-6xl px-5 lg:px-8">
         <SectionIntro
           eyebrow="Operator surface"
-          title="Engineering you can feel."
-          body="Six asymmetric cells — Offline Mechanical Room Mode, AI Kill Switch, Canadian sovereignty, RLS, live translation, and cloud trust — not decorative icon cards."
+          title="Built for the basement, not the boardroom."
+          body="Work keeps going when the signal drops, a person can turn the AI off with one switch, and the data never leaves Canada."
         />
 
         <RiseIn className="mt-12">
           <div className="grid items-stretch gap-3 md:grid-cols-12 md:gap-4">
             <OfflineCell />
-            <KillSwitchCell />
+            <AiSwitchCell />
 
-            <BentoCell className="justify-between p-5 md:col-span-6 md:p-6">
-              <div>
-                <p className="tech-label text-[#A1A1AA]">Database engine</p>
-                <h3 className="mt-2 font-display text-xl font-semibold tracking-display leading-monument text-[#FAFAFA]">
-                  PostgreSQL RLS
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA]">
-                  Vexora never sees another portfolio’s units — isolation
-                  enforced at the SQL policy layer.
-                </p>
-              </div>
-              <p className="tech-label mt-6 text-[#84CC16]">
-                organization_id · building_id · unit_id
-              </p>
-            </BentoCell>
-
-            <BentoCell className="justify-between p-5 md:col-span-6 md:p-6">
-              <div>
-                <p className="tech-label text-[#A1A1AA]">Cloud trust</p>
-                <h3 className="mt-2 font-display text-xl font-semibold tracking-display leading-monument text-[#FAFAFA]">
-                  SOC 2 · ISO 27001
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA]">
-                  Certified cloud substrate under Vilar AI — encryption in
-                  transit and at rest.
-                </p>
-              </div>
-              <p className="tech-label mt-6 text-[#84CC16]">TLS 1.3 · AES-256</p>
-            </BentoCell>
-
-            <BentoCell className="p-5 md:col-span-7 md:p-6">
-              <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <BentoCell className="p-5 md:col-span-12 md:p-6">
+              <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
-                  <p className="tech-label text-[#A1A1AA]">
-                    Resident thread · Corvath Heights
-                  </p>
+                  <p className="tech-label text-[#A1A1AA]">Canadian Sovereignty</p>
                   <h3 className="mt-2 font-display text-xl font-semibold tracking-display leading-monument text-[#FAFAFA] md:text-2xl">
-                    Bidirectional translation
+                    Hosted in Montréal. Isolated per building.
                   </h3>
                 </div>
-                <p className="tech-label text-[#A1A1AA]">Manager EN ←→ Resident native</p>
+                <Link className="m-link tech-label text-[#FAFAFA]" href="/security">
+                  Security &amp; trust →
+                </Link>
               </div>
-              <div className="min-h-0 flex-1">
-                <TranslationDemo />
-              </div>
-            </BentoCell>
-
-            <BentoCell className="justify-between p-5 md:col-span-5 md:p-6">
-              <div>
-                <p className="tech-label text-[#A1A1AA]">Canadian Sovereignty</p>
-                <h3 className="mt-2 font-display text-xl font-semibold tracking-display leading-monument text-[#FAFAFA] md:text-2xl">
-                  ca-central-1 telemetry
-                </h3>
-              </div>
-              <dl className="mt-5 grid flex-1 grid-cols-2 content-stretch gap-2">
+              <dl className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
                 {[
-                  ["Hosted in Canada", "Montréal · AWS / Supabase"],
-                  ["PIPEDA Compliant", "Private-sector privacy"],
-                  ["AODA Ready", "Ontario accessibility"],
-                  ["PostgreSQL RLS", "org · building · unit"],
+                  ["Region", "ca-central-1 · Montréal"],
+                  ["Isolation", "PostgreSQL RLS · org · building · unit"],
+                  ["Privacy", "PIPEDA · AODA ready"],
+                  ["Encryption", "TLS 1.3 · AES-256"],
                 ].map(([term, value]) => (
                   <div
                     key={term}
@@ -898,10 +864,6 @@ function OperatorSurface() {
                   </div>
                 ))}
               </dl>
-              <p className="mt-4 text-xs leading-relaxed text-[#A1A1AA]">
-                Built on SOC 2 Type II &amp; ISO 27001 certified cloud
-                infrastructure.
-              </p>
             </BentoCell>
           </div>
         </RiseIn>
@@ -983,8 +945,8 @@ function ClosingCta() {
             Walk through Vilar AI on a live building.
           </h2>
           <p className="mt-3 text-base leading-relaxed text-[#A1A1AA]">
-            CSV in five minutes or ERP sync — Canadian billing, hosted in
-            ca-central-1, PIPEDA + AODA.
+            Start a 30-day pilot on one building — or book a walkthrough
+            first and see it with your own units on screen.
           </p>
         </div>
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
@@ -1012,7 +974,7 @@ export function HomePage() {
     <>
       <Hero />
       <ScrollStory />
-      <Pillars />
+      <Workspaces />
       <OperatorSurface />
       <PricingStrip />
       <ClosingCta />

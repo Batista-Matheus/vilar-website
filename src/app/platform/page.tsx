@@ -8,20 +8,20 @@ import { FeatureBlock, MockFrame } from "@/components/shared/feature-block";
 export const metadata: Metadata = {
   title: "Platform & Modules",
   description:
-    "Ten operational pillars — turnovers, Ontario compliance, vendor gates, financial controls, CapEx, moves, amenities, Rules Concierge, analytics, and 5-minute CSV onboarding.",
+    "Every module a building team opens in a day — work orders, turnovers, preventive maintenance, vendors, leasing, moves, amenities, parking, supply stock and Head Office controls.",
 };
 
-const pillars = [
-  ["Unit Turnover (Make-Ready)", "Checklist-driven make-ready with AI visual inspection that grades room photos and opens work orders on defects."],
-  ["Ontario Compliance Engine", "Fire Code, TSSA, Backflow, extinguishers, and RTA/LTB Notices — with automatic certificate collection and chase."],
-  ["Vendor COI & WSIB Gate", "Expired COI or WSIB blocks dispatch automatically. Master Key checkouts stay on an immutable audit trail."],
-  ["Head Office Financial Controls", "Building budgets, authority-based approvals, invoice-to-Work-Order matching, and true cost per unit."],
-  ["Asset Lifecycle & CapEx Forecasting", "Track asset age, warranty, and replacement windows so CapEx is planned — not surprised."],
-  ["Move-In / Move-Out Logistics", "Service elevator bookings, refundable deposits, and move checklists on one operations calendar."],
-  ["Amenities & Guest Suite Booking", "Bookable amenities and guest suites with integrated payment, tax totals, and conflict locks."],
-  ["Building Rules AI Concierge", "Instant resident answers grounded in that building’s House Rules — not generic chatbot filler."],
-  ["Portfolio Analytics", "Zero-Touch Resolution Rate, SLA drift, and anomaly detection across every site you operate."],
-  ["5-Minute CSV Onboarding", "Go live from a spreadsheet in five minutes — or sync your existing ERP. No lock-in either way."],
+const modules = [
+  { name: "Work Orders", body: "Resident requests and imports, translated and prioritized.", href: "#work-orders" },
+  { name: "Turnovers", body: "Drag-and-drop board from notice to move-in.", href: "#turnovers" },
+  { name: "Preventive", body: "Equipment, warranties and AI Vision per suite.", href: "#preventive" },
+  { name: "Compliance & Notices", body: "Fire Code, TSSA, AODA and RTA entry notices.", href: "/compliance" },
+  { name: "Vendors", body: "COI and WSIB gate, ratings and master keys.", href: "#vendors" },
+  { name: "Leasing & Tours", body: "Agent-led or 24/7 self-guided tours.", href: "#leasing" },
+  { name: "Move-In / Out", body: "Signed leases, inspections and elevator time.", href: "#moves" },
+  { name: "Amenities", body: "Bookings, deposits and maintenance blackouts.", href: "#amenities" },
+  { name: "Parking & Stock", body: "P1 stalls, lockers, plates and supply reorders.", href: "#parking" },
+  { name: "Head Office", body: "Portfolio KPIs, CapEx, finance and the digest.", href: "#head-office" },
 ] as const;
 
 function StatusRow({
@@ -46,34 +46,36 @@ function StatusRow({
 
 function PillRow({ title, meta, pill }: { title: string; meta: string; pill: string }) {
   return (
-    <div className="flex items-center justify-between rounded-2xl border border-zinc-200/70 bg-zinc-surface px-4 py-3">
-      <div>
-        <p className="text-sm font-medium">{title}</p>
-        <p className="text-xs text-zinc-500">{meta}</p>
+    <div className="flex items-center justify-between gap-3 rounded-2xl border border-zinc-200/70 bg-zinc-surface px-4 py-3">
+      <div className="min-w-0">
+        <p className="truncate text-sm font-medium">{title}</p>
+        <p className="truncate text-xs text-zinc-500">{meta}</p>
       </div>
-      <span className="rounded-full bg-lime-500/10 px-2.5 py-1 text-[10px] font-medium text-lime-800 ring-1 ring-inset ring-lime-600/20">
+      <span className="shrink-0 rounded-full bg-lime-500/10 px-2.5 py-1 text-[10px] font-medium text-lime-800 ring-1 ring-inset ring-lime-600/20">
         {pill}
       </span>
     </div>
   );
 }
 
-const turnoverColumns = [
-  ["Vacant", "Unit 604", "On track"],
-  ["Make Ready", "Unit 592", "Checklist 6/8"],
-  ["Inspect", "Unit 580", "AI: 2 defects"],
-  ["Lease Ready", "Unit 568", "Cleared"],
-] as const;
+function Anchor({ id }: { id: string }) {
+  return <span id={id} className="block scroll-mt-20" aria-hidden />;
+}
 
-const moveEvents: Record<number, string> = { 12: "Move-in", 18: "Move-out" };
+const turnoverColumns = [
+  ["Notice Given", "Unit 908", "Tasks 2/8"],
+  ["Move-Out Inspection", "Unit 1204", "Tasks 1/8"],
+  ["Repairs & Cleaning", "Unit 705", "Tasks 4/8"],
+  ["Ready for Move-In", "Unit 604", "Tasks 8/8"],
+] as const;
 
 export default function PlatformPage() {
   return (
     <>
       <PageHero
         eyebrow="[ Vilar AI // Platform ]"
-        title="Ten pillars. One Building Operations OS."
-        description="Operate standalone from a CSV in five minutes — or sync the ERP you already run. Turnovers, Ontario compliance, vendor gates, financial controls, CapEx, moves, and amenities stay on one property truth in ca-central-1."
+        title="Every module a building team opens in a day."
+        description="Organized the way the app is: operations, leasing and moves, vendors and stock, and Head Office — all on one record of the building."
         visual={<PlatformNetworkVisual />}
       />
 
@@ -81,45 +83,72 @@ export default function PlatformPage() {
         <div className="mx-auto max-w-6xl px-5 lg:px-8">
           <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-xl">
-              <p className="tech-label mb-2 text-brand-text">Operational map</p>
+              <p className="tech-label mb-2 text-brand-text">Module map</p>
               <h2 className="font-display text-2xl font-semibold tracking-display text-obsidian md:text-3xl">
-                Every pillar on the Manager OS surface.
+                Ten modules, one building record.
               </h2>
             </div>
             <Link
               href="/automations"
               className="tech-label text-brand-text underline-offset-4 hover:underline"
             >
-              AI Concierge, analytics & CSV →
+              The AI layer on top →
             </Link>
           </div>
           <ol className="grid gap-px overflow-hidden rounded-2xl border border-zinc-200/70 bg-zinc-200/70 sm:grid-cols-2 lg:grid-cols-5">
-            {pillars.map(([title, body], index) => (
-              <li key={title} className="bg-white p-4">
-                <p className="font-mono text-[10px] tabular-nums text-brand-text">
-                  {String(index + 1).padStart(2, "0")}
-                </p>
-                <p className="mt-1.5 text-sm font-semibold tracking-tight text-obsidian">
-                  {title}
-                </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-zinc-500">
-                  {body}
-                </p>
+            {modules.map((module, index) => (
+              <li key={module.name} className="bg-white">
+                <Link
+                  href={module.href}
+                  className="block h-full p-4 transition-colors hover:bg-zinc-50"
+                >
+                  <p className="font-mono text-[10px] tabular-nums text-brand-text">
+                    {String(index + 1).padStart(2, "0")}
+                  </p>
+                  <p className="mt-1.5 font-display text-sm font-semibold tracking-tight text-obsidian">
+                    {module.name}
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-zinc-500">
+                    {module.body}
+                  </p>
+                </Link>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
+      <Anchor id="work-orders" />
       <FeatureBlock
-        eyebrow="01 · Unit Turnover"
-        title="Make-Ready with checklist and AI visual inspection."
-        description="A four-stage Kanban keeps every vacancy visible. Room photos are AI-graded so defects open work orders before lease-ready — no clipboard lag."
+        eyebrow="Work Orders"
+        title="Every request lands in English, already prioritized."
+        description="Residents write in their own language; the ticket arrives translated, with the original kept alongside. Priority work surfaces on the overview the moment it comes in."
         bullets={[
-          "Kanban: Vacant → Make Ready → Inspect → Lease Ready",
-          "Checklist-driven make-ready per unit type",
-          "AI visual inspection with severity tags on room photos",
-          "Automatic Work Order creation from failed checks",
+          "Resident requests and PMS imports in one queue",
+          "Original language kept next to the English text",
+          "Priority, assignee and status on a single rail",
+          "Filter to translated tickets only",
+        ]}
+      >
+        <MockFrame title="Work Orders · Tower A">
+          <div className="space-y-2">
+            <PillRow title="Unit 604 · kitchen faucet leaking" meta="WO-244688 · PT → EN" pill="Priority" />
+            <PillRow title="Unit 308 · A/C not cooling" meta="WO-944688 · ES → EN" pill="Routine" />
+          </div>
+        </MockFrame>
+      </FeatureBlock>
+
+      <Anchor id="turnovers" />
+      <FeatureBlock
+        reverse
+        eyebrow="Turnovers"
+        title="From notice to keys, on one board."
+        description="Each vacancy moves through four stages with an eight-task checklist, so everyone can see which unit is ready for its move-in date."
+        bullets={[
+          "Notice Given → Move-Out Inspection → Repairs & Cleaning → Ready for Move-In",
+          "Drag cards between stages",
+          "Move-in date and task progress on every card",
+          "Guest suites tracked alongside regular units",
         ]}
       >
         <MockFrame title="Manager OS · Turnovers">
@@ -142,210 +171,208 @@ export default function PlatformPage() {
         </MockFrame>
       </FeatureBlock>
 
+      <Anchor id="preventive" />
       <FeatureBlock
-        reverse
-        eyebrow="02 · Ontario Compliance Engine"
-        title="Fire Code, TSSA, Backflow, extinguishers, RTA/LTB."
-        description="Certificate due dates chase themselves. RTA/LTB Notices stay LTB-ready, and vendors are prompted automatically when certificates lapse."
+        eyebrow="Preventive"
+        title="Know every suite’s equipment before it fails."
+        description="Each suite keeps its own equipment list, warranty dates and AI Vision inspection photos — so a repair call starts with the history, not a guess."
         bullets={[
-          "Fire Code, TSSA, Backflow, and extinguisher schedules",
-          "Automatic certificate collection and overdue chase",
-          "RTA/LTB Notices prepared for Ontario filing workflows",
-          "Site and portfolio compliance digests for Head Office",
+          "Equipment register per suite",
+          "Warranty status checked before paid dispatch",
+          "AI Vision inspections on unit photos",
+          "Replacement windows that feed Head Office CapEx",
         ]}
       >
-        <MockFrame title="Compliance · Alderwynn Place">
+        <MockFrame title="Preventive · Unit 604">
           <div className="space-y-2">
-            <StatusRow title="Extinguishers · Tower A" meta="Cert due in 14 days · chase queued" dot="bg-amber-500" />
-            <StatusRow title="Backflow · Mechanical" meta="TSSA aligned · certificate on file" dot="bg-brand" />
-            <StatusRow title="Form N9 · Unit 318" meta="RTA notice · LTB-ready packet" dot="bg-zinc-400" />
+            <StatusRow title="Dishwasher" meta="Warranty active until 2027" dot="bg-brand" />
+            <StatusRow title="Fan coil unit" meta="Filter due this month" dot="bg-amber-500" />
+            <StatusRow title="AI Vision · kitchen" meta="Inspection passed" dot="bg-zinc-400" />
           </div>
         </MockFrame>
       </FeatureBlock>
 
+      <Anchor id="vendors" />
       <FeatureBlock
-        eyebrow="03 · Vendor COI & WSIB Gate"
-        title="Expired documents block dispatch. Keys stay audited."
-        description="No COI or WSIB on file — no work order dispatch. Master Key checkouts are timestamped for every Corvath Heights entry."
+        reverse
+        eyebrow="Vendors"
+        title="No valid certificate, no work order."
+        description="Each vendor carries its Certificate of Insurance, WSIB clearance and a rating for every completed job. An expired or missing certificate blocks new work orders and master-key check-in."
         bullets={[
-          "Automatic block on expired COI or WSIB",
-          "Vendor check-in tied to compliance gate",
-          "Master Key audit trail with office-verified receipts",
-          "OpenLobby visitor passes and vendor bay logging",
+          "COI and WSIB stored with expiry dates",
+          "Automatic block on expired or missing documents",
+          "Seven-day warning before a certificate lapses",
+          "Rating after each completed service",
         ]}
       >
-        <MockFrame title="Vendor Gate · Live" dark>
+        <MockFrame title="Vendors · Register" dark>
           <div className="space-y-3">
             <div className="rounded-2xl border border-white/[0.08] bg-elevated p-4">
               <p className="text-xs text-zinc-500">Dispatch gate</p>
               <p className="mt-1 text-lg font-semibold tracking-tight">
-                HVAC Co. · <span className="text-rose-300">Blocked</span>
+                Northline Cleaning · <span className="text-rose-300">Blocked</span>
               </p>
-              <p className="mt-1 text-xs text-zinc-400">COI expired · WSIB missing</p>
+              <p className="mt-1 text-xs text-zinc-400">
+                No work order or master key until a valid COI is attached
+              </p>
             </div>
             <div className="grid grid-cols-2 gap-2 text-xs">
               <div className="rounded-2xl border border-white/[0.08] p-3">
-                <p className="text-zinc-500">Master Key</p>
-                <p className="mt-1 font-medium">F6 · Logged</p>
+                <p className="text-zinc-500">Maple Elevator</p>
+                <p className="mt-1 font-medium text-amber-300">COI expires in 3 days</p>
               </div>
               <div className="rounded-2xl border border-white/[0.08] p-3">
-                <p className="text-zinc-500">OpenLobby</p>
-                <p className="mt-1 font-medium">Bay 2 on site</p>
+                <p className="text-zinc-500">Forest City Mechanical</p>
+                <p className="mt-1 font-medium">Clear · COI to 2027</p>
               </div>
             </div>
           </div>
         </MockFrame>
       </FeatureBlock>
 
+      <Anchor id="leasing" />
       <FeatureBlock
-        reverse
-        eyebrow="04 · Head Office Financial Controls"
-        title="Budgets, authority approvals, and cost per unit."
-        description="Each building carries a budget. Approvals respect alçada. Invoices bat against Work Orders so Vexora sees true cost per unit — not spreadsheet fiction."
+        eyebrow="Leasing & Tours"
+        title="Show a vacant unit at 9 PM without staff on site."
+        description="Book an agent-led tour or a 24/7 AI self-guided tour. The prospect gets an OpenLobby pass for the model unit once their ID is verified."
         bullets={[
-          "Building-level budgets with burn visibility",
-          "Authority-based (alçada) approval routes",
-          "Invoice vs. Work Order matching before pay",
-          "Cost per unit rollups for Head Office digests",
+          "Agent-led or AI self-guided tours",
+          "OpenLobby pass issued for the tour window",
+          "ID check and vacancy confirmation before access",
+          "Leasing follow-up sent by email",
         ]}
       >
-        <MockFrame title="Head Office · Financial">
+        <MockFrame title="Leasing & Tours">
+          <div className="space-y-2">
+            <PillRow title="Self-guided tour · model unit" meta="Tonight 7:00 PM · ID verified" pill="Pass issued" />
+            <PillRow title="Agent-led tour · Unit 908" meta="Saturday 11:00 AM" pill="Scheduled" />
+          </div>
+        </MockFrame>
+      </FeatureBlock>
+
+      <Anchor id="moves" />
+      <FeatureBlock
+        reverse
+        eyebrow="Move-In / Out"
+        title="A signed lease sets up the whole move."
+        description="Recording the signed contract assigns parking, an EV stall or a locker, books the service elevator, and flags when the unit is still occupied and needs an entry notice."
+        bullets={[
+          "Signed-lease record with move-in date",
+          "Parking, EV stall and locker from the lease",
+          "Entry notice prompt when the unit is occupied",
+          "Move-out inspection checklist",
+        ]}
+      >
+        <MockFrame title="Move-In · Unit 604">
+          <div className="space-y-2">
+            <StatusRow title="Lease signed" meta="Move-in Dec 4 · verified" dot="bg-brand" />
+            <StatusRow title="Parking P01 · Locker L01" meta="Assigned from lease" dot="bg-brand" />
+            <StatusRow title="Service elevator" meta="Dec 4 · 9:00–12:00" dot="bg-zinc-400" />
+          </div>
+        </MockFrame>
+      </FeatureBlock>
+
+      <Anchor id="amenities" />
+      <FeatureBlock
+        eyebrow="Amenities"
+        title="Bookings, deposits and maintenance blocks."
+        description="Guest suite, lounge, golf simulator — residents book in the app and pay there; managers block dates for maintenance and keep deposit records."
+        bullets={[
+          "Bookings across every amenity in Eastern time",
+          "Payment and deposits through the Resident App",
+          "Maintenance blackout dates",
+          "Calendar export (.ics)",
+        ]}
+      >
+        <MockFrame title="Amenities · Upcoming">
+          <div className="space-y-2">
+            <PillRow title="Guest suite · Unit 308" meta="Dec 3, 3:00 PM → Dec 5, 11:00 AM" pill="Confirmed" />
+            <PillRow title="Golf simulator" meta="Dec 9–10 · maintenance" pill="Blocked" />
+          </div>
+        </MockFrame>
+      </FeatureBlock>
+
+      <Anchor id="parking" />
+      <FeatureBlock
+        reverse
+        eyebrow="Parking, Lockers & Stock"
+        title="The small things that eat a manager’s week."
+        description="See the P1 floor plan, assign stalls and lockers, check a licence plate in seconds — and let low supplies build their own purchase order."
+        bullets={[
+          "P1 floor plan with stall and locker assignments",
+          "Instant licence plate lookup",
+          "Janitorial and building supply levels",
+          "Auto-reorder cart once low-stock items reach $150",
+        ]}
+      >
+        <MockFrame title="Supply Stock · Auto-reorder">
+          <div className="space-y-2">
+            <PillRow title="Paper towels × 3" meta="2 cases on hand · reorder at 3" pill="$114.00" />
+            <PillRow title="Garbage bags × 2" meta="2 cases on hand · reorder at 2" pill="$64.00" />
+            <PillRow title="Purchase order" meta="Subtotal over $150" pill="Ready" />
+          </div>
+        </MockFrame>
+      </FeatureBlock>
+
+      <Anchor id="head-office" />
+      <FeatureBlock
+        eyebrow="Head Office"
+        title="The portfolio, building by building."
+        description="Head Office sees occupancy, overdue turnovers, open emergencies, compliance score and key deposits for every property — and signs off CapEx, finance and the monthly digest from the same inbox."
+        bullets={[
+          "Live KPIs and property-by-property comparison",
+          "CapEx and asset approvals against reserves",
+          "Finance and invoice variances",
+          "Monthly Executive Digest",
+        ]}
+      >
+        <MockFrame title="Head Office · Portfolio">
           <div className="space-y-3">
-            <div className="rounded-2xl border border-zinc-200/70 bg-zinc-surface p-4">
-              <div className="flex items-center justify-between">
-                <p className="text-sm font-medium">Tower B · OpEx budget</p>
-                <span className="rounded-full bg-lime-500/10 px-2.5 py-0.5 text-[10px] font-medium text-lime-800 ring-1 ring-inset ring-lime-600/20">
-                  82% used
-                </span>
-              </div>
-              <div className="mt-3 grid grid-cols-3 gap-2 text-center text-xs">
-                {[
-                  ["Pending AP", "$12.4k"],
-                  ["WO matched", "94%"],
-                  ["$/unit", "$186"],
-                ].map(([label, value]) => (
-                  <div key={label} className="rounded-xl bg-white p-2">
-                    <p className="text-zinc-500">{label}</p>
-                    <p className="metric mt-1 font-semibold">{value}</p>
-                  </div>
-                ))}
-              </div>
+            <div className="grid grid-cols-3 gap-2 text-center text-xs">
+              {[
+                ["Occupancy", "95.3%"],
+                ["Emergencies", "0"],
+                ["Compliance", "67%"],
+              ].map(([label, value]) => (
+                <div
+                  key={label}
+                  className="rounded-2xl border border-zinc-200/70 bg-zinc-surface p-3"
+                >
+                  <p className="text-zinc-500">{label}</p>
+                  <p className="metric mt-1 text-lg font-semibold text-obsidian">
+                    {value}
+                  </p>
+                </div>
+              ))}
             </div>
-            <p className="text-xs text-zinc-500">
-              Approval · Manager $2.5k · Regional $15k · HO above
-            </p>
-          </div>
-        </MockFrame>
-      </FeatureBlock>
-
-      <FeatureBlock
-        eyebrow="05 · Asset Lifecycle & CapEx"
-        title="Forecast CapEx before the asset fails."
-        description="Track age, warranty, and replacement windows so CapEx plans land in the right quarter — not after an emergency dispatch."
-        bullets={[
-          "Asset registry with install age and warranty status",
-          "CapEx forecasting by building and system",
-          "Warranty auto-check before paid dispatch",
-          "Lifecycle alerts for elevators, HVAC, and roofs",
-        ]}
-      >
-        <MockFrame title="Assets · CapEx window">
-          <div className="space-y-2">
-            <StatusRow title="Roof · Alderwynn Place" meta="Age 18y · CapEx Q2 forecast" dot="bg-amber-500" />
-            <StatusRow title="HVAC · Corvath Heights" meta="Warranty active · Moen adjacent" dot="bg-brand" />
-            <StatusRow title="Elevator · Tower B" meta="TSSA aligned · mid-life" dot="bg-zinc-400" />
+            <PillRow title="CapEx · Boiler VRP replacement" meta="Tower A · Q1 reserve" pill="Review" />
           </div>
         </MockFrame>
       </FeatureBlock>
 
       <FeatureBlock
         reverse
-        eyebrow="06 · Move-In / Move-Out Logistics"
-        title="Elevator, deposit, and checklist on one calendar."
-        description="Service elevator bookings with refundable deposits share inventory with turnovers — so move day never collides with make-ready."
-        bullets={[
-          "Service elevator bookings with conflict locks",
-          "Refundable deposits held in escrow",
-          "Move-in / move-out checklists per unit",
-          "Tied to Operations Calendar and turnover queue",
-        ]}
-      >
-        <MockFrame title="Operations Calendar · Moves">
-          <div className="grid grid-cols-7 gap-1 text-center text-[10px] text-zinc-500">
-            {["M", "T", "W", "T", "F", "S", "S"].map((day, index) => (
-              <span key={`${day}-${index}`}>{day}</span>
-            ))}
-            {Array.from({ length: 28 }, (_, index) => index + 1).map((day) => (
-              <div
-                key={day}
-                className="min-h-12 rounded-xl border border-zinc-200/70 bg-zinc-surface p-1"
-              >
-                <span className="tabular-nums text-zinc-700">{day}</span>
-                {moveEvents[day] ? (
-                  <div className="mt-1 truncate rounded bg-brand/20 px-1 py-0.5 text-[9px] font-medium text-brand-text">
-                    {moveEvents[day]}
-                  </div>
-                ) : null}
-              </div>
-            ))}
-          </div>
-        </MockFrame>
-      </FeatureBlock>
-
-      <FeatureBlock
-        eyebrow="07 · Amenities & Guest Suite"
-        title="Bookable spaces with integrated payment."
-        description="Amenities and guest suites use property rates, automated HST/GST totals, and conflict locks — paid before the door opens."
-        bullets={[
-          "Custom amenity and guest suite inventory",
-          "Integrated payment with local tax totals",
-          "Conflict locks against overlapping bookings",
-          "iCalendar export for Month, Week, or Agenda",
-        ]}
-      >
-        <MockFrame title="Amenities · Guest Suite">
-          <div className="space-y-2">
-            {[
-              ["Guest Suite · 48h", "Unit sponsor 604 · Paid $189 + HST"],
-              ["Party Room · Sat 18:00", "Deposit held · House Rules ack"],
-              ["EV Stall · Bay 3", "Monthly · synced to ledger"],
-            ].map(([title, meta]) => (
-              <div
-                key={title}
-                className="rounded-2xl border border-zinc-200/70 bg-zinc-surface px-4 py-3"
-              >
-                <p className="text-sm font-medium">{title}</p>
-                <p className="text-xs text-zinc-500">{meta}</p>
-              </div>
-            ))}
-          </div>
-        </MockFrame>
-      </FeatureBlock>
-
-      <FeatureBlock
-        reverse
-        eyebrow="10 · 5-Minute CSV Onboarding"
+        eyebrow="Getting started"
         title="Spreadsheet today. ERP when you are ready."
-        description="Import residents, units, and leases from CSV and operate immediately — or connect MRI, AppFolio, Entrata, and your GL. Vilar AI never locks you to one path."
+        description="Import units, residents and leases from CSV and operate the same day — or connect MRI, AppFolio, Entrata and your GL later. Either way, you can export everything."
         bullets={[
-          "CSV templates for residents, leases, and work orders",
-          "Live in ~5 minutes without an ERP project",
-          "Optional bi-directional ERP sync when you need it",
-          "No lock-in — export and reconcile on your terms",
+          "CSV templates for units, residents, leases and work orders",
+          "Live in about five minutes, no ERP project",
+          "Optional bi-directional ERP sync",
+          "Full export — no lock-in",
         ]}
       >
         <MockFrame title="Onboarding · Import">
           <div className="space-y-3">
             <PillRow title="CSV · Units & Leases" meta="248 rows · validated" pill="4m 12s" />
             <PillRow title="ERP sync" meta="MRI · AppFolio · Entrata" pill="Optional" />
-            <PillRow title="Region" meta="PIPEDA + AODA" pill="ca-central-1" />
           </div>
         </MockFrame>
       </FeatureBlock>
 
       <ConversionBanner
-        title="See every pillar in the live demo."
-        subtitle="Walk Alderwynn Place and Corvath Heights — CSV onboarding or ERP sync, hosted in ca-central-1."
+        title="See every module on your own building."
+        subtitle="We load one of your buildings and walk through a real week of work."
       />
     </>
   );

@@ -6,7 +6,7 @@ import { APP_URL } from "@/lib/links";
 
 export function ConversionBanner({
   title = "Walk through Vilar AI on a live building.",
-  subtitle = "Book a Live Walkthrough — CAD billing, hosted in ca-central-1.",
+  subtitle = "A short walkthrough on a live building — Head Office, Manager OS and the Resident App.",
 }: {
   title?: string;
   subtitle?: string;

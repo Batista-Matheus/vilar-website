@@ -12,6 +12,7 @@ export const metadata: Metadata = {
 
 const features = [
   {
+    label: "Access",
     title: "OpenLobby Access PIN & 1× Guest Pass",
     copy: "Residents issue time-boxed guest passes and delivery PINs without calling the desk.",
     screen: (
@@ -37,6 +38,7 @@ const features = [
     ),
   },
   {
+    label: "Amenities",
     title: "Instant Amenity Booking",
     copy: "Any bookable building amenity — configured with custom property rates, live availability, and automated local tax totals.",
     screen: (
@@ -71,6 +73,7 @@ const features = [
     ),
   },
   {
+    label: "Parcels",
     title: "Parcel Pickup Alerts",
     copy: "Expedibox locker sync notifies the unit the moment a parcel is ready.",
     screen: (
@@ -91,6 +94,7 @@ const features = [
     ),
   },
   {
+    label: "Maintenance",
     title: "Native-Language Maintenance Chat",
     copy: "Residents write in English, Mandarin Chinese (中文), Hindi (हिन्दी), Spanish (Español), French (Français), Arabic (العربية), Bengali (বাংলা), Portuguese (Português), Russian (Русский), or Urdu (اردو) — managers still work in English.",
     screen: (
@@ -137,8 +141,8 @@ export default function ResidentsPage() {
               }`}
             >
               <div>
-                <p className="mb-2 text-sm font-medium text-brand-text">
-                  Resident portal
+                <p className="tech-label mb-2 text-brand-text">
+                  {feature.label}
                 </p>
                 <h2 className="text-3xl font-semibold font-display tracking-display leading-monument text-obsidian md:text-4xl">
                   {feature.title}
@@ -152,6 +156,34 @@ export default function ResidentsPage() {
           </section>
         ))}
       </div>
+
+      <section className="border-b border-zinc-200/70 bg-white py-16 md:py-20">
+        <div className="mx-auto max-w-6xl px-5 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="tech-label mb-2 text-brand-text">Also in the Resident App</p>
+            <h2 className="font-display text-3xl font-semibold tracking-display leading-monument text-obsidian md:text-4xl">
+              Everything else they would call the office for.
+            </h2>
+          </div>
+          <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-zinc-200/70 bg-zinc-200/70 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              ["Parking & Lockers", "Their stall, plate and locker in one place."],
+              ["Visitors", "One-time guest passes issued from the phone."],
+              ["Emergency help", "A direct path to on-call help, day or night."],
+              ["Building Notices", "Entry notices and announcements, acknowledged in the app."],
+              ["Welcome Pack", "Move-in information for new residents."],
+              ["Ask Vilar", "Questions answered from the building’s own rules."],
+            ].map(([title, body]) => (
+              <div key={title} className="bg-white p-5">
+                <p className="font-display text-base font-semibold tracking-tight text-obsidian">
+                  {title}
+                </p>
+                <p className="mt-1.5 text-sm leading-relaxed text-zinc-600">{body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <ConversionBanner
         title="Give residents a portal they’ll actually use."
