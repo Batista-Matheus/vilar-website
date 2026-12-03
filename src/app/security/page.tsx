@@ -33,8 +33,8 @@ const pillars = [
   },
   {
     icon: ScrollText,
-    title: "Immutable Operational Audit Logs & AI Kill Switch",
-    body: "Every master key check-out, vendor entry, LTB/statutory notice generation, and financial slip is timestamped and logged. Property operators retain an instant AI Kill Switch to pause automated resident triage or voice routing at any time.",
+    title: "Immutable Operational Audit Logs & AI Switch",
+    body: "Every master key check-out, vendor entry, LTB/statutory notice generation, and financial slip is timestamped and logged. Property operators retain an instant AI Switch to pause automated resident triage or voice routing at any time.",
   },
 ] as const;
 
@@ -81,7 +81,7 @@ export default function SecurityPage() {
                 ["Transit", "TLS 1.3"],
                 ["At rest", "AES-256"],
                 ["Audit", "Immutable operational logs"],
-                ["Control", "AI Kill Switch"],
+                ["Control", "AI Switch"],
               ].map(([k, v]) => (
                 <div
                   key={k}

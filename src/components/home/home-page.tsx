@@ -752,8 +752,9 @@ function OfflineCell() {
   );
 }
 
-function KillSwitchCell() {
-  const [killed, setKilled] = useState(false);
+function AiSwitchCell() {
+  const [aiOn, setAiOn] = useState(true);
+  const killed = !aiOn;
 
   const statuses = killed
     ? [
@@ -769,48 +770,35 @@ function KillSwitchCell() {
 
   return (
     <BentoCell className="p-5 md:col-span-6 md:p-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
+      <div className="flex items-start justify-between gap-3">
         <div>
           <p className="tech-label text-[#A1A1AA]">Operator control</p>
           <h3 className="mt-2 font-display text-xl font-semibold tracking-display leading-monument text-[#FAFAFA] md:text-2xl">
-            AI Kill Switch
+            AI Switch
           </h3>
-          <p className="mt-2 max-w-md text-sm leading-relaxed text-[#A1A1AA]">
-            Industrial hardware feel — pause autonomous triage and voice
-            routing across the whole portfolio instantly.
-          </p>
         </div>
-        <motion.button
+        <button
           type="button"
-          aria-pressed={killed}
-          onClick={() => setKilled((value) => !value)}
-          whileTap={{ scale: 0.96 }}
+          role="switch"
+          aria-checked={aiOn}
+          aria-label="AI Switch"
+          onClick={() => setAiOn((value) => !value)}
           className={cn(
-            "min-w-[9rem] rounded-xl border px-4 py-3.5 text-left shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)] transition-[background-color,border-color,box-shadow] duration-150 ease-[cubic-bezier(0.2,0.8,0.2,1)]",
-            killed
-              ? "border-red-500/50 bg-red-500/15 text-red-200"
-              : "border-white/[0.08] bg-obsidian text-[#FAFAFA] hover:border-[#84CC16]/40",
+            "relative h-8 w-14 shrink-0 rounded-full border border-white/[0.08] transition-colors duration-[180ms] ease-[cubic-bezier(0.2,0.8,0.2,1)]",
+            aiOn ? "bg-[#84CC16]" : "bg-obsidian",
           )}
         >
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.span
-              key={killed ? "killed" : "armed"}
-              className="block"
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.18 }}
-            >
-              <span className="tech-label block opacity-70">
-                {killed ? "Engaged" : "Armed"}
-              </span>
-              <span className="mt-1 block text-sm font-semibold">
-                {killed ? "AI paused" : "Kill Switch"}
-              </span>
-            </motion.span>
-          </AnimatePresence>
-        </motion.button>
+          <motion.span
+            className="absolute left-1 top-1 size-5 rounded-full bg-[#FAFAFA] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.35)]"
+            animate={{ x: aiOn ? 24 : 0 }}
+            transition={{ type: "spring", stiffness: 520, damping: 32 }}
+          />
+        </button>
       </div>
+      <p className="mt-4 text-sm leading-relaxed text-[#A1A1AA]">
+        One switch pauses AI triage and voice routing across the whole
+        portfolio. Turn it back on when you are ready — nothing is lost.
+      </p>
       <div className="mt-auto grid gap-2 pt-5 sm:grid-cols-3">
         {statuses.map(([label, value]) => (
           <div key={label} className="rounded-xl border border-white/[0.08] bg-obsidian px-3 py-2.5">
@@ -840,13 +828,13 @@ function OperatorSurface() {
         <SectionIntro
           eyebrow="Operator surface"
           title="Built for the basement, not the boardroom."
-          body="Work keeps going when the signal drops, a person can switch the AI off in one tap, and the data never leaves Canada."
+          body="Work keeps going when the signal drops, a person can turn the AI off with one switch, and the data never leaves Canada."
         />
 
         <RiseIn className="mt-12">
           <div className="grid items-stretch gap-3 md:grid-cols-12 md:gap-4">
             <OfflineCell />
-            <KillSwitchCell />
+            <AiSwitchCell />
 
             <BentoCell className="p-5 md:col-span-12 md:p-6">
               <div className="flex flex-wrap items-end justify-between gap-3">

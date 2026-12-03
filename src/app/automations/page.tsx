@@ -8,7 +8,7 @@ import { FeatureBlock, MockFrame } from "@/components/shared/feature-block";
 export const metadata: Metadata = {
   title: "AI & Automations",
   description:
-    "AI Triage on the building phone line, Ask Vilar shift briefings, Outlook inbox drafts, a House Rules concierge, noise complaints with courtesy notices and resident translation — with an AI Kill Switch.",
+    "AI Triage on the building phone line, Ask Vilar shift briefings, Outlook inbox drafts, a House Rules concierge, noise complaints with courtesy notices and resident translation — with an AI Switch.",
 };
 
 export default function AutomationsPage() {
@@ -69,9 +69,12 @@ export default function AutomationsPage() {
               <p className="metric mt-2 text-xs text-zinc-400">Connecting on-call manager…</p>
             </div>
             <div className="flex items-center justify-between rounded-2xl border border-white/[0.08] px-4 py-3">
-              <span className="text-sm">AI Kill Switch</span>
-              <span className="rounded-full bg-brand px-2.5 py-1 text-[10px] font-medium text-obsidian">
-                Armed
+              <span className="text-sm">AI Switch</span>
+              <span
+                aria-label="AI Switch on"
+                className="relative h-8 w-14 shrink-0 rounded-full border border-white/[0.08] bg-brand"
+              >
+                <span className="absolute right-1 top-1 size-5 rounded-full bg-[#FAFAFA] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.35)]" />
               </span>
             </div>
           </div>
