@@ -18,6 +18,13 @@ import {
 import { useBooking } from "@/components/booking/booking-context";
 import { Button } from "@/components/ui/button";
 import { APP_URL } from "@/lib/links";
+import {
+  ConciergeChat,
+  RecordDiagram,
+  ShiftBriefing,
+  TurnoverChecklist,
+  VendorGate,
+} from "@/components/home/home-animations";
 import { cn } from "@/lib/utils";
 
 /* ────────────────────────────────────────────────────────────────────────── */
@@ -400,6 +407,7 @@ const storySteps = [
     body: "Unit 604 moves Vacant → Make Ready → Inspect → Lease Ready on a live Kanban. Room photos are AI-graded; failed checks open work orders before a clipboard ever hits the desk.",
     tags: ["Make-Ready", "AI Vision", "Checklist"],
     panelTitle: "Turnover · Unit 604",
+    visual: "turnover",
     panel: [
       ["Paint punch", "Done"],
       ["Vision inspect", "Pass 94%"],
@@ -412,6 +420,7 @@ const storySteps = [
     body: "Fire Code, TSSA, Backflow, extinguishers, and RTA/LTB Notices chase certificates automatically. Expired COI or WSIB blocks vendor dispatch — Master Key checkouts stay auditable.",
     tags: ["Fire Code", "TSSA", "COI · WSIB"],
     panelTitle: "Compliance · Tower A",
+    visual: "vendor",
     panel: [
       ["Extinguisher cert", "Due 14d"],
       ["Vendor COI", "Blocked"],
@@ -424,6 +433,7 @@ const storySteps = [
     body: "Building budgets, authority-based approvals, and invoice-to-Work-Order matching give Head Office true cost per unit — while asset lifecycle feeds CapEx forecasts before surprises hit.",
     tags: ["Budgets", "WO match", "CapEx"],
     panelTitle: "Head Office · Portfolio",
+    visual: null,
     panel: [
       ["Budget · Tower B", "82% used"],
       ["Invoice ↔ WO", "Matched"],
@@ -435,7 +445,8 @@ const storySteps = [
     title: "Moves, amenities, and House Rules Concierge",
     body: "Elevator bookings with deposits, guest suites with integrated payment, and an AI Concierge that answers from that building’s House Rules — not a generic script.",
     tags: ["Moves", "Amenities", "Rules AI"],
-    panelTitle: "Resident surface",
+    panelTitle: "House Rules Concierge",
+    visual: "concierge",
     panel: [
       ["Elevator · Sat", "Deposit held"],
       ["Guest suite", "Paid"],
@@ -448,6 +459,7 @@ const storySteps = [
     body: "Ask Vilar reads the building’s live data and lists what matters first — open emergencies, vendor arrivals and COI status, 24-hour notices, turnovers and Fire Code items due.",
     tags: ["Ask Vilar", "Shift briefing", "Outlook drafts"],
     panelTitle: "Shift briefing · 7:00 AM",
+    visual: "briefing",
     panel: [
       ["Unit 604 · kitchen leak", "Priority"],
       ["Forest City Mechanical", "ETA 10:30"],
@@ -455,6 +467,13 @@ const storySteps = [
     ],
   },
 ] as const;
+
+const storyVisuals = {
+  turnover: TurnoverChecklist,
+  vendor: VendorGate,
+  concierge: ConciergeChat,
+  briefing: ShiftBriefing,
+} as const;
 
 function ScrollStory() {
   const [active, setActive] = useState(0);
@@ -477,6 +496,7 @@ function ScrollStory() {
   }, []);
 
   const step = storySteps[active];
+  const Visual = step.visual ? storyVisuals[step.visual] : null;
   const total = storySteps.length;
 
   return (
@@ -571,7 +591,12 @@ function ScrollStory() {
                     <p className="font-display text-2xl font-semibold tracking-display leading-monument text-[#FAFAFA]">
                       {step.panelTitle}
                     </p>
-                    <ul className="mt-6 space-y-2">
+                    {Visual ? (
+                      <div className="mt-6 min-h-[18rem]">
+                        <Visual />
+                      </div>
+                    ) : (
+                    <ul className="mt-6 min-h-[18rem] space-y-2">
                       {step.panel.map(([label, status], index) => (
                         <motion.li
                           key={label}
@@ -589,6 +614,7 @@ function ScrollStory() {
                         </motion.li>
                       ))}
                     </ul>
+                    )}
                     <p className="tech-label mt-6 text-[#A1A1AA]">
                       Manager OS · live building
                     </p>
@@ -650,7 +676,11 @@ function Workspaces() {
           body="Head Office, building managers and residents each get their own view of the same building data — nobody re-types what someone else already entered."
         />
 
-        <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] md:grid-cols-3">
+        <RiseIn className="mt-12">
+          <RecordDiagram />
+        </RiseIn>
+
+        <div className="mt-4 grid gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] md:grid-cols-3">
           {workspaces.map((space, index) => (
             <motion.div
               key={space.role}
