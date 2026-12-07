@@ -42,3 +42,7 @@ next-env.d.ts
 
 # Document the required variables without values
 !.env.example
+
+# design-taste-frontend build folder (the published Home lives in public/)
+home-build/
+.taste-skill/
