@@ -50,29 +50,29 @@ export default function AutomationsPage() {
           "Resident messages translated into English with the original kept",
         ]}
       >
-        <MockFrame title="AI Triage · Building phone line" dark>
+        <MockFrame title="AI Triage · Building phone line">
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-xs text-zinc-500">Live call</p>
                 <p className="font-semibold tracking-tight">Flooding · Unit 112</p>
               </div>
-              <span className="rounded-full bg-rose-500/15 px-2.5 py-1 text-[10px] font-medium text-rose-300 ring-1 ring-inset ring-rose-500/30">
+              <span className="rounded-full bg-rose-50 px-2.5 py-1 text-[10px] font-medium text-rose-700 ring-1 ring-inset ring-rose-200">
                 Emergency
               </span>
             </div>
-            <div className="rounded-2xl border border-white/[0.08] bg-elevated p-4">
+            <div className="rounded-2xl border border-zinc-200/70 bg-zinc-surface p-4">
               <p className="text-xs text-zinc-500">Warm transfer</p>
-              <div className="mt-3 h-2 overflow-hidden rounded-full bg-zinc-800">
+              <div className="mt-3 h-2 overflow-hidden rounded-full bg-zinc-200">
                 <div className="h-full w-2/3 rounded-full bg-brand" />
               </div>
-              <p className="metric mt-2 text-xs text-zinc-400">Connecting on-call manager…</p>
+              <p className="metric mt-2 text-xs text-zinc-500">Connecting on-call manager…</p>
             </div>
-            <div className="flex items-center justify-between rounded-2xl border border-white/[0.08] px-4 py-3">
+            <div className="flex items-center justify-between rounded-2xl border border-zinc-200/70 bg-zinc-surface px-4 py-3">
               <span className="text-sm">AI Switch</span>
               <span
                 aria-label="AI Switch on"
-                className="relative h-8 w-14 shrink-0 rounded-full border border-white/[0.08] bg-brand"
+                className="relative h-8 w-14 shrink-0 rounded-full border border-black/[0.06] bg-brand"
               >
                 <span className="absolute right-1 top-1 size-5 rounded-full bg-[#FAFAFA] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.35)]" />
               </span>

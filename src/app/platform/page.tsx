@@ -205,23 +205,23 @@ export default function PlatformPage() {
           "Rating after each completed service",
         ]}
       >
-        <MockFrame title="Vendors · Register" dark>
-          <div className="space-y-3">
-            <div className="rounded-2xl border border-white/[0.08] bg-elevated p-4">
+        <MockFrame title="Vendors · Register">
+          <div className="space-y-2">
+            <div className="rounded-2xl border border-zinc-200/70 bg-zinc-surface p-4">
               <p className="text-xs text-zinc-500">Dispatch gate</p>
               <p className="mt-1 text-lg font-semibold tracking-tight">
-                Northline Cleaning · <span className="text-rose-300">Blocked</span>
+                Northline Cleaning · <span className="text-rose-600">Blocked</span>
               </p>
-              <p className="mt-1 text-xs text-zinc-400">
+              <p className="mt-1 text-xs text-zinc-500">
                 No work order or master key until a valid COI is attached
               </p>
             </div>
             <div className="grid grid-cols-2 gap-2 text-xs">
-              <div className="rounded-2xl border border-white/[0.08] p-3">
+              <div className="rounded-2xl border border-zinc-200/70 bg-zinc-surface p-3">
                 <p className="text-zinc-500">Maple Elevator</p>
-                <p className="mt-1 font-medium text-amber-300">COI expires in 3 days</p>
+                <p className="mt-1 font-medium text-amber-700">COI expires in 3 days</p>
               </div>
-              <div className="rounded-2xl border border-white/[0.08] p-3">
+              <div className="rounded-2xl border border-zinc-200/70 bg-zinc-surface p-3">
                 <p className="text-zinc-500">Forest City Mechanical</p>
                 <p className="mt-1 font-medium">Clear · COI to 2027</p>
               </div>
