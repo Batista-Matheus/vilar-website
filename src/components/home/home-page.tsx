@@ -435,9 +435,9 @@ const storySteps = [
   {
     id: "resident",
     title: "Moves, amenities, and House Rules Concierge",
-    body: "Elevator bookings with deposits, guest suites with integrated payment, and an AI Concierge that answers from that building’s House Rules — not a generic script.",
+    body: "Elevator bookings with deposits, guest suites with integrated payment, and Lya, Vilar’s AI assistant, answering from that building’s House Rules — not a generic script.",
     tags: ["Moves", "Amenities", "Rules AI"],
-    panelTitle: "House Rules Concierge",
+    panelTitle: "Ask Lya · House Rules",
     visual: "concierge",
     panel: [
       ["Elevator · Sat", "Deposit held"],
