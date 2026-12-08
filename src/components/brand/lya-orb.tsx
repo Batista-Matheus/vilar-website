@@ -4,8 +4,8 @@ import { cn } from "@/lib/utils";
 export type LyaOrbState = "idle" | "listening" | "speaking";
 
 /**
- * Lya's visual identity: a soft liquid sphere where Vilar green and
- * obsidian flow into each other. It drifts slowly at rest, faster while
+ * Lya's visual identity: a soft liquid sphere where Vilar green,
+ * obsidian, white and grey flow into each other. It drifts slowly at rest, faster while
  * she listens and pulses while she speaks. No face, on purpose.
  */
 export function LyaOrb({
@@ -32,6 +32,9 @@ export function LyaOrb({
           <span className="lya-c lya-c-3" />
           <span className="lya-c lya-c-4" />
           <span className="lya-c lya-c-5" />
+          <span className="lya-c lya-c-6" />
+          <span className="lya-c lya-c-7" />
+          <span className="lya-c lya-c-8" />
         </span>
       </span>
       <span className="lya-orb-shade absolute" />

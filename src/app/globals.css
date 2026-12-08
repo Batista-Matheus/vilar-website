@@ -291,9 +291,27 @@
 }
 .lya-c-5 {
   width: 30%; height: 30%; left: 34%; top: 30%;
-  background: #d9f99d;
-  opacity: 0.8;
+  background: #ffffff;
+  opacity: 0.7;
   animation: lya-drift-2 7s ease-in-out infinite reverse;
+}
+.lya-c-6 {
+  width: 40%; height: 40%; left: 4%; top: 40%;
+  background: #a1a1aa;
+  opacity: 0.85;
+  animation: lya-drift-3 10s ease-in-out infinite reverse;
+}
+.lya-c-7 {
+  width: 34%; height: 34%; right: 18%; top: 4%;
+  background: #ffffff;
+  opacity: 0.9;
+  animation: lya-drift-2 12s ease-in-out infinite;
+}
+.lya-c-8 {
+  width: 32%; height: 32%; right: 6%; bottom: 30%;
+  background: #e4e4e7;
+  opacity: 0.75;
+  animation: lya-drift-1 8.5s ease-in-out infinite;
 }
 .lya-orb-shade {
   inset: 0;
