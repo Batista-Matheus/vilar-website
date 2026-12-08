@@ -95,7 +95,7 @@ for (const vp of viewports) {
       return { vw, docW, bodyW, offenders: offenders.slice(0, 25), tiny: [...new Set(tiny)].slice(0, 15), smallTaps: [...new Set(smallTaps)].slice(0, 20) };
     });
     const file = `ux-audit/shots/${vp.name}${path === "/" ? "-home" : path.replace(/\//g, "-")}.png`;
-    await page.screenshot({ path: file, fullPage: true });
+    await page.screenshot({ path: file.replace(".png", ".jpg"), fullPage: true, type: "jpeg", quality: 55 });
     report.push({ viewport: vp.name, path, errors: errors.slice(0, 5), ...result });
     console.log(`${vp.name} ${path} docW=${result.docW} vw=${result.vw} offenders=${result.offenders.length}`);
   }

@@ -3,6 +3,8 @@ on:
   workflow_dispatch:
   push:
     branches: [ux-fixes]
+permissions:
+  contents: write
 jobs:
   audit:
     runs-on: ubuntu-latest
@@ -22,8 +24,17 @@ jobs:
           npm run start &
           npx --yes wait-on http://localhost:3847 --timeout 60000
       - run: node scripts/ux-audit.mjs
-      - uses: actions/upload-artifact@v4
+      - name: Publish results to the ux-audit-results branch
         if: always()
-        with:
-          name: ux-audit
-          path: ux-audit/
+        run: |
+          git config user.name "ux-audit"
+          git config user.email "ux-audit@users.noreply.github.com"
+          mv ux-audit /tmp/ux-audit
+          git checkout --orphan ux-audit-results
+          git rm -rq --cached . || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r /tmp/ux-audit/. .
+          echo "${{ github.sha }}" > SOURCE_SHA
+          git add -A
+          git commit -qm "UX audit for ${{ github.sha }}"
+          git push -f origin ux-audit-results
