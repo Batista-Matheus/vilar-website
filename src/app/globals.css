@@ -246,73 +246,87 @@
   inset: 0;
 }
 
-/* ── Lya orb: a gaseous sphere of Vilar green and obsidian ───────────── */
+/* ── Lya orb: liquid Vilar green inside an obsidian glass sphere ─────── */
 .lya-orb {
   --s: 96px;
   border-radius: 9999px;
   isolation: isolate;
 }
+.lya-orb-svgdefs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
 .lya-orb-glow {
-  inset: -18%;
+  inset: -22%;
   border-radius: 9999px;
-  background: radial-gradient(circle, rgb(132 204 22 / 0.28) 0%, rgb(132 204 22 / 0) 62%);
-  animation: lya-glow 5s ease-in-out infinite;
+  background: radial-gradient(circle, rgb(132 204 22 / 0.32) 0%, rgb(132 204 22 / 0) 60%);
+  animation: lya-glow 4s ease-in-out infinite;
 }
 .lya-orb-body {
   inset: 0;
   border-radius: 9999px;
   overflow: hidden;
-  background: #050506;
-  box-shadow:
-    inset 0 0 calc(var(--s) * 0.12) rgb(0 0 0 / 0.9),
-    0 0 0 1px rgb(132 204 22 / 0.18);
-  animation: lya-breathe 5s ease-in-out infinite;
+  background: radial-gradient(circle at 50% 60%, #111114 0%, #050506 70%);
+  animation: lya-breathe 4s ease-in-out infinite;
 }
-.lya-gas {
+.lya-liquid {
   position: absolute;
-  inset: -30%;
+  inset: -10%;
+}
+.lya-blob {
+  position: absolute;
+  border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+}
+.lya-blob-1 {
+  inset: 14% 10% 20% 16%;
+  background: radial-gradient(circle at 35% 30%, #ecfccb 0%, #bef264 18%, #84cc16 45%, #4d7c0f 80%);
+  animation: lya-morph 7s ease-in-out infinite, lya-spin 12s linear infinite;
+}
+.lya-blob-2 {
+  inset: 30% 6% 6% 34%;
+  background: radial-gradient(circle at 60% 40%, #a3e635 0%, #4d7c0f 55%, #1a2e05 100%);
+  opacity: 0.9;
+  animation: lya-morph 9s ease-in-out infinite reverse, lya-spin 16s linear infinite reverse;
+}
+.lya-blob-3 {
+  inset: 2% 30% 36% 2%;
+  background: radial-gradient(circle, #050506 0%, rgb(5 5 6 / 0.85) 35%, transparent 70%);
+  animation: lya-morph 6s ease-in-out infinite, lya-spin 10s linear infinite;
+}
+.lya-orb-rim {
+  inset: 0;
   border-radius: 9999px;
-  filter: blur(calc(var(--s) * 0.07));
-  mix-blend-mode: screen;
-}
-.lya-gas-1 {
-  background:
-    radial-gradient(circle at 30% 35%, #bef264 0%, rgb(132 204 22 / 0.85) 14%, transparent 38%),
-    radial-gradient(circle at 70% 70%, rgb(77 124 15 / 0.9) 0%, transparent 34%);
-  animation: lya-swirl 11s linear infinite;
-}
-.lya-gas-2 {
-  background:
-    radial-gradient(circle at 68% 30%, rgb(132 204 22 / 0.75) 0%, transparent 30%),
-    radial-gradient(circle at 28% 72%, rgb(54 83 20 / 0.95) 0%, transparent 36%);
-  animation: lya-swirl 15s linear infinite reverse;
-}
-.lya-gas-3 {
-  mix-blend-mode: multiply;
-  background:
-    radial-gradient(circle at 50% 50%, #050506 0%, transparent 22%),
-    radial-gradient(circle at 78% 46%, #050506 0%, transparent 20%),
-    radial-gradient(circle at 24% 50%, #09090b 0%, transparent 18%);
-  animation: lya-swirl 19s linear infinite;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    inset 0 calc(var(--s) * -0.06) calc(var(--s) * 0.14) rgb(132 204 22 / 0.35),
+    inset 0 calc(var(--s) * 0.05) calc(var(--s) * 0.12) rgb(0 0 0 / 0.85);
 }
 .lya-orb-sheen {
   inset: 0;
   border-radius: 9999px;
-  background: radial-gradient(circle at 32% 26%, rgb(255 255 255 / 0.22) 0%, transparent 30%);
   pointer-events: none;
+  background:
+    radial-gradient(ellipse 34% 20% at 34% 20%, rgb(255 255 255 / 0.55) 0%, rgb(255 255 255 / 0) 100%),
+    radial-gradient(ellipse 14% 8% at 70% 84%, rgb(255 255 255 / 0.18) 0%, rgb(255 255 255 / 0) 100%);
 }
-.lya-orb[data-state="listening"] .lya-gas-1 { animation-duration: 7s; }
-.lya-orb[data-state="listening"] .lya-gas-2 { animation-duration: 9s; }
-.lya-orb[data-state="listening"] .lya-gas-3 { animation-duration: 12s; }
-.lya-orb[data-state="speaking"] .lya-gas-1 { animation-duration: 3.5s; }
-.lya-orb[data-state="speaking"] .lya-gas-2 { animation-duration: 4.5s; }
-.lya-orb[data-state="speaking"] .lya-gas-3 { animation-duration: 6s; }
-.lya-orb[data-state="speaking"] .lya-orb-body { animation: lya-speak 1s ease-in-out infinite; }
-.lya-orb[data-state="speaking"] .lya-orb-glow { animation: lya-glow 1s ease-in-out infinite; }
-@keyframes lya-swirl {
-  from { transform: rotate(0deg) scale(1); }
-  50% { transform: rotate(180deg) scale(1.08); }
-  to { transform: rotate(360deg) scale(1); }
+.lya-orb[data-state="listening"] .lya-blob-1 { animation-duration: 4.5s, 8s; }
+.lya-orb[data-state="listening"] .lya-blob-2 { animation-duration: 5.5s, 10s; }
+.lya-orb[data-state="listening"] .lya-blob-3 { animation-duration: 4s, 7s; }
+.lya-orb[data-state="speaking"] .lya-blob-1 { animation-duration: 1.8s, 4s; }
+.lya-orb[data-state="speaking"] .lya-blob-2 { animation-duration: 2.2s, 5s; }
+.lya-orb[data-state="speaking"] .lya-blob-3 { animation-duration: 1.6s, 3.5s; }
+.lya-orb[data-state="speaking"] .lya-orb-body { animation: lya-speak 0.9s ease-in-out infinite; }
+.lya-orb[data-state="speaking"] .lya-orb-glow { animation: lya-glow 0.9s ease-in-out infinite; }
+@keyframes lya-morph {
+  0%, 100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; }
+  25% { border-radius: 58% 42% 38% 62% / 55% 36% 64% 45%; }
+  50% { border-radius: 36% 64% 56% 44% / 62% 58% 42% 38%; }
+  75% { border-radius: 63% 37% 44% 56% / 39% 61% 39% 61%; }
+}
+@keyframes lya-spin {
+  to { transform: rotate(360deg); }
 }
 @keyframes lya-breathe {
   0%, 100% { transform: scale(0.98); }
