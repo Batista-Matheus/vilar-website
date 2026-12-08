@@ -99,7 +99,7 @@ const features = [
     copy: "Residents write in English, Mandarin Chinese (中文), Hindi (हिन्दी), Spanish (Español), French (Français), Arabic (العربية), Bengali (বাংলা), Portuguese (Português), Russian (Русский), or Urdu (اردو) — managers still work in English.",
     screen: (
       <>
-        <p className="text-xs text-zinc-500">Ask Vilar</p>
+        <p className="text-xs text-zinc-500">Ask Lya</p>
         <p className="mt-1 text-lg font-semibold tracking-tight text-obsidian">
           Manutenção
         </p>
@@ -172,7 +172,7 @@ export default function ResidentsPage() {
               ["Emergency help", "A direct path to on-call help, day or night."],
               ["Building Notices", "Entry notices and announcements, acknowledged in the app."],
               ["Welcome Pack", "Move-in information for new residents."],
-              ["Ask Vilar", "Questions answered from the building’s own rules."],
+              ["Ask Lya", "Questions answered from the building’s own rules."],
             ].map(([title, body]) => (
               <div key={title} className="bg-white p-5">
                 <p className="font-display text-base font-semibold tracking-tight text-obsidian">

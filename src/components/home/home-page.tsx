@@ -448,8 +448,8 @@ const storySteps = [
   {
     id: "briefing",
     title: "A shift briefing before the first coffee",
-    body: "Ask Vilar reads the building’s live data and lists what matters first — open emergencies, vendor arrivals and COI status, 24-hour notices, turnovers and Fire Code items due.",
-    tags: ["Ask Vilar", "Shift briefing", "Outlook drafts"],
+    body: "Ask Lya reads the building’s live data and lists what matters first — open emergencies, vendor arrivals and COI status, 24-hour notices, turnovers and Fire Code items due.",
+    tags: ["Ask Lya", "Shift briefing", "Outlook drafts"],
     panelTitle: "Shift briefing · 7:00 AM",
     visual: "briefing",
     panel: [

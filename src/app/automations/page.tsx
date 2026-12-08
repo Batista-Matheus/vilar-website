@@ -8,7 +8,7 @@ import { FeatureBlock, MockFrame } from "@/components/shared/feature-block";
 export const metadata: Metadata = {
   title: "AI & Automations",
   description:
-    "AI Triage on the building phone line, Ask Vilar shift briefings, Outlook inbox drafts, a House Rules concierge, noise complaints with courtesy notices and resident translation — with an AI Switch.",
+    "AI Triage on the building phone line, Ask Lya shift briefings, Outlook inbox drafts, a House Rules concierge, noise complaints with courtesy notices and resident translation — with an AI Switch.",
 };
 
 export default function AutomationsPage() {
@@ -83,9 +83,9 @@ export default function AutomationsPage() {
 
       <FeatureBlock
         reverse
-        eyebrow="Ask Vilar"
+        eyebrow="Ask Lya"
         title="A shift briefing written from live building data."
-        description="Ask Vilar knows the building it is looking at. It opens the shift with what needs attention first and answers follow-up questions about the same data."
+        description="Ask Lya knows the building it is looking at. It opens the shift with what needs attention first and answers follow-up questions about the same data."
         bullets={[
           "Emergencies and open priority work",
           "Vendor arrivals and COI status",
@@ -93,7 +93,7 @@ export default function AutomationsPage() {
           "Turnovers and Fire Code items due",
         ]}
       >
-        <MockFrame title="Ask Vilar · Shift briefing">
+        <MockFrame title="Ask Lya · Shift briefing">
           <div className="space-y-2 text-sm">
             {[
               ["1", "Unit 604 · kitchen leak — priority work order open"],
@@ -152,15 +152,15 @@ export default function AutomationsPage() {
         reverse
         eyebrow="Building Rules"
         title="Answers from this building’s rules, not the internet."
-        description="Head Office publishes each building’s rules once. Managers see them read-only, and Ask Vilar answers residents from that same text."
+        description="Head Office publishes each building’s rules once. Managers see them read-only, and Ask Lya answers residents from that same text."
         bullets={[
           "Rules managed by Head Office, read-only for managers",
-          "Synced with the Ask Vilar knowledge base",
+          "Synced with the Ask Lya knowledge base",
           "Quiet hours, pets, balconies, parking and more",
           "Ambiguous questions escalate to the manager",
         ]}
       >
-        <MockFrame title="Ask Vilar · Building Rules">
+        <MockFrame title="Ask Lya · Building Rules">
           <div className="space-y-3">
             <div className="rounded-2xl border border-zinc-200/70 bg-zinc-surface px-4 py-3">
               <p className="text-xs text-zinc-500">Resident</p>
@@ -219,7 +219,7 @@ export default function AutomationsPage() {
 
       <ConversionBanner
         title="Automate the busywork. Keep the judgment."
-        subtitle="See AI Triage, Ask Vilar and the Outlook inbox running on a live building."
+        subtitle="See AI Triage, Ask Lya and the Outlook inbox running on a live building."
       />
     </>
   );
