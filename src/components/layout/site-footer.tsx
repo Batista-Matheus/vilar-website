@@ -7,6 +7,7 @@ type FooterLink = { href: string; label: string; external?: boolean };
 const productLinks: FooterLink[] = [
   { href: "/platform", label: "Platform" },
   { href: "/automations", label: "AI & Automations" },
+  { href: "/ask-lya", label: "Ask Lya" },
   { href: "/compliance", label: "Ontario Compliance" },
   { href: "/residents", label: "Resident App" },
   { href: "/pricing", label: "Pricing" },

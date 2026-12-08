@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { LyaOrb } from "@/components/brand/lya-orb";
 import { TranslationDemo } from "@/components/automations/translation-demo";
 import { AutomationsPipelineVisual } from "@/components/heroes/automations-pipeline";
 import { ConversionBanner } from "@/components/layout/conversion-banner";
@@ -8,7 +10,7 @@ import { FeatureBlock, MockFrame } from "@/components/shared/feature-block";
 export const metadata: Metadata = {
   title: "AI & Automations",
   description:
-    "AI Triage on the building phone line, Ask Vilar shift briefings, Outlook inbox drafts, a House Rules concierge, noise complaints with courtesy notices and resident translation — with an AI Switch.",
+    "Lya, the AI assistant on the building phone line, shift briefings and building rules, plus Outlook inbox drafts, noise complaints with courtesy notices and resident translation — with an AI Switch.",
 };
 
 export default function AutomationsPage() {
@@ -39,79 +41,28 @@ export default function AutomationsPage() {
         </div>
       </section>
 
-      <FeatureBlock
-        eyebrow="AI Triage"
-        title="The building phone line, answered 24/7."
-        description="Calls to the building line are triaged by AI: routine issues get troubleshooting help and a work order, emergencies get a warm transfer to a person — and every call is logged."
-        bullets={[
-          "Emergency 24/7, routine and Zero-Touch queues",
-          "Warm transfer to on-call staff for emergencies",
-          "Critical alert audit for every escalation",
-          "Resident messages translated into English with the original kept",
-        ]}
-      >
-        <MockFrame title="AI Triage · Building phone line">
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-xs text-zinc-500">Live call</p>
-                <p className="font-semibold tracking-tight">Flooding · Unit 112</p>
-              </div>
-              <span className="rounded-full bg-rose-50 px-2.5 py-1 text-[10px] font-medium text-rose-700 ring-1 ring-inset ring-rose-200">
-                Emergency
-              </span>
-            </div>
-            <div className="rounded-2xl border border-zinc-200/70 bg-zinc-surface p-4">
-              <p className="text-xs text-zinc-500">Warm transfer</p>
-              <div className="mt-3 h-2 overflow-hidden rounded-full bg-zinc-200">
-                <div className="h-full w-2/3 rounded-full bg-brand" />
-              </div>
-              <p className="metric mt-2 text-xs text-zinc-500">Connecting on-call manager…</p>
-            </div>
-            <div className="flex items-center justify-between rounded-2xl border border-zinc-200/70 bg-zinc-surface px-4 py-3">
-              <span className="text-sm">AI Switch</span>
-              <span
-                aria-label="AI Switch on"
-                className="relative h-8 w-14 shrink-0 rounded-full border border-black/[0.06] bg-brand"
-              >
-                <span className="absolute right-1 top-1 size-5 rounded-full bg-[#FAFAFA] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.35)]" />
-              </span>
-            </div>
+      <section className="border-b border-zinc-200/70 py-16 md:py-24">
+        <div className="mx-auto flex max-w-6xl flex-col items-start gap-8 px-5 md:flex-row md:items-center lg:px-8">
+          <LyaOrb size={120} className="shrink-0" />
+          <div className="max-w-2xl">
+            <p className="tech-label mb-2 text-brand-text">Ask Lya</p>
+            <h2 className="font-display text-3xl font-semibold tracking-display leading-monument text-obsidian md:text-4xl">
+              Lya answers the phone line, briefs the shift and knows the rules.
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-zinc-600">
+              Vilar’s AI assistant triages calls to the building line 24/7,
+              opens every shift with a briefing from live data and answers
+              residents from the building’s own rules.
+            </p>
+            <Link
+              href="/ask-lya"
+              className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-brand-text hover:underline"
+            >
+              Meet Lya →
+            </Link>
           </div>
-        </MockFrame>
-      </FeatureBlock>
-
-      <FeatureBlock
-        reverse
-        eyebrow="Ask Vilar"
-        title="A shift briefing written from live building data."
-        description="Ask Vilar knows the building it is looking at. It opens the shift with what needs attention first and answers follow-up questions about the same data."
-        bullets={[
-          "Emergencies and open priority work",
-          "Vendor arrivals and COI status",
-          "24-hour notices and Form N9 move-outs",
-          "Turnovers and Fire Code items due",
-        ]}
-      >
-        <MockFrame title="Ask Vilar · Shift briefing">
-          <div className="space-y-2 text-sm">
-            {[
-              ["1", "Unit 604 · kitchen leak — priority work order open"],
-              ["2", "No vendor visits today · all COIs valid"],
-              ["3", "No entry notices due in the next 48h"],
-              ["4", "8 Fire Code checks due this period"],
-            ].map(([n, text]) => (
-              <div
-                key={n}
-                className="flex gap-3 rounded-2xl border border-zinc-200/70 bg-zinc-surface px-4 py-3"
-              >
-                <span className="font-mono text-xs text-brand-text">{n}</span>
-                <span>{text}</span>
-              </div>
-            ))}
-          </div>
-        </MockFrame>
-      </FeatureBlock>
+        </div>
+      </section>
 
       <FeatureBlock
         eyebrow="Inbox & Outlook"
@@ -150,34 +101,6 @@ export default function AutomationsPage() {
 
       <FeatureBlock
         reverse
-        eyebrow="Building Rules"
-        title="Answers from this building’s rules, not the internet."
-        description="Head Office publishes each building’s rules once. Managers see them read-only, and Ask Vilar answers residents from that same text."
-        bullets={[
-          "Rules managed by Head Office, read-only for managers",
-          "Synced with the Ask Vilar knowledge base",
-          "Quiet hours, pets, balconies, parking and more",
-          "Ambiguous questions escalate to the manager",
-        ]}
-      >
-        <MockFrame title="Ask Vilar · Building Rules">
-          <div className="space-y-3">
-            <div className="rounded-2xl border border-zinc-200/70 bg-zinc-surface px-4 py-3">
-              <p className="text-xs text-zinc-500">Resident</p>
-              <p className="mt-1 text-sm">Can I use a charcoal barbecue on my balcony?</p>
-            </div>
-            <div className="rounded-2xl border border-brand/30 bg-brand-tint px-4 py-3">
-              <p className="text-xs text-brand-text">Building Rules · Balconies & Amenities</p>
-              <p className="mt-1 text-sm text-obsidian">
-                Only electric or natural-gas barbecues listed in the house rules
-                are allowed. Open flames and charcoal are not permitted.
-              </p>
-            </div>
-          </div>
-        </MockFrame>
-      </FeatureBlock>
-
-      <FeatureBlock
         eyebrow="Quiet Hours"
         title="Noise complaints, handled without a confrontation."
         description="A resident reports noise from the app. Vilar checks it against the building’s quiet hours and the unit’s history, then sends the neighbour a friendly courtesy notice — no names, no knock on the door."
@@ -219,7 +142,7 @@ export default function AutomationsPage() {
 
       <ConversionBanner
         title="Automate the busywork. Keep the judgment."
-        subtitle="See AI Triage, Ask Vilar and the Outlook inbox running on a live building."
+        subtitle="See Lya, the Outlook inbox and resident translation running on a live building."
       />
     </>
   );

@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils";
 const navLinks = [
   { href: "/platform", label: "Platform" },
   { href: "/automations", label: "Automations" },
+  { href: "/ask-lya", label: "Ask Lya" },
   { href: "/compliance", label: "Compliance" },
   { href: "/residents", label: "Residents" },
   { href: "/pricing", label: "Pricing" },

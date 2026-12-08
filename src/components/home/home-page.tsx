@@ -435,9 +435,9 @@ const storySteps = [
   {
     id: "resident",
     title: "Moves, amenities, and House Rules Concierge",
-    body: "Elevator bookings with deposits, guest suites with integrated payment, and an AI Concierge that answers from that building’s House Rules — not a generic script.",
+    body: "Elevator bookings with deposits, guest suites with integrated payment, and Lya, Vilar’s AI assistant, answering from that building’s House Rules — not a generic script.",
     tags: ["Moves", "Amenities", "Rules AI"],
-    panelTitle: "House Rules Concierge",
+    panelTitle: "Ask Lya · House Rules",
     visual: "concierge",
     panel: [
       ["Elevator · Sat", "Deposit held"],
@@ -448,8 +448,8 @@ const storySteps = [
   {
     id: "briefing",
     title: "A shift briefing before the first coffee",
-    body: "Ask Vilar reads the building’s live data and lists what matters first — open emergencies, vendor arrivals and COI status, 24-hour notices, turnovers and Fire Code items due.",
-    tags: ["Ask Vilar", "Shift briefing", "Outlook drafts"],
+    body: "Ask Lya reads the building’s live data and lists what matters first — open emergencies, vendor arrivals and COI status, 24-hour notices, turnovers and Fire Code items due.",
+    tags: ["Ask Lya", "Shift briefing", "Outlook drafts"],
     panelTitle: "Shift briefing · 7:00 AM",
     visual: "briefing",
     panel: [

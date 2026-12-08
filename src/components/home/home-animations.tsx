@@ -207,7 +207,7 @@ const briefing: readonly Notice[] = [
 ];
 
 export function ShiftBriefing() {
-  return <NoticeStack notices={briefing} lead="Ask Vilar · reading Tower A's live data" />;
+  return <NoticeStack notices={briefing} lead="Ask Lya · reading Tower A's live data" />;
 }
 
 /* ── House Rules Concierge chat ────────────────────────────────────────── */
