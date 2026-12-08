@@ -5,6 +5,11 @@ import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+import {
+  type Lang,
+  langNames,
+  translateResidentMessage,
+} from "./translation-engine";
 
 const samples = [
   {
@@ -101,89 +106,29 @@ const samples = [
   },
 ];
 
-function detectSample(phrase: string) {
-  const lower = phrase.toLowerCase();
-  if (/[\u0600-\u06FF]/.test(phrase)) {
-    if (/ٹپک|نل|کچن/.test(phrase)) return samples.find((s) => s.id === "ur");
-    return samples.find((s) => s.id === "ar");
-  }
-  if (/[\u4e00-\u9fff]/.test(phrase) || /包裹|取件|快递|厨房/.test(phrase)) {
-    return samples.find((s) => s.id === "zh");
-  }
-  if (/[\u0900-\u097F]/.test(phrase)) return samples.find((s) => s.id === "hi");
-  if (/[\u0980-\u09FF]/.test(phrase)) return samples.find((s) => s.id === "bn");
-  if (/[\u0400-\u04FF]/.test(phrase)) return samples.find((s) => s.id === "ru");
-  if (
-    /torneira|pingando|obrigado|cozinha|vazamento|aquecedor/.test(lower) ||
-    /[ãáàâéêíóôõúç]/.test(lower)
-  ) {
-    return samples.find((s) => s.id === "pt");
-  }
-  if (
-    /elevador|ruido|ruído|estacionamiento|gracias|fuga|calefacci/.test(lower)
-  ) {
-    return samples.find((s) => s.id === "es");
-  }
-  if (/robinet|goutte|cuisine|merci/.test(lower)) {
-    return samples.find((s) => s.id === "fr");
-  }
-  if (/faucet|dripping|kitchen/.test(lower)) {
-    return samples.find((s) => s.id === "en");
-  }
-  return null;
-}
-
-function heuristicEnglish(phrase: string) {
-  const lower = phrase.toLowerCase();
-  if (/faucet|drip|leak|kitchen/.test(lower)) {
-    return "The kitchen faucet has been dripping / leaking.";
-  }
-  if (/elevator|garage|noise|loud/.test(lower)) {
-    return "The parking garage elevator is making a loud noise.";
-  }
-  if (/parcel|locker|pickup|package|expedibox/.test(lower)) {
-    return "My parcel is in the locker — please send the pickup code.";
-  }
-  if (/heat|hot water|furnace|boiler/.test(lower)) {
-    return "No heat / hot water reported — please dispatch maintenance.";
-  }
-  return `Work order request: “${phrase.trim()}”`;
-}
-
-function synthesizeEnglish(phrase: string) {
-  const hit = detectSample(phrase);
-  if (hit) return hit.english;
-  if (!phrase.trim()) return "Waiting for resident message…";
-  return heuristicEnglish(phrase);
-}
-
-function synthesizeReply(phrase: string, native: boolean) {
-  const hit = detectSample(phrase);
-  if (hit) return native ? hit.replyNative : hit.replyEn;
-  const lower = phrase.toLowerCase();
-  if (/parcel|locker|包裹|取件|expedibox/.test(lower)) {
-    return native
-      ? "包裹已登记。取件码已发送到住户应用。"
-      : "Parcel logged. Pickup code sent to the resident app.";
-  }
-  return native
-    ? "Recebemos sua solicitação e abrimos um chamado."
-    : "Thanks — we logged your request and opened a work order.";
-}
-
 export function TranslationDemo() {
   const [activeId, setActiveId] = useState(samples[0].id);
   const [customPhrase, setCustomPhrase] = useState("");
   const [showNativeReply, setShowNativeReply] = useState(false);
 
   const active = samples.find((s) => s.id === activeId) ?? samples[0];
-  const phrase = customPhrase.trim() ? customPhrase : active.resident;
+  const isCustom = customPhrase.trim().length > 0;
+  const phrase = isCustom ? customPhrase : active.resident;
 
-  const english = useMemo(() => synthesizeEnglish(phrase), [phrase]);
-  const reply = useMemo(
-    () => synthesizeReply(phrase, showNativeReply),
-    [phrase, showNativeReply],
-  );
+  const result = useMemo(() => {
+    if (!isCustom) {
+      return {
+        langName: langNames[active.id as Lang],
+        english: active.english,
+        replyEn: active.replyEn,
+        replyNative: active.replyNative,
+      };
+    }
+    return translateResidentMessage(customPhrase);
+  }, [isCustom, active, customPhrase]);
+
+  const english = result.english;
+  const reply = showNativeReply ? result.replyNative : result.replyEn;
 
   return (
     <div className="rounded-3xl border border-zinc-200/70 bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] md:p-6">
@@ -270,13 +215,16 @@ export function TranslationDemo() {
               {showNativeReply ? "Show English" : "Switch language"}
             </Button>
           </div>
+          <p className="mt-3 text-[11px] text-zinc-500">
+            Detected: {result.langName} → English
+          </p>
           <AnimatePresence mode="wait">
             <motion.p
               key={english}
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
-              className="mt-3 text-sm leading-relaxed"
+              className="mt-1 text-sm leading-relaxed"
             >
               {english}
             </motion.p>
