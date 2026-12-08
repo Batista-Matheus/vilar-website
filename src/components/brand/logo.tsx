@@ -12,8 +12,8 @@ export function Logo({ className }: { className?: string; theme?: "dark" | "ligh
       <Image
         src="/vilar-logo.png"
         alt="vilar."
-        width={226}
-        height={81}
+        width={611}
+        height={200}
         className="h-7 w-auto md:h-8"
         priority
       />
