@@ -1,0 +1,544 @@
+[
+  {
+    "viewport": "phone",
+    "path": "/",
+    "errors": [],
+    "vw": 375,
+    "docW": 375,
+    "bodyW": 375,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": [
+      "78x28 Vilar home",
+      "106x27 01. Head Office",
+      "100x27 02. Manager OS",
+      "94x27 03. OpenLobby",
+      "149x30 See Head Office →",
+      "140x30 See Manager OS →",
+      "157x30 See Resident App →",
+      "157x30 Security & trust →",
+      "335x30 Full calculator →"
+    ]
+  },
+  {
+    "viewport": "phone",
+    "path": "/platform",
+    "errors": [],
+    "vw": 375,
+    "docW": 375,
+    "bodyW": 375,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": [
+      "78x28 Vilar home",
+      "335x30 The AI layer on top →"
+    ]
+  },
+  {
+    "viewport": "phone",
+    "path": "/automations",
+    "errors": [],
+    "vw": 375,
+    "docW": 375,
+    "bodyW": 375,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": [
+      "78x28 Vilar home"
+    ]
+  },
+  {
+    "viewport": "phone",
+    "path": "/compliance",
+    "errors": [],
+    "vw": 375,
+    "docW": 375,
+    "bodyW": 375,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": [
+      "78x28 Vilar home"
+    ]
+  },
+  {
+    "viewport": "phone",
+    "path": "/residents",
+    "errors": [],
+    "vw": 375,
+    "docW": 375,
+    "bodyW": 375,
+    "offenders": [],
+    "tiny": [
+      "9px: Home",
+      "9px: Access",
+      "9px: Book",
+      "9px: Ask"
+    ],
+    "smallTaps": [
+      "78x28 Vilar home",
+      "52x23 English",
+      "36x23 中文",
+      "33x23 हिन्दी",
+      "54x23 Español",
+      "58x23 Français",
+      "44x23 العربية",
+      "32x23 বাংলা",
+      "65x23 Português",
+      "58x23 Русский",
+      "33x23 اردو"
+    ]
+  },
+  {
+    "viewport": "phone",
+    "path": "/pricing",
+    "errors": [],
+    "vw": 375,
+    "docW": 375,
+    "bodyW": 375,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": [
+      "78x28 Vilar home"
+    ]
+  },
+  {
+    "viewport": "phone",
+    "path": "/security",
+    "errors": [],
+    "vw": 375,
+    "docW": 375,
+    "bodyW": 375,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": [
+      "78x28 Vilar home",
+      "120x17 security@vilar.ca"
+    ]
+  },
+  {
+    "viewport": "phone",
+    "path": "/demo",
+    "errors": [],
+    "vw": 375,
+    "docW": 375,
+    "bodyW": 375,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": [
+      "78x28 Vilar home",
+      "67x4 Step 1: Manager OS",
+      "67x4 Step 2: Head Office",
+      "67x4 Step 3: OpenLobby",
+      "67x4 Step 4: Launch"
+    ]
+  },
+  {
+    "viewport": "phone",
+    "path": "/privacy",
+    "errors": [],
+    "vw": 375,
+    "docW": 375,
+    "bodyW": 375,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": [
+      "78x28 Vilar home",
+      "115x17 privacy@vilar.ca"
+    ]
+  },
+  {
+    "viewport": "phone",
+    "path": "/terms",
+    "errors": [],
+    "vw": 375,
+    "docW": 375,
+    "bodyW": 375,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": [
+      "78x28 Vilar home",
+      "99x17 legal@vilar.ca"
+    ]
+  },
+  {
+    "viewport": "phone-sm",
+    "path": "/",
+    "errors": [],
+    "vw": 320,
+    "docW": 320,
+    "bodyW": 320,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": [
+      "78x28 Vilar home",
+      "106x27 01. Head Office",
+      "100x27 02. Manager OS",
+      "94x27 03. OpenLobby",
+      "149x30 See Head Office →",
+      "140x30 See Manager OS →",
+      "157x30 See Resident App →",
+      "157x30 Security & trust →",
+      "280x30 Full calculator →"
+    ]
+  },
+  {
+    "viewport": "phone-sm",
+    "path": "/platform",
+    "errors": [],
+    "vw": 320,
+    "docW": 320,
+    "bodyW": 320,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": [
+      "78x28 Vilar home",
+      "280x30 The AI layer on top →"
+    ]
+  },
+  {
+    "viewport": "phone-sm",
+    "path": "/automations",
+    "errors": [],
+    "vw": 320,
+    "docW": 320,
+    "bodyW": 320,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": [
+      "78x28 Vilar home"
+    ]
+  },
+  {
+    "viewport": "phone-sm",
+    "path": "/compliance",
+    "errors": [],
+    "vw": 320,
+    "docW": 320,
+    "bodyW": 320,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": [
+      "78x28 Vilar home"
+    ]
+  },
+  {
+    "viewport": "phone-sm",
+    "path": "/residents",
+    "errors": [],
+    "vw": 320,
+    "docW": 320,
+    "bodyW": 320,
+    "offenders": [],
+    "tiny": [
+      "9px: Home",
+      "9px: Access",
+      "9px: Book",
+      "9px: Ask"
+    ],
+    "smallTaps": [
+      "78x28 Vilar home",
+      "52x23 English",
+      "36x23 中文",
+      "33x23 हिन्दी",
+      "54x23 Español",
+      "58x23 Français",
+      "44x23 العربية",
+      "32x23 বাংলা",
+      "65x23 Português",
+      "58x23 Русский",
+      "33x23 اردو"
+    ]
+  },
+  {
+    "viewport": "phone-sm",
+    "path": "/pricing",
+    "errors": [],
+    "vw": 320,
+    "docW": 320,
+    "bodyW": 320,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": [
+      "78x28 Vilar home"
+    ]
+  },
+  {
+    "viewport": "phone-sm",
+    "path": "/security",
+    "errors": [],
+    "vw": 320,
+    "docW": 320,
+    "bodyW": 320,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": [
+      "78x28 Vilar home",
+      "120x17 security@vilar.ca"
+    ]
+  },
+  {
+    "viewport": "phone-sm",
+    "path": "/demo",
+    "errors": [],
+    "vw": 320,
+    "docW": 320,
+    "bodyW": 320,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": [
+      "78x28 Vilar home",
+      "53x4 Step 1: Manager OS",
+      "53x4 Step 2: Head Office",
+      "53x4 Step 3: OpenLobby",
+      "53x4 Step 4: Launch"
+    ]
+  },
+  {
+    "viewport": "phone-sm",
+    "path": "/privacy",
+    "errors": [],
+    "vw": 320,
+    "docW": 320,
+    "bodyW": 320,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": [
+      "78x28 Vilar home",
+      "115x17 privacy@vilar.ca"
+    ]
+  },
+  {
+    "viewport": "phone-sm",
+    "path": "/terms",
+    "errors": [],
+    "vw": 320,
+    "docW": 320,
+    "bodyW": 320,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": [
+      "78x28 Vilar home",
+      "99x17 legal@vilar.ca"
+    ]
+  },
+  {
+    "viewport": "tablet",
+    "path": "/",
+    "errors": [],
+    "vw": 768,
+    "docW": 768,
+    "bodyW": 768,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": []
+  },
+  {
+    "viewport": "tablet",
+    "path": "/platform",
+    "errors": [],
+    "vw": 768,
+    "docW": 768,
+    "bodyW": 768,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": []
+  },
+  {
+    "viewport": "tablet",
+    "path": "/automations",
+    "errors": [],
+    "vw": 768,
+    "docW": 768,
+    "bodyW": 768,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": []
+  },
+  {
+    "viewport": "tablet",
+    "path": "/compliance",
+    "errors": [],
+    "vw": 768,
+    "docW": 768,
+    "bodyW": 768,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": []
+  },
+  {
+    "viewport": "tablet",
+    "path": "/residents",
+    "errors": [],
+    "vw": 768,
+    "docW": 768,
+    "bodyW": 768,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": []
+  },
+  {
+    "viewport": "tablet",
+    "path": "/pricing",
+    "errors": [],
+    "vw": 768,
+    "docW": 768,
+    "bodyW": 768,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": []
+  },
+  {
+    "viewport": "tablet",
+    "path": "/security",
+    "errors": [],
+    "vw": 768,
+    "docW": 768,
+    "bodyW": 768,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": []
+  },
+  {
+    "viewport": "tablet",
+    "path": "/demo",
+    "errors": [],
+    "vw": 768,
+    "docW": 768,
+    "bodyW": 768,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": []
+  },
+  {
+    "viewport": "tablet",
+    "path": "/privacy",
+    "errors": [],
+    "vw": 768,
+    "docW": 768,
+    "bodyW": 768,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": []
+  },
+  {
+    "viewport": "tablet",
+    "path": "/terms",
+    "errors": [],
+    "vw": 768,
+    "docW": 768,
+    "bodyW": 768,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": []
+  },
+  {
+    "viewport": "desktop",
+    "path": "/",
+    "errors": [],
+    "vw": 1440,
+    "docW": 1440,
+    "bodyW": 1440,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": []
+  },
+  {
+    "viewport": "desktop",
+    "path": "/platform",
+    "errors": [],
+    "vw": 1440,
+    "docW": 1440,
+    "bodyW": 1440,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": []
+  },
+  {
+    "viewport": "desktop",
+    "path": "/automations",
+    "errors": [],
+    "vw": 1440,
+    "docW": 1440,
+    "bodyW": 1440,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": []
+  },
+  {
+    "viewport": "desktop",
+    "path": "/compliance",
+    "errors": [],
+    "vw": 1440,
+    "docW": 1440,
+    "bodyW": 1440,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": []
+  },
+  {
+    "viewport": "desktop",
+    "path": "/residents",
+    "errors": [],
+    "vw": 1440,
+    "docW": 1440,
+    "bodyW": 1440,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": []
+  },
+  {
+    "viewport": "desktop",
+    "path": "/pricing",
+    "errors": [],
+    "vw": 1440,
+    "docW": 1440,
+    "bodyW": 1440,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": []
+  },
+  {
+    "viewport": "desktop",
+    "path": "/security",
+    "errors": [],
+    "vw": 1440,
+    "docW": 1440,
+    "bodyW": 1440,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": []
+  },
+  {
+    "viewport": "desktop",
+    "path": "/demo",
+    "errors": [],
+    "vw": 1440,
+    "docW": 1440,
+    "bodyW": 1440,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": []
+  },
+  {
+    "viewport": "desktop",
+    "path": "/privacy",
+    "errors": [],
+    "vw": 1440,
+    "docW": 1440,
+    "bodyW": 1440,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": []
+  },
+  {
+    "viewport": "desktop",
+    "path": "/terms",
+    "errors": [],
+    "vw": 1440,
+    "docW": 1440,
+    "bodyW": 1440,
+    "offenders": [],
+    "tiny": [],
+    "smallTaps": []
+  }
+]
