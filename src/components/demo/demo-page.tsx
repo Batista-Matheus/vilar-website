@@ -57,13 +57,15 @@ export function DemoPage() {
                 type="button"
                 aria-label={`Step ${index + 1}: ${item.label}`}
                 onClick={() => setStep(index)}
-                className="h-1 flex-1 overflow-hidden rounded-full bg-white/[0.08]"
+                className="flex h-6 flex-1 items-center"
               >
-                <motion.span
-                  className="block h-full rounded-full bg-[#84CC16]"
-                  animate={{ width: index <= step ? "100%" : "0%" }}
-                  transition={reduce ? { duration: 0.12 } : SPRING}
-                />
+                <span className="block h-1 w-full overflow-hidden rounded-full bg-white/[0.08]">
+                  <motion.span
+                    className="block h-full rounded-full bg-[#84CC16]"
+                    animate={{ width: index <= step ? "100%" : "0%" }}
+                    transition={reduce ? { duration: 0.12 } : SPRING}
+                  />
+                </span>
               </button>
             ))}
           </div>

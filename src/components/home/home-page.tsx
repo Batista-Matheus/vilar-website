@@ -312,14 +312,6 @@ function Hero() {
               <span className="tech-label text-[#84CC16]">
                 VILAR AI // BUILDING OPERATIONS OS
               </span>
-              <span className="hidden text-white/20 sm:inline">/</span>
-              <span className="tech-label hidden text-[#A1A1AA] sm:inline">
-                Region: ca-central-1
-              </span>
-              <span className="hidden text-white/20 md:inline">/</span>
-              <span className="tech-label hidden text-[#A1A1AA] md:inline">
-                PIPEDA + AODA
-              </span>
             </div>
           </BlurIn>
 
@@ -328,7 +320,7 @@ function Hero() {
               id="home-hero-h"
               className="text-balance max-w-full font-display text-[2rem] font-semibold leading-[0.98] tracking-[-0.04em] text-[#FAFAFA] sm:text-4xl md:text-5xl lg:text-[3.25rem]"
             >
-              Building Operations OS
+              Building Operations{"\u00a0"}OS
               <br />
               <span className="text-[#71717A]">for Canadian multifamily.</span>
             </h1>
