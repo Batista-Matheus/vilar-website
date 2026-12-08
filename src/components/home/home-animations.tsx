@@ -4,7 +4,7 @@
  * Small looping product scenes for the Home: a turnover checklist that ticks,
  * a vendor dispatch held for an expired COI, the House Rules Concierge
  * answering in the resident's language, the morning briefing arriving, and
- * the "one record, three workspaces" diagram with pulses on its lines.
+ * the Vilar mark opened into one stack, a record climbing its three layers.
  *
  * Each loop runs only while it is on screen and holds its finished state under
  * prefers-reduced-motion.
@@ -288,98 +288,248 @@ function Bubble({ show, side, children }: { show: boolean; side: "me" | "bot"; c
   );
 }
 
-/* ── One record, three workspaces ─────────────────────────────────────── */
+/* ── One system, three ways in ────────────────────────────────────────── */
 
-type DiagramNode = { x: number; y: number; w: number; label: string; sub: string; core?: boolean };
+/*
+ * The Vilar mark, opened up: three layers of one stack, one per workspace.
+ * One real record climbs it. A resident reports a leak in the Resident App,
+ * the same record becomes Manager OS's work order, then Head Office's
+ * portfolio count — entered once, never re-typed. Then the stack closes back
+ * into the mark.
+ *
+ * Steps: 0 open and quiet · 1 Resident App · 2 Manager OS · 3 Head Office ·
+ * 4 closed into the mark (held). Reduced motion shows step 3, still: the
+ * record on all three layers at once.
+ */
 
-function RecordSvg({
-  viewBox,
-  nodes,
-  paths,
-  pulse,
-}: {
+const workspaceLayers = [
+  { title: "Head Office", idle: "every building", record: "1 emergency · on track" },
+  { title: "Manager OS", idle: "work orders · turnovers", record: "WO-1042 · plumber 8:30" },
+  { title: "Resident App", idle: "requests · notices", record: "Unit 812 · leak reported" },
+] as const;
+
+type StackGeometry = {
   viewBox: string;
-  nodes: DiagramNode[];
-  paths: string[];
-  pulse: boolean;
-}) {
+  cx: number;
+  cy: number;
+  w: number;
+  h: number;
+  gap: number;
+  closedGap: number;
+  card: { x: number; w: number; h: number; title: number; line: number };
+  captionY: number;
+  /** Caption centre; defaults to the stack centre. */
+  captionX?: number;
+};
+
+const LIME = "#84CC16";
+const closedFill = ["#84CC16", "#52525B", "#3F3F46"];
+const INTER = "var(--font-inter), system-ui, sans-serif";
+const MONO = "var(--font-geist-mono), ui-monospace, monospace";
+
+function StackSvg({ geo, step }: { geo: StackGeometry; step: number }) {
+  const { cx, cy, w, h } = geo;
+  const closed = step === 4;
+  const gap = closed ? geo.closedGap : geo.gap;
+  const rhombus = `0,${-h / 2} ${w / 2},0 0,${h / 2} ${-w / 2},0`;
+  const move = { duration: 0.7, ease: EASE };
+  // The record enters at the bottom layer (index 2) and climbs one layer a step.
+  const reached = (index: number) => step >= 1 && step <= 3 && step >= 3 - index;
+  const active = step >= 1 && step <= 3 ? 3 - step : -1;
+  const top = [0, 1, 2].find(reached);
+  const pin = { dx: w * 0.12, dy: -h * 0.06 };
+  const layerY = (index: number) => (index - 1) * geo.gap;
+
+  const fillFor = (index: number) => {
+    if (closed) return closedFill[index];
+    if (index === active) return LIME;
+    if (reached(index)) return "#1F2A12";
+    return "#18181B";
+  };
+  const strokeFor = (index: number) => {
+    if (closed || index === active) return fillFor(index);
+    if (reached(index)) return "rgba(132,204,22,0.45)";
+    return "rgba(255,255,255,0.16)";
+  };
+
   return (
-    <svg viewBox={viewBox} className="h-auto w-full" role="img" aria-label="A unit spreadsheet or ERP export is imported into Vilar, which feeds Head Office, Manager OS and the Resident App from the same building record.">
-      {paths.map((d, index) => (
-        <g key={d}>
-          <path d={d} fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="1.5" />
-          {pulse ? (
-            <circle r="3.5" fill="#84CC16">
-              <animateMotion
-                dur="3.2s"
-                repeatCount="indefinite"
-                path={d}
-                begin={`${index === 0 ? 0 : 1.1 + (index - 1) * 0.3}s`}
-                keyPoints="0;1;1"
-                keyTimes="0;0.45;1"
-                calcMode="linear"
+    <svg
+      viewBox={geo.viewBox}
+      className="h-auto w-full"
+      role="img"
+      aria-label="The Vilar mark opened into three layers of one stack. A resident reports a leak in Unit 812 in the Resident App; the same record becomes a work order in Manager OS and an emergency count in Head Office, without anyone re-typing it."
+    >
+      {/* What each workspace sees */}
+      {workspaceLayers.map((layer, index) => {
+        const y = cy + layerY(index);
+        const on = reached(index);
+        const lit = index === active;
+        const leaderFrom = cx + w / 2 + 8;
+        const leaderTo = geo.card.x - 8;
+        return (
+          <motion.g key={layer.title} initial={false} animate={{ opacity: closed ? 0.3 : 1 }} transition={move}>
+            {leaderTo - leaderFrom > 6 ? (
+              <motion.line
+                x1={leaderFrom}
+                x2={leaderTo}
+                y1={y}
+                y2={y}
+                strokeWidth="1.5"
+                initial={false}
+                animate={{ stroke: lit ? LIME : on ? "rgba(132,204,22,0.45)" : "rgba(255,255,255,0.14)" }}
+                transition={{ duration: 0.3 }}
               />
-              <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.05;0.4;0.46;1" dur="3.2s" repeatCount="indefinite" begin={`${index === 0 ? 0 : 1.1 + (index - 1) * 0.3}s`} />
-            </circle>
+            ) : null}
+            <motion.rect
+              x={geo.card.x}
+              y={y - geo.card.h / 2}
+              width={geo.card.w}
+              height={geo.card.h}
+              rx="10"
+              fill="#111114"
+              strokeWidth="1.25"
+              initial={false}
+              animate={{ stroke: lit ? LIME : on ? "rgba(132,204,22,0.4)" : "rgba(255,255,255,0.1)" }}
+              transition={{ duration: 0.3 }}
+            />
+            <motion.text
+              x={geo.card.x + 12}
+              y={y - 3}
+              fontSize={geo.card.title}
+              fontWeight="600"
+              fontFamily={INTER}
+              initial={false}
+              animate={{ fill: on ? "#FAFAFA" : "#A1A1AA" }}
+              transition={{ duration: 0.3 }}
+            >
+              {layer.title}
+            </motion.text>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.text
+                key={on ? "record" : "idle"}
+                x={geo.card.x + 12}
+                y={y + geo.card.line + 4}
+                fontSize={geo.card.line}
+                fontFamily={MONO}
+                fill={lit ? "#A3E635" : on ? "#D4D4D8" : "#71717A"}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0, transition: { duration: 0.15 } }}
+                transition={{ duration: 0.35, ease: EASE }}
+              >
+                {on ? layer.record : layer.idle}
+              </motion.text>
+            </AnimatePresence>
+          </motion.g>
+        );
+      })}
+
+      {/* The stack: bottom layer drawn first so upper layers cover it, like the mark */}
+      <g transform={`translate(${cx} ${cy})`}>
+        {[2, 1, 0].map((index) => (
+          <motion.g key={index} initial={false} animate={{ y: (index - 1) * gap }} transition={move}>
+            <motion.polygon
+              points={rhombus}
+              strokeWidth="1.5"
+              strokeLinejoin="round"
+              initial={false}
+              animate={{ fill: fillFor(index), stroke: strokeFor(index) }}
+              transition={{ duration: 0.45, ease: EASE }}
+            />
+          </motion.g>
+        ))}
+
+        {/* The record climbing: one line through the layers it has reached */}
+        <AnimatePresence>
+          {top !== undefined ? (
+            <motion.g key="pin" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.2 } }}>
+              <motion.line
+                x1={pin.dx}
+                x2={pin.dx}
+                y2={pin.dy + layerY(2)}
+                stroke="#FAFAFA"
+                strokeOpacity="0.6"
+                strokeWidth="1.25"
+                strokeDasharray="3 4"
+                initial={{ y1: pin.dy + layerY(2) }}
+                animate={{ y1: pin.dy + layerY(top) }}
+                transition={{ duration: 0.55, ease: EASE }}
+              />
+              {[0, 1, 2].filter(reached).map((index) => (
+                <motion.circle
+                  key={index}
+                  cx={pin.dx}
+                  cy={pin.dy + layerY(index)}
+                  r="4"
+                  fill="#FAFAFA"
+                  stroke="#09090B"
+                  strokeWidth="1.5"
+                  initial={{ opacity: 0, scale: 0.4 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.3, delay: index === 2 ? 0 : 0.45, ease: EASE }}
+                />
+              ))}
+            </motion.g>
           ) : null}
-        </g>
-      ))}
-      {nodes.map((node) => (
-        <g key={node.label} transform={`translate(${node.x - node.w / 2} ${node.y - 26})`}>
-          <rect
-            width={node.w}
-            height="52"
-            rx="12"
-            fill={node.core ? "#84CC16" : "#111114"}
-            stroke={node.core ? "#84CC16" : "rgba(255,255,255,0.12)"}
-          />
-          <text x={node.w / 2} y="23" textAnchor="middle" fontSize="14" fontWeight="600" fill={node.core ? "#09090B" : "#FAFAFA"} fontFamily="var(--font-inter), system-ui, sans-serif">
-            {node.label}
-          </text>
-          <text x={node.w / 2} y="40" textAnchor="middle" fontSize="10.5" fill={node.core ? "#09090B" : "#A1A1AA"} fontFamily="var(--font-geist-mono), ui-monospace, monospace">
-            {node.sub}
-          </text>
-        </g>
-      ))}
+        </AnimatePresence>
+      </g>
+
+      <motion.text
+        x={geo.captionX ?? cx}
+        y={geo.captionY}
+        textAnchor="middle"
+        fontSize="11"
+        letterSpacing="0.06em"
+        fontFamily={MONO}
+        initial={false}
+        animate={{ fill: closed ? LIME : "#71717A" }}
+        transition={{ duration: 0.4 }}
+      >
+        one building record · entered once
+      </motion.text>
     </svg>
   );
 }
 
+const wideStack: StackGeometry = {
+  viewBox: "0 0 880 312",
+  cx: 300,
+  cy: 150,
+  w: 220,
+  h: 100,
+  gap: 74,
+  closedGap: 22,
+  card: { x: 458, w: 242, h: 54, title: 14, line: 11 },
+  captionY: 300,
+};
+
+const tallStack: StackGeometry = {
+  viewBox: "0 0 360 276",
+  cx: 100,
+  cy: 128,
+  w: 170,
+  h: 78,
+  gap: 62,
+  closedGap: 18,
+  card: { x: 196, w: 160, h: 48, title: 12.5, line: 9.5 },
+  captionY: 262,
+  captionX: 180,
+};
+
 export function RecordDiagram() {
   const [ref, inView] = useOnScreen<HTMLDivElement>();
-  const reduced = useReducedMotion();
-  const pulse = inView && !reduced;
-
-  const wide: DiagramNode[] = [
-    { x: 110, y: 130, w: 170, label: "Units CSV or ERP", sub: "5-minute import" },
-    { x: 430, y: 130, w: 150, label: "Vilar", sub: "one building record", core: true },
-    { x: 770, y: 50, w: 200, label: "Head Office", sub: "every building" },
-    { x: 770, y: 130, w: 200, label: "Manager OS", sub: "work orders · turnovers" },
-    { x: 770, y: 210, w: 200, label: "Resident App", sub: "requests · notices" },
-  ];
-  const widePaths = [
-    "M195 130 H355",
-    "M505 130 H585 Q600 130 600 115 V65 Q600 50 615 50 H670",
-    "M505 130 H670",
-    "M505 130 H585 Q600 130 600 145 V195 Q600 210 615 210 H670",
-  ];
-
-  const tall: DiagramNode[] = [
-    { x: 180, y: 40, w: 220, label: "Units CSV or ERP", sub: "5-minute import" },
-    { x: 180, y: 150, w: 220, label: "Vilar", sub: "one building record", core: true },
-    { x: 180, y: 270, w: 220, label: "Head Office", sub: "every building" },
-    { x: 180, y: 340, w: 220, label: "Manager OS", sub: "work orders · turnovers" },
-    { x: 180, y: 410, w: 220, label: "Resident App", sub: "requests · notices" },
-  ];
-  const tallPaths = ["M180 66 V124", "M290 150 H322 V270 H290", "M290 150 H334 V340 H290", "M290 150 H346 V410 H290"];
+  const reduced = useReducedMotion() ?? false;
+  const loop = useLoopStep(4, 1500, 2800, inView);
+  // Reduced motion holds the most telling frame: the record on all three layers.
+  const step = reduced ? 3 : loop;
 
   return (
     <div ref={ref} className="panel-graphite overflow-hidden rounded-2xl p-5 md:p-8">
       <div className="hidden md:block">
-        <RecordSvg viewBox="0 0 880 260" nodes={wide} paths={widePaths} pulse={pulse} />
+        <StackSvg geo={wideStack} step={step} />
       </div>
       <div className="mx-auto max-w-sm md:hidden">
-        <RecordSvg viewBox="0 0 360 440" nodes={tall} paths={tallPaths} pulse={pulse} />
+        <StackSvg geo={tallStack} step={step} />
       </div>
     </div>
   );
