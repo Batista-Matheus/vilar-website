@@ -1,10 +1,12 @@
+import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 
 export type LyaOrbState = "idle" | "listening" | "speaking";
 
 /**
- * Lya's visual identity: a Vilar-green sphere that breathes while she
- * listens and pulses while she speaks. No face, on purpose.
+ * Lya's visual identity: a gaseous sphere where Vilar green and obsidian
+ * swirl together. It drifts slowly at rest, faster while she listens and
+ * pulses while she speaks. No face, on purpose.
  */
 export function LyaOrb({
   state = "idle",
@@ -20,12 +22,16 @@ export function LyaOrb({
       role="img"
       aria-label={`Lya, Vilar's AI assistant${state === "speaking" ? " (speaking)" : state === "listening" ? " (listening)" : ""}`}
       data-state={state}
-      className={cn("lya-orb relative inline-grid place-items-center", className)}
-      style={{ width: size, height: size }}
+      className={cn("lya-orb relative inline-block", className)}
+      style={{ width: size, height: size, "--s": `${size}px` } as CSSProperties}
     >
-      <span className="lya-orb-halo absolute inset-0 rounded-full" />
-      <span className="lya-orb-halo lya-orb-halo-2 absolute inset-0 rounded-full" />
-      <span className="lya-orb-core absolute inset-[12%] rounded-full" />
+      <span className="lya-orb-glow absolute" />
+      <span className="lya-orb-body absolute">
+        <span className="lya-gas lya-gas-1" />
+        <span className="lya-gas lya-gas-2" />
+        <span className="lya-gas lya-gas-3" />
+      </span>
+      <span className="lya-orb-sheen absolute" />
     </div>
   );
 }
