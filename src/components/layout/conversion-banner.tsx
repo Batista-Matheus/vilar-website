@@ -1,7 +1,7 @@
 "use client";
 
 import { useBooking } from "@/components/booking/booking-context";
-import { SpringButton } from "@/components/motion/spring-button";
+import { Button } from "@/components/ui/button";
 import { APP_URL } from "@/lib/links";
 
 export function ConversionBanner({
@@ -31,19 +31,20 @@ export function ConversionBanner({
           </p>
         </div>
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-          <SpringButton size="lg" onClick={openBooking}>
+          <Button size="lg" className="w-full sm:w-auto" onClick={openBooking}>
             Book a Live Walkthrough
-          </SpringButton>
-          <SpringButton
+          </Button>
+          <Button
             nativeButton={false}
             render={
               <a href={APP_URL} target="_blank" rel="noopener noreferrer" />
             }
             size="lg"
             variant="outline-dark"
+            className="w-full sm:w-auto"
           >
             Explore Vilar AI
-          </SpringButton>
+          </Button>
         </div>
       </div>
     </section>

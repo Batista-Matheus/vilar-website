@@ -39,7 +39,7 @@ export function ComplianceFormGrid() {
             from email threads.
           </p>
         </Reveal>
-        <Stagger className="mt-10 grid gap-4 sm:grid-cols-2">
+        <Stagger className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
           {forms.map((form) => (
             <StaggerItem key={form.code}>
               <article className="h-full rounded-3xl border border-zinc-200/70 bg-zinc-surface p-6">

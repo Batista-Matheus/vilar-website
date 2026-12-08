@@ -90,12 +90,12 @@ export default function PlatformPage() {
             </div>
             <Link
               href="/automations"
-              className="tech-label text-brand-text underline-offset-4 hover:underline"
+              className="tech-label py-2 text-brand-text underline-offset-4 hover:underline"
             >
               The AI layer on top →
             </Link>
           </div>
-          <ol className="grid gap-px overflow-hidden rounded-2xl border border-zinc-200/70 bg-zinc-200/70 sm:grid-cols-2 lg:grid-cols-5">
+          <ol className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-zinc-200/70 bg-zinc-200/70 sm:grid-cols-2 lg:grid-cols-5">
             {modules.map((module, index) => (
               <li key={module.name} className="bg-white">
                 <Link

@@ -165,7 +165,7 @@ export default function ResidentsPage() {
               Everything else they would call the office for.
             </h2>
           </div>
-          <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-zinc-200/70 bg-zinc-200/70 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-zinc-200/70 bg-zinc-200/70 sm:grid-cols-2 lg:grid-cols-3">
             {[
               ["Parking & Lockers", "Their stall, plate and locker in one place."],
               ["Visitors", "One-time guest passes issued from the phone."],

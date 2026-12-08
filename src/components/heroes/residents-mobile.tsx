@@ -170,7 +170,7 @@ export function ResidentsMobileVisual() {
             </AnimatePresence>
           </div>
 
-          <div className="grid gap-2.5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             <motion.div
               key={`ack-${lang.id}`}
               className="rounded-2xl border border-[#84CC16]/35 bg-[#84CC16]/10 px-3 py-3"

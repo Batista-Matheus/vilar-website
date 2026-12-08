@@ -20,11 +20,11 @@ export function FeatureBlock({
     <section className="border-b border-zinc-200/70 py-16 md:py-24">
       <div
         className={cn(
-          "mx-auto grid max-w-6xl items-center gap-10 px-5 lg:grid-cols-2 lg:gap-16 lg:px-8",
+          "mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-5 lg:grid-cols-2 lg:gap-16 lg:px-8",
           reverse && "lg:[&>*:first-child]:order-2",
         )}
       >
-        <Reveal variant="rise">
+        <Reveal variant="rise" className="min-w-0">
           <p className="tech-label mb-2 text-brand-text">{eyebrow}</p>
           <h2 className="font-display text-3xl font-semibold tracking-display leading-monument text-obsidian md:text-4xl">
             {title}
@@ -41,7 +41,7 @@ export function FeatureBlock({
             ))}
           </ul>
         </Reveal>
-        <Reveal variant="blur" delay={0.08}>
+        <Reveal variant="blur" delay={0.08} className="min-w-0">
           {children}
         </Reveal>
       </div>

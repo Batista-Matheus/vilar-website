@@ -74,7 +74,7 @@ export default function SecurityPage() {
               <ShieldCheck className="size-4 text-[#84CC16]" aria-hidden />
               Trust posture · November 2026
             </div>
-            <dl className="mt-5 grid gap-3 sm:grid-cols-2">
+            <dl className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {[
                 ["Region", "ca-central-1 · Montréal"],
                 ["Isolation", "RLS · org / building / unit"],
@@ -115,7 +115,7 @@ export default function SecurityPage() {
             </p>
           </div>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-2">
+          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
             {pillars.map((pillar) => {
               const Icon = pillar.icon;
               return (
@@ -155,7 +155,7 @@ export default function SecurityPage() {
             </p>
           </div>
 
-          <ul className="mt-10 grid gap-3 md:grid-cols-2">
+          <ul className="mt-10 grid grid-cols-1 gap-3 md:grid-cols-2">
             {complianceItems.map((item) => (
               <li
                 key={item.label}
