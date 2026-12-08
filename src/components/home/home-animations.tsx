@@ -62,7 +62,7 @@ const turnoverItems = [
   ["Deep clean", "Done"],
   ["AI vision inspect", "Pass 94%"],
   ["Keys cut · fob active", "Done"],
-  ["Lease Ready", "Listed"],
+  ["Ready for Move-In", "Listed"],
 ] as const;
 
 export function TurnoverChecklist() {
@@ -72,7 +72,7 @@ export function TurnoverChecklist() {
   return (
     <div ref={ref}>
       <div className="flex items-center justify-between font-mono text-[10px] tabular-nums text-[#A1A1AA]">
-        <span>Make Ready → Lease Ready</span>
+        <span>Repairs → Ready for Move-In</span>
         <span>
           {done} / {turnoverItems.length}
         </span>

@@ -131,9 +131,14 @@
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
+  html,
+  body {
+    /* clip (not hidden) keeps position: sticky working and stops sideways
+       scrolling on iOS if anything ever grows past the viewport */
+    overflow-x: clip;
+  }
   body {
     @apply bg-background text-foreground;
-    overflow-x: hidden;
   }
 }
 

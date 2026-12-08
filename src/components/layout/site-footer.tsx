@@ -25,13 +25,13 @@ const legalLinks: FooterLink[] = [
   { href: "/security", label: "Security" },
 ];
 
-const linkClass = "transition-colors hover:text-[#FAFAFA]";
+const linkClass = "inline-block py-1.5 transition-colors hover:text-[#FAFAFA]";
 
 function FooterColumn({ title, links }: { title: string; links: FooterLink[] }) {
   return (
     <div>
       <p className="tech-label mb-4 text-[#A1A1AA]">{title}</p>
-      <ul className="space-y-2.5 text-sm">
+      <ul className="space-y-0.5 text-sm">
         {links.map((link) => (
           <li key={link.label}>
             {link.external ? (
@@ -58,7 +58,7 @@ function FooterColumn({ title, links }: { title: string; links: FooterLink[] }) 
 export function SiteFooter() {
   return (
     <footer className="border-t border-white/[0.08] bg-obsidian text-[#A1A1AA]">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-[1.6fr_1fr_1fr_1fr] lg:px-8">
+      <div className="mx-auto grid grid-cols-1 max-w-6xl gap-12 px-5 py-16 md:grid-cols-[1.6fr_1fr_1fr_1fr] lg:px-8">
         <div>
           <Logo />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-[#A1A1AA]">

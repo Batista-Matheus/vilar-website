@@ -254,9 +254,9 @@ function LiveConsole() {
             transition={{ duration: 0.35, ease: EASE }}
           >
             <div className="mb-5 flex min-w-0 items-end justify-between gap-3">
-              <div className="min-w-0">
+              <div className="shrink-0">
                 <p className="tech-label text-[#A1A1AA]">Context</p>
-                <p className="mt-1 font-display text-lg font-semibold tracking-display leading-monument text-[#FAFAFA] sm:text-xl">
+                <p className="mt-1 whitespace-nowrap font-display text-lg font-semibold tracking-display leading-monument text-[#FAFAFA] sm:text-xl">
                   {ctx.title}
                 </p>
               </div>
@@ -306,7 +306,7 @@ function Hero() {
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_40%_at_72%_28%,rgba(132,204,22,0.14),transparent_65%)]" />
 
       <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-5 pb-14 pt-10 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:pb-16 lg:pt-16">
-        <div className="min-w-0 lg:col-span-5">
+        <div className="min-w-0 lg:col-span-6">
           <BlurIn>
             <div className="mb-5 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2">
               <span className="tech-label text-[#84CC16]">
@@ -326,7 +326,7 @@ function Hero() {
           <BlurIn delay={0.06}>
             <h1
               id="home-hero-h"
-              className="max-w-full font-display text-[2rem] font-semibold leading-[0.98] tracking-[-0.04em] text-[#FAFAFA] sm:text-4xl md:text-5xl lg:text-[3.25rem]"
+              className="text-balance max-w-full font-display text-[2rem] font-semibold leading-[0.98] tracking-[-0.04em] text-[#FAFAFA] sm:text-4xl md:text-5xl lg:text-[3.25rem]"
             >
               Building Operations OS
               <br />
@@ -376,7 +376,7 @@ function Hero() {
                   <dd className="mt-1 font-mono text-xs tabular-nums text-[#FAFAFA] sm:text-sm">
                     {value}
                   </dd>
-                  <dd className="mt-0.5 font-mono text-[10px] text-[#A1A1AA]">{sub}</dd>
+                  <dd className="mt-0.5 hidden font-mono text-[10px] text-[#A1A1AA] sm:block">{sub}</dd>
                 </div>
               ))}
             </dl>
@@ -384,7 +384,7 @@ function Hero() {
         </div>
 
         <motion.div
-          className="min-w-0 lg:col-span-7"
+          className="min-w-0 lg:col-span-6"
           initial={{ opacity: 0, filter: "blur(8px)", y: 16 }}
           animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
           transition={{ duration: 0.7, ease: EASE, delay: 0.15 }}
@@ -404,7 +404,7 @@ const storySteps = [
   {
     id: "turnover",
     title: "Make-Ready turnovers with AI visual inspection",
-    body: "Unit 604 moves Vacant → Make Ready → Inspect → Lease Ready on a live Kanban. Room photos are AI-graded; failed checks open work orders before a clipboard ever hits the desk.",
+    body: "Unit 604 moves from Notice Given to Ready for Move-In on a live board. Room photos are AI-graded; failed checks open work orders before a clipboard ever hits the desk.",
     tags: ["Make-Ready", "AI Vision", "Checklist"],
     panelTitle: "Turnover · Unit 604",
     visual: "turnover",
@@ -475,8 +475,57 @@ const storyVisuals = {
   briefing: ShiftBriefing,
 } as const;
 
+type StoryStep = (typeof storySteps)[number];
+
+function StoryPanelBody({ step }: { step: StoryStep }) {
+  const Visual = step.visual ? storyVisuals[step.visual] : null;
+  return (
+    <>
+      <p className="font-display text-xl font-semibold tracking-display leading-monument text-[#FAFAFA] md:text-2xl">
+        {step.panelTitle}
+      </p>
+      {Visual ? (
+        <div className="mt-5 md:mt-6 lg:min-h-[18rem]">
+          <Visual />
+        </div>
+      ) : (
+        <ul className="mt-5 space-y-2 md:mt-6 lg:min-h-[18rem]">
+          {step.panel.map(([label, status], index) => (
+            <motion.li
+              key={label}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, ease: EASE, delay: 0.06 + index * 0.07 }}
+              className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-obsidian/70 px-3.5 py-3"
+            >
+              <span className="min-w-0 truncate text-sm text-[#FAFAFA]">{label}</span>
+              <span className="shrink-0 font-mono text-[10px] tabular-nums text-[#84CC16]">
+                {status}
+              </span>
+            </motion.li>
+          ))}
+        </ul>
+      )}
+      <p className="tech-label mt-5 text-[#A1A1AA] md:mt-6">Manager OS · live building</p>
+    </>
+  );
+}
+
+function useIsDesktop() {
+  const [isDesktop, setIsDesktop] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 1024px)");
+    const update = () => setIsDesktop(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  return isDesktop;
+}
+
 function ScrollStory() {
   const [active, setActive] = useState(0);
+  const isDesktop = useIsDesktop();
   const refs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
@@ -496,15 +545,14 @@ function ScrollStory() {
   }, []);
 
   const step = storySteps[active];
-  const Visual = step.visual ? storyVisuals[step.visual] : null;
   const total = storySteps.length;
 
   return (
     <section className="border-t border-white/[0.08] bg-obsidian py-20 md:py-28">
       <div className="relative mx-auto max-w-6xl px-5 lg:px-8">
-        <div className="mb-14 max-w-2xl">
-          <p className="tech-label text-[#84CC16]">[ Vilar AI // Building Operations OS ]</p>
-          <h2 className="mt-4 font-display text-3xl font-semibold tracking-display leading-monument text-[#FAFAFA] md:text-5xl">
+        <div className="mb-12 max-w-2xl md:mb-14">
+          <p className="tech-label text-[#84CC16]">A day on Vilar</p>
+          <h2 className="mt-4 text-balance font-display text-3xl font-semibold tracking-display leading-monument text-[#FAFAFA] md:text-5xl">
             One shift in a low-, mid- or high-rise building.
           </h2>
           <p className="mt-4 max-w-prose text-base leading-relaxed text-[#A1A1AA]">
@@ -513,46 +561,50 @@ function ScrollStory() {
           </p>
         </div>
 
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="space-y-20 lg:col-span-5 lg:space-y-28 lg:py-6">
-            {storySteps.map((item, index) => (
-              <motion.div
-                key={item.id}
-                id={`scroll-${item.id}`}
-                data-index={index}
-                ref={(node: HTMLDivElement | null) => {
-                  refs.current[index] = node;
-                }}
-                animate={{
-                  opacity: index === active ? 1 : 0.4,
-                  scale: index === active ? 1 : 0.995,
-                }}
-                transition={{ duration: 0.3, ease: EASE }}
-              >
-                <p className="tech-label text-[#84CC16]">
-                  0{index + 1} / 0{total}
-                </p>
-                <h3 className="mt-3 font-display text-2xl font-semibold tracking-display leading-monument text-[#FAFAFA]">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA] md:text-base">
-                  {item.body}
-                </p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {item.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-md border border-white/[0.08] bg-[#111114] px-2.5 py-1 font-mono text-[10px] tabular-nums text-[#A1A1AA]"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="min-w-0 space-y-16 lg:col-span-5 lg:space-y-28 lg:py-6">
+            {storySteps.map((item, index) => {
+              const dimmed = isDesktop && index !== active;
+              return (
+                <motion.div
+                  key={item.id}
+                  id={`scroll-${item.id}`}
+                  data-index={index}
+                  ref={(node: HTMLDivElement | null) => {
+                    refs.current[index] = node;
+                  }}
+                  animate={{ opacity: dimmed ? 0.4 : 1, scale: dimmed ? 0.995 : 1 }}
+                  transition={{ duration: 0.3, ease: EASE }}
+                >
+                  <p className="tech-label text-[#84CC16]">
+                    0{index + 1} / 0{total}
+                  </p>
+                  <h3 className="mt-3 text-balance font-display text-2xl font-semibold tracking-display leading-monument text-[#FAFAFA]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA] md:text-base">
+                    {item.body}
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {item.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-md border border-white/[0.08] bg-[#111114] px-2.5 py-1 font-mono text-[10px] tabular-nums text-[#A1A1AA]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  {/* phones and tablets: each moment carries its own panel */}
+                  <div className="panel-graphite mt-6 overflow-hidden rounded-2xl p-5 md:p-6 lg:hidden">
+                    <StoryPanelBody step={item} />
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
 
-          <div className="lg:col-span-7">
+          <div className="hidden min-w-0 lg:col-span-7 lg:block">
             <div className="lg:sticky lg:top-28">
               <div className="panel-graphite overflow-hidden rounded-2xl p-6 md:p-8">
                 <div className="mb-6 flex items-center justify-between gap-3">
@@ -563,18 +615,20 @@ function ScrollStory() {
                         key={item.id}
                         type="button"
                         aria-label={item.title}
-                        className="h-1 w-6 overflow-hidden rounded-full bg-white/[0.08]"
+                        className="flex h-6 w-6 items-center"
                         onClick={() =>
                           document
                             .getElementById(`scroll-${item.id}`)
                             ?.scrollIntoView({ behavior: "smooth", block: "center" })
                         }
                       >
-                        <motion.span
-                          className="block h-full rounded-full bg-[#84CC16]"
-                          animate={{ width: index <= active ? "100%" : "0%" }}
-                          transition={{ duration: 0.4, ease: EASE }}
-                        />
+                        <span className="block h-1 w-full overflow-hidden rounded-full bg-white/[0.08]">
+                          <motion.span
+                            className="block h-full rounded-full bg-[#84CC16]"
+                            animate={{ width: index <= active ? "100%" : "0%" }}
+                            transition={{ duration: 0.4, ease: EASE }}
+                          />
+                        </span>
                       </button>
                     ))}
                   </div>
@@ -588,36 +642,7 @@ function ScrollStory() {
                     exit={{ opacity: 0, filter: "blur(4px)", y: -8 }}
                     transition={{ duration: 0.3, ease: EASE }}
                   >
-                    <p className="font-display text-2xl font-semibold tracking-display leading-monument text-[#FAFAFA]">
-                      {step.panelTitle}
-                    </p>
-                    {Visual ? (
-                      <div className="mt-6 min-h-[18rem]">
-                        <Visual />
-                      </div>
-                    ) : (
-                    <ul className="mt-6 min-h-[18rem] space-y-2">
-                      {step.panel.map(([label, status], index) => (
-                        <motion.li
-                          key={label}
-                          initial={{ opacity: 0, y: 6 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ duration: 0.3, ease: EASE, delay: 0.06 + index * 0.07 }}
-                          className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-obsidian/70 px-3.5 py-3"
-                        >
-                          <span className="text-sm text-[#FAFAFA]">{label}</span>
-                          <span
-                            className="font-mono text-[10px] tabular-nums text-[#84CC16]"
-                          >
-                            {status}
-                          </span>
-                        </motion.li>
-                      ))}
-                    </ul>
-                    )}
-                    <p className="tech-label mt-6 text-[#A1A1AA]">
-                      Manager OS · live building
-                    </p>
+                    <StoryPanelBody step={step} />
                   </motion.div>
                 </AnimatePresence>
               </div>
@@ -680,7 +705,7 @@ function Workspaces() {
           <RecordDiagram />
         </RiseIn>
 
-        <div className="mt-4 grid gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] md:grid-cols-3">
+        <div className="mt-4 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] md:grid-cols-3">
           {workspaces.map((space, index) => (
             <motion.div
               key={space.role}
@@ -704,7 +729,7 @@ function Workspaces() {
                 </ul>
                 <Link
                   href={space.href}
-                  className="m-link tech-label mt-6 self-start text-[#FAFAFA]"
+                  className="m-link tech-label mt-4 self-start py-2 text-[#FAFAFA]"
                 >
                   See {space.role} →
                 </Link>
@@ -829,7 +854,7 @@ function AiSwitchCell() {
         One switch pauses AI triage and voice routing across the whole
         portfolio. Turn it back on when you are ready — nothing is lost.
       </p>
-      <div className="mt-auto grid gap-2 pt-5 sm:grid-cols-3">
+      <div className="mt-auto grid grid-cols-1 gap-2 pt-5 sm:grid-cols-3">
         {statuses.map(([label, value]) => (
           <div key={label} className="rounded-xl border border-white/[0.08] bg-obsidian px-3 py-2.5">
             <p className="tech-label text-[#A1A1AA]">{label}</p>
@@ -862,7 +887,7 @@ function OperatorSurface() {
         />
 
         <RiseIn className="mt-12">
-          <div className="grid items-stretch gap-3 md:grid-cols-12 md:gap-4">
+          <div className="grid grid-cols-1 items-stretch gap-3 md:grid-cols-12 md:gap-4">
             <OfflineCell />
             <AiSwitchCell />
 
@@ -874,11 +899,11 @@ function OperatorSurface() {
                     Hosted in Montréal. Isolated per building.
                   </h3>
                 </div>
-                <Link className="m-link tech-label text-[#FAFAFA]" href="/security">
+                <Link className="m-link tech-label py-2 text-[#FAFAFA]" href="/security">
                   Security &amp; trust →
                 </Link>
               </div>
-              <dl className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+              <dl className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
                 {[
                   ["Region", "ca-central-1 · Montréal"],
                   ["Isolation", "PostgreSQL RLS · org · building · unit"],
@@ -923,7 +948,7 @@ function PricingStrip() {
               Transparent list pricing.
             </h2>
           </div>
-          <Link className="m-link tech-label text-[#FAFAFA]" href="/pricing">
+          <Link className="m-link tech-label py-2 text-[#FAFAFA]" href="/pricing">
             Full calculator →
           </Link>
         </RiseIn>
@@ -937,7 +962,7 @@ function PricingStrip() {
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.5, ease: EASE, delay: index * 0.08 }}
             >
-              <div className="grid items-baseline gap-3 py-6 md:grid-cols-[1.2fr_1fr_1fr]">
+              <div className="grid grid-cols-1 items-baseline gap-3 py-6 md:grid-cols-[1.2fr_1fr_1fr]">
                 <p className="font-display text-xl font-semibold tracking-display text-[#FAFAFA]">
                   {row.name}
                 </p>

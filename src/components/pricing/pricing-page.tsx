@@ -168,7 +168,7 @@ export function PricingPage() {
           </div>
         </div>
 
-        <div className="mx-auto grid max-w-6xl items-stretch gap-6 px-5 lg:grid-cols-3 lg:px-8">
+        <div className="mx-auto grid grid-cols-1 max-w-6xl items-stretch gap-6 px-5 lg:grid-cols-3 lg:px-8">
           {prices.map((tier) => (
               <article
                 key={tier.id}
@@ -201,7 +201,7 @@ export function PricingPage() {
                 </p>
 
                 <div className="mt-6 flex min-h-[115px] flex-col justify-start">
-                  <p className="text-4xl font-bold tracking-tight whitespace-nowrap text-obsidian">
+                  <p className="text-3xl font-bold tracking-tight whitespace-nowrap sm:text-4xl text-obsidian">
                     {tier.priceValue}
                   </p>
                   <p className="mt-1 text-sm text-zinc-500">{tier.priceSub}</p>

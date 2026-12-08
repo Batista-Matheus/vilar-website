@@ -236,7 +236,7 @@ export function TranslationDemo() {
         />
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div className="rounded-2xl border border-zinc-200/70 bg-zinc-surface p-4">
           <p className="text-xs font-medium uppercase tracking-[0.08em] text-zinc-500">
             Resident types naturally
