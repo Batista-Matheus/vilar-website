@@ -5,7 +5,7 @@ export type LyaOrbState = "idle" | "listening" | "speaking";
 
 /**
  * Lya's visual identity: a soft liquid sphere where Vilar green,
- * obsidian, white and grey flow into each other. It drifts slowly at rest, faster while
+ * white and grey flow into each other. It drifts slowly at rest, faster while
  * she listens and pulses while she speaks. No face, on purpose.
  */
 export function LyaOrb({
