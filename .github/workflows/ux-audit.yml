@@ -1,0 +1,29 @@
+name: UX audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [ux-fixes]
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx --yes playwright@1.49.1 install --with-deps chromium
+      - run: npm i --no-save playwright@1.49.1
+      - name: Start site
+        run: |
+          npm run start &
+          npx --yes wait-on http://localhost:3847 --timeout 60000
+      - run: node scripts/ux-audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ux-audit
+          path: ux-audit/
