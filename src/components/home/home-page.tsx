@@ -554,7 +554,8 @@ function ScrollStory() {
         </div>
 
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="min-w-0 space-y-16 lg:col-span-5 lg:space-y-28 lg:py-6">
+          {/* lg:pb-56 keeps the sticky panel pinned while the last moment is read */}
+          <div className="min-w-0 space-y-16 lg:col-span-5 lg:space-y-28 lg:pt-6 lg:pb-56">
             {storySteps.map((item, index) => {
               const dimmed = isDesktop && index !== active;
               return (
