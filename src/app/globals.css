@@ -256,8 +256,8 @@
   inset: 0;
   border-radius: 9999px;
   overflow: hidden;
-  background: radial-gradient(circle at 40% 35%, #84cc16 0%, #3f6212 55%, #09090b 100%);
-  box-shadow: 0 calc(var(--s) * 0.08) calc(var(--s) * 0.25) rgb(63 98 18 / 0.35);
+  background: radial-gradient(circle at 40% 35%, #a3e635 0%, #84cc16 50%, #3f3f46 100%);
+  box-shadow: 0 calc(var(--s) * 0.08) calc(var(--s) * 0.25) rgb(132 204 22 / 0.3);
   animation: lya-breathe 5s ease-in-out infinite;
 }
 .lya-flow {
@@ -281,12 +281,12 @@
 }
 .lya-c-3 {
   width: 50%; height: 50%; right: 10%; top: 12%;
-  background: #65a30d;
+  background: #84cc16;
   animation: lya-drift-3 8s ease-in-out infinite;
 }
 .lya-c-4 {
   width: 46%; height: 46%; left: 14%; bottom: 6%;
-  background: #1a2e05;
+  background: #a3e635;
   animation: lya-drift-1 13s ease-in-out infinite reverse;
 }
 .lya-c-5 {
