@@ -6,7 +6,7 @@ import { FeatureBlock, MockFrame } from "@/components/shared/feature-block";
 export const metadata: Metadata = {
   title: "AI Triage",
   description:
-    "Every call and request is sorted the moment it arrives: emergencies reach a person right away, everything else becomes a clear work order — often after a quick check the resident can do.",
+    "Every call and request is sorted the moment it arrives: life-safety emergencies go to 911, building emergencies to the on-call team, and everything else becomes a clear work order — often after a quick check the resident can do.",
 };
 
 function TriageVisual() {
@@ -49,19 +49,19 @@ export default function AiTriagePage() {
       <PageHero
         eyebrow="[ Vilar AI // AI Triage ]"
         title="Emergencies first. Everything else, sorted."
-        description="A flood and a dripping tap shouldn't wait in the same inbox. AI Triage reads every call and request as it arrives, gets emergencies to a person right away and turns the rest into work orders the team can act on."
+        description="A flood and a dripping tap shouldn't wait in the same inbox. AI Triage reads every call and request as it arrives, sends each emergency to whoever can actually handle it and turns the rest into work orders the team can act on."
         visual={<TriageVisual />}
       />
 
       <FeatureBlock
         eyebrow="AI Triage · Emergencies"
-        title="Gas, fire, floods: straight to a person."
-        description="Urgent reports are recognised by fixed rules before any AI model sees them, in English, French, Portuguese, Spanish, Mandarin, Arabic and Hindi. The resident gets emergency guidance and the building team gets an alert that can't be missed."
+        title="Each emergency goes to whoever can handle it."
+        description="Urgent reports are recognised by fixed rules before any AI model sees them, in English, French, Portuguese, Spanish, Mandarin, Arabic and Hindi. A gas smell or a fire is a job for 911, so the resident is told to call right away. A flood, a burst pipe or someone stuck in the elevator is a job for the building, so the on-call team gets an alert they can't miss."
         bullets={[
-          "Gas smell, sparks, fire or smoke, someone stuck in an elevator, water leaks and floods, no heat",
+          "Gas smell, fire or smoke: the resident is told to call 911 first",
+          "Leaks, floods, sparks, elevator entrapment, no heat: straight to the on-call team",
           "Emergencies never wait for an AI reply",
-          "A critical alert takes over Manager OS until someone acknowledges it",
-          "No acknowledgment in 45 seconds escalates it",
+          "The alert takes over Manager OS until acknowledged, and escalates after 45 seconds",
         ]}
       >
         <MockFrame title="Manager OS · Critical alert">
