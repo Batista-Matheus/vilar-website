@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
-import { APP_URL } from "@/lib/links";
+import { APP_URL, DEMO_URL } from "@/lib/links";
 
 type FooterLink = { href: string; label: string; external?: boolean };
 
 const productLinks: FooterLink[] = [
   { href: "/platform", label: "Platform" },
+  { href: "/openlobby", label: "OpenLobby Access" },
   { href: "/finance", label: "Rent & Ledger" },
   { href: "/automations", label: "AI & Automations" },
   { href: "/ask-lya", label: "Ask Lya" },
@@ -17,6 +18,7 @@ const productLinks: FooterLink[] = [
 const companyLinks: FooterLink[] = [
   { href: "https://vilar.ca", label: "vilar.ca", external: true },
   { href: "/pricing", label: "30-Day Pilot" },
+  { href: DEMO_URL, label: "Live Demo", external: true },
   { href: APP_URL, label: "App Login", external: true },
   { href: "mailto:support@vilar.ca", label: "Contact" },
 ];

@@ -7,8 +7,8 @@ export type NavItem = {
   badge?: string;
 };
 
-/** Product modules, grouped under the "Product" menu. */
-export const productNav: NavItem[] = [
+/** Product modules, grouped under the "Product" menu, listed A→Z. */
+export const productNav: NavItem[] = ([
   {
     href: "/platform",
     label: "Platform",
@@ -18,6 +18,11 @@ export const productNav: NavItem[] = [
     href: "/finance",
     label: "Rent & Ledger",
     description: "Rent roll, payments and arrears — with or without an ERP.",
+  },
+  {
+    href: "/openlobby",
+    label: "OpenLobby Access",
+    description: "Courier PINs, guest passes and tour access at the front door.",
     badge: "New",
   },
   {
@@ -35,11 +40,12 @@ export const productNav: NavItem[] = [
     label: "Resident App",
     description: "Requests, access, parcels and bookings for residents.",
   },
-];
+] satisfies NavItem[]).sort((a, b) =>
+  a.label.localeCompare(b.label, "en", { sensitivity: "base" }),
+);
 
 /** Top-level links shown next to the Product menu. */
 export const primaryNav: { href: string; label: string }[] = [
-  { href: "/finance", label: "Finance" },
   { href: "/ask-lya", label: "Ask Lya" },
   { href: "/pricing", label: "Pricing" },
 ];

@@ -17,7 +17,7 @@ import {
 } from "react";
 import { useBooking } from "@/components/booking/booking-context";
 import { Button } from "@/components/ui/button";
-import { APP_URL } from "@/lib/links";
+import { DEMO_URL } from "@/lib/links";
 import {
   ConciergeChat,
   RecordDiagram,
@@ -1063,7 +1063,7 @@ function ClosingCta() {
           </Button>
           <Button
             nativeButton={false}
-            render={<a href={APP_URL} target="_blank" rel="noopener noreferrer" />}
+            render={<a href={DEMO_URL} target="_blank" rel="noopener noreferrer" />}
             size="lg"
             variant="outline-dark"
           >

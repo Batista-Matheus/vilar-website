@@ -9,7 +9,7 @@ import { createPortal } from "react-dom";
 import { Logo } from "@/components/brand/logo";
 import { useBooking } from "@/components/booking/booking-context";
 import { Button } from "@/components/ui/button";
-import { APP_URL } from "@/lib/links";
+import { DEMO_URL } from "@/lib/links";
 import { isProductPath, primaryNav, productNav } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
@@ -208,7 +208,7 @@ export function SiteHeader() {
                   <Button
                     nativeButton={false}
                     render={
-                      <a href={APP_URL} target="_blank" rel="noopener noreferrer" />
+                      <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" />
                     }
                     variant="outline-dark"
                     className="w-full"
@@ -270,7 +270,7 @@ export function SiteHeader() {
             <Button
               nativeButton={false}
               render={
-                <a href={APP_URL} target="_blank" rel="noopener noreferrer" />
+                <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" />
               }
               variant="ghost-dark"
               size="sm"
