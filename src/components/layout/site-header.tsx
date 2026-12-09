@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, LogIn, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Logo } from "@/components/brand/logo";
 import { useBooking } from "@/components/booking/booking-context";
 import { Button } from "@/components/ui/button";
-import { DEMO_URL } from "@/lib/links";
+import { APP_URL, DEMO_URL } from "@/lib/links";
 import { isProductPath, leadingNav, primaryNav, productNav } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
@@ -233,6 +233,15 @@ export function SiteHeader() {
                 <div className="grid gap-2 border-t border-white/[0.08] p-4">
                   <Button
                     nativeButton={false}
+                    render={<a href={APP_URL} />}
+                    variant="ghost-dark"
+                    className="w-full"
+                  >
+                    <LogIn className="size-4" strokeWidth={1.75} />
+                    Log in
+                  </Button>
+                  <Button
+                    nativeButton={false}
                     render={
                       <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" />
                     }
@@ -280,6 +289,14 @@ export function SiteHeader() {
           </LayoutGroup>
 
           <div className="flex shrink-0 items-center gap-3">
+            <a
+              href={APP_URL}
+              className="flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 text-sm text-[#A1A1AA] transition-colors duration-150 hover:text-[#FAFAFA]"
+            >
+              <LogIn className="size-4" strokeWidth={1.75} />
+              Log in
+            </a>
+            <span aria-hidden className="hidden h-5 w-px bg-white/[0.12] lg:block" />
             <Button
               nativeButton={false}
               render={
