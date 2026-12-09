@@ -10,7 +10,7 @@ import { Logo } from "@/components/brand/logo";
 import { useBooking } from "@/components/booking/booking-context";
 import { Button } from "@/components/ui/button";
 import { DEMO_URL } from "@/lib/links";
-import { isProductPath, primaryNav, productNav } from "@/lib/nav";
+import { isProductPath, leadingNav, primaryNav, productNav } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
@@ -119,6 +119,31 @@ function ProductMenu({ pathname, reduce }: { pathname: string; reduce: boolean |
   );
 }
 
+function TopLink({
+  link,
+  pathname,
+  reduce,
+}: {
+  link: { href: string; label: string };
+  pathname: string;
+  reduce: boolean | null;
+}) {
+  const active = pathname === link.href;
+  return (
+    <Link
+      href={link.href}
+      aria-current={active ? "page" : undefined}
+      className={cn(
+        "relative whitespace-nowrap pb-1 text-sm transition-colors duration-150 ease-[cubic-bezier(0.2,0.8,0.2,1)]",
+        active ? "text-[#FAFAFA]" : "text-[#A1A1AA] hover:text-[#FAFAFA]",
+      )}
+    >
+      {link.label}
+      {active ? <Underline reduce={reduce} /> : null}
+    </Link>
+  );
+}
+
 export function SiteHeader() {
   const pathname = usePathname();
   const { openBooking } = useBooking();
@@ -197,7 +222,8 @@ export function SiteHeader() {
                   </Button>
                 </div>
                 <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-3 py-4">
-                  <p className="tech-label px-3 pb-1 text-zinc-500">Product</p>
+                  {leadingNav.map((link) => mobileLink(link.href, link.label))}
+                  <p className="tech-label px-3 pb-1 pt-2 text-zinc-500">Product</p>
                   {productNav.map((item) => mobileLink(item.href, item.label, item.badge))}
                   <div className="my-2 border-t border-white/[0.08]" />
                   {primaryNav
@@ -243,26 +269,13 @@ export function SiteHeader() {
 
           <LayoutGroup id="site-nav">
             <nav className="hidden min-w-0 items-center justify-center gap-8 lg:flex">
+              {leadingNav.map((link) => (
+                <TopLink key={link.href} link={link} pathname={pathname} reduce={reduce} />
+              ))}
               <ProductMenu pathname={pathname} reduce={reduce} />
-              {primaryNav.map((link) => {
-                const active = pathname === link.href;
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    aria-current={active ? "page" : undefined}
-                    className={cn(
-                      "relative whitespace-nowrap pb-1 text-sm transition-colors duration-150 ease-[cubic-bezier(0.2,0.8,0.2,1)]",
-                      active
-                        ? "text-[#FAFAFA]"
-                        : "text-[#A1A1AA] hover:text-[#FAFAFA]",
-                    )}
-                  >
-                    {link.label}
-                    {active ? <Underline reduce={reduce} /> : null}
-                  </Link>
-                );
-              })}
+              {primaryNav.map((link) => (
+                <TopLink key={link.href} link={link} pathname={pathname} reduce={reduce} />
+              ))}
             </nav>
           </LayoutGroup>
 
