@@ -1,18 +1,14 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import { APP_URL, DEMO_URL } from "@/lib/links";
+import { leadingNav, primaryNav, productNav } from "@/lib/nav";
 
 type FooterLink = { href: string; label: string; external?: boolean };
 
 const productLinks: FooterLink[] = [
-  { href: "/platform", label: "Platform" },
-  { href: "/openlobby", label: "OpenLobby Access" },
-  { href: "/finance", label: "Rent & Ledger" },
-  { href: "/automations", label: "AI & Automations" },
-  { href: "/ask-lya", label: "Ask Lya" },
-  { href: "/compliance", label: "Ontario Compliance" },
-  { href: "/residents", label: "Resident App" },
-  { href: "/pricing", label: "Pricing" },
+  ...leadingNav,
+  ...productNav.map(({ href, label }) => ({ href, label })),
+  ...primaryNav,
 ];
 
 const companyLinks: FooterLink[] = [
