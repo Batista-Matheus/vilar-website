@@ -736,6 +736,66 @@ function Workspaces() {
 }
 
 /* ────────────────────────────────────────────────────────────────────────── */
+/* 3b · Finance modes                                                         */
+/* ────────────────────────────────────────────────────────────────────────── */
+
+const financeModes = [
+  {
+    label: "With your ERP",
+    title: "Keep the books where they are.",
+    body: "Vilar runs operations, AI and compliance on top of your ERP and stays read-only on rent and accounting.",
+    href: "/platform",
+    cta: "See the platform",
+  },
+  {
+    label: "Native · New",
+    title: "No ERP? Vilar runs the rent roll.",
+    body: "Rent posting, payments, arrears and a QuickBooks export — in the same OS as maintenance and leasing.",
+    href: "/finance",
+    cta: "See Rent & Ledger",
+  },
+] as const;
+
+function FinanceModes() {
+  return (
+    <section id="finance" className="border-t border-white/[0.08] bg-obsidian py-20 md:py-28">
+      <div className="mx-auto max-w-6xl px-5 lg:px-8">
+        <SectionIntro
+          eyebrow="Two ways to run Vilar"
+          title="With your ERP, or without one."
+          body="Large portfolios keep their ERP for the books. Smaller operators can run rent and payments natively — same buildings, same workspace."
+        />
+        <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] md:grid-cols-2">
+          {financeModes.map((mode, index) => (
+            <motion.div
+              key={mode.label}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.5, ease: EASE, delay: index * 0.08 }}
+            >
+              <div className="flex h-full flex-col bg-[#111114] p-5 transition-colors duration-200 hover:bg-[#151518] md:p-8">
+                <p className="tech-label text-[#84CC16]">{mode.label}</p>
+                <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight text-[#FAFAFA]">
+                  {mode.title}
+                </h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-[#A1A1AA]">{mode.body}</p>
+                <Link
+                  href={mode.href}
+                  className="m-link tech-label mt-6 self-start py-2 text-[#FAFAFA]"
+                >
+                  {mode.cta} →
+                </Link>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ────────────────────────────────────────────────────────────────────────── */
 /* 4 · Operator surface (bento)                                               */
 /* ────────────────────────────────────────────────────────────────────────── */
 
@@ -1023,6 +1083,7 @@ export function HomePage() {
       <Hero />
       <ScrollStory />
       <Workspaces />
+      <FinanceModes />
       <OperatorSurface />
       <PricingStrip />
       <ClosingCta />
