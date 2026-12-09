@@ -18,6 +18,11 @@ export const productNav: NavItem[] = [
     href: "/finance",
     label: "Rent & Ledger",
     description: "Rent roll, payments and arrears — with or without an ERP.",
+  },
+  {
+    href: "/openlobby",
+    label: "OpenLobby Access",
+    description: "Courier PINs, guest passes and tour access at the front door.",
     badge: "New",
   },
   {
@@ -39,7 +44,6 @@ export const productNav: NavItem[] = [
 
 /** Top-level links shown next to the Product menu. */
 export const primaryNav: { href: string; label: string }[] = [
-  { href: "/finance", label: "Finance" },
   { href: "/ask-lya", label: "Ask Lya" },
   { href: "/pricing", label: "Pricing" },
 ];

@@ -2,7 +2,7 @@
 
 import { useBooking } from "@/components/booking/booking-context";
 import { Button } from "@/components/ui/button";
-import { APP_URL } from "@/lib/links";
+import { DEMO_URL } from "@/lib/links";
 
 export function ConversionBanner({
   title = "Walk through Vilar AI on a live building.",
@@ -37,7 +37,7 @@ export function ConversionBanner({
           <Button
             nativeButton={false}
             render={
-              <a href={APP_URL} target="_blank" rel="noopener noreferrer" />
+              <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" />
             }
             size="lg"
             variant="outline-dark"

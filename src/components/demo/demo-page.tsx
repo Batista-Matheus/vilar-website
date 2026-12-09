@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
 import { PageHero } from "@/components/layout/page-hero";
 import { SpringButton } from "@/components/motion/spring-button";
-import { APP_URL } from "@/lib/links";
+import { DEMO_URL } from "@/lib/links";
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
 const SPRING = { type: "spring", stiffness: 380, damping: 34 } as const;
@@ -95,7 +95,7 @@ export function DemoPage() {
               <SpringButton
                 size="lg"
                 nativeButton={false}
-                render={<a href={APP_URL} target="_blank" rel="noopener noreferrer" />}
+                render={<a href={DEMO_URL} target="_blank" rel="noopener noreferrer" />}
               >
                 Open app.vilar.ca
               </SpringButton>
