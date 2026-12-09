@@ -114,7 +114,7 @@ export default function OpenLobbyPage() {
     <>
       <PageHero
         eyebrow="[ Vilar AI // OpenLobby Access ]"
-        title="The parcel gets in, even when no one answers the buzzer."
+        title="Nobody home? The parcel still gets in."
         description="Couriers buzz the unit, and the resident is in a meeting, at the gym or asleep. The call goes unanswered and the parcel goes back to the depot. With OpenLobby the courier enters a PIN the resident set up ahead of time, and the door opens without anyone picking up."
         visual={<IntercomVisual />}
       />
@@ -191,7 +191,7 @@ export default function OpenLobbyPage() {
         bullets={[
           "Courier enters two or more unit numbers, then a PIN from one of them",
           "A PIN that doesn't belong to the listed units is denied",
-          "Packages go to the parcel room or Expedibox lockers",
+          "Packages go to the parcel room, or the courier leaves them at the resident's door",
           "Residents see waiting parcels on their home screen",
         ]}
       >
@@ -206,7 +206,7 @@ export default function OpenLobbyPage() {
               <p className="metric mt-1 font-medium tracking-[0.3em]">••••</p>
             </div>
             <div className="rounded-2xl border border-brand/30 bg-brand-tint px-4 py-3 text-obsidian">
-              Door unlocked. Please leave all packages in the parcel room or Expedibox lockers.
+              Door unlocked. Please leave the packages in the parcel room or at each resident's door.
             </div>
           </div>
         </MockFrame>
