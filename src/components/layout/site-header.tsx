@@ -3,25 +3,121 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
-import { Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { ChevronDown, Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Logo } from "@/components/brand/logo";
 import { useBooking } from "@/components/booking/booking-context";
 import { Button } from "@/components/ui/button";
 import { APP_URL } from "@/lib/links";
+import { isProductPath, primaryNav, productNav } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
-const navLinks = [
-  { href: "/platform", label: "Platform" },
-  { href: "/automations", label: "Automations" },
-  { href: "/ask-lya", label: "Ask Lya" },
-  { href: "/compliance", label: "Compliance" },
-  { href: "/residents", label: "Residents" },
-  { href: "/pricing", label: "Pricing" },
-];
-
 const EASE = [0.2, 0.8, 0.2, 1] as const;
+
+function NavBadge({ label }: { label: string }) {
+  return (
+    <span className="rounded-full bg-[#84CC16]/15 px-1.5 py-0.5 text-[10px] font-medium leading-none text-[#84CC16] ring-1 ring-inset ring-[#84CC16]/30">
+      {label}
+    </span>
+  );
+}
+
+function Underline({ reduce }: { reduce: boolean | null }) {
+  return (
+    <motion.span
+      layoutId="nav-underline"
+      className="absolute inset-x-0 -bottom-0.5 h-0.5 bg-[#84CC16]"
+      transition={
+        reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 34 }
+      }
+    />
+  );
+}
+
+function ProductMenu({ pathname, reduce }: { pathname: string; reduce: boolean | null }) {
+  const [open, setOpen] = useState(false);
+  const wrapper = useRef<HTMLDivElement>(null);
+  // Finance has its own top-level link, so only underline Product for the other modules.
+  const active = isProductPath(pathname) && !primaryNav.some((l) => l.href === pathname);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (event: PointerEvent) => {
+      if (!wrapper.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div ref={wrapper} className="relative">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls="product-menu"
+        onClick={() => setOpen((value) => !value)}
+        className={cn(
+          "relative flex items-center gap-1 whitespace-nowrap pb-1 text-sm transition-colors duration-150",
+          active || open ? "text-[#FAFAFA]" : "text-[#A1A1AA] hover:text-[#FAFAFA]",
+        )}
+      >
+        Product
+        <ChevronDown
+          className={cn("size-3.5 transition-transform duration-150", open && "rotate-180")}
+          strokeWidth={1.75}
+        />
+        {active ? <Underline reduce={reduce} /> : null}
+      </button>
+      <AnimatePresence>
+        {open ? (
+          <motion.div
+            id="product-menu"
+            className="absolute left-1/2 top-full z-50 mt-4 w-[34rem] -translate-x-1/2 rounded-2xl border border-white/[0.08] bg-[#111114] p-2 shadow-[0_24px_48px_rgba(0,0,0,0.45)]"
+            initial={reduce ? { opacity: 0 } : { opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, y: -4 }}
+            transition={{ duration: 0.16, ease: EASE }}
+          >
+            <ul className="grid grid-cols-2 gap-1">
+              {productNav.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={pathname === item.href ? "page" : undefined}
+                    className={cn(
+                      "block rounded-xl p-3 transition-colors duration-150 hover:bg-white/[0.05]",
+                      pathname === item.href && "bg-white/[0.04]",
+                    )}
+                  >
+                    <span className="flex items-center gap-2 text-sm font-medium text-[#FAFAFA]">
+                      {item.label}
+                      {item.badge ? <NavBadge label={item.badge} /> : null}
+                    </span>
+                    <span className="mt-1 block text-xs leading-relaxed text-[#A1A1AA]">
+                      {item.description}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+    </div>
+  );
+}
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -46,6 +142,21 @@ export function SiteHeader() {
       document.body.style.overflow = previous;
     };
   }, [open]);
+
+  const mobileLink = (href: string, label: string, badge?: string) => (
+    <Link
+      key={href}
+      href={href}
+      className={cn(
+        "flex items-center gap-2 rounded-lg px-3 py-3 text-sm transition-colors duration-150",
+        pathname === href ? "text-[#FAFAFA]" : "text-[#A1A1AA] hover:text-[#FAFAFA]",
+      )}
+      onClick={() => setOpen(false)}
+    >
+      {label}
+      {badge ? <NavBadge label={badge} /> : null}
+    </Link>
+  );
 
   const drawer = mounted
     ? createPortal(
@@ -86,21 +197,12 @@ export function SiteHeader() {
                   </Button>
                 </div>
                 <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-3 py-4">
-                  {navLinks.map((link) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      className={cn(
-                        "rounded-lg px-3 py-3 text-sm transition-colors duration-150",
-                        pathname === link.href
-                          ? "text-[#FAFAFA]"
-                          : "text-[#A1A1AA] hover:text-[#FAFAFA]",
-                      )}
-                      onClick={() => setOpen(false)}
-                    >
-                      {link.label}
-                    </Link>
-                  ))}
+                  <p className="tech-label px-3 pb-1 text-zinc-500">Product</p>
+                  {productNav.map((item) => mobileLink(item.href, item.label, item.badge))}
+                  <div className="my-2 border-t border-white/[0.08]" />
+                  {primaryNav
+                    .filter((link) => !isProductPath(link.href))
+                    .map((link) => mobileLink(link.href, link.label))}
                 </nav>
                 <div className="grid gap-2 border-t border-white/[0.08] p-4">
                   <Button
@@ -141,7 +243,8 @@ export function SiteHeader() {
 
           <LayoutGroup id="site-nav">
             <nav className="hidden min-w-0 items-center justify-center gap-8 lg:flex">
-              {navLinks.map((link) => {
+              <ProductMenu pathname={pathname} reduce={reduce} />
+              {primaryNav.map((link) => {
                 const active = pathname === link.href;
                 return (
                   <Link
@@ -156,17 +259,7 @@ export function SiteHeader() {
                     )}
                   >
                     {link.label}
-                    {active ? (
-                      <motion.span
-                        layoutId="nav-underline"
-                        className="absolute inset-x-0 -bottom-0.5 h-0.5 bg-[#84CC16]"
-                        transition={
-                          reduce
-                            ? { duration: 0 }
-                            : { type: "spring", stiffness: 420, damping: 34 }
-                        }
-                      />
-                    ) : null}
+                    {active ? <Underline reduce={reduce} /> : null}
                   </Link>
                 );
               })}
