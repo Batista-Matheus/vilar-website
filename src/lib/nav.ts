@@ -7,8 +7,8 @@ export type NavItem = {
   badge?: string;
 };
 
-/** Product modules, grouped under the "Product" menu. */
-export const productNav: NavItem[] = [
+/** Product modules, grouped under the "Product" menu, listed A→Z. */
+export const productNav: NavItem[] = ([
   {
     href: "/platform",
     label: "Platform",
@@ -40,7 +40,9 @@ export const productNav: NavItem[] = [
     label: "Resident App",
     description: "Requests, access, parcels and bookings for residents.",
   },
-];
+] satisfies NavItem[]).sort((a, b) =>
+  a.label.localeCompare(b.label, "en", { sensitivity: "base" }),
+);
 
 /** Top-level links shown next to the Product menu. */
 export const primaryNav: { href: string; label: string }[] = [
