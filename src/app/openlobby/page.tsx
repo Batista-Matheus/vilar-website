@@ -7,13 +7,13 @@ import { FeatureBlock, MockFrame } from "@/components/shared/feature-block";
 export const metadata: Metadata = {
   title: "OpenLobby Access",
   description:
-    "Couriers, guests and self-guided tours get through the front door with a PIN the resident controls. Every attempt is logged in Manager OS.",
+    "When a courier buzzes and the resident can't pick up, the parcel doesn't have to go back. OpenLobby lets couriers and guests in with a PIN the resident set up ahead of time.",
 };
 
 const steps = [
   {
-    title: "The courier calls the intercom",
-    body: "At the main entrance they pick what they're doing: one delivery, a bulk drop for several units, or a guest visit.",
+    title: "The courier is at the intercom",
+    body: "Instead of buzzing the unit and waiting for someone to answer, they pick what they're doing: one delivery, a bulk drop for several units, or a guest visit.",
   },
   {
     title: "They enter the resident's PIN",
@@ -78,10 +78,10 @@ function HowItWorks() {
         <div className="mb-10 max-w-2xl">
           <p className="tech-label mb-2 text-brand-text">How a delivery gets in</p>
           <h2 className="font-display text-3xl font-semibold tracking-display leading-monument text-obsidian md:text-4xl">
-            No one has to buzz the desk.
+            The resident doesn&apos;t have to pick up.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-zinc-600">
-            Four steps at the front door, the same every time, whether it&apos;s 9 AM or 11 PM.
+            Four steps at the front door, the same whether the resident is home, in a meeting or asleep.
           </p>
         </div>
         <ol className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -114,8 +114,8 @@ export default function OpenLobbyPage() {
     <>
       <PageHero
         eyebrow="[ Vilar AI // OpenLobby Access ]"
-        title="Deliveries and guests get in. The front desk doesn't have to."
-        description="Couriers, guests and self-guided tours open the main door with a PIN the resident controls. OpenLobby checks every code, opens the door and logs every attempt in Manager OS."
+        title="The parcel gets in, even when no one answers the buzzer."
+        description="Couriers buzz the unit, and the resident is in a meeting, at the gym or asleep. The call goes unanswered and the parcel goes back to the depot. With OpenLobby the courier enters a PIN the resident set up ahead of time, and the door opens without anyone picking up."
         visual={<IntercomVisual />}
       />
 
