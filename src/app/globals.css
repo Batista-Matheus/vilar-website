@@ -439,8 +439,8 @@ html.js-motion:not(.motion-ready) [data-hero-visual] {
 .statement {
   font-family: var(--font-syne), var(--font-inter), sans-serif;
   font-weight: 500;
-  font-size: clamp(1.7rem, 3.9vw, 3.9rem);
-  line-height: 1.04;
+  font-size: clamp(1.6rem, 3.3vw, 3.25rem);
+  line-height: 1.4;
   letter-spacing: -0.04em;
 }
 .wordmark {
@@ -468,6 +468,7 @@ html.js-motion:not(.motion-ready) [data-hero-visual] {
 /* Signal dot: the only "live" pulse on the page; stops under reduced motion. */
 .signal-dot {
   position: relative;
+  flex-shrink: 0;
   display: inline-block;
   width: 7px;
   height: 7px;
@@ -498,17 +499,21 @@ html.js-motion:not(.motion-ready) [data-hero-visual] {
 .arrow-link .arrow-link-icon {
   transition: transform 0.35s var(--m-ease-enter);
 }
-.arrow-link:hover .arrow-link-icon,
+@media (hover: hover) and (pointer: fine) {
+  .arrow-link:hover .arrow-link-icon {
+    transform: translate(3px, -3px);
+  }
+}
 .arrow-link:focus-visible .arrow-link-icon {
   transform: translate(3px, -3px);
 }
 
 /* Index rows (workspaces, pricing): the row lights up on hover/focus. */
 .index-row {
-  transition: background-color 0.3s var(--m-ease);
+  transition: background-color 150ms ease-out;
 }
 .index-row .index-title {
-  transition: color 0.3s var(--m-ease), transform 0.5s var(--m-ease-enter);
+  transition: color 150ms ease-out;
 }
 @media (hover: hover) and (pointer: fine) {
   .index-row:hover {
@@ -516,7 +521,6 @@ html.js-motion:not(.motion-ready) [data-hero-visual] {
   }
   .index-row:hover .index-title {
     color: var(--accent-text, var(--signal));
-    transform: translateX(0.35rem);
   }
 }
 .index-row:focus-within .index-title {
@@ -551,8 +555,12 @@ html.js-motion:not(.motion-ready) [data-hero-visual] {
 }
 
 .row-in {
-  animation: rise 0.6s var(--m-ease-enter) both;
-  animation-delay: calc(var(--d, 0) * 70ms);
+  animation: row-in 250ms ease-out both;
+  animation-delay: calc(var(--d, 0) * 40ms);
+}
+@keyframes row-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -585,9 +593,9 @@ html.js-motion:not(.motion-ready) [data-hero-visual] {
 .os-window {
   --bg: #09090b;
   --fg: #fafafa;
-  --fg-2: #a1a1aa;
-  --fg-3: #71717a;
-  --fg-4: #52525b;
+  --fg-2: #a1a1aa; /* 7.3:1 on #111114 */
+  --fg-3: #8a8a93; /* 5.5:1 on #111114 — smallest text */
+  --fg-4: #71717a; /* 3.9:1 — large text (24px+) only */
   --line: #ffffff14;
   --line-strong: #ffffff24;
   --accent-text: #84cc16;
@@ -599,9 +607,9 @@ html.js-motion:not(.motion-ready) [data-hero-visual] {
 .tone-gray {
   --bg: #ffffff;
   --fg: #09090b;
-  --fg-2: #52525b;
-  --fg-3: #71717a;
-  --fg-4: #a1a1aa;
+  --fg-2: #52525b; /* 7.0:1 on #f4f4f5 */
+  --fg-3: #6b6b74; /* 4.8:1 on #f4f4f5 — smallest text */
+  --fg-4: #8a8a93; /* 3.1:1 — large text (24px+) only */
   --line: #e4e4e7;
   --line-strong: #d4d4d8;
   --accent-text: #4d7c0f;
@@ -626,4 +634,9 @@ html.js-motion:not(.motion-ready) [data-hero-visual] {
   box-shadow:
     inset 0 1px 0 0 #ffffff14,
     0 40px 80px -40px rgb(9 9 11 / 0.45);
+}
+
+/* Sticky header: anchors and focused elements never land underneath it. */
+html {
+  scroll-padding-block-start: 5rem;
 }

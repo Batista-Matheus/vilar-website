@@ -22,7 +22,7 @@ export function LyaOrb({
       role="img"
       aria-label={`Lya, Vilar's AI assistant${state === "speaking" ? " (speaking)" : state === "listening" ? " (listening)" : ""}`}
       data-state={state}
-      className={cn("lya-orb relative inline-block", className)}
+      className={cn("lya-orb relative inline-block shrink-0", className)}
       style={{ width: size, height: size, "--s": `${size}px` } as CSSProperties}
     >
       <span className="lya-orb-body absolute">

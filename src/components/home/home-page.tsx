@@ -77,14 +77,14 @@ function Switch({
       aria-label={label}
       onClick={onChange}
       className={cn(
-        "relative h-10 w-[4.5rem] shrink-0 rounded-full border transition-colors duration-300",
+        "relative h-10 w-[4.5rem] shrink-0 rounded-full border transition-colors duration-150",
         checked ? "border-[#84CC16] bg-[#84CC16]" : "border-(--line-strong) bg-(--switch-off)",
       )}
     >
       <span
         className={cn(
-          "absolute left-1 top-1 size-8 rounded-full bg-[#FAFAFA] shadow-[0_2px_8px_rgba(0,0,0,0.35)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
-          checked && "translate-x-8",
+          "absolute start-1 top-1 size-8 rounded-full bg-[#FAFAFA] shadow-[0_2px_8px_rgba(0,0,0,0.35)] transition-transform duration-250 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none",
+          checked && "translate-x-8 rtl:-translate-x-8",
         )}
       />
     </button>
@@ -143,9 +143,13 @@ const consoleContexts = [
 
 function OsWindow() {
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
+  // `hovering` pauses while a pointer or focus is inside; `stopped` is the visible pause control (WCAG 2.2.2).
+  const [hovering, setHovering] = useState(false);
+  const [stopped, setStopped] = useState(false);
   const [visible, setVisible] = useState(true);
+  const [canAnimate, setCanAnimate] = useState(true);
   const ref = useRef<HTMLDivElement>(null);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
   // Rotate contexts only while on screen, the tab is visible and motion is allowed.
   useEffect(() => {
@@ -153,19 +157,47 @@ function OsWindow() {
     if (!node) return;
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
     observer.observe(node);
-    return () => observer.disconnect();
+    const query = window.matchMedia(MOTION_QUERIES.reduce);
+    const sync = () => setCanAnimate(!query.matches);
+    sync();
+    query.addEventListener("change", sync);
+    return () => {
+      observer.disconnect();
+      query.removeEventListener("change", sync);
+    };
   }, []);
 
+  const rotating = canAnimate && !stopped;
+
   useEffect(() => {
-    if (paused || !visible) return;
-    if (window.matchMedia(MOTION_QUERIES.reduce).matches) return;
+    if (!rotating || hovering || !visible) return;
     const timer = window.setInterval(() => {
       if (document.visibilityState === "visible") {
         setActive((value) => (value + 1) % consoleContexts.length);
       }
     }, 5200);
     return () => window.clearInterval(timer);
-  }, [paused, visible]);
+  }, [rotating, hovering, visible]);
+
+  // APG tabs: arrow keys move between tabs, Home/End jump to the ends.
+  const onTabKey = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const last = consoleContexts.length - 1;
+    const next =
+      event.key === "ArrowDown" || event.key === "ArrowRight"
+        ? index === last ? 0 : index + 1
+        : event.key === "ArrowUp" || event.key === "ArrowLeft"
+          ? index === 0 ? last : index - 1
+          : event.key === "Home"
+            ? 0
+            : event.key === "End"
+              ? last
+              : null;
+    if (next === null) return;
+    event.preventDefault();
+    setStopped(true);
+    setActive(next);
+    tabs.current[next]?.focus();
+  };
 
   const ctx = consoleContexts[active];
 
@@ -173,43 +205,64 @@ function OsWindow() {
     <div
       ref={ref}
       className="os-window overflow-hidden rounded-[1.25rem]"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
+      onMouseEnter={() => setHovering(true)}
+      onMouseLeave={() => setHovering(false)}
+      onFocus={() => setHovering(true)}
+      onBlur={() => setHovering(false)}
     >
       {/* window bar */}
-      <div className="flex items-center justify-between gap-3 border-b border-(--line) px-4 py-3">
+      <div className="flex items-center justify-between gap-3 border-b border-(--line) px-4 py-2">
         <div className="flex items-center gap-1.5" aria-hidden="true">
-          <span className="size-2.5 rounded-full bg-white/10" />
-          <span className="size-2.5 rounded-full bg-white/10" />
-          <span className="size-2.5 rounded-full bg-white/10" />
+          <span className="size-2.5 shrink-0 rounded-full bg-white/10" />
+          <span className="size-2.5 shrink-0 rounded-full bg-white/10" />
+          <span className="size-2.5 shrink-0 rounded-full bg-white/10" />
         </div>
         <p className="tech-label truncate text-(--fg-3)">app.vilar.ca</p>
-        <span className="flex items-center gap-2 font-mono text-[10px] text-(--accent-text)">
-          <span className="signal-dot" aria-hidden="true" /> LIVE
-        </span>
+        {canAnimate ? (
+          <button
+            type="button"
+            onClick={() => setStopped((value) => !value)}
+            className="flex min-h-8 items-center gap-2 rounded-md px-2 font-mono text-[10px] text-(--accent-text) transition-colors duration-150 hover:bg-white/[0.06]"
+          >
+            <span className="signal-dot" aria-hidden="true" />
+            {stopped ? "Play tour" : "Pause tour"}
+          </button>
+        ) : (
+          <span className="flex items-center gap-2 font-mono text-[10px] text-(--accent-text)">
+            <span className="signal-dot" aria-hidden="true" /> LIVE
+          </span>
+        )}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-[11rem_1fr]">
+      <div className="grid grid-cols-1 sm:grid-cols-[11rem_minmax(0,1fr)]">
         {/* context rail */}
         <div
           role="tablist"
           aria-label="Workspace"
-          className="flex gap-1 overflow-x-auto border-b border-(--line) p-2 [scrollbar-width:none] sm:flex-col sm:border-b-0 sm:border-r sm:p-3"
+          aria-orientation="vertical"
+          className="flex gap-1 overflow-x-auto border-b border-(--line) p-2 [scrollbar-width:none] sm:flex-col sm:border-b-0 sm:border-e sm:p-3"
         >
           {consoleContexts.map((item, index) => {
             const isActive = index === active;
             return (
               <button
                 key={item.id}
+                ref={(node) => {
+                  tabs.current[index] = node;
+                }}
+                id={`os-tab-${item.id}`}
                 type="button"
                 role="tab"
                 aria-selected={isActive}
                 aria-controls="os-window-panel"
-                onClick={() => setActive(index)}
+                tabIndex={isActive ? 0 : -1}
+                onKeyDown={(event) => onTabKey(event, index)}
+                onClick={() => {
+                  setStopped(true);
+                  setActive(index);
+                }}
                 className={cn(
-                  "flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-left text-[13px] transition-colors duration-200",
+                  "flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-start text-[13px] transition-colors duration-150",
                   isActive
                     ? "bg-[#84CC16]/12 text-(--fg)"
                     : "text-(--fg-3) hover:bg-white/[0.04] hover:text-(--fg)",
@@ -223,32 +276,30 @@ function OsWindow() {
               </button>
             );
           })}
-          <p className="tech-label mt-auto hidden px-3 pt-8 text-[#3F3F46] sm:block">
-            Vilar OS
-          </p>
         </div>
 
         {/* panel */}
-        <div id="os-window-panel" role="tabpanel" className="min-w-0 p-4 sm:p-6" aria-live="polite">
+        <div
+          id="os-window-panel"
+          role="tabpanel"
+          aria-labelledby={`os-tab-${ctx.id}`}
+          className="min-w-0 p-4 sm:p-6"
+        >
           <div key={ctx.id} className="row-in">
-            <div className="mb-6 flex items-end justify-between gap-4">
-              <div className="min-w-0">
-                <p className="tech-label text-(--fg-3)">{ctx.sub}</p>
-                <p className="mt-2 truncate font-display text-2xl font-semibold tracking-[-0.04em] text-(--fg) sm:text-3xl">
-                  {ctx.site}
-                </p>
-              </div>
-            </div>
+            <p className="tech-label text-(--fg-3)">{ctx.sub}</p>
+            <p className="mt-2 mb-6 text-balance font-display text-2xl font-semibold leading-[1.1] tracking-[-0.04em] text-(--fg) sm:text-3xl">
+              {ctx.site}
+            </p>
             <ul className="divide-y divide-(--line) border-y border-(--line)">
               {ctx.rows.map((row, index) => (
                 <li
                   key={row.title}
-                  className="row-in grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-[8.5rem_1fr_auto] sm:items-center sm:gap-4"
+                  className="row-in grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-[8.5rem_minmax(0,1fr)_auto] sm:items-center sm:gap-4"
                   style={{ "--d": index + 1 } as React.CSSProperties}
                 >
                   <span className="tech-label text-(--accent-text)">{row.tag}</span>
-                  <span className="truncate text-sm text-(--fg)">{row.title}</span>
-                  <span className="font-mono text-[10px] text-(--fg-3) sm:text-right">{row.meta}</span>
+                  <span className="min-w-0 text-sm text-(--fg)">{row.title}</span>
+                  <span className="font-mono text-[10px] text-(--fg-3) sm:text-end">{row.meta}</span>
                 </li>
               ))}
             </ul>
@@ -257,7 +308,7 @@ function OsWindow() {
       </div>
 
       {/* status bar */}
-      <div className="flex items-center justify-between gap-3 border-t border-(--line) px-4 py-2.5 font-mono text-[10px] text-(--fg-4)">
+      <div className="flex items-center justify-between gap-3 border-t border-(--line) px-4 py-2.5 font-mono text-[10px] text-(--fg-3)">
         <span>ca-central-1 · Montréal</span>
         <span className="hidden sm:inline">TLS 1.3 · AES-256</span>
       </div>
@@ -339,13 +390,13 @@ function Hero() {
       <div className="shell relative pb-20 pt-10 md:pb-28 md:pt-14">
         <div
           data-hero-item
-          className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-(--line) pb-5"
+          className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2"
         >
           <p className="tech-label flex items-center gap-3 text-(--fg-2)">
             <span className="signal-dot" aria-hidden="true" />
             Building Operations OS · Built in Canada
           </p>
-          <p className="tech-label hidden text-(--fg-4) md:block">
+          <p className="tech-label hidden text-(--fg-3) md:block">
             Head Office · Manager OS · Resident App
           </p>
         </div>
@@ -401,7 +452,7 @@ function Hero() {
               <div ref={tilt} className="will-change-transform">
                 <OsWindow />
               </div>
-              <div className="absolute -bottom-7 left-4 flex max-w-[calc(100%-2rem)] items-center gap-3 rounded-full border border-(--line-strong) bg-[#0d0d10]/90 py-2 pl-2 pr-5 shadow-[0_20px_40px_-10px_rgba(0,0,0,0.8)] backdrop-blur-md md:left-[-2rem]">
+              <div className="absolute -bottom-7 start-4 flex max-w-[calc(100%-2rem)] items-center gap-3 rounded-full border border-(--line-strong) bg-[#0d0d10]/90 py-2 ps-2 pe-5 shadow-[0_20px_40px_-10px_rgba(0,0,0,0.8)] backdrop-blur-md md:start-[-2rem]">
                 <LyaOrb size={36} state="speaking" />
                 <p className="min-w-0 text-[13px] leading-snug text-[#D4D4D8]">
                   <span className="text-(--fg)">Lya</span> drafted the 24-hour entry
@@ -440,15 +491,12 @@ function Manifesto() {
           className="statement mt-10 max-w-[22ch] md:mt-14 lg:max-w-[24ch]"
         />
 
-        <dl className="mt-20 grid grid-cols-1 md:mt-28 md:grid-cols-3">
-          {facts.map(([term, value, note], index) => (
+        <dl className="mt-20 grid grid-cols-1 gap-10 md:mt-28 md:grid-cols-3 md:gap-12">
+          {facts.map(([term, value, note]) => (
             <div
               key={term}
               data-rise
-              className={cn(
-                "border-t border-(--line) py-8 md:pr-8",
-                index > 0 && "md:border-l md:pl-8",
-              )}
+              className="min-w-0"
             >
               <dt className="tech-label text-(--fg-3)">{term}</dt>
               <dd className="display-md mt-5 text-(--fg)">{value}</dd>
@@ -549,7 +597,7 @@ function ShiftPanel({ step }: { step: ShiftStep }) {
                 className="row-in flex items-center justify-between gap-3 py-3.5"
                 style={{ "--d": index + 1 } as React.CSSProperties}
               >
-                <span className="min-w-0 truncate text-sm text-(--fg)">{label}</span>
+                <span className="min-w-0 text-sm text-(--fg)">{label}</span>
                 <span className="shrink-0 font-mono text-[11px] text-(--accent-text)">{status}</span>
               </li>
             ))}
@@ -625,24 +673,24 @@ function OneShift() {
             {/* progress rail */}
             <span
               aria-hidden="true"
-              className="absolute bottom-[30vh] left-0 top-0 hidden w-px bg-(--line) lg:block"
+              className="absolute bottom-[30vh] start-0 top-0 hidden w-px bg-(--line) lg:block"
             >
               <span data-shift-progress className="block h-full w-full origin-top bg-[#84CC16]" />
             </span>
 
-            <ol className="space-y-20 lg:space-y-[28vh] lg:pl-10">
+            <ol className="space-y-20 lg:space-y-[28vh] lg:ps-10">
               {shift.map((item, index) => (
                 <li
                   key={item.id}
                   id={`shift-${item.id}`}
                   data-shift-step
                   data-active={index === active ? "" : undefined}
-                  className="transition-opacity duration-500 lg:opacity-35 lg:data-[active]:opacity-100"
+                  className="group"
                 >
-                  <p className="font-mono text-sm tabular-nums text-(--accent-text)">
+                  <p className="font-mono text-sm tabular-nums text-(--accent-text) lg:text-(--fg-3) lg:group-data-[active]:text-(--accent-text)">
                     <time>{item.time}</time>
                   </p>
-                  <h3 className="mt-4 text-balance font-display text-2xl font-semibold leading-[1.02] tracking-[-0.035em] text-(--fg) md:text-[2rem]">
+                  <h3 className="mt-4 text-balance font-display text-2xl font-semibold leading-[1.1] tracking-[-0.035em] text-(--fg) transition-colors duration-150 lg:text-(--fg-3) lg:group-data-[active]:text-(--fg) md:text-[2rem]">
                     {item.title}
                   </h3>
                   <p className="mt-4 text-sm leading-relaxed text-(--fg-2) md:text-base">{item.body}</p>
@@ -669,7 +717,7 @@ function OneShift() {
             <div className="sticky top-28">
               <div className="os-window rounded-[1.25rem] p-8">
                 <div className="mb-8 flex items-center justify-between gap-4">
-                  <p className="display-md tabular-nums text-(--fg)" aria-live="polite">
+                  <p className="display-md tabular-nums text-(--fg)">
                     {step.time}
                   </p>
                   <div className="flex gap-1.5">
@@ -765,7 +813,7 @@ function Workspaces() {
           {workspaces.map((space, index) => (
             <div key={space.role}>
               <div className="index-row relative grid grid-cols-1 gap-6 py-10 md:grid-cols-[5rem_1.1fr_1fr_auto] md:items-start md:gap-8 md:py-12">
-                <span className="font-mono text-sm text-(--fg-4)">0{index + 1}</span>
+                <span className="font-mono text-sm tabular-nums text-(--fg-3)">0{index + 1}</span>
                 <div>
                   <p className="tech-label text-(--accent-text)">{space.role}</p>
                   <h3 className="index-title display-md mt-4 max-w-[16ch] text-(--fg)">
@@ -823,15 +871,12 @@ function FinanceModes() {
         <Chapter index="04" label="Two ways to run Vilar" />
         <SplitWords lines={["With your ERP,", "or without one."]} className="display-lg mt-8" />
 
-        <div className="mt-16 grid grid-cols-1 md:mt-24 md:grid-cols-2">
-          {financeModes.map((mode, index) => (
+        <div className="mt-16 grid grid-cols-1 gap-14 md:mt-24 md:grid-cols-2 md:gap-16">
+          {financeModes.map((mode) => (
             <div
               key={mode.label}
               data-rise
-              className={cn(
-                "flex flex-col border-t border-(--line) py-10 md:pr-12",
-                index > 0 && "md:border-l md:pl-12",
-              )}
+              className="flex min-w-0 flex-col"
             >
               <p className="tech-label text-(--accent-text)">{mode.label}</p>
               <h3 className="display-md mt-6 max-w-[14ch] text-(--fg)">{mode.title}</h3>
@@ -883,9 +928,9 @@ function OperatorControls() {
           className="display-lg mt-8"
         />
 
-        <div className="mt-16 grid grid-cols-1 md:mt-24 lg:grid-cols-2">
+        <div className="mt-16 grid grid-cols-1 gap-16 md:mt-24 lg:grid-cols-2">
           {/* Offline mode */}
-          <div data-rise className="border-t border-(--line) py-10 lg:pr-12">
+          <div data-rise className="min-w-0">
             <div className="flex items-start justify-between gap-6">
               <div>
                 <p className="tech-label flex items-center gap-2 text-(--fg-3)">
@@ -903,7 +948,7 @@ function OperatorControls() {
             <p
               aria-live="polite"
               className={cn(
-                "mt-8 border-l-2 py-1 pl-4 font-mono text-xs transition-colors duration-300",
+                "mt-8 border-s-2 py-1 ps-4 font-mono text-xs transition-colors duration-150",
                 offline ? "border-[#84CC16] text-(--accent-text)" : "border-(--line-strong) text-(--fg-2)",
               )}
             >
@@ -914,7 +959,7 @@ function OperatorControls() {
           </div>
 
           {/* AI Switch */}
-          <div data-rise className="border-t border-(--line) py-10 lg:border-l lg:pl-12">
+          <div data-rise className="min-w-0">
             <div className="flex items-start justify-between gap-6">
               <div>
                 <p className="tech-label flex items-center gap-2 text-(--fg-3)">
@@ -930,7 +975,7 @@ function OperatorControls() {
             </p>
             <dl className="mt-8 grid grid-cols-3 gap-4" aria-live="polite">
               {aiStatuses.map(([label, value]) => (
-                <div key={label} className="border-l-2 border-(--line-strong) pl-4">
+                <div key={label} className="border-s-2 border-(--line-strong) ps-4">
                   <dt className="tech-label text-(--fg-3)">{label}</dt>
                   <dd
                     className={cn(
@@ -946,7 +991,7 @@ function OperatorControls() {
           </div>
         </div>
 
-        <div className="mt-8 border-t border-(--line) pt-10">
+        <div className="mt-24">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <p data-rise className="display-md max-w-[24ch] text-balance">
               Hosted in Montréal. Isolated per building.
@@ -1012,13 +1057,13 @@ function Pricing() {
                   <span className="font-mono text-xs text-(--fg-3)">/ unit / mo</span>
                 </span>
                 <span className="text-sm text-(--fg-2)">{row.note}</span>
-                <Icon name="arrow-right-linear" className="hidden size-5 text-(--fg-4) md:block" />
+                <Icon name="arrow-right-linear" className="hidden size-5 text-(--fg-3) md:block" />
               </Link>
               <Rule />
             </div>
           ))}
         </div>
-        <p className="tech-label mt-6 text-(--fg-4)">
+        <p className="tech-label mt-6 text-(--fg-3)">
           Per unit per month · CAD before tax · 30-day pilot on one building
         </p>
       </div>

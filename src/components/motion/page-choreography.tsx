@@ -89,7 +89,8 @@ export function PageChoreography() {
           const words = statement.querySelectorAll(".split-word");
           gsap.fromTo(
             words,
-            { opacity: 0.16 },
+            // 0.45 keeps the dim words at >= 3:1 (large text) on light and dark grounds.
+            { opacity: 0.45 },
             {
               opacity: 1,
               ease: "none",

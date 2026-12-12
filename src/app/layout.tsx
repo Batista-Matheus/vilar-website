@@ -96,8 +96,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <BookingProvider>
           <PromoProvider>
             <SmoothScroll>
+              <a
+                href="#main"
+                className="sr-only rounded-lg bg-brand px-4 py-3 text-sm font-medium text-obsidian focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[60]"
+              >
+                Skip to content
+              </a>
               <SiteHeader />
-              <main className="flex-1">{children}</main>
+              <main id="main" tabIndex={-1} className="flex-1 outline-none">
+                {children}
+              </main>
               <SiteFooter />
               <PageChoreography />
             </SmoothScroll>

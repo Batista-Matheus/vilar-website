@@ -101,7 +101,7 @@ export function TurnoverChecklist() {
               <span
                 className={cn(
                   "shrink-0 font-mono text-[10px] tabular-nums transition-colors duration-300",
-                  isDone ? "text-[#84CC16]" : "text-[#52525B]",
+                  isDone ? "text-[#84CC16]" : "text-[#8A8A93]",
                 )}
               >
                 {isDone ? status : "Queued"}
@@ -180,7 +180,7 @@ function NoticeStack({ notices, lead }: { notices: readonly Notice[]; lead?: str
                 <span className="block truncate text-sm text-[#FAFAFA]">{notice.title}</span>
                 <span className="block truncate font-mono text-[10px] tabular-nums text-[#A1A1AA]">{notice.body}</span>
               </span>
-              <span className="shrink-0 font-mono text-[10px] tabular-nums text-[#52525B]">{notice.time}</span>
+              <span className="shrink-0 font-mono text-[10px] tabular-nums text-[#8A8A93]">{notice.time}</span>
             </motion.li>
           ))}
         </AnimatePresence>

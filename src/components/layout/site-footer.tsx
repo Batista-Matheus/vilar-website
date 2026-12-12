@@ -30,7 +30,7 @@ const linkClass =
 function FooterColumn({ title, links }: { title: string; links: FooterLink[] }) {
   return (
     <div>
-      <p className="tech-label mb-5 text-[#71717A]">{title}</p>
+      <p className="tech-label mb-5 text-[#8A8A93]">{title}</p>
       <ul className="space-y-0.5 text-sm">
         {links.map((link) => (
           <li key={link.label}>
@@ -70,7 +70,7 @@ export function SiteFooter() {
               ["Privacy", "PIPEDA + AODA"],
             ].map(([term, value]) => (
               <div key={term}>
-                <dt className="tech-label text-[#71717A]">{term}</dt>
+                <dt className="tech-label text-[#8A8A93]">{term}</dt>
                 <dd className="mt-1.5 font-mono text-xs text-[#FAFAFA]">{value}</dd>
               </div>
             ))}
@@ -91,10 +91,10 @@ export function SiteFooter() {
 
       <div className="border-t border-white/[0.08]">
         <div className="shell flex flex-col gap-2 py-5 sm:flex-row sm:items-center sm:justify-between">
-          <p className="tech-label text-[#52525B]">
+          <p className="tech-label text-[#8A8A93]">
             © 2026 Vilar Technologies Inc. · Ontario, Canada
           </p>
-          <a href="#top" className="tech-label text-[#71717A] transition-colors hover:text-[#FAFAFA]">
+          <a href="#top" className="tech-label text-[#8A8A93] transition-colors hover:text-[#FAFAFA]">
             Back to top ↑
           </a>
         </div>
