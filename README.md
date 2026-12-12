@@ -26,6 +26,10 @@ Live product demo: [app.vilar.ca](https://app.vilar.ca)
 
 ## Motion & promo
 
+- **Motion system:** GSAP + ScrollTrigger (`src/components/motion/gsap.ts`) with **Lenis** as the only smooth-scroll engine (`smooth-scroll.tsx`). Do not add a second scroll engine.
+- **Site-wide choreography** (`page-choreography.tsx`) runs on every route through data hooks: `data-split-hero`, `data-hero-item`, `data-hero-visual`, `data-split="rise" | "scrub"`, `data-rise`, `data-rule`. Headings use `<SplitWords>`, which keeps an unsplit sr-only copy for screen readers.
+- Under `prefers-reduced-motion` Lenis is not created and every element renders in its final state.
+- Icons: Solar via Iconify, inlined at build time. Add a name in `scripts/build-icons.mjs` and run `node scripts/build-icons.mjs`.
 - Scroll-triggered reveals, lime spotlight cards, spring CTAs, and metric count-ups
 - Interactive translation demo on `/` and `/automations` (language pills + typed phrases)
 - 20-second animated product promo reel in the home hero and via **Watch Promo** in the navbar

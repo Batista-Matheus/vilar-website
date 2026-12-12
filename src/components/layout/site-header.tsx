@@ -3,12 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
-import { ChevronDown, LogIn, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Logo } from "@/components/brand/logo";
 import { useBooking } from "@/components/booking/booking-context";
 import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+import { getLenis } from "@/components/motion/smooth-scroll";
 import { APP_URL, DEMO_URL } from "@/lib/links";
 import { isProductPath, leadingNav, primaryNav, productNav } from "@/lib/nav";
 import { cn } from "@/lib/utils";
@@ -74,9 +75,9 @@ function ProductMenu({ pathname, reduce }: { pathname: string; reduce: boolean |
         )}
       >
         Product
-        <ChevronDown
+        <Icon
+          name="alt-arrow-down-linear"
           className={cn("size-3.5 transition-transform duration-150", open && "rotate-180")}
-          strokeWidth={1.75}
         />
         {active ? <Underline reduce={reduce} /> : null}
       </button>
@@ -84,7 +85,7 @@ function ProductMenu({ pathname, reduce }: { pathname: string; reduce: boolean |
         {open ? (
           <motion.div
             id="product-menu"
-            className="absolute left-1/2 top-full z-50 mt-4 w-[34rem] -translate-x-1/2 rounded-2xl border border-white/[0.08] bg-[#111114] p-2 shadow-[0_24px_48px_rgba(0,0,0,0.45)]"
+            className="absolute left-1/2 top-full z-50 mt-5 w-[36rem] -translate-x-1/2 rounded-2xl border border-white/[0.1] bg-[#0d0d10]/95 p-2 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.8)] backdrop-blur-xl"
             initial={reduce ? { opacity: 0 } : { opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: -4 }}
@@ -97,11 +98,11 @@ function ProductMenu({ pathname, reduce }: { pathname: string; reduce: boolean |
                     href={item.href}
                     aria-current={pathname === item.href ? "page" : undefined}
                     className={cn(
-                      "block rounded-xl p-3 transition-colors duration-150 hover:bg-white/[0.05]",
+                      "group/item block rounded-xl p-3.5 transition-colors duration-150 hover:bg-white/[0.05]",
                       pathname === item.href && "bg-white/[0.04]",
                     )}
                   >
-                    <span className="flex items-center gap-2 text-sm font-medium text-[#FAFAFA]">
+                    <span className="flex items-center gap-2 text-sm font-medium text-[#FAFAFA] transition-colors group-hover/item:text-[#84CC16]">
                       {item.label}
                       {item.badge ? <NavBadge label={item.badge} /> : null}
                     </span>
@@ -150,9 +151,34 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const reduce = useReducedMotion();
+  const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     setMounted(true);
+  }, []);
+
+  // Tuck the bar away while reading down, bring it back on any scroll up.
+  useEffect(() => {
+    let last = window.scrollY;
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const y = window.scrollY;
+        setScrolled(y > 8);
+        if (Math.abs(y - last) > 6) {
+          setHidden(y > last && y > 160);
+          last = y;
+        }
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -163,8 +189,10 @@ export function SiteHeader() {
     if (!open) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    getLenis()?.stop();
     return () => {
       document.body.style.overflow = previous;
+      getLenis()?.start();
     };
   }, [open]);
 
@@ -173,7 +201,7 @@ export function SiteHeader() {
       key={href}
       href={href}
       className={cn(
-        "flex items-center gap-2 rounded-lg px-3 py-3 text-sm transition-colors duration-150",
+        "flex items-center gap-2 rounded-lg px-3 py-2.5 font-display text-2xl font-semibold tracking-[-0.03em] transition-colors duration-150",
         pathname === href ? "text-[#FAFAFA]" : "text-[#A1A1AA] hover:text-[#FAFAFA]",
       )}
       onClick={() => setOpen(false)}
@@ -203,7 +231,7 @@ export function SiteHeader() {
               />
               <motion.div
                 id="mobile-nav"
-                className="absolute inset-y-0 right-0 flex h-dvh w-[min(100%,20rem)] origin-top-right flex-col border-l border-white/[0.08] bg-obsidian shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)]"
+                className="absolute inset-y-0 right-0 flex h-dvh w-[min(100%,24rem)] origin-top-right flex-col border-l border-white/[0.08] bg-obsidian"
                 initial={reduce ? { opacity: 0 } : { opacity: 0, x: 16 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={reduce ? { opacity: 0 } : { opacity: 0, x: 12 }}
@@ -218,10 +246,10 @@ export function SiteHeader() {
                     aria-label="Close menu"
                     onClick={() => setOpen(false)}
                   >
-                    <X className="size-5" strokeWidth={1.75} />
+                    <Icon name="close-circle-linear" className="size-6" />
                   </Button>
                 </div>
-                <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-3 py-4">
+                <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-3 py-4" data-lenis-prevent>
                   {leadingNav.map((link) => mobileLink(link.href, link.label))}
                   <p className="tech-label px-3 pb-1 pt-2 text-zinc-500">Product</p>
                   {productNav.map((item) => mobileLink(item.href, item.label, item.badge))}
@@ -237,7 +265,7 @@ export function SiteHeader() {
                     variant="ghost-dark"
                     className="w-full"
                   >
-                    <LogIn className="size-4" strokeWidth={1.75} />
+                    <Icon name="login-2-linear" />
                     Log in
                   </Button>
                   <Button
@@ -270,8 +298,17 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-obsidian/90 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-8 px-5 lg:h-16 lg:px-8">
+      <header
+        id="top"
+        data-hidden={hidden && !open ? "" : undefined}
+        className={cn(
+          "site-header sticky top-0 z-40 border-b transition-[transform,background-color,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] data-[hidden]:-translate-y-full motion-reduce:transition-none",
+          scrolled
+            ? "border-white/[0.08] bg-obsidian/80 backdrop-blur-xl"
+            : "border-transparent bg-obsidian",
+        )}
+      >
+        <div className="shell flex h-16 items-center justify-between gap-8 lg:h-[4.5rem]">
           <div className="shrink-0">
             <Logo />
           </div>
@@ -293,7 +330,7 @@ export function SiteHeader() {
               href={APP_URL}
               className="flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 text-sm text-[#A1A1AA] transition-colors duration-150 hover:text-[#FAFAFA]"
             >
-              <LogIn className="size-4" strokeWidth={1.75} />
+              <Icon name="login-2-linear" />
               Log in
             </a>
             <span aria-hidden className="hidden h-5 w-px bg-white/[0.12] lg:block" />
@@ -314,6 +351,7 @@ export function SiteHeader() {
               onClick={openBooking}
             >
               Book a Live Walkthrough
+              <Icon name="arrow-right-up-linear" className="size-3.5" />
             </Button>
             <Button
               type="button"
@@ -325,11 +363,10 @@ export function SiteHeader() {
               aria-label={open ? "Close menu" : "Open menu"}
               onClick={() => setOpen((value) => !value)}
             >
-              {open ? (
-                <X className="size-5" strokeWidth={1.75} />
-              ) : (
-                <Menu className="size-5" strokeWidth={1.75} />
-              )}
+              <Icon
+                name={open ? "close-circle-linear" : "hamburger-menu-linear"}
+                className="size-6"
+              />
             </Button>
           </div>
         </div>

@@ -358,3 +358,223 @@
     animation: none !important;
   }
 }
+
+/* ══ Awwwards redesign · motion + editorial system ════════════════════════
+   Art direction: the building read like a control room at night. Obsidian
+   ground, lime used only as a signal light, oversized Syne display type and
+   mono annotations. Motion: GSAP + ScrollTrigger, Lenis as the sole
+   smooth-scroll engine (see components/motion).                           */
+
+@theme inline {
+  --font-wordmark: var(--font-unbounded);
+}
+
+:root {
+  --ink: #fafafa;
+  --ink-2: #a1a1aa;
+  --ink-3: #71717a;
+  --ink-4: #3f3f46;
+  --signal: #84cc16;
+  --rule: #ffffff17;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+}
+
+/* Word masks for SplitWords. Words stay visible unless JS motion is on. */
+.split-mask {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.12em;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.split-word {
+  display: inline-block;
+  will-change: transform;
+}
+[data-split="scrub"] .split-mask {
+  overflow: visible;
+}
+
+/* First paint while GSAP boots: pre-hide intro pieces only when motion is
+   allowed (js-motion is never added under reduced motion or without JS).
+   If the bundle never runs, the failsafe reveals everything after 2.5s. */
+html.js-motion:not(.motion-ready) [data-split-hero] .split-word {
+  transform: translate3d(0, 112%, 0);
+  animation: motion-failsafe 0.01s 2.5s forwards;
+}
+html.js-motion:not(.motion-ready) [data-hero-visual] {
+  opacity: 0;
+  animation: motion-failsafe 0.01s 2.5s forwards;
+}
+@keyframes motion-failsafe {
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* Type scale */
+.display-xl {
+  font-family: var(--font-syne), var(--font-inter), sans-serif;
+  font-weight: 600;
+  font-size: clamp(2.85rem, 8.6vw, 9rem);
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+}
+.display-lg {
+  font-family: var(--font-syne), var(--font-inter), sans-serif;
+  font-weight: 600;
+  font-size: clamp(2.3rem, 5.6vw, 5.5rem);
+  line-height: 0.93;
+  letter-spacing: -0.05em;
+}
+.display-md {
+  font-family: var(--font-syne), var(--font-inter), sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.75rem, 3.4vw, 3.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+.statement {
+  font-family: var(--font-syne), var(--font-inter), sans-serif;
+  font-weight: 500;
+  font-size: clamp(1.7rem, 3.9vw, 3.9rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+.wordmark {
+  font-family: var(--font-unbounded), var(--font-syne), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 0.8;
+}
+
+.shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 88rem;
+  padding-inline: var(--gutter);
+}
+
+/* Hairline that GSAP draws in; static when motion is off. */
+.rule {
+  display: block;
+  height: 1px;
+  width: 100%;
+  background: var(--rule);
+}
+
+/* Signal dot: the only "live" pulse on the page; stops under reduced motion. */
+.signal-dot {
+  position: relative;
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--signal);
+}
+.signal-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 1px solid var(--signal);
+  opacity: 0;
+  animation: signal-ping 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@keyframes signal-ping {
+  0% { transform: scale(0.6); opacity: 0.8; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+/* Arrow links: the arrow travels, the underline draws. CSS only. */
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink);
+}
+.arrow-link .arrow-link-icon {
+  transition: transform 0.35s var(--m-ease-enter);
+}
+.arrow-link:hover .arrow-link-icon,
+.arrow-link:focus-visible .arrow-link-icon {
+  transform: translate(3px, -3px);
+}
+
+/* Index rows (workspaces, pricing): the row lights up on hover/focus. */
+.index-row {
+  transition: background-color 0.3s var(--m-ease);
+}
+.index-row .index-title {
+  transition: color 0.3s var(--m-ease), transform 0.5s var(--m-ease-enter);
+}
+@media (hover: hover) and (pointer: fine) {
+  .index-row:hover {
+    background-color: #ffffff05;
+  }
+  .index-row:hover .index-title {
+    color: var(--signal);
+    transform: translateX(0.35rem);
+  }
+}
+.index-row:focus-within .index-title {
+  color: var(--signal);
+}
+
+/* Keyboard focus is always visible, everywhere. */
+:where(a, button, [role="switch"], input, textarea, select, summary):focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Product window: soft depth, no glass. */
+.os-window {
+  background: linear-gradient(180deg, #131316 0%, #0d0d10 100%);
+  border: 1px solid #ffffff1a;
+  box-shadow:
+    inset 0 1px 0 0 #ffffff14,
+    0 40px 120px -40px rgb(0 0 0 / 0.9),
+    0 0 0 1px rgb(0 0 0 / 0.6);
+}
+
+/* Lya as a light source: a blurred, slowly breathing halo behind the UI. */
+.lya-halo {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgb(163 230 53 / 0.38) 0%, rgb(132 204 22 / 0.12) 40%, transparent 70%);
+  filter: blur(20px);
+  animation: lya-breathe 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.row-in {
+  animation: rise 0.6s var(--m-ease-enter) both;
+  animation-delay: calc(var(--d, 0) * 70ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal-dot::after,
+  .lya-halo,
+  .row-in {
+    animation: none !important;
+  }
+  .split-word {
+    will-change: auto;
+  }
+}
+
+/* Matches the inner pages' `mx-auto max-w-6xl px-5 lg:px-8` content column. */
+.shell-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 1024px) {
+  .shell-page {
+    padding-inline: 2rem;
+  }
+}

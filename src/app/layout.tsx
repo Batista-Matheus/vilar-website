@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Inter, Syne } from "next/font/google";
+import { Geist_Mono, Inter, Syne, Unbounded } from "next/font/google";
 import Script from "next/script";
 import { BookingProvider } from "@/components/booking/booking-context";
 import { BookingModal } from "@/components/booking/booking-modal";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { PageChoreography } from "@/components/motion/page-choreography";
+import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { PromoProvider } from "@/components/promo/promo-context";
 import { PromoModal } from "@/components/promo/promo-modal";
 import "./globals.css";
@@ -24,6 +26,17 @@ const syne = Syne({
   weight: ["500", "600", "700", "800"],
   display: "swap",
 });
+
+/** Brand wordmark ("vilar.") only. */
+const unbounded = Unbounded({
+  variable: "--font-unbounded",
+  subsets: ["latin"],
+  weight: ["600"],
+  display: "swap",
+});
+
+/** Pre-hide the intro only when motion is allowed; GSAP takes over on mount. */
+const MOTION_CLASS = `try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js-motion")}catch(e){}`;
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -62,7 +75,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${syne.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${syne.variable} ${unbounded.variable} ${geistMono.variable} h-full bg-obsidian antialiased`}
       suppressHydrationWarning
     >
       <body
@@ -74,12 +87,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: STRIP_EXTENSION_ATTRS }}
         />
+        <Script
+          id="motion-class"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: MOTION_CLASS }}
+        />
         <div className="site-grain" aria-hidden="true" />
         <BookingProvider>
           <PromoProvider>
-            <SiteHeader />
-            <main className="flex-1">{children}</main>
-            <SiteFooter />
+            <SmoothScroll>
+              <SiteHeader />
+              <main className="flex-1">{children}</main>
+              <SiteFooter />
+              <PageChoreography />
+            </SmoothScroll>
             <BookingModal />
             <PromoModal />
           </PromoProvider>

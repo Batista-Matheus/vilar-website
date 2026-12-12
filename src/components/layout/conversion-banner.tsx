@@ -1,9 +1,13 @@
 "use client";
 
+import { LyaOrb } from "@/components/brand/lya-orb";
 import { useBooking } from "@/components/booking/booking-context";
+import { SplitWords } from "@/components/motion/split-words";
 import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
 import { DEMO_URL } from "@/lib/links";
 
+/** Closing call to action shared by every page. */
 export function ConversionBanner({
   title = "Walk through Vilar AI on a live building.",
   subtitle = "A short walkthrough on a live building — Head Office, Manager OS and the Resident App.",
@@ -14,36 +18,36 @@ export function ConversionBanner({
   const { openBooking } = useBooking();
 
   return (
-    <section
-      className="border-t border-white/[0.08] bg-obsidian py-16 text-[#FAFAFA] md:py-20"
-      suppressHydrationWarning
-    >
-      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-5 md:flex-row md:items-center lg:px-8">
-        <div className="max-w-xl">
-          <p className="tech-label mb-3 text-[#84CC16]">
-            [ Vilar AI // Building OS ]
-          </p>
-          <h2 className="font-display text-3xl font-semibold tracking-display leading-monument md:text-4xl">
-            {title}
-          </h2>
-          <p className="mt-3 text-base leading-relaxed text-[#A1A1AA]">
+    <section className="relative overflow-hidden border-t border-white/[0.08] bg-obsidian py-24 text-[#FAFAFA] md:py-36">
+      <div
+        className="lya-halo -right-40 top-1/2 size-[36rem] -translate-y-1/2 md:right-[-6rem]"
+        aria-hidden="true"
+      />
+      <div className="shell-page relative grid grid-cols-1 items-end gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-8">
+          <div className="tech-label mb-8 flex items-center gap-3 text-[#A1A1AA]">
+            <LyaOrb size={22} />
+            <span>Next step</span>
+          </div>
+          <SplitWords lines={[title]} className="display-lg text-balance" />
+          <p data-rise className="mt-8 max-w-xl text-base leading-relaxed text-[#A1A1AA] md:text-lg">
             {subtitle}
           </p>
         </div>
-        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-          <Button size="lg" className="w-full sm:w-auto" onClick={openBooking}>
+        <div data-rise className="flex w-full flex-col gap-3 sm:flex-row lg:col-span-4 lg:flex-col lg:items-stretch">
+          <Button size="lg" className="h-14 w-full justify-between px-6 text-base sm:w-auto lg:w-full" onClick={openBooking}>
             Book a Live Walkthrough
+            <Icon name="arrow-right-up-linear" className="size-5" />
           </Button>
           <Button
             nativeButton={false}
-            render={
-              <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" />
-            }
+            render={<a href={DEMO_URL} target="_blank" rel="noopener noreferrer" />}
             size="lg"
             variant="outline-dark"
-            className="w-full sm:w-auto"
+            className="h-14 w-full justify-between px-6 text-base sm:w-auto lg:w-full"
           >
             Explore Vilar AI
+            <Icon name="play-linear" className="size-5" />
           </Button>
         </div>
       </div>
