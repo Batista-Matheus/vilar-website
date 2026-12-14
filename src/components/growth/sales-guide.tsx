@@ -10,7 +10,7 @@ type Recognition={lang:string;start():void;abort():void;onresult:(e:{results:Arr
 type SpeechWindow=Window & {SpeechRecognition?:new()=>Recognition;webkitSpeechRecognition?:new()=>Recognition};
 function reply(q:string){
  const t=q.toLowerCase(), match=t.replace(/,(?=\d{3})/g,"").match(/\b(\d{1,6})\s*(units?|suites?|apartments?|homes?|doors?)\b/);
- if(/licen[cs]|perpetual|self.host/.test(t))return ["The perpetual proposal keeps work requests and both portals on your own server. Hosting, AI and support are optional services. Ask for a feasibility review before buying.","/pricing/#licence","Review the proposal"];
+ if(/licen[cs]|perpetual|self.host/.test(t))return ["Permanent starts at $59.95 per unit ($5,995 minimum). Self-Hosting is $74.95 per unit at launch ($7,495 minimum). With Self-Hosting you run both portals on your own server after year one. No monthly Vilar fee is required.","/pricing/#licence","Review the proposal"];
  if(/pilot|trial|start|free|60 day/.test(t))return ["Try Complete free for 60 days in one building. You choose a workflow and review the results before deciding on a paid agreement.","/pilot","See the timeline"];
  if(match||/pric|cost|how much|plan|intercom|triage|monthly/.test(t)){
  const index= /complete/.test(t)?4:/plus|intercom|triage/.test(t)?3:/professional/.test(t)?2:/essential/.test(t)?1:/core/.test(t)?0:4;

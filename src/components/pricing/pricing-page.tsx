@@ -23,7 +23,11 @@ import {
 const faqs = [
   {
     q: "Can we stop paying Vilar and still run the building?",
-    a: "The proposed perpetual licence allows your team to run the paid-up version on a compatible server you manage. Work requests and both portals stay active. Move and verify your installation before ending Vilar hosting. Your infrastructure, backups and administration remain your responsibility.",
+    a: "Self-Hosting is a separate licence at CAD $74.95 per unit at launch (regularly $89.95) or $69.95 for the first three approved Founding Partner companies. A $7,495 minimum applies per building at every rate. Year one is included. From month 13, you run the paid-up version on your compatible server with no mandatory monthly Vilar fee. Work requests and both portals stay active. Move and verify your installation before ending Vilar hosting. Your infrastructure, backups and administration remain your responsibility.",
+  },
+  {
+    q: "What services can we add to Self-Hosting?",
+    a: "Optional services include annual updates at 10% of the licence paid, technical support from $299 per month, Lya AI at $0.50 per unit per month and AI Phone Triage with OpenLobby at $0.30 per unit per month with a voice allowance. Additional training costs $150 per hour. Installation, migration, equipment and custom work require a separate quote. Your quote confirms included minutes and overage fees.",
   },
   {
     q: "Can we keep Lya without Vilar Cloud?",

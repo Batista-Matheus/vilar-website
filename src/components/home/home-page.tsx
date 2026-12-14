@@ -713,8 +713,7 @@ function PricingStrip() {
           <div>
             <strong>Prefer a perpetual licence?</strong>
             <p>
-              Keep work requests and both portals running on your own server.
-              $59.95 per unit, with a $5,995 minimum per building. The first year of selected services is included.
+              Permanent starts at $59.95 per unit ($5,995 minimum). Self-Hosting launches at $74.95 per unit ($7,495 minimum). Both include the first year of service.
             </p>
           </div>
           <span>Explore the proposal →</span>

@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   alternates: {canonical:"/pricing"},
   title: "Subscriptions & Perpetual Licence",
   description:
-    "Explore Vilar plans from CAD $1.95/unit/month or build by module. Professional Plus includes AI Phone Triage and OpenLobby intercom. Explore perpetual licensing. Try it free for 60 days. Building minimums apply.",
+    "Explore Vilar plans from CAD $1.95/unit/month or build by module. Professional Plus includes AI Phone Triage and OpenLobby intercom. Compare Permanent, Permanent Plus and Self-Hosting. Try it free for 60 days. Building minimums apply.",
 };
 
 export default function Page() {
