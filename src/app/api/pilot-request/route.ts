@@ -1,7 +1,8 @@
+import { createHash } from "node:crypto";
 /**
  * POST /api/pilot-request
  *
- * Receives the "Start your 30-day pilot" form, stores it in Supabase
+ * Receives the "Start your 60-day pilot" form, stores it in Supabase
  * (public.pilot_requests) and emails it to support@vilar.ca through Resend.
  * A request counts as received when at least one of the two succeeds, so a
  * lead is never lost because only the email or only the database is down.
@@ -15,7 +16,7 @@
  */
 
 const MAX_BODY_BYTES = 8_000;
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const EMAIL_RE = /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/;
 
 type PilotRequest = {
   name: string;
@@ -107,121 +108,90 @@ function logFailure(step: string, error: unknown) {
   );
 }
 
-async function store(request: PilotRequest): Promise<string | null> {
-  const url = supabaseUrl();
-  const key = supabaseKey();
-  if (!url || !key) {
-    console.error("[pilot-request] storage not configured:", !url ? "SUPABASE_URL missing or invalid" : "SUPABASE_SERVICE_ROLE_KEY missing");
-    return null;
-  }
-  const response = await fetch(`${url}/rest/v1/pilot_requests`, {
-    method: "POST",
-    headers: {
-      ...supabaseHeaders(key),
-      "Content-Type": "application/json",
-      Prefer: "return=representation",
-    },
-    body: JSON.stringify({ ...request, source: "website" }),
-  });
-  if (!response.ok) {
-    console.error("[pilot-request] store failed", response.status, (await response.text()).slice(0, 300));
-    return null;
-  }
-  const [row] = (await response.json()) as Array<{ id: string }>;
-  return row?.id ?? null;
+const topics = {
+ pilot:"60-day pilot", walkthrough:"Walkthrough request", quote:"Enterprise quote",
+ licence:"Perpetual licence review", fr:"Essai de 60 jours"
+};
+type Intent=keyof typeof topics;
+async function store(request:PilotRequest,id:string){
+ const key=supabaseKey(), url=supabaseUrl();
+ if(!key||!url)return false;
+ const endpoint=url+"/rest/v1/pilot_requests";
+ const headers={...supabaseHeaders(key),"Content-Type":"application/json"};
+ const response=await fetch(endpoint,{
+  method:"POST",headers:{...headers,Prefer:"return=minimal"},
+  body:JSON.stringify({...request,id,source:"website"}),signal:AbortSignal.timeout(6500)
+ });
+ if(response.ok)return true;
+ // Older installations can have a database-generated numeric ID. Use
+ // the original insert contract only after a definitive type rejection.
+ if(response.status===400){
+   const code=(await response.json().catch(()=>({})))?.code;
+   if(code==="22P02"||code==="428C9"){
+     const legacy=await fetch(endpoint,{method:"POST",headers:{...headers,Prefer:"return=representation"},
+      body:JSON.stringify({...request,source:"website"}),signal:AbortSignal.timeout(4500)});
+     if(legacy.ok)return String((await legacy.json())[0].id);
+   }
+ }
+ if(response.status===409){
+  const res=await fetch(endpoint+"?select=id&id=eq."+id,{headers,cache:"no-store",signal:AbortSignal.timeout(4000)});
+  if(res.ok)return (await res.json())[0]?.id===id;
+ }
+ console.error("[pilot-request] storage failed",response.status);return false;
 }
-
-async function markNotified(id: string) {
-  const url = supabaseUrl();
-  const key = supabaseKey();
-  if (!url || !key) return;
-  await fetch(`${url}/rest/v1/pilot_requests?id=eq.${encodeURIComponent(id)}`, {
-    method: "PATCH",
-    headers: {
-      ...supabaseHeaders(key),
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ notified_at: new Date().toISOString() }),
-  }).catch(() => undefined);
+async function notify(lead:PilotRequest,intent:Intent,id:string,receipt:boolean){
+ const key=resendKey(),from=env("PILOT_NOTIFY_FROM");
+ if(!key||!from)return false;
+ const team=env("PILOT_NOTIFY_TO")||"support@vilar.ca";
+ const title=topics[intent];
+ const text=receipt?
+  (intent==="fr"?"Merci pour votre demande d’essai. Notre équipe vous contactera par courriel.":intent==="walkthrough"?"Thanks for requesting a walkthrough. We will check your preferred time and email you to confirm. No appointment has been reserved yet.":"Thank you for your request. Our team will follow up by email to discuss the next steps.")+"\n\nVilar Technologies Inc. · support@vilar.ca":
+  [title,lead.name,lead.email,lead.company,lead.units+" units",lead.notes,id].filter(Boolean).join("\n");
+ const mailKey=receipt?createHash("sha256").update(lead.email+"|"+intent+"|"+new Date().toISOString().slice(0,10)).digest("hex")+"-receipt":id+"-team";
+ const response=await fetch("https://api.resend.com/emails",{method:"POST",
+  headers:{"Content-Type":"application/json",Authorization:"Bearer "+key,"Idempotency-Key":mailKey},
+  body:JSON.stringify({from,to:[receipt?lead.email:team],reply_to:receipt?team:lead.email,
+   subject:receipt?"Vilar · "+title+(intent==="fr"?" — demande reçue":" received"):"Vilar · "+title+" · "+lead.units+" units",text}),
+  signal:AbortSignal.timeout(6000)});
+ if(!response.ok)console.error("[pilot-request] delivery failed",receipt?"receipt":"team",response.status);
+ return response.ok;
 }
-
-async function notify(request: PilotRequest): Promise<boolean> {
-  const key = resendKey();
-  const from = env("PILOT_NOTIFY_FROM");
-  if (!key || !from) {
-    console.error("[pilot-request] email not configured:", !key ? "RESEND_API_KEY missing" : "PILOT_NOTIFY_FROM missing");
-    return false;
-  }
-  const to = env("PILOT_NOTIFY_TO") || "support@vilar.ca";
-  const text = [
-    "New pilot request from vilar website",
-    "",
-    `Name:     ${request.name}`,
-    `Email:    ${request.email}`,
-    `Company:  ${request.company}`,
-    `Units:    ${request.units}`,
-    "",
-    "Buildings & PMS:",
-    request.notes || "(not provided)",
-    "",
-    "Reply to this email to answer the requester directly.",
-  ].join("\n");
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${key}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from,
-      to: [to],
-      reply_to: request.email,
-      subject: `Pilot request · ${request.company} · ${request.units} units`,
-      text,
-    }),
-  });
-  if (!response.ok) {
-    console.error("[pilot-request] email failed", response.status, (await response.text()).slice(0, 300));
-    return false;
-  }
-  return true;
-}
-
-export async function POST(req: Request) {
-  const raw = await req.text();
-  if (raw.length > MAX_BODY_BYTES)
-    return Response.json({ error: "Request is too large." }, { status: 413 });
-
-  let body: Record<string, unknown>;
-  try {
-    body = JSON.parse(raw) as Record<string, unknown>;
-  } catch {
-    return Response.json({ error: "Invalid request." }, { status: 400 });
-  }
-
-  // Honeypot: real visitors never see or fill this field; bots do. Pretend success.
-  if (clean(body.website, 200)) return Response.json({ ok: true });
-
-  const parsed = parse(body);
-  if (typeof parsed === "string") return Response.json({ error: parsed }, { status: 400 });
-
-  // Each step is isolated: one failing (bad key, network, provider outage) never
-  // takes the route down, and the other can still deliver the request.
-  const storedId = await store(parsed).catch((error) => {
-    logFailure("store", error);
-    return null;
-  });
-  const emailed = await notify(parsed).catch((error) => {
-    logFailure("email", error);
-    return false;
-  });
-  if (storedId && emailed) await markNotified(storedId).catch(() => undefined);
-
-  if (!storedId && !emailed) {
-    return Response.json(
-      { error: "We could not send your request right now." },
-      { status: 503 },
-    );
-  }
-  return Response.json({ ok: true });
+function bad(error="Invalid request.",status=400){return Response.json({error},{status})}
+export async function POST(req:Request){
+ const origin=req.headers.get("origin");
+ if(origin&&origin!==new URL(req.url).origin)return bad("Invalid origin.",403);
+ if(!req.headers.get("content-type")?.startsWith("application/json"))return bad("JSON required.",415);
+ const raw=await req.text();
+ if(Buffer.byteLength(raw)>MAX_BODY_BYTES)return bad("Request is too large.",413);
+ let body:Record<string,unknown>;
+ try{body=JSON.parse(raw)}catch{return bad()}
+ if(!body||typeof body!=="object"||Array.isArray(body))return bad();
+ if(clean(body.website,200))return Response.json({ok:true});
+ const parsed=parse(body);if(typeof parsed==="string")return bad(parsed);
+ const kind=body.intent??"pilot";
+ if(typeof kind!=="string"||!Object.hasOwn(topics,kind))return bad();
+ const intent=kind as Intent;
+ const preferred=intent==="walkthrough"?clean(body.preferred,60):"";
+ if(intent==="walkthrough"){
+  if(!/^\d{4}-\d\d-\d\d (09:30|11:00|13:30|15:00|16:00) America\/Toronto$/.test(preferred))return bad();
+  const day=preferred.slice(0,10),d=new Date(day+"T12:00:00Z");
+  if(isNaN(+d)||d.toISOString().slice(0,10)!==day||[0,6].includes(d.getUTCDay())||day<=new Intl.DateTimeFormat("sv-SE",{timeZone:"America/Toronto"}).format(new Date())||+d>Date.now()+16*86400000)return bad();
+ }
+ const lead={...parsed,notes:[topics[intent],preferred,parsed.notes].filter(Boolean).join("\n").slice(0,2000)};
+ // Derive an opaque UUID from the submission and the exact payload. A retry
+ // reuses the primary key and both delivery keys without a schema migration.
+ const seed=typeof body.submission==="string"?body.submission.slice(0,64):new Date().toISOString().slice(0,13);
+ const hash=createHash("sha256").update(seed+JSON.stringify(lead)).digest("hex");
+ const id=[hash.slice(0,8),hash.slice(8,12),"4"+hash.slice(13,16),"8"+hash.slice(17,20),hash.slice(20,32)].join("-");
+ const stored=await store(lead,id).catch(e=>{logFailure("store",e);return false});
+ const sent=await notify(lead,intent,id,false).catch(e=>{logFailure("team",e);return false});
+ if(!stored&&!sent)return bad("We could not send your request right now.",503);
+ if(stored&&sent){
+  await fetch(supabaseUrl()+"/rest/v1/pilot_requests?id=eq."+encodeURIComponent(typeof stored==="string"?stored:id),{method:"PATCH",
+   headers:{...supabaseHeaders(supabaseKey()),"Content-Type":"application/json"},
+   body:JSON.stringify({notified_at:new Date().toISOString()}),signal:AbortSignal.timeout(3000)}).catch(()=>undefined);
+ }
+ const receipt=await notify(lead,intent,id,true).catch(e=>{logFailure("receipt",e);return false});
+ console.info("[vilar] request accepted",{id,intent,stored:Boolean(stored),sent,receipt});
+ return Response.json({ok:true});
 }

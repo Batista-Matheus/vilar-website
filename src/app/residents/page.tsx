@@ -1,3 +1,4 @@
+import { LyaOrb } from "@/components/brand/lya-orb";
 import type { Metadata } from "next";
 import { ResidentsMobileVisual } from "@/components/heroes/residents-mobile";
 import { ConversionBanner } from "@/components/layout/conversion-banner";
@@ -5,6 +6,7 @@ import { PageHero } from "@/components/layout/page-hero";
 import { PhoneMock } from "@/components/residents/phone-mock";
 
 export const metadata: Metadata = {
+  alternates: {canonical:"/residents"},
   title: "Resident Experience",
   description:
     "Mobile resident portal for OpenLobby PINs, guest passes, amenity booking, parcel alerts, and native-language maintenance chat.",
@@ -99,7 +101,7 @@ const features = [
     copy: "Residents write in English, Mandarin Chinese (中文), Hindi (हिन्दी), Spanish (Español), French (Français), Arabic (العربية), Bengali (বাংলা), Portuguese (Português), Russian (Русский), or Urdu (اردو) — managers still work in English.",
     screen: (
       <>
-        <p className="text-xs text-zinc-500">Ask Lya</p>
+        <p className="flex items-center gap-2 text-xs text-zinc-500"><LyaOrb size={21} /> Ask Lya</p>
         <p className="mt-1 text-lg font-semibold tracking-tight text-obsidian">
           Manutenção
         </p>
@@ -124,7 +126,7 @@ export default function ResidentsPage() {
     <>
       <PageHero
         eyebrow="[ Vilar AI // Residents ]"
-        title="A resident experience that feels native — in every language."
+        title="A resident app in their language."
         description="Mobile-first access, amenities, parcels, and maintenance chat designed for how people actually live in the building."
         visual={<ResidentsMobileVisual />}
       />
@@ -187,7 +189,7 @@ export default function ResidentsPage() {
 
       <ConversionBanner
         title="Give residents a portal they’ll actually use."
-        subtitle="Include Resident App access in your 30-day pilot — no separate mobile project required."
+        subtitle="Include Resident App access in your 60-day pilot — no separate mobile project required."
       />
     </>
   );

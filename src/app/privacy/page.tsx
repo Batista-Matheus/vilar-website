@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/page-hero";
 
 export const metadata: Metadata = {
+  alternates: {canonical:"/privacy"},
   title: "Privacy Policy",
   description:
     "Privacy policy for Vilar Technologies Inc. — data controller vs. processor roles, Canadian storage, AI processing guarantees, and PIPEDA rights. Effective November 2026.",
@@ -36,10 +37,17 @@ const sections = [
           contractual instructions and applicable Canadian privacy law.
         </p>
         <p>
-          Vilar is the controller only for account and billing data we collect
+          Vilar is the controller for account and billing data we collect
           directly from Customer staff (for example Head Office and Building
           Manager login identities, subscription contacts, and support tickets
           about the platform itself).
+        </p>
+        <p>
+          When you request a pilot, quote or meeting, we use the contact details,
+          building size and preferences you provide to respond and follow up.
+          The site counts selected page views and form openings without adding
+          contact details to those events. Optional voice input may be processed
+          by your browser’s speech service. Please omit resident information.
         </p>
       </>
     ),

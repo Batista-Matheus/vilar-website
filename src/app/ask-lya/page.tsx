@@ -1,3 +1,4 @@
+import { SalesGuide } from "@/components/growth/sales-guide";
 import type { Metadata } from "next";
 import { LyaOrb } from "@/components/brand/lya-orb";
 import { ConversionBanner } from "@/components/layout/conversion-banner";
@@ -5,6 +6,7 @@ import { PageHero } from "@/components/layout/page-hero";
 import { FeatureBlock, MockFrame } from "@/components/shared/feature-block";
 
 export const metadata: Metadata = {
+  alternates: {canonical:"/ask-lya"},
   title: "Ask Lya",
   description:
     "Lya is Vilar's AI assistant. She answers the building phone line 24/7, opens each shift with a briefing from live building data, and answers residents from the building's own rules.",
@@ -38,7 +40,7 @@ export default function AskLyaPage() {
     <>
       <PageHero
         eyebrow="[ Vilar AI // Ask Lya ]"
-        title="Meet Lya, the AI assistant that knows your building."
+        title="Meet Lya. Ask about your building."
         description="Lya answers the building phone line, briefs the team at the start of every shift and answers residents from the building’s own rules. People make the final call."
         visual={<LyaHeroVisual />}
       />
@@ -138,7 +140,7 @@ export default function AskLyaPage() {
               <p className="mt-1 text-sm">Can I use a charcoal barbecue on my balcony?</p>
             </div>
             <div className="flex gap-3 rounded-2xl border border-brand/30 bg-brand-tint px-4 py-3">
-              <LyaOrb size={28} className="mt-0.5 shrink-0" />
+              <LyaOrb size={28} className="mt-0.5 shrink-0 self-start" />
               <div>
                 <p className="text-xs text-brand-text">Lya · Balconies & Amenities</p>
                 <p className="mt-1 text-sm text-obsidian">
@@ -173,6 +175,7 @@ export default function AskLyaPage() {
         </div>
       </section>
 
+      <SalesGuide/>
       <ConversionBanner
         title="Hear Lya on a live building."
         subtitle="See Lya answer the phone line, brief the shift and reply to residents in a short walkthrough."

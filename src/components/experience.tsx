@@ -1,0 +1,479 @@
+"use client";
+import { interest } from "@/lib/interest";
+import { TurnoverBoard } from "./turnover-board";
+import { LyaOrb } from "@/components/brand/lya-orb";
+import { useEffect, useRef, useState } from "react";
+import { ParkingDemo, AutomationDemo } from "./examples";
+import { usePathname } from "next/navigation";
+import { useBooking } from "./booking/booking-context";
+import { usePromo } from "./promo/promo-context";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ArrowDownRight,
+  Check,
+} from "lucide-react";
+
+export function Scene({ mode, dark = false }: { mode: "building" | "voice"; dark?: boolean }) {
+  const ref = useRef<HTMLIFrameElement>(null);
+  const { openBooking } = useBooking(),
+    { openPromo } = usePromo();
+  useEffect(() => {
+    const frame = ref.current!;
+    const measure = () => {
+      const el = frame.contentDocument?.querySelector("section");
+      if (el)
+        frame.style.height =
+          mode === "voice" || frame.clientWidth <= 700
+            ? el.offsetHeight + "px"
+            : "";
+    };
+    function receive(e: MessageEvent) {
+      if (e.source !== frame.contentWindow || e.origin !== location.origin)
+        return;
+      if (e.data?.action === "pilot") openBooking();
+      else if (e.data?.action === "promo") openPromo();
+      else measure();
+    }
+    measure();
+    frame.addEventListener("load", measure);
+    window.addEventListener("message", receive);
+    window.addEventListener("resize", measure);
+    return () => {
+      frame.removeEventListener("load", measure);
+      window.removeEventListener("message", receive);
+      window.removeEventListener("resize", measure);
+    };
+  }, [mode, dark, openBooking, openPromo]);
+  return (
+    <iframe
+      className={"scene " + mode}
+      ref={ref}
+      title={
+        mode === "building"
+          ? "Every building. One platform. Explore requests in 3D"
+          : "Try a sample briefing with Lya"
+      }
+      src={"/experience/" + mode + ".html" + (dark ? "?theme=dark" : "")}
+      allow={mode === "voice" ? "microphone" : undefined}
+      loading={mode === "voice" ? "lazy" : "eager"}
+    />
+  );
+}
+export function NavigationEffects() {
+  const path = usePathname();
+  useEffect(() => {
+    const page = path.split("/")[1];
+    if(["demo","pricing","compare","pilot"].includes(page))interest(page);
+    const root = document.documentElement;
+    const update = () => {
+      root.classList.toggle("past", scrollY > 32);
+      root.style.setProperty(
+        "--read",
+        String(scrollY / Math.max(1, root.scrollHeight - innerHeight)),
+      );
+    };
+    const move = (e: PointerEvent) => {
+      if (
+        e.pointerType !== "mouse" ||
+        matchMedia("(prefers-reduced-motion: reduce)").matches
+      )
+        return;
+      root.style.setProperty("--x", (100 * e.clientX) / innerWidth + "%");
+      root.style.setProperty("--y", e.clientY + "px");
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("pointermove", move);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("pointermove", move);
+    };
+  }, [path]);
+  return <div className="readline" aria-hidden />;
+}
+const samples: Record<string, string[][]> = {
+  "ai-triage": [
+    ["No heat","The heat is out in the entire building.","Urgent","Notify the on-call team and link related calls to one incident."],
+    ["Broken hinge","A kitchen cabinet door is hanging loose.","Maintenance","Send a repair request to the building team for review."],
+    ["Visitor parking","Where can my parents park this weekend?","Resident services","Look up the visitor parking policy for this building."],
+  ],
+  openlobby: [
+    [
+      "8 AM",
+      "Courier enters the PIN before the 9–11 AM delivery window.",
+      "Access denied",
+      "The delivery window hasn’t started.",
+    ],
+    [
+      "10 AM",
+      "Courier enters the PIN during the delivery window.",
+      "Access granted",
+      "Lobby entry recorded at 10 AM.",
+    ],
+    [
+      "Noon",
+      "Courier tries the same PIN after the delivery window.",
+      "Access denied",
+      "The PIN has expired.",
+    ],
+  ],
+  residents: [
+    [
+      "Maintenance",
+      "The balcony door won’t close.",
+      "Work order · Unit 604",
+      "Assigned to maintenance for inspection.",
+    ],
+    [
+      "Moving",
+      "I need the elevator on Saturday.",
+      "Elevator · Unit 703",
+      "Saturday, 10 AM to noon · Confirmed",
+    ],
+    [
+      "Amenities",
+      "Can I book the lounge on Friday?",
+      "Lounge · Unit 804",
+      "Friday, 6 PM · Pending approval",
+    ],
+  ],
+  compliance: [
+    [
+      "Inspection",
+      "Unit 604 · Move-in inspection",
+      "Photos attached",
+      "Review the room condition with the resident.",
+    ],
+    [
+      "Signatures",
+      "Unit 604 · Condition report",
+      "Two signatures",
+      "Resident and manager have signed the same report.",
+    ],
+    [
+      "Record",
+      "Unit 604 · Inspection complete",
+      "Ready to export",
+      "The report includes photos and both signatures.",
+    ],
+  ],
+};
+function Chips({
+  labels,
+  index,
+  change,
+}: {
+  labels: string[];
+  index: number;
+  change: (i: number) => void;
+}) {
+  return (
+    <div className="chips">
+      {labels.map((s, k) => (
+        <button key={s} aria-pressed={index === k} onClick={() => change(k)}>
+          {s}
+        </button>
+      ))}
+    </div>
+  );
+}
+function TryIt({ page }: { page: string }) {
+  const [i, set] = useState(0),
+    [amount, pay] = useState(1200),
+    [coi, approve] = useState(false),
+    [wsib, verify] = useState(true);
+  const items = samples[page],
+    vendor = page === "vendors",
+    finance = page === "finance";
+  if (!items && !vendor && !finance) return null;
+  const [question, result, detail] = finance
+    ? [
+        "Unit 604 · Monthly rent $2,000",
+        "$" + (2000 - amount).toLocaleString("en-CA") + " outstanding",
+        amount === 2000
+          ? "Paid in full"
+          : "Payment recorded · $" + amount.toLocaleString("en-CA"),
+      ]
+    : vendor
+      ? [
+          "Maple Electric · Contractor check",
+          coi && wsib ? "Ready to dispatch" : "Dispatch on hold",
+          coi && wsib
+            ? "Both documents are on file."
+            : "Missing " +
+              [!coi && "insurance certificate", !wsib && "WSIB clearance"]
+                .filter(Boolean)
+                .join(" and ") +
+              ".",
+        ]
+      : items[i].slice(1);
+  if(page==="compliance") return (
+    <section className="lab report-path" id="example">
+      <div className="labgrid">
+        <div><span className="eyeline">Unit 604 · Move-in</span><h2>From walkthrough to signed report.</h2></div>
+        <div className="report-steps">
+          {items.map(([label,title,step,copy],k)=><button key={label} aria-pressed={i===k} onClick={()=>set(k)}>
+            <span>{k<i?<Check size={18}/>:k+1}</span><strong>{label}</strong>
+            <small>{title}</small>
+            {i===k&&<div><b>{step}</b>{copy}</div>}
+          </button>)}
+        </div>
+      </div>
+    </section>
+  );
+  if(page==="openlobby")return (
+    <section className="lab window-example" id="example">
+      <div className="labgrid">
+        <div><span className="eyeline">Delivery window · 9–11 AM</span>
+          <h2>When will the door open?</h2>
+          <div className="window-line">
+            <i style={{left:(10+40*i)+"%"}}/>
+            {items.map(([time],k)=><button key={time} onClick={()=>set(k)} aria-pressed={i===k}>{time}</button>)}
+          </div>
+        </div>
+        <div className="window-result" key={i} data-granted={i===1} aria-live="polite">
+          <span>{items[i][0]}</span><div><strong>{result}</strong><p>{question} {detail}</p></div>
+        </div>
+      </div>
+    </section>
+  );
+  return (
+    <section className={"lab sample-"+page} id="example">
+      <div className="labgrid">
+        <div>
+          <span className="eyeline">{finance?"Unit ledger":vendor?"Before dispatch":page==="residents"?"From the resident app":"Routing rules"}</span>
+          <h2>
+            {finance
+              ? "Record a payment"
+              : vendor
+                ? "Check a contractor"
+                : (
+                    {
+                      "ai-triage": "Where should the call go?",
+
+
+
+                      residents: "Choose a resident request",
+
+                    } as Record<string, string>
+                  )[page]}
+          </h2>
+          {finance ? (
+            <label className="range">
+              Payment · {"$" + amount.toLocaleString("en-CA")}
+              <input
+                type="range"
+                min={0}
+                max={2000}
+                step={50}
+                value={amount}
+                onChange={(e) => pay(+e.target.value)}
+              />
+            </label>
+          ) : vendor ? (
+            <div className="chips">
+              {["Insurance", "WSIB"].map((s, k) => (
+                <button
+                  key={s}
+                  aria-pressed={k ? wsib : coi}
+                  onClick={() => (k ? verify(!wsib) : approve(!coi))}
+                >
+                  {(k ? wsib : coi) && <Check aria-hidden size={15} />}
+                  {s}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <Chips labels={items.map((a) => a[0])} index={i} change={set} />
+          )}
+        </div>
+        <div className="result" data-priority={page==="ai-triage"?["urgent","routine","info"][i]:undefined} aria-live="polite">
+          <div key={finance?"balance":question + detail}>
+            {finance&&<div className="receipt-top">Rent statement <span>CAD</span></div>}
+            {page==="ai-triage"&&<span className="priority-label">{["High priority","Routine repair","Information only"][i]}</span>}
+            <p>{question}</p>
+            <b>{result}</b>
+            <p>{detail}</p>
+            {finance&&<div className="task-line"><i style={{width:amount/20+"%"}}/></div>}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+function ManagerTask(){
+  const [assigned,assign]=useState(false);
+  return <div className="task-sample">
+    <div className="task-head"><span>Work order · 804</span><b>{assigned?"In progress":"Open"}</b></div>
+    <strong>Kitchen faucet leak</strong>
+    <div className="task-copy">Water is pooling in the cabinet under the kitchen sink.</div>
+    <div className="task-line"><i style={{width:assigned?"66%":"33%"}}/></div>
+    <div className="task-footer">
+      <i>{assigned?"DP":"–"}</i><div aria-live="polite">{assigned?"Daniel Park":"Unassigned"}<small>Maintenance</small></div>
+      <button onClick={()=>assign(!assigned)}>{assigned?<><Check size={16}/> Undo</>:"Assign to Daniel"}</button>
+    </div>
+  </div>
+}
+function Occupancy(){
+  const [site,select]=useState(0);
+  const properties=[["Alderwynn Place","residence",213,220],["Corvath Heights","corvath",173,185]] as const;
+  const [name,image,occupied,units]=properties[site];
+  return <div className="portfolio-sample">
+    <div className="property-cover" key={image} style={{backgroundImage:"linear-gradient(transparent,#03151dd9),url(/workspace/"+image+".webp)"}}>
+      <small>Head office · Occupancy</small><strong>{name}</strong>
+    </div>
+    <div className="property-count" aria-live="polite">
+      <strong>{(occupied*100/units).toFixed(1)}%</strong>
+      <span>{occupied} of {units} units occupied</span>
+    </div>
+    <div className="task-line"><i key={name} style={{width:(100*occupied/units)+"%"}}/></div>
+    <div className="property-tabs">{properties.map(([label],k)=><button key={label} aria-pressed={site===k} onClick={()=>select(k)}>{label}</button>)}</div>
+  </div>
+}
+export function Desk() {
+  const [view, choose] = useState(0);
+  useEffect(() => {
+    if (new URLSearchParams(location.search).get("role") === "resident") choose(2);
+  }, []);
+  const views = [
+    ["Manager", "dash", "Assign a work order and check today’s requests."],
+    [
+      "Turnovers",
+      "turns",
+      "Drag a suite to its next stage or open it to change status.",
+    ],
+    [
+      "Resident",
+      "resident",
+      "See how Lya turns a resident’s message into a maintenance request.",
+    ],
+    [
+      "Head office",
+      "portfolio",
+      "Compare operations across two sample properties.",
+    ],
+  ];
+  return (
+    <section className="desk" id="workspace">
+      <div className="labgrid">
+        <div>
+          <span className="eyeline">Limited demo · Sample data</span>
+          <h2>Step inside Vilar.</h2>
+          <Chips labels={views.map((v) => v[0])} index={view} change={choose} />
+          <p key={view} aria-live="polite">
+            {views[view][2]}
+          </p>
+          <a
+            className="v-btn"
+            href={"/workspace/index.html?view=" + views[view][1]}
+            target="_blank"
+            rel="noopener"
+          >
+            Open workspace{" "}
+            <ArrowUpRight aria-hidden size={16} className="inline-block" />
+          </a>
+        </div>
+        {view===0?<ManagerTask/>:view===1?<TurnoverBoard/>:view===3?<Occupancy/>:<div
+          className="build-photo desk-model resident-room"
+          style={{backgroundImage:"url(/models/resident.webp)"}}
+        >
+            <div className="phone-chat" aria-label="Conversation with Lya">
+              <div className="tenant-msg">My ceiling light bulb burned out.</div>
+              <div className="lya-msg"><LyaOrb decorative size={24} state="speaking" />
+                <div><strong>Lya</strong>I’ve opened a work order for Unit 604.</div>
+              </div>
+            </div>
+          <span>
+            0{view + 1} / 04　{views[view][0]}
+          </span>
+        </div>}
+      </div>
+    </section>
+  );
+}
+function Contents() {
+  const [sections, save] = useState<{ id: string; title: string }[]>([]);
+  useEffect(() => {
+    const id = requestAnimationFrame(() =>
+      save(
+        Array.from(document.querySelectorAll("main h2")).map((el, i) => {
+          el.id ||= "topic-" + (i + 1);
+          return { id: el.id, title: el.textContent || "" };
+        }),
+      ),
+    );
+    return () => cancelAnimationFrame(id);
+  }, []);
+  return (
+    <nav className="toc" aria-label="On this page">
+      <div>
+        <span className="eyeline">On this page</span>
+        {sections.map((s) => (
+          <a key={s.id} href={"#" + s.id}>
+            {s.title}{" "}
+            <ArrowDownRight aria-hidden size={15} className="inline-block" />
+          </a>
+        ))}
+      </div>
+    </nav>
+  );
+}
+export function HeroLinks() {
+  const page = usePathname().split("/")[1],
+    { openBooking } = useBooking();
+  if (["privacy", "terms", "security"].includes(page)) return null;
+  const link =
+    page === "turnovers"
+      ? "/workspace/index.html?view=turns"
+      : page === "demo"
+        ? "#workspace"
+        : page === "pricing"
+          ? "#plans"
+          : page === "ask-lya"
+            ? "#voice"
+            : page === "platform"
+              ? "/demo/"
+              : "#example";
+  return (
+    <div className="v-actions">
+      <a
+        className="v-btn"
+        href={link}
+        target={page === "turnovers" ? "_blank" : undefined}
+        rel="noopener"
+      >
+        {page === "pricing"
+          ? "Monthly plans"
+          : page === "ask-lya"
+            ? "Try voice"
+            : page === "turnovers"
+              ? "Try the board"
+              : page === "demo" || page === "platform"
+                ? "Explore demo"
+                : ({"ai-triage":"Route a call",openlobby:"Test entry times",residents:"Try a request",vendors:"Check documents",finance:"Record a payment",automations:"Review drafts",compliance:"See the steps","parking-lockers":"Try the floor plan"} as Record<string,string>)[page] || "Try an example"}
+        <ArrowRight size={18} />
+      </a>
+      {page === "pricing" ? <a href="#licence" className="lic-jump">Perpetual licence <ArrowRight size={16}/></a> : <button onClick={()=>openBooking("walkthrough")}>
+        Book a walkthrough{" "}
+        <ArrowUpRight aria-hidden size={16} className="inline-block" />
+      </button>}
+    </div>
+  );
+}
+export function AfterHero() {
+  const page = usePathname().split("/")[1];
+  if (page==="terms"||page==="privacy")return null;
+  if (page==="security")
+    return <Contents key={page} />;
+  if (page === "parking-lockers") return <ParkingDemo />;
+  if (page === "automations") return <AutomationDemo />;
+
+  if (page === "ask-lya")
+    return (
+      <div id="voice">
+        <Scene mode="voice" />
+      </div>
+    );
+  return <TryIt key={page} page={page} />;
+}

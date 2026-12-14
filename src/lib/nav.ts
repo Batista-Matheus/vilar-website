@@ -67,6 +67,7 @@ export const primaryNav: { href: string; label: string }[] = [
   { href: "/automations", label: "Automations" },
   { href: "/ask-lya", label: "Ask Lya" },
   { href: "/pricing", label: "Pricing" },
+  { href: "/compare", label: "Compare" },
 ];
 
 export const isProductPath = (pathname: string) =>

@@ -2,7 +2,7 @@
 
 import { useBooking } from "@/components/booking/booking-context";
 import { Button } from "@/components/ui/button";
-import { DEMO_URL } from "@/lib/links";
+
 
 export function ConversionBanner({
   title = "Walk through Vilar AI on a live building.",
@@ -11,17 +11,17 @@ export function ConversionBanner({
   title?: string;
   subtitle?: string;
 }) {
-  const { openBooking } = useBooking();
+  const { openWalkthrough } = useBooking();
 
   return (
     <section
-      className="border-t border-white/[0.08] bg-obsidian py-16 text-[#FAFAFA] md:py-20"
+      className="v-end border-t border-white/[0.08] bg-obsidian py-16 text-[#FAFAFA] md:py-20"
       suppressHydrationWarning
     >
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-5 md:flex-row md:items-center lg:px-8">
         <div className="max-w-xl">
           <p className="tech-label mb-3 text-[#84CC16]">
-            [ Vilar AI // Building OS ]
+            <a className="underline underline-offset-4" href="/pilot">Explore the 60-day pilot</a>
           </p>
           <h2 className="font-display text-3xl font-semibold tracking-display leading-monument md:text-4xl">
             {title}
@@ -31,19 +31,19 @@ export function ConversionBanner({
           </p>
         </div>
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-          <Button size="lg" className="w-full sm:w-auto" onClick={openBooking}>
-            Book a Live Walkthrough
+          <Button size="lg" className="w-full sm:w-auto" onClick={openWalkthrough}>
+            Schedule a walkthrough
           </Button>
           <Button
             nativeButton={false}
             render={
-              <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" />
+              <a href="/demo/#workspace" />
             }
             size="lg"
             variant="outline-dark"
             className="w-full sm:w-auto"
           >
-            Explore Vilar AI
+            Open interactive demo
           </Button>
         </div>
       </div>

@@ -1,43 +1,30 @@
-import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
-
+import type { CSSProperties } from "react";
 export type LyaOrbState = "idle" | "listening" | "speaking";
-
-/**
- * Lya's visual identity: a soft liquid sphere where Vilar green,
- * white and grey flow into each other. It drifts slowly at rest, faster while
- * she listens and pulses while she speaks. No face, on purpose.
- */
 export function LyaOrb({
   state = "idle",
   size = 96,
   className,
+  paused,
+  decorative = false,
 }: {
   state?: LyaOrbState;
   size?: number;
   className?: string;
+  paused?: boolean;
+  decorative?: boolean;
 }) {
   return (
-    <div
-      role="img"
-      aria-label={`Lya, Vilar's AI assistant${state === "speaking" ? " (speaking)" : state === "listening" ? " (listening)" : ""}`}
+    <canvas
+      width={size}
+      height={size}
+      className={cn("lya-aura", className)}
+      role={decorative ? undefined : "img"}
+      aria-hidden={decorative || undefined}
+      aria-label={decorative ? undefined : "Lya · " + state}
       data-state={state}
-      className={cn("lya-orb relative inline-block", className)}
-      style={{ width: size, height: size, "--s": `${size}px` } as CSSProperties}
-    >
-      <span className="lya-orb-body absolute">
-        <span className="lya-flow">
-          <span className="lya-c lya-c-1" />
-          <span className="lya-c lya-c-2" />
-          <span className="lya-c lya-c-3" />
-          <span className="lya-c lya-c-4" />
-          <span className="lya-c lya-c-5" />
-          <span className="lya-c lya-c-6" />
-          <span className="lya-c lya-c-7" />
-          <span className="lya-c lya-c-8" />
-        </span>
-      </span>
-      <span className="lya-orb-shade absolute" />
-    </div>
+      data-paused={paused}
+      style={{ "--orb": size + "px" } as CSSProperties}
+    />
   );
 }

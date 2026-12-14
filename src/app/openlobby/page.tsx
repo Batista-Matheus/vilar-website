@@ -5,6 +5,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { FeatureBlock, MockFrame } from "@/components/shared/feature-block";
 
 export const metadata: Metadata = {
+  alternates: {canonical:"/openlobby"},
   title: "OpenLobby Access",
   description:
     "When a courier buzzes and the resident can't pick up, the parcel doesn't have to go back. OpenLobby lets couriers and guests in with a PIN the resident set up ahead of time.",
@@ -114,8 +115,8 @@ export default function OpenLobbyPage() {
     <>
       <PageHero
         eyebrow="[ Vilar AI // OpenLobby Access ]"
-        title="Nobody home? The parcel still gets in."
-        description="Couriers buzz the unit, and the resident is in a meeting, at the gym or asleep. The call goes unanswered and the parcel goes back to the depot. With OpenLobby the courier enters a PIN the resident set up ahead of time, and the door opens without anyone picking up."
+        title="A delivery without the missed call."
+        description="Residents set a time window and share a PIN. Couriers can deliver while residents are working, sleeping or away."
         visual={<IntercomVisual />}
       />
 

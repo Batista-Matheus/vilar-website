@@ -6,6 +6,7 @@ import { PageHero } from "@/components/layout/page-hero";
 import { FeatureBlock, MockFrame } from "@/components/shared/feature-block";
 
 export const metadata: Metadata = {
+  alternates: {canonical:"/platform"},
   title: "Platform & Modules",
   description:
     "Every module a building team opens in a day — work orders, turnovers, preventive maintenance, vendors, leasing, moves, amenities, parking, supply stock and Head Office controls.",
@@ -74,8 +75,8 @@ export default function PlatformPage() {
     <>
       <PageHero
         eyebrow="[ Vilar AI // Platform ]"
-        title="Every module a building team opens in a day."
-        description="Organized the way the app is: operations, leasing and moves, vendors and stock, and Head Office — all on one record of the building."
+        title="From request to resolution."
+        description="A resident reports a broken light. Maintenance gets the work order, the manager tracks the repair and the resident gets an update. Nobody has to enter it twice."
         visual={<PlatformNetworkVisual />}
       />
 
@@ -83,9 +84,9 @@ export default function PlatformPage() {
         <div className="mx-auto max-w-6xl px-5 lg:px-8">
           <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-xl">
-              <p className="tech-label mb-2 text-brand-text">Module map</p>
+              <p className="tech-label mb-2 text-brand-text">Explore all ten modules</p>
               <h2 className="font-display text-2xl font-semibold tracking-display text-obsidian md:text-3xl">
-                Ten modules, one building record.
+                What would you like to manage?
               </h2>
             </div>
             <Link

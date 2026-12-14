@@ -17,7 +17,7 @@ export function FeatureBlock({
   children: React.ReactNode;
 }) {
   return (
-    <section className="border-b border-zinc-200/70 py-16 md:py-24">
+    <section className="v-block border-b border-zinc-200/70 py-16 md:py-24">
       <div
         className={cn(
           "mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-5 lg:grid-cols-2 lg:gap-16 lg:px-8",
@@ -49,38 +49,4 @@ export function FeatureBlock({
   );
 }
 
-export function MockFrame({
-  title,
-  children,
-  dark = false,
-}: {
-  title: string;
-  children: React.ReactNode;
-  dark?: boolean;
-}) {
-  return (
-    <div
-      className={cn(
-        "overflow-hidden rounded-3xl border shadow-[0_1px_2px_rgba(0,0,0,0.03)]",
-        dark
-          ? "border-white/[0.08] bg-obsidian text-white"
-          : "border-zinc-200/70 bg-white text-obsidian",
-      )}
-    >
-      <div
-        className={cn(
-          "flex items-center gap-2 border-b px-4 py-3 text-xs",
-          dark
-            ? "border-white/[0.08] text-zinc-500"
-            : "border-zinc-200/70 text-zinc-500",
-        )}
-      >
-        <span className="size-2 rounded-full bg-zinc-400/60" />
-        <span className="size-2 rounded-full bg-zinc-400/60" />
-        <span className="size-2 rounded-full bg-zinc-400/60" />
-        <span className="ml-2 truncate">{title}</span>
-      </div>
-      <div className="p-4 md:p-5">{children}</div>
-    </div>
-  );
-}
+export {PreviewWindow as MockFrame} from "./preview-window";

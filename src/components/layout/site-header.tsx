@@ -1,5 +1,6 @@
 "use client";
 
+import { LyaOrb } from "@/components/brand/lya-orb";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
@@ -13,6 +14,7 @@ import { APP_URL, DEMO_URL } from "@/lib/links";
 import { isProductPath, leadingNav, primaryNav, productNav } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
+const company = [{href:"/about",label:"About Vilar"},{href:"/pilot",label:"60-day pilot"},{href:"/fr",label:"Français"}];
 const EASE = [0.2, 0.8, 0.2, 1] as const;
 
 function NavBadge({ label }: { label: string }) {
@@ -51,18 +53,28 @@ function ProductMenu({ pathname, reduce }: { pathname: string; reduce: boolean |
       if (!wrapper.current?.contains(event.target as Node)) setOpen(false);
     };
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+        wrapper.current?.querySelector("button")?.focus();
+      }
     };
+    const small = matchMedia("(max-width: 1023px)");
+    const close = () => setOpen(false);
+    small.addEventListener("change",close);
     document.addEventListener("pointerdown", onPointer);
     document.addEventListener("keydown", onKey);
     return () => {
+      small.removeEventListener("change",close);
       document.removeEventListener("pointerdown", onPointer);
       document.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
   return (
-    <div ref={wrapper} className="relative">
+    <div ref={wrapper} className="relative" onBlur={e => {
+      if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false);
+    }}>
+      {open && createPortal(<div aria-hidden="true" className="product-shade" onClick={() => setOpen(false)} />,document.body)}
       <button
         type="button"
         aria-expanded={open}
@@ -95,6 +107,7 @@ function ProductMenu({ pathname, reduce }: { pathname: string; reduce: boolean |
                 <li key={item.href}>
                   <Link
                     href={item.href}
+                    onClick={() => setOpen(false)}
                     aria-current={pathname === item.href ? "page" : undefined}
                     className={cn(
                       "block rounded-xl p-3 transition-colors duration-150 hover:bg-white/[0.05]",
@@ -112,6 +125,7 @@ function ProductMenu({ pathname, reduce }: { pathname: string; reduce: boolean |
                 </li>
               ))}
             </ul>
+            <div className="company-bar">{company.map(l=><Link key={l.href} href={l.href} onClick={()=>setOpen(false)}>{l.label}</Link>)}</div>
           </motion.div>
         ) : null}
       </AnimatePresence>
@@ -138,6 +152,7 @@ function TopLink({
         active ? "text-[#FAFAFA]" : "text-[#A1A1AA] hover:text-[#FAFAFA]",
       )}
     >
+      {link.href.startsWith("/ask-lya") && <LyaOrb decorative size={17} className="mr-1.5" />}
       {link.label}
       {active ? <Underline reduce={reduce} /> : null}
     </Link>
@@ -145,8 +160,8 @@ function TopLink({
 }
 
 export function SiteHeader() {
-  const pathname = usePathname();
-  const { openBooking } = useBooking();
+  const pathname = usePathname().replace(/\/$/,"") || "/";
+  const { openWalkthrough } = useBooking();
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const reduce = useReducedMotion();
@@ -161,9 +176,12 @@ export function SiteHeader() {
 
   useEffect(() => {
     if (!open) return;
+    const closeMobile = (event: KeyboardEvent) => {if(event.key==="Escape")setOpen(false)};
+    document.addEventListener("keydown",closeMobile);
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
+      document.removeEventListener("keydown",closeMobile);
       document.body.style.overflow = previous;
     };
   }, [open]);
@@ -178,6 +196,7 @@ export function SiteHeader() {
       )}
       onClick={() => setOpen(false)}
     >
+      {href.startsWith("/ask-lya") && <LyaOrb decorative size={19} />}
       {label}
       {badge ? <NavBadge label={badge} /> : null}
     </Link>
@@ -193,7 +212,7 @@ export function SiteHeader() {
             >
               <motion.button
                 type="button"
-                className="absolute inset-0 bg-black/60"
+                className="mobile-shade absolute inset-0 bg-black/60"
                 aria-label="Close menu"
                 onClick={() => setOpen(false)}
                 initial={{ opacity: 0 }}
@@ -226,7 +245,7 @@ export function SiteHeader() {
                   <p className="tech-label px-3 pb-1 pt-2 text-zinc-500">Product</p>
                   {productNav.map((item) => mobileLink(item.href, item.label, item.badge))}
                   <div className="my-2 border-t border-white/[0.08]" />
-                  {primaryNav
+                  {[...primaryNav,...company]
                     .filter((link) => !isProductPath(link.href))
                     .map((link) => mobileLink(link.href, link.label))}
                 </nav>
@@ -243,21 +262,21 @@ export function SiteHeader() {
                   <Button
                     nativeButton={false}
                     render={
-                      <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" />
+                      <a href={DEMO_URL}  />
                     }
                     variant="outline-dark"
                     className="w-full"
                   >
-                    Explore Vilar AI
+                    Try demo
                   </Button>
                   <Button
                     className="w-full"
                     onClick={() => {
                       setOpen(false);
-                      openBooking();
+                      openWalkthrough();
                     }}
                   >
-                    Book a Live Walkthrough
+                    Walkthrough
                   </Button>
                 </div>
               </motion.div>
@@ -271,13 +290,13 @@ export function SiteHeader() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-obsidian/90 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-8 px-5 lg:h-16 lg:px-8">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-5 lg:h-16 lg:px-8">
           <div className="shrink-0">
             <Logo />
           </div>
 
           <LayoutGroup id="site-nav">
-            <nav className="hidden min-w-0 items-center justify-center gap-8 lg:flex">
+            <nav className="hidden min-w-0 items-center justify-center gap-5 lg:flex">
               {leadingNav.map((link) => (
                 <TopLink key={link.href} link={link} pathname={pathname} reduce={reduce} />
               ))}
@@ -300,20 +319,20 @@ export function SiteHeader() {
             <Button
               nativeButton={false}
               render={
-                <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" />
+                <a href={DEMO_URL}  />
               }
               variant="ghost-dark"
               size="sm"
-              className="hidden whitespace-nowrap lg:inline-flex"
+              className="hidden whitespace-nowrap lg:inline-flex header-demo"
             >
-              Explore Vilar AI
+              Try demo
             </Button>
             <Button
               size="sm"
               className="hidden whitespace-nowrap lg:inline-flex"
-              onClick={openBooking}
+              onClick={openWalkthrough}
             >
-              Book a Live Walkthrough
+              Walkthrough
             </Button>
             <Button
               type="button"

@@ -12,9 +12,11 @@ const productLinks: FooterLink[] = [
 ];
 
 const companyLinks: FooterLink[] = [
-  { href: "https://vilar.ca", label: "vilar.ca", external: true },
-  { href: "/pricing", label: "30-Day Pilot" },
-  { href: DEMO_URL, label: "Live Demo", external: true },
+  { href: "/about", label: "About Vilar" },
+  {href:"/fr",label:"Français"},
+  { href: "/pilot", label: "60-Day Pilot" },
+  { href: "/pricing/#licence", label: "Perpetual licence" },
+  { href: DEMO_URL, label: "Interactive demo" },
   { href: APP_URL, label: "App Login", external: true },
   { href: "mailto:support@vilar.ca", label: "Contact" },
 ];
@@ -69,7 +71,9 @@ export function SiteFooter() {
             {[
               ["Region", "ca-central-1"],
               ["Compliance", "PIPEDA + AODA"],
-              ["AI Ops", "CAD $5.45 / unit"],
+              ["Core", "From CAD $1.95 / unit"],
+              ["Professional Plus","Launch · CAD $4.25 / unit"],
+              ["Complete", "Launch · CAD $4.95 / unit"],
             ].map(([term, value]) => (
               <div key={term} className="flex flex-wrap gap-x-3 gap-y-1">
                 <dt className="tech-label text-[#84CC16]">{term}</dt>

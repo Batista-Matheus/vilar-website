@@ -8,6 +8,7 @@ import { PageHero } from "@/components/layout/page-hero";
 import { FeatureBlock, MockFrame } from "@/components/shared/feature-block";
 
 export const metadata: Metadata = {
+  alternates: {canonical:"/automations"},
   title: "AI & Automations",
   description:
     "Lya, the AI assistant on the building phone line, shift briefings and building rules, plus Outlook inbox drafts, noise complaints with courtesy notices and resident translation — with an AI Switch.",
@@ -18,7 +19,7 @@ export default function AutomationsPage() {
     <>
       <PageHero
         eyebrow="[ Vilar AI // Automations ]"
-        title="AI that does the first pass. People make the call."
+        title="AI drafts. Your team decides."
         description="Vilar reads the calls, emails and requests a building gets, drafts the next step, and waits for a person to approve it. One switch turns it all off."
         visual={<AutomationsPipelineVisual />}
       />

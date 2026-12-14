@@ -1,0 +1,4 @@
+.lya-aura{display:inline-block;vertical-align:middle;width:var(--orb,22px);max-width:100%;height:auto;aspect-ratio:1 / 1;flex:none;align-self:center;object-fit:contain;border-radius:50%;background:radial-gradient(circle at 34% 24%,#e9fff9 0,#64e4ea 8%,transparent 39%),radial-gradient(circle at 50% 75%,#ddff8e,#43d771 26%,#166596 57%,#192447 78%,#82fff3);box-shadow:0 0 0 1px #dcffff26,0 0 calc(var(--orb,22px)*.2) #1adbbc30,0 0 calc(var(--orb,22px)*.48) #01ccd721}
+.lya-aura.self-start{align-self:flex-start}
+.lya-aura:is([data-state=listening],[data-state=speaking]){box-shadow:0 0 0 1px #c4ffa169,0 0 calc(var(--orb,22px)*.26) #65fc5d59,0 0 calc(var(--orb,22px)*.55) #17ffed42}
+.lya-aura[data-state=listening]{outline:2px solid #bef954;outline-offset:5px}

@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/page-hero";
 
 export const metadata: Metadata = {
+  alternates: {canonical:"/terms"},
   title: "Terms of Service",
   description:
-    "B2B SaaS terms for Vilar — subscription pricing, 30-day pilots, customer data ownership, statutory notice disclaimer, and Ontario governing law. Last updated November 2026.",
+    "B2B SaaS terms for Vilar — subscription pricing, 60-day pilots, customer data ownership, statutory notice disclaimer, and Ontario governing law. Last updated December 2026.",
 };
 
 const sections = [
@@ -19,37 +20,31 @@ const sections = [
           exclusive of applicable taxes) includes:
         </p>
         <ul className="mt-3 list-disc space-y-2 pl-5">
-          <li>
-            <span className="font-medium text-obsidian">AI Operations</span> —
-            from CAD $5.45 per unit / month
-          </li>
-          <li>
-            <span className="font-medium text-obsidian">Enterprise + Voice</span>{" "}
-            — from CAD $6.95 per unit / month
-          </li>
-          <li>
-            <span className="font-medium text-obsidian">Portfolio</span> — volume
-            contracts from CAD $3.95 per unit / month, subject to negotiated
-            commitment
-          </li>
-        </ul>
+          <li>Core at CAD $1.95 per unit per month, with a $299 monthly minimum per building before optional modules.</li>
+<li>Essential at CAD $2.95 per unit per month, with a $399 monthly minimum per building.</li>
+<li>Professional at CAD $3.95 per unit per month, with a $499 monthly minimum per building.</li>
+<li>Professional Plus includes AI Phone Triage and the OpenLobby smart intercom. Launch pricing is CAD $4.25 per unit per month with a $4.45 reference rate. The $499 monthly minimum per building applies to both. The Order Form sets the offer period, renewal rate, voice allowance and overage fees.</li>
+<li>Complete at CAD $5.45 per unit per month, reduced to $4.95 during the launch promotion. A $649 monthly minimum per building applies at both rates. The Order Form specifies the promotional period and renewal pricing.</li>
+<li>Enterprise from CAD $6.95 per unit per month, with a $650 monthly minimum per building, subject to a custom quote.</li>
+</ul>
         <p>
           Subscriptions are subject to a monthly minimum commitment per
           building and applicable provincial and federal taxes (HST/GST). Exact
           fees, unit counts, and term length are set in the Order Form or
           Customer Agreement.
+        </p><p>The perpetual licence calculator is an indicative proposal for one property. Availability depends on technical validation. A separate signed agreement defines the licensed version, payment schedule, hosting, migration and any optional services.
         </p>
       </>
     ),
   },
   {
     number: "2",
-    title: "Pilot Agreements (30-Day Pilot)",
+    title: "Pilot Agreements (60-Day Pilot)",
     body: (
       <>
         <p>
-          Where offered, a 30-day operational pilot lets the Customer evaluate
-          Vilar on agreed buildings with limited production use. During the
+          Where offered, a 60-day operational pilot lets the Customer evaluate
+          Vilar in one agreed building with limited production use. During the
           pilot, the Customer may import portfolio data (units, staff accounts,
           and related operational records) necessary to run day-to-day
           workflows.
@@ -57,7 +52,7 @@ const sections = [
         <p>
           Unless the parties execute a paid subscription Order Form before the
           pilot ends, access may be suspended or terminated at the end of the
-          30-day period. On conversion to a regular subscription, pilot data
+          60-day period. On conversion to a regular subscription, pilot data
           remains available under these Terms and the Customer Agreement; if the
           Customer does not convert, Vilar will delete or return pilot data
           according to Section 3 and the Privacy Policy, except where retention
@@ -167,14 +162,14 @@ export default function TermsPage() {
       <PageHero
         eyebrow="[ Vilar AI // Terms ]"
         title="Terms of Service"
-        description="Clear B2B SaaS terms for property operators — Last Updated: November 2026 · Governed by the laws of the Province of Ontario, Canada."
+        description="Clear B2B SaaS terms for property operators — Last Updated: December 2026 · Governed by the laws of the Province of Ontario, Canada."
       />
 
       <section className="bg-zinc-surface py-14 md:py-16">
         <div className="mx-auto max-w-3xl px-5 lg:px-8">
           <div className="rounded-2xl border border-zinc-200/80 bg-white p-6 md:p-10">
             <p className="text-xs font-medium uppercase tracking-[0.08em] text-zinc-500">
-              Last Updated: November 2026
+              Last Updated: December 2026
             </p>
             <p className="mt-2 text-sm text-zinc-600">
               Governed by the laws of the Province of Ontario, Canada ·{" "}

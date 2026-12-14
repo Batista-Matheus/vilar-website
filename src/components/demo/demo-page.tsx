@@ -1,133 +1,90 @@
 "use client";
-
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { usePromo } from "@/components/promo/promo-context";
+import { ConversionBanner } from "@/components/layout/conversion-banner";
 import { useState } from "react";
-import { PageHero } from "@/components/layout/page-hero";
-import { SpringButton } from "@/components/motion/spring-button";
-import { DEMO_URL } from "@/lib/links";
-
-const EASE = [0.2, 0.8, 0.2, 1] as const;
-const SPRING = { type: "spring", stiffness: 380, damping: 34 } as const;
-
+import { ArrowUpRight, Play } from "lucide-react";
+import { APP_URL } from "@/lib/links";
 const steps = [
-  {
-    id: "manager",
-    label: "Manager OS",
-    title: "Turnovers and AI triage on one board",
-    body: "Walk unit make-ready, multilingual resident tickets, and vendor check-ins without leaving Manager OS.",
-  },
-  {
-    id: "headoffice",
-    label: "Head Office",
-    title: "Portfolio SLA and executive digest",
-    body: "See portfolio health, cheque batches, and debit slips reconciled in one command surface.",
-  },
-  {
-    id: "openlobby",
-    label: "OpenLobby",
-    title: "Access, tours, and elevator holds",
-    body: "Courier PINs, self-guided tours, and move-in elevator bookings — audited at the lobby edge.",
-  },
-  {
-    id: "launch",
-    label: "Launch",
-    title: "Open the live environment",
-    body: "Continue in app.vilar.ca with your secure login to operate a real Canadian multifamily building.",
-  },
+  [
+    "Manager OS",
+    "Assign a repair",
+    "Review a multilingual request, assign it to maintenance and check vendor arrivals.",
+    "/workspace/index.html?view=dash",
+  ],
+  [
+    "Head Office",
+    "Compare buildings",
+    "Review portfolio performance, executive summaries, cheque batches and debit slips.",
+    "/workspace/index.html?view=portfolio",
+  ],
+  [
+    "OpenLobby",
+    "Time a delivery",
+    "Test a courier PIN before, during and after its delivery window. Explore guest access, tours and elevator bookings.",
+    "/openlobby/#example",
+  ],
+  [
+    "App sign-in",
+    "Return to your building",
+    "Use your Vilar account to switch from the sample data to your own live building.",
+    APP_URL,
+  ],
 ];
-
+const desks=[["Manager OS","dash"],["Turnovers","turns"],["Resident","resident"],["Head office","portfolio"]];
 export function DemoPage() {
-  const [step, setStep] = useState(0);
-  const reduce = useReducedMotion();
-  const current = steps[step];
-
+  const {openPromo}=usePromo();
+  const [active,switchTo]=useState(0);
+  const sample="/workspace/index.html?view="+desks[active][1];
+  const [i, select] = useState(0);
   return (
-    <section className="bg-obsidian">
-      <PageHero
-        eyebrow="[ Vilar AI // Interactive Demo ]"
-        title="Explore the live product environment."
-        description="Open the Vilar AI application to walk through Manager OS, Head Office Command, and OpenLobby workflows."
-      />
-      <div className="mx-auto max-w-6xl px-5 pb-20 lg:px-8">
-        <div className="panel-graphite rounded-2xl p-6 md:p-10">
-          <div className="mb-8 flex gap-1.5">
-            {steps.map((item, index) => (
-              <button
-                key={item.id}
-                type="button"
-                aria-label={`Step ${index + 1}: ${item.label}`}
-                onClick={() => setStep(index)}
-                className="flex h-6 flex-1 items-center"
-              >
-                <span className="block h-1 w-full overflow-hidden rounded-full bg-white/[0.08]">
-                  <motion.span
-                    className="block h-full rounded-full bg-[#84CC16]"
-                    animate={{ width: index <= step ? "100%" : "0%" }}
-                    transition={reduce ? { duration: 0.12 } : SPRING}
-                  />
-                </span>
-              </button>
-            ))}
+    <>
+      <section className="demo-stage" id="workspace">
+        <span className="eyeline">Limited demo · Sample data</span>
+        <h1>Step inside <em>Vilar.</em></h1>
+        <p>Assign a repair, move a turnover or follow a resident’s request. This demo covers the basics. <a className="underline" href="/pilot">Try the full platform for 60 days.</a></p>
+        <div className="demo-bar">
+          <div role="group" aria-label="Choose a workspace">
+            {desks.map(([name],k)=><button key={name} onClick={()=>switchTo(k)} aria-pressed={active===k}>{name}</button>)}
           </div>
-          <p className="tech-label text-[#A1A1AA]">
-            Live environment · 0{step + 1} / 0{steps.length}
-          </p>
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={current.id}
-              initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8, filter: "blur(4px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              exit={reduce ? { opacity: 0 } : { opacity: 0, y: -6, filter: "blur(3px)" }}
-              transition={{ duration: reduce ? 0.15 : 0.26, ease: EASE }}
-              className="mt-3"
-            >
-              <p className="tech-label text-[#84CC16]">{current.label}</p>
-              <h2 className="mt-2 font-display text-3xl font-semibold tracking-display leading-monument text-[#FAFAFA]">
-                {current.title}
-              </h2>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#A1A1AA]">
-                {current.body}
-              </p>
-            </motion.div>
-          </AnimatePresence>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <SpringButton
-                size="lg"
-                nativeButton={false}
-                render={<a href={DEMO_URL} target="_blank" rel="noopener noreferrer" />}
-              >
-                Open app.vilar.ca
-              </SpringButton>
-              <SpringButton
-                size="lg"
-                variant="outline-dark"
-                nativeButton={false}
-                render={<a href="https://vilar.ca" target="_blank" rel="noopener noreferrer" />}
-              >
-                Visit vilar.ca
-              </SpringButton>
+          <button onClick={openPromo}><Play size={14}/> Watch tour · 15s</button>
+          <a target="_blank" rel="noopener" href={sample}>Open workspace <ArrowUpRight size={17}/></a>
+        </div>
+        <iframe key={sample} src={sample} title={desks[active][0]+" sample workspace"}/>
+      </section>
+      <section className="lab demo-tour">
+        <div className="labgrid">
+          <div>
+            <span className="eyeline">Guided tour</span>
+            <h2>Choose a task.</h2>
+            <div className="chips">
+              {steps.map(([name], k) => (
+                <button
+                  key={name}
+                  onClick={() => select(k)}
+                  aria-pressed={i === k}
+                >
+                  {name}
+                </button>
+              ))}
             </div>
-            <div className="flex gap-2">
-              <SpringButton
-                size="sm"
-                variant="outline-dark"
-                disabled={step === 0}
-                onClick={() => setStep((value) => Math.max(0, value - 1))}
-              >
-                Back
-              </SpringButton>
-              <SpringButton
-                size="sm"
-                disabled={step === steps.length - 1}
-                onClick={() => setStep((value) => Math.min(steps.length - 1, value + 1))}
-              >
-                Next
-              </SpringButton>
+          </div>
+          <div className="result" aria-live="polite">
+            <div key={i}>
+              <span>0{i + 1} / 04</span>
+              <b>{steps[i][1]}</b>
+              <p>{steps[i][2]}</p>
+              <a className="v-btn" href={steps[i][3]}>
+                {i === 3 ? "Sign in" : "Try this task"}{" "}
+                <ArrowUpRight size={17} />
+              </a>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+      <ConversionBanner
+        title="Bring your own building to the demo."
+        subtitle="Book a walkthrough or try a 60-day pilot with your team."
+      />
+    </>
   );
 }

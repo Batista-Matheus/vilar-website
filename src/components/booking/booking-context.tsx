@@ -1,5 +1,6 @@
 "use client";
 
+import {interest} from "@/lib/interest";
 import {
   createContext,
   useCallback,
@@ -9,9 +10,12 @@ import {
   type ReactNode,
 } from "react";
 
+export type Intent = "pilot" | "walkthrough" | "quote" | "licence" | "fr";
 type BookingContextValue = {
   open: boolean;
-  openBooking: () => void;
+  intent: Intent;
+  openWalkthrough: () => void;
+  openBooking: (kind?: Intent) => void;
   closeBooking: () => void;
   setOpen: (open: boolean) => void;
 };
@@ -20,11 +24,13 @@ const BookingContext = createContext<BookingContextValue | null>(null);
 
 export function BookingProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
-  const openBooking = useCallback(() => setOpen(true), []);
+  const [intent, choose] = useState<Intent>("pilot");
+  const openBooking = useCallback((kind:Intent="pilot")=>{choose(kind);setOpen(true);interest(kind+"_open")},[]);
+  const openWalkthrough = useCallback(()=>openBooking("walkthrough"),[openBooking]);
   const closeBooking = useCallback(() => setOpen(false), []);
   const value = useMemo(
-    () => ({ open, openBooking, closeBooking, setOpen }),
-    [open, openBooking, closeBooking],
+    () => ({ open, intent, openWalkthrough, openBooking, closeBooking, setOpen }),
+    [open, intent, openWalkthrough, openBooking, closeBooking],
   );
   return (
     <BookingContext.Provider value={value}>{children}</BookingContext.Provider>

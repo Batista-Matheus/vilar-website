@@ -4,6 +4,7 @@ import { PageHero } from "@/components/layout/page-hero";
 import { FeatureBlock, MockFrame } from "@/components/shared/feature-block";
 
 export const metadata: Metadata = {
+  alternates: {canonical:"/ai-triage"},
   title: "AI Triage",
   description:
     "Every call and request is sorted the moment it arrives: life-safety emergencies go to 911, building emergencies to the on-call team, and everything else becomes a clear work order — often after a quick check the resident can do.",
@@ -48,8 +49,8 @@ export default function AiTriagePage() {
     <>
       <PageHero
         eyebrow="[ Vilar AI // AI Triage ]"
-        title="Emergencies first. Everything else, sorted."
-        description="A flood and a dripping tap shouldn't wait in the same inbox. AI Triage reads every call and request as it arrives, sends each emergency to whoever can actually handle it and turns the rest into work orders the team can act on."
+        title="A flood or a drip?"
+        description="Vilar sorts calls and requests as they arrive. Emergencies reach the on-call team. Routine repairs become work orders."
         visual={<TriageVisual />}
       />
 

@@ -10,6 +10,7 @@ import { ConversionBanner } from "@/components/layout/conversion-banner";
 import { PageHero } from "@/components/layout/page-hero";
 
 export const metadata: Metadata = {
+  alternates: {canonical:"/security"},
   title: "Security & Trust",
   description:
     "Enterprise-grade data isolation hosted in Canada—RLS tenant isolation, encryption, immutable audit trails, and Canadian data residency for multifamily operators.",
@@ -66,7 +67,7 @@ export default function SecurityPage() {
     <>
       <PageHero
         eyebrow="[ Vilar AI // Security ]"
-        title="Enterprise-grade data isolation, hosted in Canada."
+        title="Building data, hosted in Canada."
         description="Built from the ground up for multi-family portfolios, REITs, and residential operators across Canada—with strict tenant isolation, immutable audit trails, and zero unverified claims."
         visual={
           <div className="rounded-2xl border border-zinc-800 bg-elevated p-5 md:p-6">
@@ -105,23 +106,24 @@ export default function SecurityPage() {
       <section className="bg-zinc-surface py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-5 lg:px-8">
           <div className="max-w-2xl">
-            <p className="text-sm font-medium text-[#84CC16]">Four pillars</p>
-            <h2 className="mt-2 text-3xl font-semibold font-display tracking-display leading-monument text-obsidian">
+            <p className="text-sm font-medium text-brand-text">Four pillars</p>
+            <h2 id="topic-1" className="mt-2 text-3xl font-semibold font-display tracking-display leading-monument text-obsidian">
               Controls that sit under every building workflow.
             </h2>
             <p className="mt-3 text-base leading-relaxed text-zinc-600">
-              Isolation, residency, encryption, and auditability are enforced
-              in the platform — not promised in a slide.
+              See how Vilar separates building records, stores data in Canada,
+              encrypts connections and logs changes.
             </p>
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {pillars.map((pillar) => {
+            {pillars.map((pillar, i) => {
               const Icon = pillar.icon;
               return (
                 <article
                   key={pillar.title}
-                  className="flex h-full flex-col rounded-2xl border border-zinc-200/80 bg-white p-6"
+                  id={["residency", "isolation", "encryption", "audit"][i]}
+                  className="scroll-mt-28 flex h-full flex-col rounded-2xl border border-zinc-200/80 bg-white p-6"
                 >
                   <div className="flex size-10 items-center justify-center rounded-xl border border-zinc-800 bg-obsidian">
                     <Icon className="size-5 text-[#84CC16]" aria-hidden />
@@ -139,16 +141,16 @@ export default function SecurityPage() {
         </div>
       </section>
 
-      <section className="border-t border-zinc-800 bg-obsidian py-16 text-white md:py-20">
+      <section className="border-t border-zinc-200 bg-white py-16 text-obsidian md:py-20">
         <div className="mx-auto max-w-6xl px-5 lg:px-8">
           <div className="max-w-2xl">
-            <p className="text-sm font-medium text-[#84CC16]">
+            <p className="text-sm font-medium text-brand-text">
               Compliance & infrastructure transparency
             </p>
             <h2 className="mt-2 text-3xl font-semibold font-display tracking-display leading-monument">
               Clear posture. No unverified seals.
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-zinc-400">
+            <p className="mt-3 text-base leading-relaxed text-zinc-600">
               We state exactly what applies today — Canadian privacy and
               accessibility readiness, certified cloud infrastructure, and our
               own assurance roadmap.
@@ -169,7 +171,7 @@ export default function SecurityPage() {
             ))}
           </ul>
 
-          <div className="mt-10 rounded-2xl border border-zinc-800 bg-elevated p-6 md:p-8">
+          <div className="mt-10 rounded-2xl border border-zinc-800 bg-elevated text-white p-6 md:p-8">
             <h3 className="text-lg font-semibold font-display tracking-tight">
               Vulnerability disclosure
             </h3>
