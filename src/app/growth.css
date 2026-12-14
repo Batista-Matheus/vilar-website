@@ -109,3 +109,20 @@ header[lang=fr-CA] nav{gap:14px}
 .fr-legal li{margin-block:8px}
 .growth[lang=fr-CA] .quote p.rate-note{font-size:14px}
 .growth[lang=fr-CA] .quote{scroll-margin-top:90px;min-width:0}
+.perp-panel .perp-self input[type=text]{width:112px;min-width:0;border-radius:10px;background:#ffffff0c;border:1px solid #ffffff48;text-align:center;padding:9px 5px;font-size:16px}
+.perp-panel .perp-self input[aria-invalid=true]{border-color:#ffac92}
+.perp-panel .perp-self small,.perp-panel .optional-services small{margin-top:5px}
+.perp-panel .perp-self{margin-bottom:16px}
+.perp-panel .payback{padding:16px 18px;margin-bottom:18px;border-radius:16px;background:#b1f33d0f;border:1px solid #b1f33d66}
+.perp-panel .payback strong{display:block;color:#b1f33d;font-size:clamp(22px,2vw,28px);font-weight:550;line-height:1.2;margin:6px 0;letter-spacing:-.035em}
+.perp-panel .optional-services .perp-service{grid-template-columns:auto minmax(0,1fr) auto}
+.perp-panel .perp-service span{overflow-wrap:anywhere}
+.perp-panel .perp-service span:last-child{font-variant-numeric:tabular-nums}
+.perp-panel .service-choice s{opacity:.8;margin-right:4px}
+@media(max-width:520px){
+ .perp-panel .perp-self .perp-row{display:grid;grid-template-columns:minmax(0,1fr) auto;font-size:14px}
+ .perp-panel .perp-self input[type=text]{width:92px}
+ .perp-panel .optional-services .perp-service{grid-template-columns:auto minmax(0,1fr)}
+ .perp-panel .optional-services .perp-service span:last-child{grid-column:2}
+}
+#self-hosting{scroll-margin-top:100px}

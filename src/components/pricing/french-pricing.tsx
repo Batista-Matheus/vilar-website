@@ -10,7 +10,7 @@ export function FrenchPricing(){
  return <div lang="fr-CA">
  <div className="growth" lang="fr-CA"><section className="g-hero"><div className="g-wrap g-grid">
  <div><span className="g-tag">Tarifs · CAD avant taxes</span><h1>Quel forfait pour votre immeuble?</h1>
- <p>Comparez les abonnements à partir de 1,95 $ par logement par mois ou composez votre forfait à la carte. Vous pouvez aussi acheter une licence perpétuelle.</p>
+ <p>Comparez les abonnements à partir de 1,95 $ par logement par mois ou composez votre forfait à la carte. Comparez aussi les licences perpétuelles avec hébergement Vilar ou sur votre propre serveur.</p>
  <div className="g-acts"><a className="g-fill" href="#licence">Licence perpétuelle</a><a href="#plans">Abonnements</a></div></div>
  <PricingHoursVisual units={units} onUnitsChange={change} plan={plan} setPlan={setPlan} picks={picks} choose={choose}/>
  </div></section></div>
