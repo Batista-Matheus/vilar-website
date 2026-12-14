@@ -253,3 +253,13 @@ body:has(.va-drawer[open]){overflow:hidden}
 .va-fields .va-option:disabled{opacity:1;cursor:default}
 .va-fields label.va-consent{display:flex;align-items:center;gap:10px;cursor:pointer}
 .va-fields .va-consent input{width:20px;height:20px;min-height:0;accent-color:#103d3c;flex-shrink:0}
+
+.va-steps{display:flex;gap:8px}
+.va-steps span{flex:1;display:flex;align-items:center;gap:4px;padding:8px 0;border-bottom:3px solid #e4e7ea;font-size:.8rem;color:#667278}
+.va-steps .reached{border-color:#108176;color:#0b4944;font-weight:600}
+.va-fields .va-import{position:relative;display:flex;justify-content:center;align-items:center;gap:7px;padding:14px 6px;background:#f5f7f8;border:1px dashed #849896;color:#124742;cursor:pointer;font-weight:550;border-radius:12px;font-size:.88rem}
+.va-fields .va-import input{opacity:0;position:absolute;inset:0;cursor:pointer}
+.va-import:focus-within{outline:2px solid teal}
+.va-list{max-height:170px;overflow:auto;overflow-wrap:anywhere;margin-top:12px;font-size:.9rem}
+.va-fields summary{cursor:pointer;font-size:.92rem}
+.va-gate .join-copy{color:#d4e0e0;margin:14px 0 24px}

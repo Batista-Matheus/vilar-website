@@ -1,4 +1,4 @@
-import { createHash, randomUUID } from "node:crypto";
+import { randomBytes, createHash, randomUUID } from "node:crypto";
 
 export const runtime = "nodejs";
 // Local burst guard supplements the Supabase Auth rate limit.
@@ -77,7 +77,7 @@ export async function GET(req:Request){
       rows("rpc/vilar_admin_inbox?order=id.asc"),
       rows("vilar_admin_records?select=id,revision,kind,body,created_at&order=id.asc"),
       rows("vilar_admin_traffic?order=day.desc&day=gte."+new Date(Date.now()-93*86400000).toISOString().slice(0,10)),
-      rows("vilar_admin_pilots?select=lead_id,building,manager_email,modules,starts,ends&order=lead_id.asc")
+      rows("vilar_admin_pilots?select=lead_id,building,manager_email,modules,starts,ends,mail_state,mailed_at,units_loaded,valid_until,activated_at&order=lead_id.asc")
     ]);
     return reply({email:user.email,inbox,records,traffic,pilots});
   }catch{return unavailable()}
@@ -190,11 +190,71 @@ async function activate(input:Record<string,unknown>){
   return slot.email;
 }
 
+async function managerMail(actor:string,id:string){
+  const secret=randomBytes(32).toString("hex");
+  const update=async(state:string)=>call("rest/v1/rpc/vilar_manager_mail",null,{method:"POST",body:JSON.stringify({
+    p_actor:actor,p_id:id,p_digest:digest(secret),p_state:state
+  })});
+  const reservation=await update("sending");
+  if(!reservation.ok)return false;
+  const {email,newAccount,building,ends}=await reservation.json();
+  const key=env("RESEND_API_KEY").match(/re_[A-Za-z0-9_]+/)?.[0],from=env("PILOT_NOTIFY_FROM");
+  let sent=false;
+  try{
+    if(key&&from){
+      const link=newAccount?"https://www.vilar.ca/admin/manager#join="+secret:"https://app.vilar.ca/";
+      const response=await fetch("https://api.resend.com/emails",{method:"POST",redirect:"error",
+        headers:{"Content-Type":"application/json",Authorization:"Bearer "+key,"Idempotency-Key":"manager-"+digest(secret)},
+        body:JSON.stringify({from,to:[email],subject:"Vilar OS · Your building workspace",
+          text:["Welcome to Vilar OS",String(building).replace(/[\r\n]/g," ")+" is ready for you.",
+            newAccount?"Set your password using this private link within 48 hours. Use it once and do not forward it.":"Sign in with your existing manager account.",
+            link,"Your scheduled pilot end date is "+ends+" (Toronto time).",
+            "If this invitation was unexpected, ignore it and contact Vilar. No payment is required."].join("\n\n")}),
+        signal:AbortSignal.timeout(8000)});
+      sent=response.ok;
+    }
+  }catch{sent=false}
+  await update(sent?"sent":"failed").catch(()=>null);
+  return sent;
+}
+
+async function acceptManager(input:Record<string,unknown>){
+  const expired=()=>reply({error:"This invitation is unavailable. Ask your Vilar contact for a fresh link."},400);
+  const {token,password}=input;
+  if(typeof token!=="string"||!/^[a-f0-9]{64}$/.test(token)||typeof password!=="string"||password.length<12||Buffer.byteLength(password)>72)return invalid();
+  const claim=async (user:string|null)=>{
+    const res=await call("rest/v1/rpc/vilar_claim_manager",null,{method:"POST",body:JSON.stringify({p_digest:digest(token),p_user:user})});
+    if(!res.ok)return null;
+    return await res.json().catch(()=>null);
+  };
+  const email=await claim(null);
+  if(!email||typeof email!=="string")return expired();
+  if(tooFrequent("manager-"+digest(token)))return reply({error:"Please wait a minute before retrying."},429);
+  // The secret was delivered exclusively to this address. Never change an existing account.
+  const create=await call("auth/v1/admin/users",null,{method:"POST",body:JSON.stringify({email,password,email_confirm:true})});
+  let uid="";
+  if(create.ok){
+    const account=await create.json();
+    if(account.email===email&&account.email_confirmed_at)uid=account.id;
+  }else if([400,409,422].includes(create.status)){
+    // Recovery if the previous account creation succeeded but the binding timed out.
+    const login=await call("auth/v1/token?grant_type=password",null,{method:"POST",body:JSON.stringify({email,password})});
+    if(login.ok){
+      const s=await login.json();
+      if(s.user?.email===email&&s.user.email_confirmed_at&&!s.user.factors?.some((f:{status:string})=>f.status==="verified"))uid=s.user.id;
+      if(s.access_token)await call("auth/v1/logout?scope=local",s.access_token,{method:"POST"}).catch(()=>null);
+    }
+  }
+  if(!uid)return reply({error:"Account setup failed. Use a strong password or contact Vilar if the account already exists."},400);
+  if(await claim(uid)!==email)return expired();
+  return reply({ok:true});
+}
+
 export async function POST(req:Request){
   if(req.headers.get("origin")!==new URL(req.url).origin || !req.headers.get("content-type")?.startsWith("application/json"))return reply({error:"Invalid origin or content type."},403);
-  if(Number(req.headers.get("content-length"))>16000)return invalid();
+  if(Number(req.headers.get("content-length"))>180000)return invalid();
   const raw=await req.text();
-  if(Buffer.byteLength(raw)>16000)return invalid();
+  if(Buffer.byteLength(raw)>180000)return invalid();
   let input;
   try{input=JSON.parse(raw)}catch{return invalid()}
   if(!input||typeof input!=="object"||Array.isArray(input))return invalid();
@@ -204,6 +264,7 @@ export async function POST(req:Request){
       if(token)await call("auth/v1/logout?scope=local",token,{method:"POST"}).catch(()=>null);
       return reply({ok:true},200,"");
     }
+    if(input.action==="accept-manager")return await acceptManager(input);
     if(input.action==="invite")return await invite(input);
     if(input.action==="activate"){
       const email=await activate(input);
@@ -224,18 +285,33 @@ export async function POST(req:Request){
       console.info("[vilar] admin signed in");
       return reply({ok:true},200,access_token,Math.min(3600,Math.floor(Number(expires_in)||3600)));
     }
-    if(input.action!=="save"&&input.action!=="approve")return invalid();
+    if(!["save","approve","onboard","resend-manager"].includes(input.action))return invalid();
     const user=await member(session(req));
     if(!user)return denied();
-    if(input.action==="approve"){
+    if(input.action==="resend-manager"){
+      if(typeof input.id!=="string"||input.send!==true)return invalid();
+      return await managerMail(user.id,input.id)?reply({ok:true}):reply({error:"Unable to resend. Wait one minute, then check the pilot status and retry."},409);
+    }
+    if(input.action==="approve"||input.action==="onboard"){
       const {id,revision,modules}=input;
       if(typeof id!=="string"||!/^(lead|in)-[a-f0-9-]{1,70}$/i.test(id)||!Number.isSafeInteger(revision)||revision<1||
         !Array.isArray(modules)||!modules.includes("work_orders")||modules.length>4||
         !modules.every(m=>["work_orders","unit_turnovers","vendors","compliance_records"].includes(m)))return invalid();
-      const response=await call("rest/v1/rpc/vilar_approve_pilot",null,{method:"POST",body:JSON.stringify({
-        p_actor:user.id,p_id:id,p_revision:revision,p_modules:modules,p_building:clean(input.building,140),
+      const onboard=input.action==="onboard";
+      const units=input.unit_numbers;
+      if(onboard&&(input.send!==true||!Array.isArray(units)||!units.length||units.length>5000||
+        !units.every(x=>typeof x==="string"&&/^[a-z0-9][a-z0-9.-]{0,23}$/i.test(x))||
+        new Set(units.map(x=>x.toUpperCase())).size!==units.length||typeof input.manager_email!=="string"||
+        input.manager_email.length>254||!/^[a-z0-9._+-]+@[a-z0-9.-]+[.][a-z]+$/i.test(input.manager_email)))return invalid();
+      const response=await call("rest/v1/rpc/"+(onboard?"vilar_onboard":"vilar_approve_pilot"),null,{method:"POST",body:JSON.stringify({
+        ...(onboard?{p_units:units}:{}),p_actor:user.id,p_id:id,p_revision:revision,p_modules:modules,p_building:clean(input.building,140),
         p_address:clean(input.address,240),p_manager:clean(input.manager_email,254).toLowerCase()
       })});
+      if(onboard){
+        if(!response.ok)return reply({error:"Check the unit count and lead version. Use a new email or a confirmed account without another assignment."},409);
+        const sent=await managerMail(user.id,id).catch(()=>false);
+        return reply({ok:true,sent});
+      }
       if(!response.ok)return reply({error:"Could not approve. Refresh the lead and check the building details. The manager needs a confirmed, unassigned Vilar OS account."},409);
       return reply({ok:true});
     }

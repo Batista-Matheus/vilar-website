@@ -21,11 +21,17 @@ The commercial workspace lives at /admin in the Next.js website. It has no marke
 
 ## Verification
 
-Run node tests/admin.mjs and node tests/requests.mjs on Node 24. Both suites use in-memory HTTP fixtures. Run npm run build for the server deployment and bash showcase.sh for the static sample. The static build must not receive live data.
+Run node tests/admin.mjs, node tests/invite.mjs, node tests/onboarding.mjs and node tests/requests.mjs on Node 24. Both suites use in-memory HTTP fixtures. Run npm run build for the server deployment and bash showcase.sh for the static sample. The static build must not receive live data.
 
 
 ## Building approvals
 
-Apply the vilar_pilot_grants migration and deploy the Vilar OS pilot workspace first. Save a lead and reopen it from Leads. Choose Set up pilot. Verify building details and a dedicated, confirmed manager email independently. Manager accounts are provisioned separately. No outreach or invoice is generated. Each manager can hold one pilot grant. The pilot is isolated from regular roles, company data, and demo content. Only work orders and the selected turnover, vendor and compliance tools are active. The workspace shows the newest 200 records per module. Standard customer onboarding to the full platform remains separate.
+Apply the migrations in chronological order. Save a lead and reopen it in Leads. Choose Set up pilot. Verify the manager address independently. One manager can hold one pilot grant. An existing manager must have a confirmed account without roles or assignments. Staff cannot be pilot managers.
+
+1. Configure the building, manager and modules. Work orders are always included.
+2. Upload a UTF-8 CSV with a Unit column, paste a list or generate consecutive numbers. Only identifiers are accepted. Preserve leading zeros, one per row, with no resident details. Current limit is 5,000 per building. Review the exact count against the lead before approval.
+3. Confirm to create the organization, building, module permissions and unit directory together. The 60 days start at approval in Toronto time. No invoice is created. Opening the preview simulates this flow locally.
+4. Delivery uses the existing server-only Resend settings. A new manager sets a password via the private 48-hour link and signs in to app.vilar.ca. A confirmed, eligible manager receives sign-in instructions. No password reset is performed. Reopen the lead for delivery status. Resend after one minute to rotate a pending link. A failed delivery does not duplicate the building. Email acceptance by the provider does not attest to inbox placement.
+5. Work orders accept a registered unit or common area. Turnovers require a listed unit. The newest 200 records are visible per module. Normal full-platform onboarding beyond the pilot workspace is separate.
 
 Approval creates an organization and building, binds the verified account, and starts a 60-day pilot in Toronto time. It requires the current lead revision. Customer keeps this grant active, Lost pauses it, and Pilot restores only the original time window. These stages change access immediately. A CRM-only pilot without a grant never authorizes a login. Use the static showcase for simulations.

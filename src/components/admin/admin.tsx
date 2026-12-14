@@ -97,12 +97,14 @@ export function Admin({preview}:{preview:boolean}){
       catch{warn("Could not sign out. Please retry.")}
     }
   }
+  const delivery=useRef("");
   async function save(draft:RecordItem){
+    delivery.current="";
     if(preview&&data){
       const id=draft.id||crypto.randomUUID();
       const item={...draft,id,revision:draft.revision+1};
       if(item.kind==="lead"&&item.approval){
-        item.pilot=item.approval;delete item.approval;
+        item.pilot={...item.approval,units_loaded:item.approval.unit_numbers.length,mail_state:"simulated"};delete item.approval;
         item.stage="Pilot";item.start=item.pilot.starts;item.follow=plus(item.start,55);item.next="Review pilot results";
       }
       const next={...data};
@@ -111,7 +113,12 @@ export function Admin({preview}:{preview:boolean}){
       localStorage.setItem(demoKey,JSON.stringify(next));set(next);
     }else{
       try{
-        if(draft.kind==="lead"&&draft.approval)await api({...draft.approval,id:draft.id,revision:draft.revision,action:"approve"});
+        if(draft.kind==="lead"&&draft.resend){
+          await api({id:draft.id,send:true,action:"resend-manager"});delivery.current="Invitation resent";
+        }else if(draft.kind==="lead"&&draft.approval){
+          const r=await api({...draft.approval,id:draft.id,revision:draft.revision,action:"onboard",send:true});
+          delivery.current=r.sent?"Pilot created · Email sent":"Building saved · Reopen the lead to retry email";
+        }
         else await api({...draft,action:"save"});
         await load(true)
       }
@@ -133,10 +140,10 @@ export function Admin({preview}:{preview:boolean}){
       </form>}
     </div>
   </div>;
-  return <Dashboard key={number} data={data} preview={preview} refresh={()=>load()} busy={busy} error={error} exit={exit} save={save}/>;
+  return <Dashboard key={number} data={data} preview={preview} refresh={()=>load()} busy={busy} error={error} exit={exit} save={async draft=>{await save(draft);return delivery.current}}/>;
 }
 
-function Dashboard({data,preview,refresh,busy,error,exit,save}:{data:Data;preview:boolean;refresh:()=>void;busy:boolean;error:string;exit:()=>void;save:(d:RecordItem)=>Promise<void>}){
+function Dashboard({data,preview,refresh,busy,error,exit,save}:{data:Data;preview:boolean;refresh:()=>void;busy:boolean;error:string;exit:()=>void;save:(d:RecordItem)=>Promise<string>}){
   const [page,select]=useState<Page>("Overview"),[menu,toggle]=useState(false),[collapsed,collapse]=useState(false);
   const [editing,edit]=useState<RecordItem|null>(null),[search,find]=useState(""),[filter,choose]=useState("All stages");
   const [notice,notify]=useState("");
@@ -285,7 +292,7 @@ function Dashboard({data,preview,refresh,busy,error,exit,save}:{data:Data;previe
       </div>
     </div>
     {editing&&<Editor item={editing} today={today} preview={preview} close={()=>edit(null)} save={async r=>{
-      await save(r);edit(null);notify(r.kind==="lead"?r.approval?preview?"Pilot simulated":"Pilot activated":"Lead saved":"Monthly cost saved");
+      const msg=await save(r);edit(null);notify(msg||(r.kind==="lead"?r.approval?"Pilot simulated":"Lead saved":"Monthly cost saved"));
     }}/>}
     {resetting&&<Drawer title="Reset sample data?" onClose={()=>confirmReset(false)}>
       <div className="va-fields"><p className="va-full">This replaces local changes with the original sample leads, costs and activity.</p></div>
