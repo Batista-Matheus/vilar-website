@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {bundled} from "../src/components/admin/directory.ts";
 import {parseUnits,consecutive} from "../src/components/admin/units.ts";
 import {POST} from "../src/app/api/admin/route.ts";
 
@@ -16,7 +17,7 @@ global.fetch=async(target,opt)=>{
   if(path==="/auth/v1/user")return Response.json({id:staff,email:"staff@example.invalid",email_confirmed_at:"ok"});
   if(path.endsWith("vilar_admin_members"))return Response.json([{user_id:staff}]);
   if(path.endsWith("vilar_onboard")){
-    assert.equal(b.p_actor,staff);assert.deepEqual(b.p_units,["001","PH-2"]);buildings++;return Response.json("building");
+    assert.deepEqual(b.p_modules,bundled("Complete"));assert.equal(b.p_actor,staff);assert.deepEqual(b.p_units,["001","PH-2"]);buildings++;return Response.json("building");
   }
   if(path.endsWith("vilar_manager_mail")){
     state=b.p_state;expected=b.p_digest;return Response.json({email,newAccount:true,building:"Test",ends:"2027-02-12"});
@@ -37,15 +38,18 @@ global.fetch=async(target,opt)=>{
   throw Error("Unexpected request");
 };
 const post=(input,staff=false)=>POST(new Request(origin+"/api/admin",{method:"POST",headers:{origin,"content-type":"application/json",cookie:staff?"__Host-vilar-admin="+"x".repeat(40):""},body:JSON.stringify(input)}));
-const setup={action:"onboard",id,revision:1,building:"Test",address:"Test road",manager_email:email,modules:["work_orders"],unit_numbers:["001","PH-2"],send:true};
+const setup={action:"onboard",id,revision:1,building:"Test",address:"Test road",manager_email:email,modules:bundled("Complete"),unit_numbers:["001","PH-2"],send:true};
 assert.equal((await post(setup)).status,401);
 for(const patch of [{send:false},{unit_numbers:["01","01"]},{unit_numbers:["01","=2"]}])assert.equal((await post({...setup,...patch},true)).status,400);
 assert.equal(buildings,0);
-const first=await post(setup,true);
+assert.equal(setup.modules.length,12);
+const first=await post(setup,true);assert.equal(first.status,200);
 assert.deepEqual(await first.json(),{ok:true,sent:false});assert.equal(state,"failed");
 fail=false;const old=token;
 assert.equal((await post({action:"resend-manager",id,send:true},true)).status,200);
 assert.equal(state,"sent");assert.equal(buildings,1);assert.notEqual(token,old);
+for(const modules of [["work_orders","work_orders"],["work_orders","invalid"],["inbox"]])assert.equal((await post({...setup,modules},true)).status,400);
+assert.equal((await post({...setup,action:"approve"},true)).status,400);
 const accept={action:"accept-manager",token,password:"test-fixture-only",email:"ignored@example.invalid"};
 assert.equal((await post({...accept,token:old})).status,400);
 assert.equal((await post({...accept,password:"short"})).status,400);

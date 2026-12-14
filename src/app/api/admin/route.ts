@@ -366,7 +366,8 @@ export async function POST(req:Request){
     if(input.action==="approve"||input.action==="onboard"){
       const {id,revision,modules}=input;
       if(typeof id!=="string"||!/^(lead|in)-[a-f0-9-]{1,70}$/i.test(id)||!Number.isSafeInteger(revision)||revision<1||
-        !Array.isArray(modules)||!modules.includes("work_orders")||modules.length>4||
+        !Array.isArray(modules)||!modules.includes("work_orders")||modules.length>(input.action==="onboard"?12:4)||
+        new Set(modules).size!==modules.length||
         !modules.every(m=>["work_orders","unit_turnovers","vendors","compliance_records","inbox","amenities","parking","inspections","triage","access","finance","insights"].includes(m)))return invalid();
       const onboard=input.action==="onboard";
       const units=input.unit_numbers;
