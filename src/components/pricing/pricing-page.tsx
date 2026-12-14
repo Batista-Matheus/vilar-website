@@ -1,117 +1,65 @@
 "use client";
 
+import { Perpetual } from "./perpetual";
 import { motion } from "framer-motion";
-import { useMemo, useState } from "react";
-import { Check } from "lucide-react";
-import { useBooking } from "@/components/booking/booking-context";
+import { useState } from "react";
 import {
-  AI_OPS_PER_UNIT,
-  estimateAiOpsMonthly,
-  PricingHoursVisual,
-} from "@/components/heroes/pricing-hours";
+  tiers,
+  regular,
+  complete,
+  enterprise,
+  total,
+  money,
+} from "@/lib/rates";
+import { PricingHoursVisual } from "@/components/heroes/pricing-hours";
 import { ConversionBanner } from "@/components/layout/conversion-banner";
 import { PageHero } from "@/components/layout/page-hero";
-import { SpringButton } from "@/components/motion/spring-button";
-import { SpringNumber } from "@/components/motion/spring-number";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { cn } from "@/lib/utils";
-
-const DEFAULT_UNITS = 200;
-const ENTERPRISE_PER_UNIT = 6.95;
-const PORTFOLIO_PER_UNIT = 3.95;
-
-const tiers = [
-  {
-    id: "ai-operations",
-    badge: "Most Popular",
-    badgeTone: "popular" as const,
-    name: "AI Operations",
-    blurb:
-      "Complete building operating system for single properties and regional managers (150–300+ units).",
-    priceValue: "CAD $5.45",
-    priceSub: "/ unit / month · + applicable tax",
-    estimate: (units: number) => estimateAiOpsMonthly(units),
-    features: [
-      "Bidirectional Resident Translation (Top 10 languages)",
-      "Kanban Turnovers & AI Vision checks",
-      "Maintenance Work Orders",
-      "OpenLobby Guest & Courier Access",
-      "Compliance & LTB-ready Notices",
-      "Offline No Wi-Fi / LTE mode",
-      "Bi-directional ERP Sync",
-    ],
-    footer:
-      "Guided onboarding & ERP mapping included on annual plans. No setup fee.",
-    popular: true,
-    cta: "Start 30-Day Pilot",
-  },
-  {
-    id: "enterprise-voice",
-    badge: "Full Voice AI",
-    badgeTone: "muted" as const,
-    name: "Enterprise + Voice",
-    blurb:
-      "Full AI Operations suite plus 24/7 real-time AI Voice Triage & custom workflows.",
-    priceValue: "CAD $6.95",
-    priceSub: "/ unit / month · + applicable tax",
-    estimate: (units: number) =>
-      Math.max(650, Math.round(units * ENTERPRISE_PER_UNIT)),
-    features: [
-      "Everything in AI Operations",
-      "Real-time AI Voice Triage & Call Routing",
-      "Priority SLA & Dedicated Account Architect",
-      "Custom ERP & GL Ledger Webhooks",
-      "Multi-site Executive Digest & Audit Logs",
-    ],
-    footer:
-      "Ideal for operators who need after-hours voice coverage without staffing a second inbox.",
-    popular: false,
-    cta: "Start 30-Day Pilot",
-  },
-  {
-    id: "portfolio",
-    badge: "1,000+ Units",
-    badgeTone: "muted" as const,
-    name: "Portfolio & Multi-Building",
-    blurb:
-      "Tailored rollout for multi-property residential groups and REITs (1,000+ units).",
-    priceValue: "From CAD $3.95",
-    priceSub: "/ unit / month at scale",
-    estimate: (units: number) => Math.round(units * PORTFOLIO_PER_UNIT),
-    features: [
-      "Volume unit tiers",
-      "Portfolio-wide Head Office Command Center",
-      "Custom Security & Data Residency review",
-      "Zero-fee phased building rollout",
-    ],
-    footer:
-      "Start with one building and add the rest of the portfolio in phases — no fee per building added.",
-    popular: false,
-    cta: "Request Volume Pricing",
-  },
-] as const;
-
 const faqs = [
   {
-    q: "What is the minimum monthly commitment?",
-    a: "A minimum monthly commitment of CAD $650 per building applies. Unit-rate pricing (e.g. CAD $5.45 on AI Operations) is calculated per unit, then floored at that building minimum.",
+    q: "Can we stop paying Vilar and still run the building?",
+    a: "The proposed perpetual licence allows your team to run the paid-up version on a compatible server you manage. Work requests and both portals stay active. Move and verify your installation before ending Vilar hosting. Your infrastructure, backups and administration remain your responsibility.",
+  },
+  {
+    q: "Can we keep Lya without Vilar Cloud?",
+    a: "Yes, subject to compatibility review. The proposal lets you select Lya text and translation separately from hosting and support. Without Lya, staff can still route requests manually and view messages in their original language.",
+  },
+  {
+    q: "What does Professional Plus add?",
+    a: "Professional Plus includes AI Phone Triage and the OpenLobby smart intercom on top of Professional. Launch pricing is CAD $4.25 per unit per month, with a $4.45 reference rate and a $499 building minimum at either rate. Your quote confirms the offer period, renewal terms, included minutes, overages and equipment requirements. Complete adds finance and ERP sync.",
+  },
+  {
+    q: "How does the Complete launch offer work?",
+    a: "Complete is available at CAD $4.95 per unit per month during launch, down from $5.45. The $649 monthly minimum per building applies to both rates. Your order form confirms the promotional term and renewal rate.",
+  },
+  {
+    q: "Can I choose individual modules?",
+    a: "Yes. Start with Core and add the tools your team uses. Core includes work orders, the resident app, translation, amenity bookings and Lya chat. Each add-on is billed on all units in the building, after the Core minimum.",
+  },
+  {
+    q: "How are monthly minimums applied?",
+    a: "For each building, we charge the higher of the unit total or the monthly plan minimum. Core starts at $299, Essential at $399, Professional and Professional Plus at $499 and Complete at $649. Enterprise starts at $650 per building and is quoted individually.",
+  },
+  {
+    q: "How does voice usage work?",
+    a: "AI Phone Triage and the OpenLobby smart intercom are included in Professional Plus, Complete and Enterprise and available as an add-on to Core. Your quote specifies the shared voice allowance and any additional usage charges.",
   },
   {
     q: "Is there an onboarding or setup fee?",
-    a: "No. There is no onboarding or building setup fee. Guided onboarding and ERP mapping are included on annual AI Operations plans.",
+    a: "Monthly plans have no building setup fee. Self-hosted migration and equipment are quoted separately. Guided onboarding and ERP mapping are included on annual Complete plans.",
   },
   {
     q: "Are prices inclusive of tax?",
     a: "All list prices are in Canadian dollars (CAD) before applicable provincial taxes (HST/GST). Invoices support provincial tax lines and PAD settlement.",
   },
   {
-    q: "What is included in the 30-day free pilot?",
-    a: "Full AI Operations modules for one building, Resident App access, ERP CSV/API import, and Canadian billing configuration — so regional teams can validate translation, turnovers, OpenLobby, and compliance before committing.",
+    q: "What is included in the 60-day free pilot?",
+    a: "Complete modules for one building, Resident App access, ERP CSV/API import, and Canadian billing configuration — so regional teams can validate translation, turnovers, OpenLobby, and compliance before committing.",
   },
   {
     q: "Can we sync with our ERP during the pilot?",
@@ -124,164 +72,89 @@ const faqs = [
 ];
 
 export function PricingPage() {
-  const { openBooking } = useBooking();
-  const [units, setUnits] = useState(DEFAULT_UNITS);
-  const [openFaq, setOpenFaq] = useState<string | null>(faqs[0]?.q ?? null);
-
-  const prices = useMemo(
-    () =>
-      tiers.map((tier) => ({
-        ...tier,
-        monthly: tier.estimate(units),
-      })),
-    [units],
-  );
-
-  const defaultAiOps = estimateAiOpsMonthly(DEFAULT_UNITS);
-
+  const [units, setUnits] = useState(200),
+    [plan, setPlan] = useState(complete),
+    [picks, choose] = useState<number[]>([]);
+  const [openFaq, setOpenFaq] = useState<string | null>(faqs[0].q);
+  const prices = tiers.map((_, i) => total(units, i));
   return (
     <>
       <PageHero
         eyebrow="[ Vilar AI // Pricing ]"
-        title="Transparent CAD pricing for Canadian portfolios."
-        description="AI Operations starts at CAD $5.45 / unit / month. Estimate the monthly cost for your unit count, then start a 30-day pilot."
+        title="Your building. Your plan."
+        description="Subscribe from CAD $1.95 per unit per month, build your own plan, or explore a perpetual licence for one building. Start with a free 60-day pilot."
         visual={
-          <PricingHoursVisual units={units} onUnitsChange={setUnits} />
+          <PricingHoursVisual
+            units={units}
+            onUnitsChange={setUnits}
+            plan={plan}
+            setPlan={setPlan}
+            picks={picks}
+            choose={choose}
+          />
         }
       />
-
-      <section className="border-b border-zinc-200/70 bg-zinc-surface py-16 md:py-24">
-        <div className="mx-auto mb-8 flex max-w-6xl flex-wrap items-end justify-between gap-3 px-5 lg:px-8">
-          <div>
-            <p className="text-sm font-medium text-[#4d7c0f]">
-              Plans · CAD before tax
-            </p>
-            <p className="mt-1 text-sm text-zinc-600">
-              Estimates for{" "}
-              <span className="font-semibold text-obsidian">
-                <SpringNumber value={units} />
-              </span>{" "}
-              units — adjust the hero slider to recalculate. AI Ops default:{" "}
-              {DEFAULT_UNITS} × ${AI_OPS_PER_UNIT.toFixed(2)} = CAD $
-              {defaultAiOps}/mo.
-            </p>
-          </div>
-        </div>
-
-        <div className="mx-auto grid grid-cols-1 max-w-6xl items-stretch gap-6 px-5 lg:grid-cols-3 lg:px-8">
-          {prices.map((tier) => (
-              <article
-                key={tier.id}
-                className={cn(
-                  "flex h-full flex-col rounded-3xl border bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-transform duration-200 hover:-translate-y-1 md:p-8",
-                  tier.popular
-                    ? "border-[#84CC16] ring-1 ring-[#84CC16]"
-                    : "border-zinc-200/70",
-                )}
-                suppressHydrationWarning
-              >
-                <div className="mb-3 flex h-7 items-center">
-                  <span
-                    className={cn(
-                      "inline-flex h-7 items-center rounded-full px-2.5 text-[10px] font-semibold",
-                      tier.badgeTone === "popular"
-                        ? "bg-[#84CC16] text-obsidian"
-                        : "border border-zinc-200 bg-zinc-50 text-zinc-600",
-                    )}
-                  >
-                    {tier.badge}
-                  </span>
+      <Perpetual units={units} change={setUnits} />
+      <section className="plans" id="plans">
+        <div>
+          <span className="eyeline">Subscriptions · CAD before tax</span>
+          <h2>Compare plans for {units.toLocaleString("en-CA")} units.</h2>
+          <p>
+            Monthly estimates for one building, including plan minimums.{" "}
+            <a href="#configure">Change unit count</a>
+          </p>
+          <div className="tier-grid">
+            {tiers.map((t, i) => (
+              <article key={t.name} className={!!regular(i) ? "launch" : ""}>
+                <div>
+                  <h3>
+                    {t.name}
+                    {!!regular(i) && <em>Launch offer</em>}
+                  </h3>
+                  <p>{t.features}</p>
                 </div>
-
-                <h2 className="text-xl font-semibold font-display tracking-tight text-obsidian">
-                  {tier.name}
-                </h2>
-                <p className="mt-2 min-h-[60px] text-sm leading-relaxed text-zinc-600">
-                  {tier.blurb}
-                </p>
-
-                <div className="mt-6 flex min-h-[115px] flex-col justify-start">
-                  <p className="text-3xl font-bold tracking-tight whitespace-nowrap sm:text-4xl text-obsidian">
-                    {tier.priceValue}
-                  </p>
-                  <p className="mt-1 text-sm text-zinc-500">{tier.priceSub}</p>
-                  <p className="mt-2 text-sm text-zinc-600">
-                    Est.{" "}
-                    <span className="font-semibold text-obsidian">
-                      <SpringNumber value={tier.monthly} prefix="CAD $" />
-                    </span>
-                    /mo at <SpringNumber value={units} />-unit tier
-                  </p>
+                <div>
+                  <strong>
+                    {i === enterprise && "From "}
+                    {!!regular(i) && <s>{money(regular(i) / 100)}</s>}
+                    {money(t.rate / 100)}
+                  </strong>
+                  <small>per unit / month</small>
                 </div>
-
-                <ul className="mt-6 flex-1 space-y-3">
-                  {tier.features.map((feature) => (
-                    <li
-                      key={feature}
-                      className="flex gap-2 text-sm text-zinc-700"
-                    >
-                      <Check
-                        className="mt-0.5 size-4 shrink-0 text-[#4d7c0f]"
-                        strokeWidth={1.75}
-                      />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-auto min-h-[64px] border-t border-zinc-200/70 pt-4">
-                  <p className="text-xs leading-relaxed text-zinc-500">
-                    {tier.footer}
-                  </p>
+                <div>
+                  <b>
+                    {i === enterprise ? "From " : ""}
+                    {money(prices[i])} / mo
+                  </b>
+                  <small>
+                    {i === enterprise
+                      ? "$650 minimum · Custom quote"
+                      : money(t.min) + " minimum"}
+                  </small>
                 </div>
-
-                <SpringButton
-                  className="mt-4 w-full"
-                  variant={tier.popular ? "lime" : "graphite"}
-                  onClick={openBooking}
-                >
-                  {tier.cta}
-                </SpringButton>
+                <a href="#configure" onClick={() => setPlan(i)}>
+                  {plan === i ? "View selection" : "Select plan"} →
+                </a>
               </article>
-          ))}
-        </div>
-
-        <div className="mx-auto mt-8 max-w-6xl px-5 lg:px-8">
-          <p className="text-center text-xs leading-relaxed text-zinc-500 md:text-sm">
-            No setup fee. Minimum monthly commitment of CAD
-            $650/building applies. All prices in CAD before applicable
-            provincial taxes (HST/GST).
+            ))}
+          </div>
+          <div className="build-link">
+            <div>
+              <h3>Prefer individual modules?</h3>
+              <p>Mix and match six add-ons with Core.</p>
+            </div>
+            <a href="#configure" className="v-btn" onClick={() => setPlan(-1)}>
+              Build by module →
+            </a>
+          </div>
+          <p className="mt-6 text-sm">
+            No setup fee. The free 60-day pilot includes one building, ERP
+            import and Canadian billing configuration. Cancel anytime during the
+            pilot. Voice usage and promotional terms are confirmed in your
+            quote. <a href="/pilot" className="underline">See the pilot timeline</a>
           </p>
         </div>
-
-        <div className="mx-auto mt-10 max-w-6xl px-5 lg:px-8">
-          <div className="rounded-3xl border border-zinc-200/70 bg-white p-6 md:p-8">
-            <h3 className="text-xl font-semibold font-display tracking-tight text-obsidian">
-              30-Day Free Pilot
-            </h3>
-            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-600 md:text-base">
-              Run AI Operations on one live building for 30 days, with
-              Canadian billing (HST/GST and PAD). No setup fee.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              {[
-                "CAD pricing before tax",
-                "ERP import included",
-                "No setup fee",
-                "Cancel anytime in pilot",
-              ].map((item) => (
-                <span
-                  key={item}
-                  className="rounded-full bg-[#84CC16]/15 px-3 py-1.5 text-xs font-medium text-[#4d7c0f]"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
       </section>
-
       <section className="border-b border-zinc-200/70 bg-white py-16 md:py-24">
         <div className="mx-auto max-w-3xl px-5 lg:px-8">
           <h2 className="text-3xl font-semibold font-display tracking-display leading-monument text-obsidian">
@@ -323,12 +196,13 @@ export function PricingPage() {
               </AccordionItem>
             ))}
           </Accordion>
+          <a href="/faq/" className="faq-more">Browse all FAQs →</a>
         </div>
       </section>
 
       <ConversionBanner
         title="Ready when your next building is."
-        subtitle="Start with a 30-day pilot on one building, billed in CAD."
+        subtitle="Try Complete free on one building for 60 days. Paid subscriptions are billed in CAD."
       />
     </>
   );

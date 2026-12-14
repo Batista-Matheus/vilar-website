@@ -4,9 +4,10 @@ import { PageHero } from "@/components/layout/page-hero";
 import { FeatureBlock, MockFrame } from "@/components/shared/feature-block";
 
 export const metadata: Metadata = {
+  alternates: {canonical:"/parking-lockers"},
   title: "Parking & Lockers",
   description:
-    "See every parking stall and storage locker on the floor plan, assign them to units in a click and check any licence plate against residents and visitor permits.",
+    "Upload a garage plan and let AI outline each parking stall and storage locker, assign them to units in a click and check any licence plate against residents and visitor permits.",
 };
 
 const stalls = [
@@ -67,8 +68,8 @@ export default function ParkingLockersPage() {
     <>
       <PageHero
         eyebrow="[ Vilar AI // Parking & Lockers ]"
-        title="Every stall and locker, on the floor plan."
-        description="Most buildings track parking in a spreadsheet nobody trusts. Parking & Lockers shows every stall and storage locker on the garage floor plan, who has it, and which car is allowed to park there."
+        title="Find a space at a glance."
+        description="Upload your garage plan. AI outlines stalls and lockers so the team can assign units, check licence plates and see what’s available."
         visual={<FloorPlanVisual />}
       />
 

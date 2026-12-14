@@ -1,170 +1,76 @@
 "use client";
+import {useState,useEffect,useRef} from "react";
+import {useBooking} from "./booking-context";
+import {Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle} from "@/components/ui/dialog";
+import {Button} from "@/components/ui/button";
+import {CheckCircle2} from "lucide-react";
 
-import { useState } from "react";
-import { CheckCircle2 } from "lucide-react";
-import { useBooking } from "@/components/booking/booking-context";
-import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-
-export function BookingModal() {
-  const { open, setOpen } = useBooking();
-  const [submitted, setSubmitted] = useState(false);
-  const [pending, setPending] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setPending(true);
-    setError(null);
-    const data = Object.fromEntries(new FormData(event.currentTarget));
-    try {
-      const response = await fetch("/api/pilot-request", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      const result = (await response.json().catch(() => ({}))) as { error?: string };
-      if (!response.ok) {
-        setError(result.error || "We could not send your request. Please try again.");
-        return;
-      }
-      setSubmitted(true);
-    } catch {
-      setError("You appear to be offline. Check your connection and try again.");
-    } finally {
-      setPending(false);
-    }
+const labels = {
+ pilot:["Request your 60-day pilot","Try Complete free in one building. We’ll contact you to plan activation.","Request pilot access"],
+ walkthrough:["Schedule a walkthrough","Choose a preferred time for a 30-minute call. Our team will confirm availability by email.","Request this time"],
+ quote:["Request a quote","Tell us about the buildings and integrations you need.","Request a quote"],
+ licence:["Request a licence review","We’ll review hosting, optional services and the payment schedule with you.","Request a review"],
+ fr:["Demander un essai de 60 jours","Essayez Complete gratuitement dans un immeuble. Nous vous contacterons pour organiser le démarrage.","Demander un essai"]
+};
+const showcase=process.env.NEXT_PUBLIC_SHOWCASE==="1";
+function dateOptions(){
+ const label=new Intl.DateTimeFormat("en-CA",{weekday:"short",month:"short",day:"numeric",timeZone:"America/Toronto"});
+ const iso=new Intl.DateTimeFormat("sv-SE",{timeZone:"America/Toronto"});
+ const days=[];
+ for(let n=1;days.length<10;n++){
+  const date=new Date(Date.now()+n*86400000),text=label.format(date);
+  if(!/^(Sat|Sun)/.test(text)&&!["12-25","01-01"].includes(iso.format(date).slice(5)))days.push({id:iso.format(date),text});
+ }
+ return days;
+}
+export function BookingModal(){
+ const {intent,open,setOpen}=useBooking();
+ const [quote,save]=useState<{units:number;notes:string}>(), [draft,setDraft]=useState(""), [ok,done]=useState(false),[busy,wait]=useState(false),[error,warn]=useState("");
+ const [day,time]=useState(""),[slot,pick]=useState(""),[days,setDays]=useState<ReturnType<typeof dateOptions>>([]);
+ const key=useRef(""),previous=useRef(""),session=useRef(0);
+ const fr=intent==="fr",meet=intent==="walkthrough", [title,desc,submit]=labels[intent];
+ useEffect(()=>{const fill=(e:Event)=>save((e as CustomEvent).detail);window.addEventListener("vilarQuote",fill);return ()=>window.removeEventListener("vilarQuote",fill)},[]);
+ useEffect(()=>{if(open&&meet)setDays(dateOptions())},[open,meet]);
+ function toggle(value:boolean){
+  if(!value){session.current++;time("");pick("");warn("");setDraft("");done(false);wait(false);save(undefined);if(ok){key.current="";previous.current=""}}
+  setOpen(value);
+ }
+ async function send(event:React.FormEvent<HTMLFormElement>){
+  event.preventDefault();if(busy)return;
+  const data=Object.fromEntries(new FormData(event.currentTarget));
+  const preferred=meet?day+" "+slot+" America/Toronto":"";
+  const request={...data,intent,preferred};
+  if(showcase){
+   setDraft([title,preferred,data.name,data.company,data.email,(fr?"Logements":"Units")+" • "+data.units,data.notes].filter(Boolean).join("\n"));return;
   }
-
-  function handleOpenChange(next: boolean) {
-    setOpen(next);
-    if (!next) {
-      window.setTimeout(() => {
-        setSubmitted(false);
-        setError(null);
-      }, 200);
-    }
-  }
-
-  return (
-    <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="sm:max-w-lg rounded-2xl p-6" showCloseButton>
-        {submitted ? (
-          <div className="flex flex-col items-center py-6 text-center">
-            <div className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-brand-tint text-brand-text">
-              <CheckCircle2 className="size-6" strokeWidth={1.75} />
-            </div>
-            <DialogHeader className="items-center">
-              <DialogTitle className="font-display text-xl tracking-tight">
-                Pilot request received
-              </DialogTitle>
-              <DialogDescription className="max-w-sm text-center">
-                Our Canadian onboarding team will reply within one business day
-                with your 30-day pilot schedule and ERP import checklist.
-              </DialogDescription>
-            </DialogHeader>
-            <Button className="mt-6" onClick={() => handleOpenChange(false)}>
-              Close
-            </Button>
-          </div>
-        ) : (
-          <>
-            <DialogHeader>
-              <DialogTitle className="font-display text-xl tracking-tight">
-                Start your 30-day pilot
-              </DialogTitle>
-              <DialogDescription>
-                Zero setup fee. ERP CSV/API import included. Canadian billing
-                with HST/GST/PST and PAD.
-              </DialogDescription>
-            </DialogHeader>
-            <form className="mt-2 grid gap-4" onSubmit={handleSubmit}>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="grid gap-2">
-                  <Label htmlFor="name">Full name</Label>
-                  <Input
-                    id="name"
-                    name="name"
-                    required
-                    placeholder="Alex Chen"
-                    className="h-11 rounded-xl"
-                  />
-                </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="email">Work email</Label>
-                  <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    required
-                    placeholder="alex@buildingco.ca"
-                    className="h-11 rounded-xl"
-                  />
-                </div>
-              </div>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="grid gap-2">
-                  <Label htmlFor="company">Company</Label>
-                  <Input
-                    id="company"
-                    name="company"
-                    required
-                    placeholder="Your company"
-                    className="h-11 rounded-xl"
-                  />
-                </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="units">Portfolio units</Label>
-                  <Input
-                    id="units"
-                    name="units"
-                    type="number"
-                    min={50}
-                    required
-                    placeholder="220"
-                    className="h-11 rounded-xl tabular-nums"
-                  />
-                </div>
-              </div>
-              <div className="grid gap-2">
-                <Label htmlFor="notes">Buildings & PMS</Label>
-                <Textarea
-                  id="notes"
-                  name="notes"
-                  placeholder="Number of buildings · current system (e.g. MRI, AppFolio)"
-                  className="min-h-24 rounded-xl"
-                />
-              </div>
-              {/* Honeypot: hidden from people and assistive tech; bots fill it. */}
-              <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-                <label htmlFor="website">Website</label>
-                <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
-              </div>
-              {error ? (
-                <p role="alert" className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-800">
-                  {error} You can also email{" "}
-                  <a href="mailto:support@vilar.ca" className="font-medium underline underline-offset-2">
-                    support@vilar.ca
-                  </a>
-                  .
-                </p>
-              ) : null}
-              <Button type="submit" size="lg" disabled={pending} className="w-full">
-                {pending ? "Submitting…" : "Request pilot access"}
-              </Button>
-            </form>
-          </>
-        )}
-      </DialogContent>
-    </Dialog>
-  );
+  const current=session.current;wait(true);warn("");
+  try{
+   const signature=JSON.stringify(request);
+   if(previous.current!==signature||!key.current){key.current=crypto.randomUUID();previous.current=signature}
+   const res=await fetch("/api/pilot-request",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...request,submission:key.current})});
+   if(!res.ok||!(await res.json()).ok)throw Error();
+   if(current===session.current)done(true);
+  }catch{if(current===session.current)warn(fr?"Vérifiez vos renseignements et réessayez ou écrivez à":"Check your details and try again, or contact")}
+  finally{if(current===session.current)wait(false)}
+ }
+ return <Dialog open={open} onOpenChange={toggle}><DialogContent lang={fr?"fr-CA":"en"} className="v-booking max-h-[92dvh] overflow-y-auto sm:max-w-lg" showCloseButton>
+ {draft?<><DialogHeader><DialogTitle>{fr?"Vérifiez votre courriel":"Review your email"}</DialogTitle><DialogDescription>{fr?"Aucun message envoyé. Envoyez le brouillon à support@vilar.ca.":"Preview only. Send the draft in your email app. Nothing has been sent or reserved."}</DialogDescription></DialogHeader>
+ <textarea rows={7} aria-label="Email" value={draft} onChange={e=>setDraft(e.target.value)}/>
+ <a className="v-btn" href={"mailto:support@vilar.ca?subject="+encodeURIComponent(title)+"&body="+encodeURIComponent(draft)}>{fr?"Ouvrir la messagerie":"Open email app"}</a></>:ok?<><CheckCircle2 size={38}/><DialogHeader><DialogTitle>{fr?"Demande reçue":"Request received"}</DialogTitle><DialogDescription>{fr?"Notre équipe vous contactera par courriel.":meet?"We’ll check your preferred time and email you. The meeting is not confirmed yet.":"Our team will follow up by email with the next steps."}</DialogDescription></DialogHeader><Button onClick={()=>toggle(false)}>{fr?"Fermer":"Close"}</Button></>:<>
+ <DialogHeader><DialogTitle>{title}</DialogTitle><DialogDescription>{desc}</DialogDescription></DialogHeader>
+ <form className="g-form" onSubmit={send}>
+ {meet&&<fieldset><legend>Preferred day · Eastern time</legend><div className="g-days">{days.map(d=><button key={d.id} type="button" aria-pressed={d.id===day} onClick={()=>time(d.id)}>{d.text}</button>)}</div>
+ <div className="g-hours">{["09:30","11:00","13:30","15:00","16:00"].map(v=><button type="button" key={v} aria-pressed={slot===v} onClick={()=>pick(v)}>{v}</button>)}</div></fieldset>}
+ <div className="g-fields">
+ <label>{fr?"Nom complet":"Full name"}<input name="name" autoComplete="name" maxLength={120} required/></label>
+ <label>{fr?"Courriel professionnel":"Work email"}<input name="email" autoComplete="email" type="email" maxLength={254} required/></label>
+ <label>{fr?"Entreprise":"Company"}<input name="company" autoComplete="organization" maxLength={160} required/></label>
+ <label>{fr?"Nombre de logements":"Number of units"}<input name="units" type="number" min={1} max={1000000} defaultValue={quote?.units} required/></label></div>
+ <label>{fr?"Précisions (facultatif)":"What would you like to explore? (optional)"}<textarea name="notes" rows={2} maxLength={1750} defaultValue={quote?.notes}/></label>
+ <div className="sr-only" aria-hidden="true"><input tabIndex={-1} name="website" autoComplete="off"/></div>
+ <small>{fr?"Utilisez uniquement vos coordonnées professionnelles.":"Use business contact details only. Leave out resident information."} <a href="/privacy" className="underline" target="_blank" rel="noopener">{fr?"Confidentialité":"Privacy"}</a></small>
+ {error&&<p role="alert">{error} <a href="mailto:support@vilar.ca">support@vilar.ca</a>.</p>}
+ <Button type="submit" disabled={busy||(meet&&(!day||!slot))}>{busy?"…":showcase?fr?"Préparer le courriel":"Prepare email":submit}</Button>
+ </form></>}
+ </DialogContent></Dialog>
 }

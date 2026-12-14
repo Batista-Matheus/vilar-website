@@ -4,6 +4,7 @@ import { PageHero } from "@/components/layout/page-hero";
 import { FeatureBlock, MockFrame } from "@/components/shared/feature-block";
 
 export const metadata: Metadata = {
+  alternates: {canonical:"/vendors"},
   title: "Vendors & Contractors",
   description:
     "Keep uninsured contractors out of the building, send jobs as a link, record who was on site and when, and check every invoice against it.",
@@ -46,8 +47,8 @@ export default function VendorsPage() {
     <>
       <PageHero
         eyebrow="[ Vilar AI // Vendors & Contractors ]"
-        title="The right contractor, on site, billed for the hours they worked."
-        description="Contractors are where risk and cost leak out of a building: lapsed insurance, lost keys, invoices for hours nobody saw. Vendors & Contractors checks them before they're sent, records when they're on site and puts both next to the invoice."
+        title="Track each visit from dispatch to invoice."
+        description="Check insurance and WSIB status, record key handoffs and compare on-site hours with the invoice."
         visual={<VendorGateVisual />}
       />
 

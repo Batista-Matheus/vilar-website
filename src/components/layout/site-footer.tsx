@@ -1,4 +1,6 @@
+"use client";
 import Link from "next/link";
+import { LanguageLink, useFrench } from "./language";
 import { Logo } from "@/components/brand/logo";
 import { APP_URL, DEMO_URL } from "@/lib/links";
 import { leadingNav, primaryNav, productNav } from "@/lib/nav";
@@ -12,9 +14,10 @@ const productLinks: FooterLink[] = [
 ];
 
 const companyLinks: FooterLink[] = [
-  { href: "https://vilar.ca", label: "vilar.ca", external: true },
-  { href: "/pricing", label: "30-Day Pilot" },
-  { href: DEMO_URL, label: "Live Demo", external: true },
+  { href: "/about", label: "About Vilar" },
+  { href: "/pilot", label: "60-Day Pilot" },
+  { href: "/pricing/#licence", label: "Perpetual licence" },
+  { href: DEMO_URL, label: "Interactive demo" },
   { href: APP_URL, label: "App Login", external: true },
   { href: "mailto:support@vilar.ca", label: "Contact" },
 ];
@@ -32,6 +35,7 @@ function FooterColumn({ title, links }: { title: string; links: FooterLink[] }) 
     <div>
       <p className="tech-label mb-4 text-[#A1A1AA]">{title}</p>
       <ul className="space-y-0.5 text-sm">
+        {title === "Company" && <li><LanguageLink /></li>}
         {links.map((link) => (
           <li key={link.label}>
             {link.external ? (
@@ -56,6 +60,7 @@ function FooterColumn({ title, links }: { title: string; links: FooterLink[] }) 
 }
 
 export function SiteFooter() {
+  const fr = useFrench();
   return (
     <footer className="border-t border-white/[0.08] bg-obsidian text-[#A1A1AA]">
       <div className="mx-auto grid grid-cols-1 max-w-6xl gap-12 px-5 py-16 md:grid-cols-[1.6fr_1fr_1fr_1fr] lg:px-8">
@@ -69,7 +74,9 @@ export function SiteFooter() {
             {[
               ["Region", "ca-central-1"],
               ["Compliance", "PIPEDA + AODA"],
-              ["AI Ops", "CAD $5.45 / unit"],
+              ["Core", "From CAD $1.95 / unit"],
+              ["Professional Plus","Launch · CAD $4.25 / unit"],
+              ["Complete", "Launch · CAD $4.95 / unit"],
             ].map(([term, value]) => (
               <div key={term} className="flex flex-wrap gap-x-3 gap-y-1">
                 <dt className="tech-label text-[#84CC16]">{term}</dt>
@@ -80,7 +87,7 @@ export function SiteFooter() {
         </div>
 
         <FooterColumn title="Product" links={productLinks} />
-        <FooterColumn title="Company" links={companyLinks} />
+        <FooterColumn title="Company" links={[{href: fr ? "/fr/faq" : "/faq", label:"FAQ"}, ...companyLinks]} />
         <FooterColumn title="Legal" links={legalLinks} />
       </div>
 

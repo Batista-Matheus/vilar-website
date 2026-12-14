@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Vilar AI</title><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="building.css"><link rel="stylesheet" href="commercial.css"><style>html,body{overflow:hidden} .hero{min-height:100svh}@media(max-width:700px){.hero{min-height:auto}}</style><body><svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="login" viewBox="0 0 24 24"><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5M8 7l5 5-5 5m5-5H2"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor" stroke-width="1"/></symbol>
+<symbol id="tools" viewBox="0 0 24 24"><path d="M21.7 6.4a6.2 6.2 0 0 1-8 7.6l-7.3 7.2a2.5 2.5 0 0 1-3.6-3.6L10 10.3a6.2 6.2 0 0 1 7.6-8l-4 4 1 3.1 3.1 1z"/></symbol>
+<symbol id="key" viewBox="0 0 24 24"><path d="M14.1 14a6.1 6.1 0 1 0-4.2-4.2L2 17.7V22h4.3l1.3-1.3V18h2.6v-2.6h2.5z"/><circle cx="16.8" cy="7" r="1"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8.5 3.5V12c0 5-5 8.4-8.5 10-3.5-1.6-8.5-5-8.5-10V5.5z"/><path d="m8.5 12 2.4 2.4 4.9-5"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="7.5" r="4"/><path d="M1.7 21v-1.5c0-3.2 2.6-5 5.6-5h3.4c3 0 5.6 1.8 5.6 5V21M16 3.8a4 4 0 0 1 0 7.5m2 3.5c3 .7 4.3 2.4 4.3 5V21"/></symbol>
+<symbol id="building" viewBox="0 0 24 24"><rect x="3" y="2" width="12" height="20" rx="1.5"/><path d="M15 9h5a1 1 0 0 1 1 1v12h-6M7 6h.5m3 0h.5M7 10h.5m3 0h.5M7 14h.5m3 0h.5M8 22v-4h2v4"/></symbol>
+<symbol id="stars" viewBox="0 0 24 24"><path d="M10 3.5c1.4 7 2.1 8 9 9.5-6.9 1.5-7.6 2.5-9 9.5C8.6 15.5 7.9 14.5 1 13c6.9-1.5 7.6-2.5 9-9.5ZM19 1v6m-3-3h6"/></symbol>
+<symbol id="done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.7"/><path d="m7.8 12 2.9 2.9 5.6-5.8"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+<symbol id="leaf" viewBox="0 0 32 32"><path stroke="none" fill="currentColor" d="M16 1l3.5 6.2 3.1-1.7-1.9 9L25 10l1.1 2.6 5-1.1-1.8 5.1 2.1 1.1-8.3 6.4 1 3-7.4-1 .3 5h-2l.3-5-7.4 1 1-3-8.3-6.4 2.1-1.1-1.8-5.1 5 1.1L7 10l4.3 4.5-1.9-9 3.1 1.7z"/></symbol>
+</svg>
+<section id="top">
+<div class="hero">
+<div class="building-scene" aria-hidden="true"><img src="residence.webp" width="1774" height="887" alt="" fetchpriority="high"><canvas id="blueprint"></canvas></div>
+<div class="shade"></div><div class="glow"></div>
+<div class="wrap intro">
+<div class="eyebrow"><svg><use href="#leaf"/></svg> Built in Canada</div>
+<h1><span>Every building.</span><span>One platform.</span></h1>
+<p>Manage repairs, turnovers and resident updates in one AI workspace built for multifamily teams.</p>
+<div class="cta"><button class="btn" data-request="pilot">Start a 60-day pilot</button><button class="btn outline" id="play-tour"><svg><use href="#play"/></svg>See how it works</button></div>
+</div>
+<div class="signals" role="group" aria-label="Explore three sample requests in 3D">
+<button class="signal" data-spot="0" title="Move-in inspection" aria-label="View unit 604 in 3D, move-in inspection"><span>604</span><small><svg class="cube" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>View in 3D</small></button>
+<button class="signal" data-spot="1" aria-label="View unit 703 in 3D, elevator booking"><span>703</span><small>Elevator booking</small></button>
+<button class="signal" data-spot="2" aria-label="View unit 804 in 3D, kitchen faucet leak"><span>804</span><small>Kitchen faucet leak</small></button>
+</div>
+<div class="orbit" aria-hidden="true"><div class="lens"><div class="tower"></div></div></div>
+<div class="request-panel" role="region" aria-label="3D building tour" hidden>
+<div class="request-head"><span class="status-icon"></span><div class="request-copy" aria-live="polite" aria-atomic="true"><small></small><b></b></div><button id="exit-tour" aria-label="Back to building overview" title="Back to building overview"><svg><use href="#close"/></svg></button></div>
+<div class="unit-switch" role="group" aria-label="Choose another unit">
+<button>Unit 604</button><button>Unit 703</button><button>Unit 804</button>
+</div>
+</div>
+</div>
+</section>
+<div hidden class="assistant" style="display:none"><canvas id="voice"></canvas></div><script>'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
+const reduce=matchMedia('(prefers-reduced-motion:reduce)'), mobile=matchMedia('(max-width:700px)');
+const update=()=>parent.postMessage({height:document.querySelector('section').offsetHeight},location.origin);
+new ResizeObserver(update).observe(document.querySelector('section'));window.addEventListener('load',update);
+
+const spots=$$('.signal'),signals=$('.signals');let burst=0;
+$('#play-tour').onclick=()=>parent.postMessage({action:'promo'},location.origin);
+$('[data-request="pilot"]').onclick=()=>parent.postMessage({action:'pilot'},location.origin);
+</script><script src="motion.js"></script><script src="building.js"></script></body></html>

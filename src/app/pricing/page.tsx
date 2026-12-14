@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { PricingPage } from "@/components/pricing/pricing-page";
 
 export const metadata: Metadata = {
-  title: "Pricing & 30-Day Pilot",
+  alternates: {canonical:"/pricing"},
+  title: "Subscriptions & Perpetual Licence",
   description:
-    "CAD pricing for Canadian multifamily: AI Operations from $5.45/unit, Enterprise + Voice from $6.95, and Portfolio from $3.95 — with interactive ROI estimate and a 30-day pilot.",
+    "Explore Vilar plans from CAD $1.95/unit/month or build by module. Professional Plus includes AI Phone Triage and OpenLobby intercom. Explore perpetual licensing. Try it free for 60 days. Building minimums apply.",
 };
 
 export default function Page() {

@@ -1,9 +1,7 @@
 "use client";
 
-import { usePromo } from "@/components/promo/promo-context";
-import { PromoModalShell } from "@/components/promo/promo-reel";
+import { Cinema } from "./film";
 
 export function PromoModal() {
-  const { open, setOpen } = usePromo();
-  return <PromoModalShell open={open} onOpenChange={setOpen} />;
+  return <Cinema />;
 }

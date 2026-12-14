@@ -4,14 +4,16 @@
  * Small looping product scenes for the Home: a turnover checklist that ticks,
  * a vendor dispatch held for an expired COI, the House Rules Concierge
  * answering in the resident's language, the morning briefing arriving, and
- * the Vilar mark opened into one stack, a record climbing its three layers.
+ * three linked rooms showing how the same work order moves between teams.
  *
  * Each loop runs only while it is on screen and holds its finished state under
  * prefers-reduced-motion.
  */
 
+import { LyaOrb } from "@/components/brand/lya-orb";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Play, Pause } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
@@ -155,11 +157,11 @@ function NoticeStack({ notices, lead }: { notices: readonly Notice[]; lead?: str
     <div ref={ref}>
       {lead ? (
         <p className="flex items-center gap-2 font-mono text-[10px] tabular-nums text-[#A1A1AA]">
-          <motion.span
+          {lead.includes("Lya") ? <LyaOrb decorative size={20} /> : <motion.span
             className="size-1.5 rounded-full bg-[#84CC16]"
             animate={shown < notices.length ? { opacity: [1, 0.25, 1] } : { opacity: 1 }}
             transition={{ duration: 1, repeat: shown < notices.length ? Infinity : 0 }}
-          />
+          />}
           {lead}
         </p>
       ) : null}
@@ -281,6 +283,7 @@ function Bubble({ show, side, children }: { show: boolean; side: "me" | "bot"; c
               : "rounded-bl-md border border-white/[0.08] bg-obsidian/70 text-[#FAFAFA]",
           )}
         >
+          {side === "bot" && <LyaOrb decorative size={21} className="mr-2" />}
           {children}
         </motion.div>
       ) : null}
@@ -288,248 +291,98 @@ function Bubble({ show, side, children }: { show: boolean; side: "me" | "bot"; c
   );
 }
 
-/* ── One system, three ways in ────────────────────────────────────────── */
-
-/*
- * The Vilar mark, opened up: three layers of one stack, one per workspace.
- * One real record climbs it. A resident reports a leak in the Resident App,
- * the same record becomes Manager OS's work order, then Head Office's
- * portfolio count — entered once, never re-typed. Then the stack closes back
- * into the mark.
- *
- * Steps: 0 open and quiet · 1 Resident App · 2 Manager OS · 3 Head Office ·
- * 4 closed into the mark (held). Reduced motion shows step 3, still: the
- * record on all three layers at once.
- */
-
-const workspaceLayers = [
-  { title: "Head Office", idle: "every building", record: "1 emergency · on track" },
-  { title: "Manager OS", idle: "work orders · turnovers", record: "WO-1042 · plumber 8:30" },
-  { title: "Resident App", idle: "requests · notices", record: "Unit 812 · leak reported" },
+const perspectives = [
+  ["resident", "Resident App", "The resident tells Lya the ceiling light is out."],
+  ["manager", "Manager OS", "The manager assigns the job and verifies the repair."],
+  ["office", "Head Office", "The completed repair appears in the portfolio report."],
 ] as const;
 
-type StackGeometry = {
-  viewBox: string;
-  cx: number;
-  cy: number;
-  w: number;
-  h: number;
-  gap: number;
-  closedGap: number;
-  card: { x: number; w: number; h: number; title: number; line: number };
-  captionY: number;
-  /** Caption centre; defaults to the stack centre. */
-  captionX?: number;
-};
+const stageLength = 3900;
 
-const LIME = "#84CC16";
-const closedFill = ["#84CC16", "#52525B", "#3F3F46"];
-const INTER = "var(--font-inter), system-ui, sans-serif";
-const MONO = "var(--font-geist-mono), ui-monospace, monospace";
-
-function StackSvg({ geo, step }: { geo: StackGeometry; step: number }) {
-  const { cx, cy, w, h } = geo;
-  const closed = step === 4;
-  const gap = closed ? geo.closedGap : geo.gap;
-  const rhombus = `0,${-h / 2} ${w / 2},0 0,${h / 2} ${-w / 2},0`;
-  const move = { duration: 0.7, ease: EASE };
-  // The record enters at the bottom layer (index 2) and climbs one layer a step.
-  const reached = (index: number) => step >= 1 && step <= 3 && step >= 3 - index;
-  const active = step >= 1 && step <= 3 ? 3 - step : -1;
-  const top = [0, 1, 2].find(reached);
-  const pin = { dx: w * 0.12, dy: -h * 0.06 };
-  const layerY = (index: number) => (index - 1) * geo.gap;
-
-  const fillFor = (index: number) => {
-    if (closed) return closedFill[index];
-    if (index === active) return LIME;
-    if (reached(index)) return "#1F2A12";
-    return "#18181B";
-  };
-  const strokeFor = (index: number) => {
-    if (closed || index === active) return fillFor(index);
-    if (reached(index)) return "rgba(132,204,22,0.45)";
-    return "rgba(255,255,255,0.16)";
-  };
-
+// Each 5 × 4 sheet is a camera arc rendered in Blender. Draw one frame at
+// a time so text, focus state and geometry share the same playback clock.
+function Room({
+  name, active, inView, progress,
+}: {
+  name: string;
+  active: boolean;
+  inView: boolean;
+  progress: number;
+}) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const atlas = useRef<HTMLImageElement | null>(null);
+  const [loaded, ready] = useState(false);
+  useEffect(() => {
+    if (!inView || atlas.current) return;
+    const image = new Image();
+    atlas.current = image;
+    image.onload = () => ready(true);
+    image.src = "/models/floor-" + name + ".webp";
+  }, [inView, name]);
+  const frame = active ? Math.round(19 * Math.sin(progress * Math.PI)) : 0;
+  useEffect(() => {
+    const c = canvas.current?.getContext("2d");
+    if (!c || !loaded || !atlas.current) return;
+    c.clearRect(0,0,560,411);
+    c.drawImage(atlas.current, (frame%5)*560, Math.floor(frame/5)*411,560,411,0,0,560,411);
+  }, [frame, loaded]);
   return (
-    <svg
-      viewBox={geo.viewBox}
-      className="h-auto w-full"
-      role="img"
-      aria-label="The Vilar mark opened into three layers of one stack. A resident reports a leak in Unit 812 in the Resident App; the same record becomes a work order in Manager OS and an emergency count in Head Office, without anyone re-typing it."
-    >
-      {/* What each workspace sees */}
-      {workspaceLayers.map((layer, index) => {
-        const y = cy + layerY(index);
-        const on = reached(index);
-        const lit = index === active;
-        const leaderFrom = cx + w / 2 + 8;
-        const leaderTo = geo.card.x - 8;
-        return (
-          <motion.g key={layer.title} initial={false} animate={{ opacity: closed ? 0.3 : 1 }} transition={move}>
-            {leaderTo - leaderFrom > 6 ? (
-              <motion.line
-                x1={leaderFrom}
-                x2={leaderTo}
-                y1={y}
-                y2={y}
-                strokeWidth="1.5"
-                initial={false}
-                animate={{ stroke: lit ? LIME : on ? "rgba(132,204,22,0.45)" : "rgba(255,255,255,0.14)" }}
-                transition={{ duration: 0.3 }}
-              />
-            ) : null}
-            <motion.rect
-              x={geo.card.x}
-              y={y - geo.card.h / 2}
-              width={geo.card.w}
-              height={geo.card.h}
-              rx="10"
-              fill="#111114"
-              strokeWidth="1.25"
-              initial={false}
-              animate={{ stroke: lit ? LIME : on ? "rgba(132,204,22,0.4)" : "rgba(255,255,255,0.1)" }}
-              transition={{ duration: 0.3 }}
-            />
-            <motion.text
-              x={geo.card.x + 12}
-              y={y - 3}
-              fontSize={geo.card.title}
-              fontWeight="600"
-              fontFamily={INTER}
-              initial={false}
-              animate={{ fill: on ? "#FAFAFA" : "#A1A1AA" }}
-              transition={{ duration: 0.3 }}
-            >
-              {layer.title}
-            </motion.text>
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.text
-                key={on ? "record" : "idle"}
-                x={geo.card.x + 12}
-                y={y + geo.card.line + 4}
-                fontSize={geo.card.line}
-                fontFamily={MONO}
-                fill={lit ? "#A3E635" : on ? "#D4D4D8" : "#71717A"}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0, transition: { duration: 0.15 } }}
-                transition={{ duration: 0.35, ease: EASE }}
-              >
-                {on ? layer.record : layer.idle}
-              </motion.text>
-            </AnimatePresence>
-          </motion.g>
-        );
-      })}
-
-      {/* The stack: bottom layer drawn first so upper layers cover it, like the mark */}
-      <g transform={`translate(${cx} ${cy})`}>
-        {[2, 1, 0].map((index) => (
-          <motion.g key={index} initial={false} animate={{ y: (index - 1) * gap }} transition={move}>
-            <motion.polygon
-              points={rhombus}
-              strokeWidth="1.5"
-              strokeLinejoin="round"
-              initial={false}
-              animate={{ fill: fillFor(index), stroke: strokeFor(index) }}
-              transition={{ duration: 0.45, ease: EASE }}
-            />
-          </motion.g>
-        ))}
-
-        {/* The record climbing: one line through the layers it has reached */}
-        <AnimatePresence>
-          {top !== undefined ? (
-            <motion.g key="pin" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.2 } }}>
-              <motion.line
-                x1={pin.dx}
-                x2={pin.dx}
-                y2={pin.dy + layerY(2)}
-                stroke="#FAFAFA"
-                strokeOpacity="0.6"
-                strokeWidth="1.25"
-                strokeDasharray="3 4"
-                initial={{ y1: pin.dy + layerY(2) }}
-                animate={{ y1: pin.dy + layerY(top) }}
-                transition={{ duration: 0.55, ease: EASE }}
-              />
-              {[0, 1, 2].filter(reached).map((index) => (
-                <motion.circle
-                  key={index}
-                  cx={pin.dx}
-                  cy={pin.dy + layerY(index)}
-                  r="4"
-                  fill="#FAFAFA"
-                  stroke="#09090B"
-                  strokeWidth="1.5"
-                  initial={{ opacity: 0, scale: 0.4 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.3, delay: index === 2 ? 0 : 0.45, ease: EASE }}
-                />
-              ))}
-            </motion.g>
-          ) : null}
-        </AnimatePresence>
-      </g>
-
-      <motion.text
-        x={geo.captionX ?? cx}
-        y={geo.captionY}
-        textAnchor="middle"
-        fontSize="11"
-        letterSpacing="0.06em"
-        fontFamily={MONO}
-        initial={false}
-        animate={{ fill: closed ? LIME : "#71717A" }}
-        transition={{ duration: 0.4 }}
-      >
-        one building record · entered once
-      </motion.text>
-    </svg>
+    <span className="room-view" aria-hidden="true">
+      <canvas ref={canvas} width="560" height="411"
+        style={loaded ? undefined : {backgroundImage: "url(/models/still-" + name + ".webp)"}} />
+    </span>
   );
 }
 
-const wideStack: StackGeometry = {
-  viewBox: "0 0 880 312",
-  cx: 300,
-  cy: 150,
-  w: 220,
-  h: 100,
-  gap: 74,
-  closedGap: 22,
-  card: { x: 458, w: 242, h: 54, title: 14, line: 11 },
-  captionY: 300,
-};
-
-const tallStack: StackGeometry = {
-  viewBox: "0 0 360 276",
-  cx: 100,
-  cy: 128,
-  w: 170,
-  h: 78,
-  gap: 62,
-  closedGap: 18,
-  card: { x: 196, w: 160, h: 48, title: 12.5, line: 9.5 },
-  captionY: 262,
-  captionX: 180,
-};
-
 export function RecordDiagram() {
   const [ref, inView] = useOnScreen<HTMLDivElement>();
-  const reduced = useReducedMotion() ?? false;
-  const loop = useLoopStep(4, 1500, 2800, inView);
-  // Reduced motion holds the most telling frame: the record on all three layers.
-  const step = reduced ? 3 : loop;
+  const reduce = useReducedMotion();
+  const [manual, override] = useState<boolean | null>(null);
+  const playing = manual ?? !reduce;
+  const elapsed = useRef(0);
+  const [clock, display] = useState(0);
+  const step = Math.floor(clock / stageLength);
+  const progress = (clock % stageLength) / stageLength;
+
+  useEffect(() => {
+    if (!playing || !inView) return;
+    let last = performance.now();
+    const timer = setInterval(() => {
+      const now = performance.now();
+      elapsed.current = (elapsed.current + Math.min(now - last, 100)) % (stageLength * perspectives.length);
+      last = now;
+      display(elapsed.current);
+    }, 1000 / 24);
+    return () => clearInterval(timer);
+  }, [inView, playing]);
+
+  function select(i: number) {
+    elapsed.current = stageLength * (i + (playing ? 0 : .5));
+    display(elapsed.current);
+  }
 
   return (
-    <div ref={ref} className="panel-graphite overflow-hidden rounded-2xl p-5 md:p-8">
-      <div className="hidden md:block">
-        <StackSvg geo={wideStack} step={step} />
+    <div ref={ref} className="handoff">
+      <div className="handoff-top">
+        <div>Unit 604 <i/> Ceiling light repair</div>
+        <button type="button" aria-label={playing ? "Pause animation" : "Play animation"} onClick={() => override(!playing)}>
+          {playing ? <Pause size={15}/> : <Play size={15}/>}
+        </button>
       </div>
-      <div className="mx-auto max-w-sm md:hidden">
-        <StackSvg geo={tallStack} step={step} />
+      <div className="handoff-scenes" role="group" aria-label="Follow the repair across three workspaces">
+        {perspectives.map(([name,role,description], i) => (
+          <button type="button" key={name} aria-pressed={step === i} onClick={() => select(i)}>
+            <Room name={name} inView={inView} active={step === i} progress={progress}/>
+            <span className="room-track" aria-hidden="true">
+              <span style={{transform: "scaleX(" + (i < step ? 1 : i === step ? progress : 0) + ")"}} />
+              <b>0{i+1}</b>
+            </span>
+            <span className="room-copy">
+              <strong>{role}</strong>
+              <span>{description}</span>
+            </span>
+          </button>
+        ))}
       </div>
     </div>
   );

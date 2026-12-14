@@ -2,7 +2,7 @@
 
 Multi-page B2B PropTech marketing site for **Vilar** — *The Operating System for Modern Residential Buildings — Built in Canada*.
 
-Live product demo: [app.vilar.ca](https://app.vilar.ca)
+The commercial preview includes a sample workspace at /demo/. See README-design.md for hosting and form settings.
 
 ## Pages
 
@@ -13,7 +13,13 @@ Live product demo: [app.vilar.ca](https://app.vilar.ca)
 | `/automations` | Translation, Outlook triage, AI Central Call, ERP sync |
 | `/compliance` | Ontario LTB forms, inspections, Fire/AODA, tax & offline |
 | `/residents` | Resident App mobile experience |
-| `/pricing` | Unit calculator, tiers, 30-day pilot, FAQ |
+| `/pricing` | Unit calculator, tiers, 60-day pilot, FAQ |
+| `/about` | Company and interactive work request journey |
+| `/compare` | Provider sources and printable evaluation |
+| `/pilot` | Timeline and Lya sales guide |
+| `/fr` | French commercial overview and pricing |
+
+See [LAUNCH.md](LAUNCH.md) for validation and pilot operations.
 
 ## Stack
 
@@ -24,12 +30,11 @@ Live product demo: [app.vilar.ca](https://app.vilar.ca)
 - Framer Motion (scroll reveals, promo reel, interactive demos)
 - Inter + Vilar Graphite (`#09090B`) / Lime (`#84CC16`) design system
 
-## Motion & promo
+## Motion and digital artwork
 
-- Scroll-triggered reveals, lime spotlight cards, spring CTAs, and metric count-ups
-- Interactive translation demo on `/` and `/automations` (language pills + typed phrases)
-- 20-second animated product promo reel in the home hero and via **Watch Promo** in the navbar
-- Optional custom video: set `PROMO_VIDEO_URL` in `src/lib/promo.ts` to a Loom / Screen Studio / `.mp4` URL
+The site ships with eight illustrations, an interactive animation of three workspaces and a 15-second chaptered film in public/models. These assets are ready to use. The product walkthrough is available in the second tab of the tour. The Lya sphere responds to the pointer and changes state during speech.
+
+In the separate design archive, artwork/model.py builds the stills and artwork/movie.py builds the moving camera scenes. The workspaces animation uses artwork/rooms.py. The resident.webp and cleaning.webp illustrations are included separately. Run bash artwork/render.sh with Blender, ImageMagick and FFmpeg installed to regenerate the images and MP4. This overwrites the assets in public/models.
 
 ## Local development
 

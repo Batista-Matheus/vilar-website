@@ -6,6 +6,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { FeatureBlock, MockFrame } from "@/components/shared/feature-block";
 
 export const metadata: Metadata = {
+  alternates: {canonical:"/finance"},
   title: "Rent & Ledger",
   description:
     "Rent roll, payments, arrears and month end inside Vilar. Run it natively if you have no ERP, or keep your ERP and let Vilar stay read-only.",
@@ -171,7 +172,7 @@ export default function FinancePage() {
     <>
       <PageHero
         eyebrow="[ Vilar AI // Rent & Ledger ]"
-        title="Rent, payments and arrears — in the same OS as your building."
+        title="Rent and repairs in one place."
         description="For operators without an ERP, Vilar keeps the rent roll, records every payment and shows who owes what. Already on an ERP? Keep it — Vilar stays read-only."
         visual={<HeroVisual />}
       />
