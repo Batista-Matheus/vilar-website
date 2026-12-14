@@ -32,7 +32,7 @@ const sections = [
           building and applicable provincial and federal taxes (HST/GST). Exact
           fees, unit counts, and term length are set in the Order Form or
           Customer Agreement.
-        </p><p>The perpetual licence calculator is an indicative proposal for one property. Availability depends on technical validation. A separate signed agreement defines the licensed version, payment schedule, hosting, migration and any optional services.
+        </p><p>The perpetual licence calculator is an indicative proposal for one property. The licence is CAD $59.95 per unit or $44.95 for the first three approved Founding Partner companies. Both rates have a $5,995 minimum per building. The first 12 months of selected services are included. From month 13, Permanent costs $1.95 per unit per month ($349 minimum per building) and Permanent Plus costs $2.25 ($379 minimum). Plus includes AI phone triage and OpenLobby. Service allowances, overages, annual adjustments, extra units and any equipment, installation or custom work are confirmed by quote. Availability depends on technical validation. A separate signed agreement defines the licensed version, payment schedule, hosting, migration and any optional services.
         </p>
       </>
     ),

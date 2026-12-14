@@ -72,7 +72,7 @@ function DialogContent({
           >
             <XIcon
             />
-            <span className="sr-only">Close</span>
+            <span className="sr-only">{props.lang==="fr-CA"?"Fermer":"Close"}</span>
           </DialogPrimitive.Close>
         )}
       </DialogPrimitive.Popup>

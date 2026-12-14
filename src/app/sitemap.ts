@@ -1,5 +1,10 @@
 import type { MetadataRoute } from "next";
+import {frenchPages} from "@/lib/fr-pages";
 export const dynamic = "force-static";
 export default function sitemap():MetadataRoute.Sitemap{
- return ["","about","compare","fr","faq","fr/faq","pilot","platform","ask-lya","ai-triage","automations","compliance","demo","finance","openlobby","parking-lockers","pricing","privacy","residents","security","terms","turnovers","vendors"].map(slug=>({url:"https://vilar.ca/"+slug}));
+ const base="https://vilar.ca";
+ return ["","faq","pricing","terms","privacy",...Object.keys(frenchPages)].flatMap(slug=>{
+  const en=base+"/"+slug,fr=base+"/fr"+(slug?"/"+slug:"");
+  return [en,fr].map(url=>({url,alternates:{languages:{"en-CA":en,"fr-CA":fr}}}));
+ });
 }

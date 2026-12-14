@@ -69,7 +69,7 @@ export function Scene({ mode, dark = false }: { mode: "building" | "voice"; dark
 export function NavigationEffects() {
   const path = usePathname();
   useEffect(() => {
-    const page = path.split("/")[1];
+    const page = path.split("/")[1]==="fr"?path.split("/")[2]:path.split("/")[1];
     if(["demo","pricing","compare","pilot"].includes(page))interest(page);
     const date = new Intl.DateTimeFormat("sv-SE", {timeZone:"America/Toronto"}).format(new Date());
     try {

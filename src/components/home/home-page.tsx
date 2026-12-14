@@ -714,7 +714,7 @@ function PricingStrip() {
             <strong>Prefer a perpetual licence?</strong>
             <p>
               Keep work requests and both portals running on your own server.
-              Choose cloud, AI and support separately.
+              $59.95 per unit, with a $5,995 minimum per building. The first year of selected services is included.
             </p>
           </div>
           <span>Explore the proposal →</span>

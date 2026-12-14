@@ -1,13 +1,16 @@
+"use client";
+import { useFrench } from "../layout/language";
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 export function Logo({ className }: { className?: string; theme?: "dark" | "light" }) {
+  const fr=useFrench();
   return (
     <Link
-      href="/"
+      href={fr?"/fr":"/"}
       className={cn("inline-flex items-center", className)}
-      aria-label="Vilar home"
+      aria-label={fr?"Accueil Vilar":"Vilar home"}
     >
       <Image
         src="/vilar-logo.png"

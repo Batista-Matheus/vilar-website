@@ -91,3 +91,21 @@
   .header-tools{gap:6px}
 }
 @media(max-width:355px){.header-tools>a:not(.language-switch){display:none}.language-switch span{display:inline}.language-switch b{display:none}}
+.service-choice{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;padding:14px 16px;margin:12px 0;border:1px solid #ffffff40;border-radius:14px;text-align:left;width:100%;color:#f6faf9;cursor:pointer}
+.service-choice small{width:100%}
+.service-choice[aria-pressed=true]{border-color:#b1f33d;background:#b1f33d11;color:#b1f33d}
+.service-choice:hover{border-color:#b1f33d}
+.perp-panel button:disabled{cursor:not-allowed;opacity:.6}
+.perp-panel .perp-service>span{min-width:0}
+.perp-panel .perp-service>span:last-child{white-space:nowrap}
+header[lang=fr-CA] nav{gap:14px}
+@media(min-width:1024px) and (max-width:1160px){header[lang=fr-CA] .header-demo{display:none}header[lang=fr-CA] nav{gap:10px}}
+@media(max-width:600px){.growth[lang=fr-CA] h1{font-size:clamp(2.1rem,10vw,3rem);overflow-wrap:anywhere}.perp-panel .perp-bill b{font-size:clamp(25px,8vw,35px)}.perp-copy h2{overflow-wrap:anywhere}}
+.fr-legal{padding:64px 0 90px;overflow-wrap:anywhere}
+.fr-legal .g-wrap{max-width:780px}
+.fr-legal p{max-width:none}
+.fr-legal a{text-decoration:underline}
+.fr-legal h2{font-size:clamp(24px,3vw,36px);margin-top:40px}
+.fr-legal li{margin-block:8px}
+.growth[lang=fr-CA] .quote p.rate-note{font-size:14px}
+.growth[lang=fr-CA] .quote{scroll-margin-top:90px;min-width:0}

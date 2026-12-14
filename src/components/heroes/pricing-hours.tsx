@@ -6,13 +6,23 @@ import {
   tiers,
   extras,
   modular,
-  money,
+  money as dollars,
   total,
   regular,
-  complete,
+
   enterprise,
   matchingPlan,
 } from "@/lib/rates";
+import {useFrench} from "../layout/language";
+export const featuresFr=[
+ "Bons de travail, boîte de réception partagée, appli des résidents, traduction, réservations et clavardage avec Lya.",
+ "Core avec remise en état, inspections photo par IA, stationnement et casiers.",
+ "Essential avec conformité en Ontario, contrôle des fournisseurs, automatisations et analyses.",
+ "Professional avec triage téléphonique par IA et interphone intelligent OpenLobby.",
+ "Professional Plus avec finances, registre des loyers et synchronisation ERP.",
+ "Complete avec intégrations sur mesure, gestion du portefeuille et soutien dédié."
+];
+const extrasFr=["Remise en état et inspections par IA","Stationnement et casiers","Conformité et fournisseurs","Automatisations et analyses","Finances, registre et ERP","Triage par IA et OpenLobby"];
 export function PricingHoursVisual({
   units,
   onUnitsChange,
@@ -28,6 +38,8 @@ export function PricingHoursVisual({
   picks: number[];
   choose: (n: number[]) => void;
 }) {
+  const fr=useFrench();
+  const money=fr?(n:number)=>n.toLocaleString("fr-CA",{style:"currency",currency:"CAD"}):dollars;
   const { openBooking } = useBooking();
   const [draft, edit] = useState(String(units));
   useEffect(() => edit(String(units)), [units]);
@@ -37,23 +49,23 @@ export function PricingHoursVisual({
   const title = custom
     ? "Core" +
       extras
-        .map(([label], i) => (picks.includes(i) ? " + " + label : ""))
+        .map(([label], i) => (picks.includes(i) ? " + " + (fr?extrasFr[i]:label) : ""))
         .join("")
-    : tiers[plan].name + (!!regular(plan) ? " · Launch offer" : "");
+    : tiers[plan].name + (!!regular(plan) ? fr?" · Lancement":" · Launch offer" : "");
   const best = matchingPlan(picks);
   const cheaper = custom && best >= 0 && price > total(units, best);
   return (
     <div className="quote" id="configure">
       <div className="rate-toggle">
-        <button aria-pressed={!custom} onClick={() => setPlan(complete)}>
-          Compare plans
+        <button aria-pressed={!custom} onClick={() => setPlan(3)}>
+          {fr?"Comparer":"Compare plans"}
         </button>
         <button aria-pressed={custom} onClick={() => setPlan(-1)}>
-          Build by module
+          {fr?"À la carte":"Build by module"}
         </button>
       </div>
       <div className="flex justify-between items-center">
-        <label htmlFor="building-units">Units in one building</label>
+        <label htmlFor="building-units">{fr?"Logements par immeuble":"Units in one building"}</label>
         <UnitsInput
           id="building-units"
           units={units}
@@ -63,9 +75,9 @@ export function PricingHoursVisual({
         />
       </div>
       <input
-        aria-label="Adjust unit count"
+        aria-label={fr?"Nombre de logements":"Adjust unit count"}
         type="range"
-        min={50}
+        min={1}
         max={Math.max(2000, units)}
         step={1}
         value={units}
@@ -75,18 +87,18 @@ export function PricingHoursVisual({
         }}
       />
       {draft !== String(units) && (
-        <small>Use 50 to 10,000 whole units. Showing {units} units.</small>
+        <small>{fr?"Entrez de 1 à 10 000 logements. Calcul pour ":"Use 1 to 10,000 whole units. Showing "}{units}.</small>
       )}
       {custom ? (
         <>
           <div className="flex justify-between gap-3 font-semibold">
-            <span>Core · Included base</span>
+            <span>{fr?"Core · Forfait de base":"Core · Included base"}</span>
             <span>$1.95</span>
           </div>
-          <small>CAD per unit per month · $299 minimum before add-ons</small>
+          <small>{fr?"CAD par logement par mois · Minimum de 299 $ avant les options":"CAD per unit per month · $299 minimum before add-ons"}</small>
           <div className="modules">
             {extras.map(([label, c], i) => (
-              <label key={label}>
+              <label key={fr?extrasFr[i]:label}>
                 <input
                   type="checkbox"
                   checked={picks.includes(i)}
@@ -98,7 +110,7 @@ export function PricingHoursVisual({
                     )
                   }
                 />
-                {label}
+                {fr?extrasFr[i]:label}
                 <span>+{money(c / 100)}</span>
               </label>
             ))}
@@ -106,14 +118,14 @@ export function PricingHoursVisual({
 
           {cheaper && (
             <button className="rate-note" onClick={() => setPlan(best)}>
-              Switch to {tiers[best].name} and save{" "}
-              {money(price - total(units, best))}/mo →
+              {fr?"Passez à":"Switch to"} {tiers[best].name} {fr?"et économisez":"and save"}{" "}
+              {money(price - total(units, best))}/{fr?"mois":"mo"} →
             </button>
           )}
         </>
       ) : (
         <>
-          <small>CAD per unit per month · Select a plan</small>
+          <small>{fr?"CAD par logement par mois · Choisissez un forfait":"CAD per unit per month · Select a plan"}</small>
           <div className="rate-list">
             {tiers.map((t, i) => (
               <button
@@ -123,36 +135,36 @@ export function PricingHoursVisual({
               >
                 <span>
                   {t.name}
-                  {!!regular(i) && <em>Launch</em>}
+                  {!!regular(i) && <em>{fr?"Lancement":"Launch"}</em>}
                 </span>
                 <span>
                   {!!regular(i) && <s>{money(regular(i) / 100)}</s>}
-                  {i === enterprise && "From "}
+                  {i === enterprise && (fr?"Dès ":"From ")}
                   {money(t.rate / 100)}
                 </span>
               </button>
             ))}
           </div>
           <p key={plan} className="rate-note">
-            {tiers[plan].features}
+            {fr?featuresFr[plan]:tiers[plan].features}
           </p>
           <small className="mb-4">
             {plan === enterprise
-              ? "$650 building minimum. Final pricing by quote."
-              : "Building minimum of " + money(tiers[plan].min) + " / month."}
+              ? fr?"Minimum de 650 $ par immeuble. Tarif sur devis.":"$650 building minimum. Final pricing by quote."
+              : fr?"Minimum mensuel par immeuble de "+money(tiers[plan].min)+".":"Building minimum of " + money(tiers[plan].min) + " / month."}
             {!!regular(plan) &&
               (saved > 0
-                ? " You save " + money(saved) + " / month."
-                : " The minimum applies at both rates.")}
+                ? fr?" Économies de "+money(saved)+" par mois.":" You save " + money(saved) + " / month."
+                : fr?" Le minimum s’applique aux deux tarifs.":" The minimum applies at both rates.")}
           </small>
         </>
       )}
       <div className="flex justify-between gap-3 flex-wrap items-center">
         <div aria-live="polite">
-          {plan === enterprise ? "From " : ""}
-          <b key={price}>{money(price)}</b> / mo
+          {plan === enterprise ? fr?"Dès ":"From " : ""}
+          <b key={price}>{money(price)}</b> / {fr?"mois":"mo"}
           <small>
-            {money(price / units)} per unit · {units} units · before tax
+            {money(price / units)} {fr?"par logement":"per unit"} · {units} {fr?"logements · avant taxes":"units · before tax"}
           </small>
         </div>
         <button
@@ -165,30 +177,30 @@ export function PricingHoursVisual({
                   notes:
                     title +
                     " · " +
-                    (plan === enterprise ? "from " : "") +
+                    (plan === enterprise ? fr?"dès ":"from " : "") +
                     "CAD " +
                     money(price) +
-                    "/mo before tax",
+                    (fr?"/mois avant taxes":"/mo before tax"),
                 },
               }),
             );
-            openBooking(plan === enterprise ? "quote" : "pilot");
+            openBooking(plan === enterprise ? "quote" : fr?"fr":"pilot");
           }}
         >
-          {plan === enterprise ? "Request a quote" : "Request 60-day pilot"}
+          {fr?(plan===enterprise?"Demander un devis":"Demander un essai de 60 jours"):plan === enterprise ? "Request a quote" : "Request 60-day pilot"}
         </button>
       </div>
       <div className={`flex mt-4 gap-4 text-xs ${custom ? "justify-between" : "justify-center"}`}>
         {custom ? (
           <>
-            <button onClick={() => choose([])}>Core only</button>
+            <button onClick={() => choose([])}>{fr?"Core seulement":"Core only"}</button>
             <button onClick={() => choose(extras.map((_, i) => i))}>
-              Select all modules
+              {fr?"Tout sélectionner":"Select all modules"}
             </button>
           </>
         ) : (
           <button onClick={() => setPlan(-1)}>
-            Choose individual modules →
+            {fr?"Choisir les modules →":"Choose individual modules →"}
           </button>
         )}
       </div>

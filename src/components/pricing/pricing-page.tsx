@@ -6,7 +6,7 @@ import { useState } from "react";
 import {
   tiers,
   regular,
-  complete,
+
   enterprise,
   total,
   money,
@@ -27,7 +27,7 @@ const faqs = [
   },
   {
     q: "Can we keep Lya without Vilar Cloud?",
-    a: "Yes, subject to compatibility review. The proposal lets you select Lya text and translation separately from hosting and support. Without Lya, staff can still route requests manually and view messages in their original language.",
+    a: "Yes. Request a custom quote for individual services, subject to compatibility review. Without Lya, staff can still route requests manually and view messages in their original language.",
   },
   {
     q: "What does Professional Plus add?",
@@ -73,7 +73,7 @@ const faqs = [
 
 export function PricingPage() {
   const [units, setUnits] = useState(200),
-    [plan, setPlan] = useState(complete),
+    [plan, setPlan] = useState(3),
     [picks, choose] = useState<number[]>([]);
   const [openFaq, setOpenFaq] = useState<string | null>(faqs[0].q);
   const prices = tiers.map((_, i) => total(units, i));
@@ -109,7 +109,7 @@ export function PricingPage() {
                 <div>
                   <h3>
                     {t.name}
-                    {!!regular(i) && <em>Launch offer</em>}
+                    {!!regular(i) && <em>{i===3?"Best value · Launch":"Launch offer"}</em>}
                   </h3>
                   <p>{t.features}</p>
                 </div>

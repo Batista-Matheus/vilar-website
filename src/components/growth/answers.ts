@@ -51,8 +51,8 @@ export const topics: Topic[] = [
       },
       {
         q: ["Is there a perpetual licence?", "Offrez-vous une licence perpétuelle?"],
-        a: ["We offer a proposal for teams that want to run a paid-up version on their own compatible server. Work requests and the staff and resident portals remain available there. Hosting, AI and support are optional services. Confirm migration, backups and responsibilities before switching.",
-            "Nous proposons une formule qui permet d’exploiter la version acquise sur votre propre serveur compatible. Les demandes de travaux et les portails du personnel et des résidents restent accessibles. L’hébergement, l’IA et le soutien sont facultatifs. Précisez les modalités de migration, de sauvegarde et de gestion avant le transfert."],
+        a: ["A perpetual licence costs CAD $59.95 per unit ($44.95 for the first three approved Founding Partner companies), with a $5,995 minimum per building. After 12 included months, Permanent is $1.95 per unit monthly ($349 minimum) and Permanent Plus is $2.25 ($379 minimum). You can also use a compatible server of your own. Work requests and the staff and resident portals remain available there. Hosting, AI and support are optional services. Confirm migration, backups and responsibilities before switching.",
+            "La licence coûte 59,95 $ CA par logement (44,95 $ pour les trois premières entreprises approuvées au programme Founding Partner), avec un minimum de 5 995 $ par immeuble. Après les 12 mois inclus, Permanent coûte 1,95 $ par logement par mois (minimum de 349 $) et Permanent Plus, 2,25 $ (minimum de 379 $). La licence permet d’exploiter la version acquise sur votre propre serveur compatible. Les demandes de travaux et les portails du personnel et des résidents restent accessibles. L’hébergement, l’IA et le soutien sont facultatifs. Précisez les modalités de migration, de sauvegarde et de gestion avant le transfert."],
       },
     ],
   },

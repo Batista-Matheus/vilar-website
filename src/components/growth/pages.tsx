@@ -11,7 +11,7 @@ function Hero({label,title,body,children,actions}:{label:string;title:string;bod
 }
 function Start({fr=false}:{fr?:boolean}){
  const { openBooking, openWalkthrough }=useBooking();
- return <div className="g-acts"><button className="g-fill" onClick={()=>openBooking(fr?"fr":"pilot")}>{fr?"Demander un essai gratuit":"Request a 60-day pilot"}</button><button onClick={openWalkthrough}>{fr?"Voir une démo en anglais":"Schedule a walkthrough"}</button></div>
+ return <div className="g-acts"><button className="g-fill" onClick={()=>openBooking(fr?"fr":"pilot")}>{fr?"Demander un essai gratuit":"Request a 60-day pilot"}</button><button onClick={openWalkthrough}>{fr?"Planifier une visite guidée":"Schedule a walkthrough"}</button></div>
 }
 const moments=[
  ["Resident","7:10 am","The light is out.","A resident reports a burnt-out ceiling light in their own language. The request stays attached to the suite.","resident","/residents"],
@@ -75,11 +75,11 @@ export function Pilot(){
  <SalesGuide/></div>
 }
 export function French(){
- const [n,change]=useState("200"),[idx,pick]=useState(4);
+ const [n,change]=useState("200"),[idx,pick]=useState(3);
  const valid=/^[1-9]\d{0,5}$/.test(n);
  const format=(value:number)=>value.toLocaleString("fr-CA",{style:"currency",currency:"CAD"});
  return <div className="growth" lang="fr-CA"><Hero label="Vilar · Canada" title="Un seul endroit pour gérer votre immeuble." body="Du premier appel à la fin des travaux, les résidents, le personnel sur place et le siège social suivent la même demande. Essayez le forfait Complete gratuitement pendant 60 jours dans un immeuble." actions={<Start fr/>}>
  <div className="g-panel"><span className="g-tag">Tarifs de lancement · CAD</span><h3>Votre budget mensuel</h3><label className="g-number">Nombre de logements<input inputMode="numeric" value={n} onChange={e=>change(e.target.value)} /></label><div className="g-switch">{tiers.map((t,i)=><button key={t.name} aria-pressed={idx===i} onClick={()=>pick(i)}>{t.name}</button>)}</div>
  <h3 aria-live="polite">{valid?(idx===5?"À partir de ":"")+format(total(+n,idx))+" / mois":"Vérifiez le nombre de logements."}</h3><p>{format(tiers[idx].rate/100)} par logement, minimum de {format(tiers[idx].min)} par immeuble. Taxes en sus.</p></div>
- </Hero><section className="g-piece"><div className="g-wrap g-grid"><h2>Un essai adapté à votre équipe.</h2><div>{["Choisissez un immeuble et une priorité, comme le délai de réponse aux demandes.","Importez vos logements et invitez le personnel. Nous vérifierons la compatibilité avec vos outils.","Après 60 jours, évaluez les résultats et décidez de la suite. La poursuite du service exige une entente payante."].map(t=><div key={t} className="g-fr"><CircleCheck size={22}/><p>{t}</p></div>)}<Start fr/><Link className="faq-more" href="/fr/faq">Consulter la foire aux questions →</Link></div></div></section></div>
+ </Hero><section className="g-piece"><div className="g-wrap g-grid"><h2>Un essai adapté à votre équipe.</h2><div>{["Choisissez un immeuble et une priorité, comme le délai de réponse aux demandes.","Importez vos logements et invitez le personnel. Nous vérifierons la compatibilité avec vos outils.","Après 60 jours, évaluez les résultats et décidez de la suite. La poursuite du service exige une entente payante."].map(t=><div key={t} className="g-fr"><CircleCheck size={22}/><p>{t}</p></div>)}<Start fr/><Link className="faq-more" href="/fr/faq">Consulter la foire aux questions →</Link><br/><Link className="faq-more" href="/fr/pricing#licence">Comparer les licences perpétuelles →</Link></div></div></section></div>
 }
