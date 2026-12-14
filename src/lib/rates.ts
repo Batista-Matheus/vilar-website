@@ -43,17 +43,10 @@ export const tiers = [
     features:
       "Everything in Professional Plus, including AI Phone Triage and OpenLobby, plus finance, ledger and ERP sync.",
   },
-  {
-    name: "Enterprise",
-    rate: 695,
-    min: 650,
-    features:
-      "Everything in Complete, plus custom integrations, portfolio controls and dedicated support.",
-  },
 ] as const;
 export const regular = (i: number) => [0, 0, 0, 445, 545, 0][i] || 0;
 export const complete = tiers.findIndex((t) => t.name === "Complete");
-export const enterprise = tiers.findIndex((t) => t.name === "Enterprise");
+export const enterprise = tiers.length;
 const included: number[][] = [
   [],
   [0, 1],

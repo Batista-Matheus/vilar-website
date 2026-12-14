@@ -1,5 +1,6 @@
 "use client";
 
+import { EnterpriseRow } from "./enterprise";
 import { Perpetual } from "./perpetual";
 import { motion } from "framer-motion";
 import { useState } from "react";
@@ -7,7 +8,7 @@ import {
   tiers,
   regular,
 
-  enterprise,
+
   total,
   money,
 } from "@/lib/rates";
@@ -47,11 +48,11 @@ const faqs = [
   },
   {
     q: "How are monthly minimums applied?",
-    a: "For each building, we charge the higher of the unit total or the monthly plan minimum. Core starts at $299, Essential at $399, Professional and Professional Plus at $499 and Complete at $649. Enterprise starts at $650 per building and is quoted individually.",
+    a: "For each building, we charge the higher of the unit total or the monthly plan minimum. Core starts at $299, Essential at $399, Professional and Professional Plus at $499 and Complete at $649. Enterprise pricing is quoted individually for the modules, integrations and support your team selects.",
   },
   {
     q: "How does voice usage work?",
-    a: "AI Phone Triage and the OpenLobby smart intercom are included in Professional Plus, Complete and Enterprise and available as an add-on to Core. Your quote specifies the shared voice allowance and any additional usage charges.",
+    a: "AI Phone Triage and the OpenLobby smart intercom are included in Professional Plus and Complete. They are optional for Enterprise and available as an add-on to Core. Your quote specifies the shared voice allowance and any additional usage charges.",
   },
   {
     q: "Is there an onboarding or setup fee?",
@@ -119,7 +120,6 @@ export function PricingPage() {
                 </div>
                 <div>
                   <strong>
-                    {i === enterprise && "From "}
                     {!!regular(i) && <s>{money(regular(i) / 100)}</s>}
                     {money(t.rate / 100)}
                   </strong>
@@ -127,13 +127,10 @@ export function PricingPage() {
                 </div>
                 <div>
                   <b>
-                    {i === enterprise ? "From " : ""}
                     {money(prices[i])} / mo
                   </b>
                   <small>
-                    {i === enterprise
-                      ? "$650 minimum · Custom quote"
-                      : money(t.min) + " minimum"}
+                    {money(t.min)} minimum
                   </small>
                 </div>
                 <a href="#configure" onClick={() => setPlan(i)}>
@@ -141,6 +138,7 @@ export function PricingPage() {
                 </a>
               </article>
             ))}
+            <EnterpriseRow units={units}/>
           </div>
           <div className="build-link">
             <div>

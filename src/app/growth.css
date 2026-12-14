@@ -126,3 +126,13 @@ header[lang=fr-CA] nav{gap:14px}
  .perp-panel .optional-services .perp-service span:last-child{grid-column:2}
 }
 #self-hosting{scroll-margin-top:100px}
+
+.tier-grid #enterprise{scroll-margin-top:110px;grid-template-columns:2fr 1.55fr auto}
+#enterprise button{font-size:14px;font-weight:600;border:1px solid #bccac7;border-radius:32px;padding:12px 18px;cursor:pointer}
+#enterprise button:hover,#enterprise button:focus-visible{background:#b1f33d;border-color:#b1f33d}
+.g-form .enterprise-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+.g-form .enterprise-options label{display:flex;align-items:center;gap:8px;cursor:pointer;background:white;padding:8px;border-radius:9px;border:1px solid #d6dfde;font-size:.82rem;line-height:1.3}
+.g-form .enterprise-options label:has(:checked){background:#effadb;border-color:#80b831}
+.g-form .enterprise-options input{width:16px;height:16px;padding:0;flex:none;accent-color:#245431}
+@media(max-width:1023px){.tier-grid #enterprise{grid-template-columns:1fr}}
+@media(max-width:430px){.g-form .enterprise-options{grid-template-columns:1fr}}

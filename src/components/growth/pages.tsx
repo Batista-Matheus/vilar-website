@@ -3,7 +3,8 @@ import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { CalendarDays, Check, Printer, CircleCheck, ClipboardCheck, DoorOpen, Wrench } from "lucide-react";
 import { useBooking } from "@/components/booking/booking-context";
-import { tiers, total } from "@/lib/rates";
+import { EnterpriseButton } from "../pricing/enterprise";
+import { tiers, total, enterprise } from "@/lib/rates";
 import { SalesGuide } from "./sales-guide";
 
 function Hero({label,title,body,children,actions}:{label:string;title:string;body:string;children:ReactNode;actions:ReactNode}){
@@ -79,7 +80,8 @@ export function French(){
  const valid=/^[1-9]\d{0,5}$/.test(n);
  const format=(value:number)=>value.toLocaleString("fr-CA",{style:"currency",currency:"CAD"});
  return <div className="growth" lang="fr-CA"><Hero label="Vilar · Canada" title="Un seul endroit pour gérer votre immeuble." body="Du premier appel à la fin des travaux, les résidents, le personnel sur place et le siège social suivent la même demande. Essayez le forfait Complete gratuitement pendant 60 jours dans un immeuble." actions={<Start fr/>}>
- <div className="g-panel"><span className="g-tag">Tarifs de lancement · CAD</span><h3>Votre budget mensuel</h3><label className="g-number">Nombre de logements<input inputMode="numeric" value={n} onChange={e=>change(e.target.value)} /></label><div className="g-switch">{tiers.map((t,i)=><button key={t.name} aria-pressed={idx===i} onClick={()=>pick(i)}>{t.name}</button>)}</div>
- <h3 aria-live="polite">{valid?(idx===5?"À partir de ":"")+format(total(+n,idx))+" / mois":"Vérifiez le nombre de logements."}</h3><p>{format(tiers[idx].rate/100)} par logement, minimum de {format(tiers[idx].min)} par immeuble. Taxes en sus.</p></div>
+ <div className="g-panel"><span className="g-tag">Tarifs de lancement · CAD</span><h3>Votre budget mensuel</h3><label className="g-number">Nombre de logements<input inputMode="numeric" value={n} onChange={e=>change(e.target.value)} /></label><div className="g-switch">{tiers.map((t,i)=><button key={t.name} aria-pressed={idx===i} onClick={()=>pick(i)}>{t.name}</button>)}<button aria-pressed={idx===enterprise} onClick={()=>pick(enterprise)}>Enterprise</button></div>
+ {idx===enterprise?<><h3>Tarif sur devis</h3><p>Choisissez vos modules et vos services pour un ou plusieurs immeubles.</p><EnterpriseButton units={valid?+n:undefined} className="g-fill"/></>:<>
+ <h3 aria-live="polite">{valid?format(total(+n,idx))+" / mois":"Vérifiez le nombre de logements."}</h3><p>{format(tiers[idx].rate/100)} par logement, minimum de {format(tiers[idx].min)} par immeuble. Taxes en sus.</p></>}</div>
  </Hero><section className="g-piece"><div className="g-wrap g-grid"><h2>Un essai adapté à votre équipe.</h2><div>{["Choisissez un immeuble et une priorité, comme le délai de réponse aux demandes.","Importez vos logements et invitez le personnel. Nous vérifierons la compatibilité avec vos outils.","Après 60 jours, évaluez les résultats et décidez de la suite. La poursuite du service exige une entente payante."].map(t=><div key={t} className="g-fr"><CircleCheck size={22}/><p>{t}</p></div>)}<Start fr/><Link className="faq-more" href="/fr/faq">Consulter la foire aux questions →</Link><br/><Link className="faq-more" href="/fr/pricing#licence">Comparer les licences perpétuelles →</Link></div></div></section></div>
 }

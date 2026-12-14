@@ -10,6 +10,7 @@ type Recognition={lang:string;start():void;abort():void;onresult:(e:{results:Arr
 type SpeechWindow=Window & {SpeechRecognition?:new()=>Recognition;webkitSpeechRecognition?:new()=>Recognition};
 function reply(q:string){
  const t=q.toLowerCase(), match=t.replace(/,(?=\d{3})/g,"").match(/\b(\d{1,6})\s*(units?|suites?|apartments?|homes?|doors?)\b/);
+ if(/enterprise|custom (plan|pricing|quote)/.test(t))return ["Enterprise is priced by quote. Choose the modules, integrations and support you need for your portfolio. You can request individual features without buying Complete.","/pricing#enterprise","Customize Enterprise"];
  if(/licen[cs]|perpetual|self.host/.test(t))return ["Permanent starts at $59.95 per unit ($5,995 minimum). Self-Hosting is $74.95 per unit at launch ($7,495 minimum). With Self-Hosting you run both portals on your own server after year one. No monthly Vilar fee is required.","/pricing/#licence","Review the proposal"];
  if(/pilot|trial|start|free|60 day/.test(t))return ["Try Complete free for 60 days in one building. You choose a workflow and review the results before deciding on a paid agreement.","/pilot","See the timeline"];
  if(match||/pric|cost|how much|plan|intercom|triage|monthly/.test(t)){
