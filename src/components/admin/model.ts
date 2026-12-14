@@ -3,7 +3,9 @@ export const stages = ["New","Contacted","Walkthrough","Pilot","Customer","Lost"
 export type Stage = typeof stages[number];
 export const colors = ["#4c85ed","#8a70e5","#f6ae42","#0bb6a2","#83bd29","#86949f"];
 export const plans = [...tiers.map(t=>t.name),"Custom"];
+export type Pilot = {lead_id:string;building:string;manager_email:string;modules:string[];starts:string;ends:string};
 export type Lead = {
+  pilot?:Pilot; approval?:Pilot & {address:string};
   id:string; revision:number; kind:"lead";company:string; name:string; email:string; units:number;
   stage:Stage; plan:string;amount:number; start:string;won:string;meeting:string;follow:string;
   next:string; owner:string; notes:string; created:string; request:string;
@@ -27,7 +29,7 @@ export function blank():Lead{
 }
 type Inbox = Pick<Lead,"company"|"email"|"units"|"name"|"id">&{received:string;notes:string|null};
 type Row = {id:string;revision:number;kind:"cost"|"lead";body:RecordItem;created_at:string};
-export function fromAPI({inbox,records,traffic,email}:{inbox:Inbox[];records:Row[];traffic:Day[];email:string}):Data {
+export function fromAPI({inbox,records,traffic,email,pilots=[]}:{pilots?:Pilot[];inbox:Inbox[];records:Row[];traffic:Day[];email:string}):Data {
   const leads:Lead[]=[],costs:Cost[]=[];
   const imported = new Map(records.map(r=>[r.id,r]));
   for(const r of records) {
@@ -40,6 +42,8 @@ export function fromAPI({inbox,records,traffic,email}:{inbox:Inbox[];records:Row
     leads.push({...blank(),amount:price("Complete",p.units),...r?.body,kind:"lead",id,revision:r?.revision||0,
       name:p.name,company:p.company,units:p.units,email:p.email,created:asDay(new Date(p.received)),request:p.notes||"Website inquiry"});
   }
+  const grants=new Map(pilots.map(p=>[p.lead_id,p]));
+  for(const l of leads)l.pilot=grants.get(l.id);
   return {email,leads:leads.sort((a,b)=>b.created.localeCompare(a.created)),costs,traffic};
 }
 export function sample():Data {
