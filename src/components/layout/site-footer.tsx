@@ -1,9 +1,9 @@
 "use client";
 import Link from "next/link";
-import { LanguageLink, useFrench } from "./language";
+import { localPath, LanguageLink, useFrench } from "./language";
 import { Logo } from "@/components/brand/logo";
 import { APP_URL, DEMO_URL } from "@/lib/links";
-import { leadingNav, primaryNav, productNav } from "@/lib/nav";
+import { navLabel, leadingNav, primaryNav, productNav } from "@/lib/nav";
 
 type FooterLink = { href: string; label: string; external?: boolean };
 
@@ -31,25 +31,26 @@ const legalLinks: FooterLink[] = [
 const linkClass = "inline-block py-1.5 transition-colors hover:text-[#FAFAFA]";
 
 function FooterColumn({ title, links }: { title: string; links: FooterLink[] }) {
+  const fr=useFrench();
   return (
     <div>
-      <p className="tech-label mb-4 text-[#A1A1AA]">{title}</p>
+      <p className="tech-label mb-4 text-[#A1A1AA]">{fr?(title==="Company"?"Entreprise":title==="Legal"?"Mentions légales":"Produits"):title}</p>
       <ul className="space-y-0.5 text-sm">
         {title === "Company" && <li><LanguageLink /></li>}
         {links.map((link) => (
           <li key={link.label}>
             {link.external ? (
               <a
-                href={link.href}
+                href={localPath(link.href,fr)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={linkClass}
               >
-                {link.label}
+                {link.external&&fr?"Connexion":navLabel(link.href,link.label,fr)}
               </a>
             ) : (
-              <Link href={link.href} className={linkClass}>
-                {link.label}
+              <Link href={localPath(link.href,fr)} className={linkClass}>
+                {link.external&&fr?"Connexion":navLabel(link.href,link.label,fr)}
               </Link>
             )}
           </li>
@@ -67,17 +68,16 @@ export function SiteFooter() {
         <div>
           <Logo />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-[#A1A1AA]">
-            Vilar AI — Building Operations OS for Canadian multifamily
-            portfolios. Built by Vilar Technologies Inc.
+            {fr?"Vilar AI simplifie la gestion des immeubles locatifs au Canada. Une plateforme de Vilar Technologies Inc.":"Vilar AI — Building Operations OS for Canadian multifamily portfolios. Built by Vilar Technologies Inc."}
           </p>
           <dl className="mt-6 space-y-2.5">
-            {[
+            {(fr?[["Région","ca-central-1"],["Conformité","LPRPDE + LAPHO"],["Core","Dès 1,95 $ CA / logement"],["Professional Plus","Lancement · 4,25 $ CA / logement"],["Complete","Lancement · 4,95 $ CA / logement"]]:[
               ["Region", "ca-central-1"],
               ["Compliance", "PIPEDA + AODA"],
               ["Core", "From CAD $1.95 / unit"],
               ["Professional Plus","Launch · CAD $4.25 / unit"],
               ["Complete", "Launch · CAD $4.95 / unit"],
-            ].map(([term, value]) => (
+            ]).map(([term, value]) => (
               <div key={term} className="flex flex-wrap gap-x-3 gap-y-1">
                 <dt className="tech-label text-[#84CC16]">{term}</dt>
                 <dd className="tech-label text-[#A1A1AA]">{value}</dd>

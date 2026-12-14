@@ -1,273 +1,72 @@
 "use client";
-import { UnitsInput } from "@/components/pricing/units-input";
-import { useState, useEffect } from "react";
-import {
-  ArrowRight,
-  ClipboardCheck,
-  Users,
-  Server,
-  Download,
-} from "lucide-react";
-import { useBooking } from "@/components/booking/booking-context";
-import { money, total } from "@/lib/rates";
+import {useState,useEffect} from "react";
+import {ArrowRight,CheckCircle2,Download,Server,PhoneCall} from "lucide-react";
+import {useBooking} from "../booking/booking-context";
+import {useFrench} from "../layout/language";
+import {estimate,licence,servicePlans} from "@/lib/permanent";
+import {total,tiers} from "@/lib/rates";
+import {UnitsInput} from "./units-input";
 
-const methods = [
-  [1, 15, "One-time"],
-  [3, 10, "3 months"],
-  [6, 5, "6 months"],
-] as const;
-const services = [
-  ["Vilar Cloud", "Hosting and backups", 149],
-  ["Lya AI", "Text assistant and translation", 99],
-  ["Support", "Help desk and upgrades", 99],
-] as const;
-const base = 89;
-export function Perpetual({
-  units,
-  change,
-}: {
-  units: number;
-  change: (n: number) => void;
-}) {
-  const { openBooking } = useBooking();
-  const [draft, edit] = useState(String(units));
-  useEffect(() => edit(String(units)), [units]);
-  const [option, pay] = useState(0),
-    [active, toggle] = useState([true, true, true]),
-    [budget, setBudget] = useState("200"),
-    [move, setMove] = useState("0");
-  const [count, discount] = methods[option];
-  const cents = units * base * (100 - discount),
-    each = Math.round(cents / count),
-    last = cents - each * (count - 1);
-  const recurring = services.reduce((s, r, i) => s + (active[i] ? r[2] : 0), 0);
-  const valid =
-    active[0] || [move, budget].every((v) => /^\d{1,7}(\.\d{1,2})?$/.test(v));
-  const cost =
-      cents / 100 + 48 * recurring + (active[0] ? 0 : +budget * 48 + +move),
-    subscription = 60 * total(units, 2);
-  function request() {
-    const notes = [
-      "Perpetual Operations · feasibility review",
-      units +
-        " units · " +
-        methods[option][2] +
-        " · CAD " +
-        money(cents / 100) +
-        " total",
-      active[0] ? "Vilar hosting" : "Customer hosting",
-      services
-        .filter((_, i) => active[i])
-        .map((s) => s[0])
-        .join(", ") || "No paid services",
-      "From month 13 · CAD " + money(recurring) + "/mo to Vilar before tax",
-    ].join("\n");
-    window.dispatchEvent(
-      new CustomEvent("vilarQuote", { detail: { units, notes } }),
-    );
-    openBooking("licence");
-  }
-  return (
-    <section id="licence" className="perp" aria-labelledby="lic-title">
-      <div className="perp-grid">
-        <div className="perp-copy">
-          <span className="eyeline">Perpetual Operations · Preview</span>
-          <h2 id="lic-title">
-            Buy once.
-            <br />
-            Keep operating.
-          </h2>
-          <p>
-            Keep opening, assigning and closing work requests on your own
-            server, even if you stop every paid Vilar service.
-          </p>
-          {[
-            [
-              ClipboardCheck,
-              "Work requests stay active",
-              "Residents submit photos and follow repairs. Staff can add notes, complete jobs and reopen tickets.",
-            ],
-            [
-              Users,
-              "Both portals stay yours to use",
-              "Manage staff access, resident accounts, turnovers, manual inspections, bookings, parking and lockers.",
-            ],
-            [
-              Server,
-              "Choose where to run Vilar",
-              "Use your own compatible server or keep Vilar Cloud. Move and test your installation before ending hosting.",
-            ],
-          ].map(([Icon, title, text]) => (
-            <div className="perp-feature" key={String(title)}>
-              <Icon aria-hidden="true" size={22} />
-              <div>
-                <strong>{String(title)}</strong>
-                <p>{String(text)}</p>
-              </div>
-            </div>
-          ))}
-          <details>
-            <summary>How does the licence work?</summary>
-            <p>
-              After a free 60-day pilot, the first payment is due at activation.
-              Once paid in full, the installed version stays licensed to one
-              building through changes of management. Ending services leaves any
-              outstanding instalments due.
-            </p>
-            <p>
-              Use your own infrastructure from day one or migrate with an
-              installer, local sign-in and a restorable backup. Your team
-              manages hosting, security and recovery when you self-host. We
-              propose 36 months of critical application fixes, independent of
-              paid support.
-            </p>
-          </details>
-          <a download href="/Vilar-Operations-EN.pdf">
-            <Download size={17} /> Download the proposal (PDF)
-          </a>
-        </div>
-        <div className="perp-panel">
-          <div className="perp-row">
-            <label htmlFor="lic-count">Units in one building</label>
-            <UnitsInput
-              id="lic-count"
-              units={units}
-              draft={draft}
-              edit={edit}
-              change={change}
-            />
-          </div>
-          {draft !== String(units) && (
-            <small>
-              Enter 50 to 10,000 whole units. Showing {units} units.
-            </small>
-          )}
-          <input
-            type="range"
-            aria-label="Licence unit count"
-            min={50}
-            max={Math.max(2000, units)}
-            value={units}
-            onChange={(e) => change(+e.target.value)}
-          />
-          <div className="perp-row">
-            <strong>Payment schedule</strong>
-            <small>CAD $89 / unit base</small>
-          </div>
-          <div className="perp-methods">
-            {methods.map(([n, d, label], i) => (
-              <button
-                key={n}
-                aria-pressed={option === i}
-                onClick={() => pay(i)}
-              >
-                {label}
-                <span>{d}% off</span>
-              </button>
-            ))}
-          </div>
-          <div aria-live="polite" className="perp-bill" key={cents}>
-            <small>Licence total · {units.toLocaleString("en-CA")} units</small>
-            <b>{money(cents / 100)}</b>
-            <span>
-              {count === 1
-                ? "Single payment at activation"
-                : each === last
-                  ? count + " payments of " + money(each / 100)
-                  : count -
-                    1 +
-                    " × " +
-                    money(each / 100) +
-                    " + final " +
-                    money(last / 100)}
-            </span>
-          </div>
-          <strong>Choose services for month 13 onward</strong>
-          <small>
-            All three are included for the first year after activation. Keep
-            only what you need.
-          </small>
-          {services.map(([title, desc, rate], i) => (
-            <label className="perp-service" key={title}>
-              <input
-                type="checkbox"
-                checked={active[i]}
-                onChange={() =>
-                  toggle(active.map((v, j) => (i === j ? !v : v)))
-                }
-              />
-              <span>
-                {title}
-                <small>{desc}</small>
-              </span>
-              <span>${rate}/mo</span>
-            </label>
-          ))}
-          {!active[0] && (
-            <div className="perp-self">
-              <strong>Self-hosted from month 13</strong>
-              <small>
-                Enter your own estimates. These costs are paid separately from
-                Vilar.
-              </small>
-              <label className="perp-row">
-                Hosting &amp; upkeep / mo
-                <input
-                  type="number"
-                  min="0"
-                  step=".01"
-                  value={budget}
-                  onChange={(e) => setBudget(e.target.value)}
-                />
-              </label>
-              <label className="perp-row">
-                One-time migration
-                <input
-                  type="number"
-                  min="0"
-                  step=".01"
-                  value={move}
-                  onChange={(e) => setMove(e.target.value)}
-                />
-              </label>
-              {!valid && (
-                <small role="alert">
-                  Enter costs from $0 to $9,999,999 with up to two decimals.
-                </small>
-              )}
-            </div>
-          )}
-          <div className="perp-row perp-month" aria-live="polite">
-            <strong>Vilar from month 13</strong>
-            <b>{money(recurring)}/mo</b>
-          </div>
-          <details open>
-            <summary>Five-year comparison</summary>
-            <div className="perp-row">
-              <span>Licence + selected costs</span>
-              <strong>{valid ? money(cost) : "—"}</strong>
-            </div>
-            <div className="perp-row">
-              <span>Professional subscription</span>
-              <strong>{money(subscription)}</strong>
-            </div>
-            <small>
-              Licence plus 48 months of services and any self-hosting estimates
-              vs. 60 months of Professional at $3.95/unit, $499 monthly minimum.
-              Features differ. Rates held flat.
-            </small>
-          </details>
-          <button className="v-btn" onClick={request}>
-            Request a licence review <ArrowRight size={17} />
-          </button>
-          <small>
-            Indicative CAD pricing before tax. Service estimates use a 200-unit
-            building. Availability, usage limits and pricing require technical
-            review and a signed quote. AI phone triage and OpenLobby are quoted
-            separately.
-          </small>
-        </div>
-      </div>
-    </section>
-  );
+export function Perpetual({units,change}:{units:number;change:(n:number)=>void}){
+ const fr=useFrench(), t=(en:string,frText:string)=>fr?frText:en;
+ const fmt=new Intl.NumberFormat(fr?"fr-CA":"en-CA",{style:"currency",currency:"CAD"});
+ const cash=(cents:number)=>fmt.format(cents/100);
+ const {openBooking}=useBooking();
+ const [count,pay]=useState<1|3|6>(1),[founding,apply]=useState(false),[plan,select]=useState<0|1|2>(1);
+ const [draft,edit]=useState(String(units)),[hosting,host]=useState("200"),[migration,move]=useState("0");
+ useEffect(()=>edit(String(units)),[units]);
+ const invalid=draft!==String(units);
+ const self=plan===2;
+ const {upfront,payment,last,monthly,fiveYears}=estimate(units,founding,plan,count);
+ const name=self?t("Self-hosted","Autohébergement"):servicePlans[plan].name;
+ const valid=!self||[hosting,migration].every(v=>/^\d{1,7}(\.\d{1,2})?$/.test(v));
+ const compare=plan===1?3:2;
+ const subscription=60*Math.round(total(units,compare)*100);
+ const cost=fiveYears+(self?48*Math.round(+hosting*100)+Math.round(+migration*100):0);
+ const mo=t("/mo","/mois");
+ const schedule=count===1?t("Single payment","Paiement unique"):(count-1)+" × "+cash(payment)+" + "+t("final payment of ","dernier versement de ")+cash(last);
+ function request(){
+  const notes=[name+(founding?" · Founding Partner":""),units+" "+t("units","logements")+" · CAD "+cash(upfront),schedule,
+  t("Vilar from month 13","Vilar dès le 13ᵉ mois")+" · "+cash(monthly)+mo,
+  t("Five-year estimate before tax","Estimation sur cinq ans avant taxes")+" · "+cash(cost)].join("\n");
+  window.dispatchEvent(new CustomEvent("vilarQuote",{detail:{units,notes}}));
+  openBooking("licence");
+ }
+ return <section id="licence" className="perp"><div className="perp-grid">
+ <div className="perp-copy">
+ <span className="eyeline">{t("Perpetual licence · CAD","Licence perpétuelle · CAD")}</span>
+ <h2>{t("One licence per building.","Une licence par immeuble.")}</h2>
+ <p>{t("Pay $59.95 per unit once, with a $5,995 minimum per building. Your first 12 months of selected services are included after activation.","Payez une seule fois 59,95 $ par logement, avec un minimum de 5 995 $ par immeuble. Les services choisis sont inclus pendant les 12 premiers mois suivant l’activation.")}</p>
+ <div className="perp-feature"><CheckCircle2/><div><strong>Permanent</strong><p>{t("Vilar Cloud hosting and backups, Lya chat and translation, support and updates.","Hébergement et sauvegardes Vilar Cloud, clavardage et traduction avec Lya, soutien et mises à jour.")}</p></div></div>
+ <div className="perp-feature"><PhoneCall/><div><strong>Permanent Plus</strong><p>{t("Add AI phone triage and the OpenLobby smart intercom for $0.30 more per unit per month before minimums.","Ajoutez le triage téléphonique par IA et l’interphone OpenLobby pour 0,30 $ de plus par logement par mois avant les minimums.")}</p></div></div>
+ <div className="perp-feature"><Server/><div><strong>{t("Keep your installed version","Conservez la version installée")}</strong><p>{t("After payment in full, run both portals, work requests, bookings, manual inspections, parking and lockers on a compatible server, even if you end paid services.","Une fois la licence payée, les deux portails, les demandes, les réservations, les inspections manuelles, le stationnement et les casiers restent accessibles sur votre serveur compatible, même sans services payants.")}</p></div></div>
+ <details><summary>{t("How do activation and hosting work?","Comment fonctionnent l’activation et l’hébergement?")}</summary>
+ <p>{t("The first payment is due at activation after the free 60-day pilot. The licence stays with one building through management changes. Ending services does not cancel unpaid instalments. Additional units require licensing.","Le premier paiement est exigible à l’activation après l’essai gratuit de 60 jours. La licence reste liée à l’immeuble même si la gestion change. Les versements impayés restent dus à l’arrêt des services. Il faut une licence pour les logements supplémentaires.")}</p>
+ <p>{t("Choose individual services by quote. Before ending hosting, migrate and test your installation and backups. You manage security and recovery on your server. We propose 36 months of critical application fixes independent of support.","Vous pouvez demander un devis à la carte. Migrez et testez l’installation et les sauvegardes avant de quitter notre hébergement. Vous gérez la sécurité et la restauration sur votre serveur. Nous proposons 36 mois de correctifs critiques, même sans soutien payant.")}</p></details>
+ <a download href={fr?"/Vilar-Operations-FR.pdf":"/Vilar-Operations-EN.pdf"}><Download size={17}/>{t("Download the proposal (PDF)","Télécharger la proposition (PDF)")}</a>
+ </div>
+ <div className="perp-panel">
+ <div className="perp-row"><label htmlFor="lic-count">{t("Units in one building","Logements dans un immeuble")}</label><UnitsInput id="lic-count" units={units} draft={draft} edit={edit} change={change}/></div>
+ <input type="range" min={1} max={Math.max(2000,units)} value={units} aria-label={t("Licence units","Logements à inclure")} onChange={e=>{edit(e.target.value);change(+e.target.value)}}/>
+ {invalid&&<small role="alert">{t("Enter 1 to 10,000 whole units. Showing ","Entrez de 1 à 10 000 logements. Calcul pour ")}{units}.</small>}
+ <label className="perp-service"><input type="checkbox" checked={founding} onChange={e=>apply(e.target.checked)}/><span>Founding Partner<small>{t("First three companies, subject to approval. Licence discount only. The $5,995 minimum still applies.","Trois premières entreprises, sous réserve d’approbation. Réduction sur la licence seulement. Minimum de 5 995 $.")}</small></span><span>{cash(licence.founding)}<small>/{t("unit","logement")}</small></span></label>
+ <div className="perp-methods">{([1,3,6] as const).map(n=><button key={n} aria-pressed={n===count} onClick={()=>pay(n)}>{n===1?t("Pay in full","En entier"):n+t(" months"," mois")}</button>)}</div>
+ <div className="perp-bill" aria-live="polite"><small>{t("Licence total","Total de la licence")} · {units} {t("units","logements")} {upfront===licence.floor&&t("· Building minimum","· Minimum par immeuble")}</small><b data-testid="licence">{cash(upfront)}</b>{schedule}</div>
+ <strong>{t("Choose your service package","Choisissez vos services")}</strong>
+ <small>{t("Included for year one. Monthly pricing from month 13.","Inclus la première année. Tarifs mensuels dès le 13ᵉ mois.")}</small>
+ {servicePlans.map((p,i)=><button className="service-choice" key={p.name} aria-pressed={plan===i} onClick={()=>select(i===0?0:1)}><strong>{p.name}</strong><span>{cash(Math.max(p.min,p.rate*units))}{mo}</span><small>{cash(p.rate)} / {t("unit","logement")} · {t("Minimum ","Minimum ")}{cash(p.min)}{mo}</small></button>)}
+ <button className="service-choice" aria-pressed={self} onClick={()=>select(2)}>{t("Self-host without paid services after year one","Autohébergement sans services payants après un an")}</button>
+ {self&&<div className="perp-self">
+ <label className="perp-row">{t("Monthly hosting estimate","Hébergement mensuel estimé")}<input type="number" min="0" step=".01" value={hosting} onChange={e=>host(e.target.value)}/></label>
+ <label className="perp-row">{t("One-time migration","Migration unique")}<input type="number" min="0" step=".01" value={migration} onChange={e=>move(e.target.value)}/></label>
+ {!valid&&<small role="alert">{t("Enter a non-negative cost with up to two decimals.","Entrez un montant positif ou nul à deux décimales au maximum.")}</small>}</div>}
+ <div className="perp-row perp-month" aria-live="polite"><strong>{t("Vilar from month 13","Vilar dès le 13ᵉ mois")}</strong><b data-testid="monthly">{cash(monthly)}{mo}</b></div>
+ <details open><summary>{t("Five-year comparison","Comparaison sur cinq ans")}</summary>
+ <div className="perp-row"><span>{t("Licence and services","Licence et services")}</span><strong data-testid="five">{valid?cash(cost):"—"}</strong></div>
+ <div className="perp-row"><span>{tiers[compare].name}</span><strong>{cash(subscription)}</strong></div>
+ {valid&&<div className="perp-row"><span>{cost<=subscription?t("Estimated savings","Économies estimées"):t("Additional cost","Coût supplémentaire")}</span><strong>{cash(Math.abs(subscription-cost))}</strong></div>}
+ <small>{t("Licence plus 48 months of services or your hosting and migration estimates, compared with 60 subscription months at today’s rates. Features may differ.","Licence et 48 mois de services ou vos frais estimés d’hébergement et de migration, comparés à 60 mois d’abonnement aux tarifs actuels. Les fonctions peuvent varier.")}</small></details>
+ <button className="v-btn" onClick={request} disabled={invalid||!valid}>{t("Request a licence review","Demander une proposition")} <ArrowRight size={17}/></button>
+ <small>{t("CAD before tax. Subject to technical review and a signed quote confirming annual adjustments, storage, AI and voice allowances, overages and renewal terms. Hardware, installation and custom work are quoted separately.","CAD avant taxes. Sous réserve d’une vérification technique et d’un devis signé précisant les ajustements annuels, le stockage, les quotas d’IA et de téléphonie, les dépassements et le renouvellement. Matériel, installation et travaux sur mesure en sus.")}</small>
+ </div></div></section>;
 }

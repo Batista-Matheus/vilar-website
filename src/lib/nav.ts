@@ -72,3 +72,29 @@ export const primaryNav: { href: string; label: string }[] = [
 
 export const isProductPath = (pathname: string) =>
   productNav.some((item) => item.href === pathname);
+
+const frenchLabels:Record<string,string>={
+ "/platform":"Plateforme", "/automations":"Automatisation", "/ask-lya":"Parler à Lya",
+ "/pricing":"Tarifs", "/compare":"Comparer", "/ai-triage":"Triage par IA", "/openlobby":"Accès OpenLobby",
+ "/compliance":"Conformité en Ontario", "/parking-lockers":"Stationnement et casiers",
+ "/finance":"Loyers et registre", "/residents":"Appli des résidents", "/turnovers":"Remise en état",
+ "/vendors":"Fournisseurs et entrepreneurs", "/about":"À propos", "/pilot":"Essai de 60 jours",
+ "/pricing/#licence":"Licence perpétuelle", "/demo":"Démo interactive", "/privacy":"Confidentialité",
+ "/terms":"Conditions", "/security":"Sécurité", "mailto:support@vilar.ca":"Nous joindre"
+};
+const frenchDescriptions:Record<string,string>={
+ "/ai-triage":"Repérez les urgences et répartissez les demandes.",
+ "/openlobby":"Créez des accès temporaires pour les livraisons et les visites.",
+ "/compliance":"Suivez les avis, les inspections et les attestations.",
+ "/parking-lockers":"Trouvez une place, un casier ou une plaque.",
+ "/finance":"Suivez les paiements et les arriérés, avec ou sans ERP.",
+ "/residents":"Demandes, accès, colis et réservations.",
+ "/turnovers":"Préparez le logement et suivez les loyers à risque.",
+ "/vendors":"Vérifiez les assurances, les visites et les factures."
+};
+export function navLabel(path:string,label:string,fr:boolean){
+ return fr ? frenchLabels[path]||label : label;
+}
+export function navDescription(item:NavItem,fr:boolean){
+ return fr ? frenchDescriptions[item.href] : item.description;
+}
