@@ -31,6 +31,8 @@ async function api(input?:object){
 export function Admin({preview}:{preview:boolean}){
   const [data,set]=useState<Data|null>(null);
   const [busy,wait]=useState(true), [error,warn]=useState("");
+  const [activation,activate]=useState("");
+  const [inviting,invite]=useState(false),[sent,ack]=useState(false);
   const [number,reset]=useState(0);
   const sequence=useRef(0);
   const load=useCallback(async(silent=false)=>{
@@ -53,20 +55,37 @@ export function Admin({preview}:{preview:boolean}){
     }finally{if(current===sequence.current)wait(false)}
   },[preview]);
   useEffect(()=>{
-    const startup=window.setTimeout(()=>void load(),0);
+    const startup=window.setTimeout(()=>{
+      if(activation||inviting)return;
+      if(!preview && location.hash.startsWith("#activate=")){
+        activate(location.hash.slice(10));
+        history.replaceState(null,"",location.pathname);
+        wait(false);
+      }else void load();
+    },0);
     if(preview)return ()=>window.clearTimeout(startup);
-    const refresh=()=>{if(!document.hidden)void load(true)};
+    const refresh=()=>{if(!document.hidden && !activation && !inviting)void load(true)};
     const timer=setInterval(refresh,120000);
     const restore=(e:PageTransitionEvent)=>{if(e.persisted){set(null);void load()}};
     window.addEventListener("pageshow",restore);
     document.addEventListener("visibilitychange",refresh);
     return ()=>{window.clearTimeout(startup);clearInterval(timer);window.removeEventListener("pageshow",restore);document.removeEventListener("visibilitychange",refresh)};
-  },[load,preview]);
+  },[load,preview,activation,inviting]);
 
   async function login(e:FormEvent<HTMLFormElement>){
     e.preventDefault();sequence.current++;const values=new FormData(e.currentTarget);
     wait(true);warn("");
-    try{await api({action:"login",email:values.get("email"),password:values.get("password")});await load()}
+    try{
+      if(inviting){
+        await api({action:"invite",email:values.get("email")});
+        ack(true);wait(false);return;
+      }
+      const password=values.get("password");
+      if(activation && (password!==values.get("confirm")||new TextEncoder().encode(String(password)).length>72))
+        throw Error("Passwords must match and fit within 72 bytes.");
+      await api({action:activation?"activate":"login",token:activation,email:values.get("email"),password});
+      if(activation)activate("");else await load();
+    }
     catch(e){warn((e as Error).message);wait(false)}
   }
   async function exit(){
@@ -92,12 +111,16 @@ export function Admin({preview}:{preview:boolean}){
     }
   }
   if(!data)return <div className="va va-gate">
-    <div>{brand}<h1>{busy?"Opening workspace…":"Admin sign in"}</h1>
+    <div>{brand}<h1>{busy?"Opening workspace…":activation?"Set your password":inviting?"Staff invitation":"Admin sign in"}</h1>
       {error&&<p role="alert">{error}</p>}
       {!busy&&!preview&&<form onSubmit={login}>
-        <label>Work email<input name="email" type="email" autoComplete="username" required/></label>
-        <label>Password<input type="password" name="password" autoComplete="current-password" required/></label>
-        <button type="submit" className="va-btn primary">Sign in</button>
+        {sent?<p role="status">If you have a pending invitation, check your inbox for a private activation link.</p>:<>
+        {!activation&&<label>Work email<input name="email" type="email" autoComplete="username" required/></label>}
+        {!inviting&&<label>{activation?"New password · 12 characters minimum":"Password"}<input type="password" name="password" minLength={activation?12:1} autoComplete={activation?"new-password":"current-password"} required/></label>}
+        {activation&&<label>Confirm password<input type="password" name="confirm" autoComplete="new-password" minLength={12} required/></label>}
+        <button type="submit" className="va-btn primary">{activation?"Activate and sign in":inviting?"Send activation email":"Sign in"}</button>
+        </>}
+        <button type="button" className="va-btn" onClick={()=>{invite(!activation&&!inviting);activate("");ack(false);warn("")}}>{activation||inviting?"Back to sign in":"Request my invitation"}</button>
         <small><LockKeyhole size={14}/> Authorized Vilar staff only</small>
       </form>}
     </div>
