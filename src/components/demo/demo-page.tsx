@@ -12,6 +12,12 @@ const steps = [
     "/workspace/index.html?view=dash",
   ],
   [
+    "Vendor",
+    "Complete an assigned repair",
+    "Open an assigned work order, review the unit and repair details, then update the job status.",
+    "/workspace/index.html?view=vendor",
+  ],
+  [
     "Head Office",
     "Compare buildings",
     "Review portfolio performance, executive summaries, cheque batches and debit slips.",
@@ -30,7 +36,7 @@ const steps = [
     APP_URL,
   ],
 ];
-const desks=[["Manager OS","dash"],["Turnovers","turns"],["Resident","resident"],["Head office","portfolio"]];
+const desks=[["Manager OS","dash"],["Vendor","vendor"],["Resident","resident"],["Head office","portfolio"]];
 export function DemoPage() {
   const {openPromo}=usePromo();
   const [active,switchTo]=useState(0);
@@ -41,7 +47,7 @@ export function DemoPage() {
       <section className="demo-stage" id="workspace">
         <span className="eyeline">Limited demo · Sample data</span>
         <h1>Step inside <em>Vilar.</em></h1>
-        <p>Assign a repair, move a turnover or follow a resident’s request. This demo covers the basics. <a className="underline" href="/pilot">Try the full platform for 60 days.</a></p>
+        <p>Assign a repair, complete a job as a vendor or follow a resident’s request. This demo covers the basics. <a className="underline" href="/pilot">Try the full platform for 60 days.</a></p>
         <div className="demo-bar">
           <div role="group" aria-label="Choose a workspace">
             {desks.map(([name],k)=><button key={name} onClick={()=>switchTo(k)} aria-pressed={active===k}>{name}</button>)}
@@ -70,11 +76,11 @@ export function DemoPage() {
           </div>
           <div className="result" aria-live="polite">
             <div key={i}>
-              <span>0{i + 1} / 04</span>
+              <span>0{i + 1} / 0{steps.length}</span>
               <b>{steps[i][1]}</b>
               <p>{steps[i][2]}</p>
               <a className="v-btn" href={steps[i][3]}>
-                {i === 3 ? "Sign in" : "Try this task"}{" "}
+                {steps[i][3] === APP_URL ? "Sign in" : "Try this task"}{" "}
                 <ArrowUpRight size={17} />
               </a>
             </div>

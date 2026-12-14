@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   alternates: {canonical:"/demo"},
   title: "Interactive Demo",
   description:
-    "Open the Vilar AI application to walk through Manager OS, Head Office Command, and OpenLobby workflows.",
+    "Try Vilar’s limited demo with sample data. Explore Manager OS, Vendor, Resident and Head Office workspaces.",
 };
 
 export default function Page() {

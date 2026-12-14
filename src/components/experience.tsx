@@ -1,6 +1,5 @@
 "use client";
 import { interest } from "@/lib/interest";
-import { TurnoverBoard } from "./turnover-board";
 import { LyaOrb } from "@/components/brand/lya-orb";
 import { useEffect, useRef, useState } from "react";
 import { ParkingDemo, AutomationDemo } from "./examples";
@@ -322,6 +321,25 @@ function ManagerTask(){
     </div>
   </div>
 }
+function VendorTask() {
+  const [stage, setStage] = useState(0);
+  return <div className="task-sample">
+    <div className="task-head">
+      <span>Assigned work · Unit 1002</span>
+      <b aria-live="polite">{["Assigned", "In progress", "Completed"][stage]}</b>
+    </div>
+    <strong>Loose cabinet hinge</strong>
+    <div className="task-copy">The pantry door needs a hinge adjustment.</div>
+    <div className="task-line"><i style={{width: (stage + 1) * 100 / 3 + "%"}} /></div>
+    <div className="task-footer">
+      <i>NS</i><div>Northline Services<small>Service vendor</small></div>
+      <button type="button" onClick={() => setStage((stage + 1) % 3)}>
+        {stage === 1 && <Check size={16} />}
+        {["Start work", "Mark completed", "Reset example"][stage]}
+      </button>
+    </div>
+  </div>;
+}
 function Occupancy(){
   const [site,select]=useState(0);
   const properties=[["Alderwynn Place","residence",213,220],["Corvath Heights","corvath",173,185]] as const;
@@ -346,9 +364,9 @@ export function Desk() {
   const views = [
     ["Manager", "dash", "Assign a work order and check today’s requests."],
     [
-      "Turnovers",
-      "turns",
-      "Drag a suite to its next stage or open it to change status.",
+      "Vendor",
+      "vendor",
+      "Review an assigned repair, start work and mark the job complete.",
     ],
     [
       "Resident",
@@ -381,7 +399,7 @@ export function Desk() {
             <ArrowUpRight aria-hidden size={16} className="inline-block" />
           </a>
         </div>
-        {view===0?<ManagerTask/>:view===1?<TurnoverBoard/>:view===3?<Occupancy/>:<div
+        {view===0?<ManagerTask/>:view===1?<VendorTask/>:view===3?<Occupancy/>:<div
           className="build-photo desk-model resident-room"
           style={{backgroundImage:"url(/models/resident.webp)"}}
         >
