@@ -787,3 +787,29 @@ body > header:has(#product-menu) {background:#0b1317fa!important}
   .room-copy strong:before{content:"";display:inline-block;width:6px;height:6px;vertical-align:middle;border-radius:50%;margin-right:7px;background:#728689}
   .handoff-scenes button[aria-pressed=true] strong:before{background:var(--signal);box-shadow:0 0 12px #b7f744bb}
 }
+
+/* The player scrolls independently, while the close control stays in reach. */
+.cinema[data-slot="dialog-content"] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+  max-height: min(94dvh, calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+}
+.cinema > :not(.film-tabs, [data-slot="dialog-close"], [data-slot="dialog-title"]) {
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+@media (max-width: 700px) {
+  .film-scene h3 { min-height: 2.08em; }
+  .film-scene p { min-height: 4.5em; }
+  .film-controls { padding-block: 7px; }
+  .film-jump { justify-content: center; }
+  .film video { max-height: min(34svh, max(128px, 94svh - 406px)); }
+}
+@media (max-width: 700px) and (max-height: 720px) {
+  .film-scene div { padding: 10px 12px; }
+  .film-scene h3 { font-size: 22px; }
+  .film-scene a { margin-top: 6px; }
+  .film-jump button { padding: 8px; }
+}

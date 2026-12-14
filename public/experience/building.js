@@ -8,14 +8,17 @@
  const tower=$('.tower'),panel=$('.request-panel'),exit=$('#exit-tour'),tabs=$$('.unit-switch button');
  const turn=36, radius=300/Math.tan(Math.PI/10), height=275;
  let current=-1,zoom=1,pose={yaw:0,pitch:0,y:0,distance:0},run=0,ready=false,glide=0,dx=0,dy=0;
- const texture=new Image();texture.src='apartments.webp';
+ let releaseTimer;
  const make=(parent,cls)=>{const el=document.createElement('div');el.className=cls;parent.append(el);return el};
  function construct(){
   if(ready)return;
-  for(let face=-2;face<=2;face++){
+  // Keep only the nearby floors and facades composited on small screens.
+  const compact=mobile.matches;
+  const sides=compact?1:2;
+  for(let face=-sides;face<=sides;face++){
    const bay=make(tower,'bay');
    bay.style.transform='rotateY('+face*turn+'deg) translateZ('+radius+'px)';
-   for(let floor=2;floor<=11;floor++){
+   for(let floor=compact?4:2;floor<=(compact?10:11);floor++){
     const match=units.find(u=>u.floor===floor&&u.face===face);
     const suite=make(bay,'suite dim');
     suite.style.transform='translateY('+(7-floor)*height+'px)';
@@ -35,6 +38,7 @@
  }
  function layout(){
   const width=hero.clientWidth,h=hero.clientHeight,small=mobile.matches;
+  if(!width||!h)return;
   const bottom=h-$('.cta').getBoundingClientRect().bottom+hero.getBoundingClientRect().top;
   const size=small?Math.min(width*.9,(bottom-131)*2.1):Math.min(width*.455,h*1.02);
   zoom=size/600;
@@ -70,7 +74,7 @@
  }
  function openUnit(k){
   const enter=current===-1;if(current===k)return;
-  if(enter){construct();layout();hero.classList.add('inspecting');signals.inert=true;panel.hidden=false}
+  if(enter){clearTimeout(releaseTimer);construct();layout();hero.classList.add('inspecting');signals.inert=true;panel.hidden=false}
   current=k;
   const u=units[k];tabs.forEach((b,i)=>b.setAttribute('aria-pressed',k===i));
   $('.request-head .status-icon').innerHTML=icon(u.icon);
@@ -79,6 +83,10 @@
   move(k,enter);
   if(enter){
    tabs[k].focus({preventScroll:true});
+   if(parent!==window){
+    parent.postMessage({action:'show-unit'},location.origin);
+    return;
+   }
    const r=hero.getBoundingClientRect();
    const topLimit=mobile.matches?$('.cta').getBoundingClientRect().bottom:r.top+r.height*.444-zoom*128;
    const offset=panel.getBoundingClientRect().bottom-innerHeight+18;
@@ -92,7 +100,14 @@
   if(current===-1)return;
   const k=current;current=-1;cancelAnimationFrame(run);cancelAnimationFrame(glide);run=0;
   hero.classList.remove('inspecting');signals.inert=false;panel.hidden=true;near=false;draw(performance.now());
-  spots[k].focus({preventScroll:true})
+  spots[k].focus({preventScroll:true});
+  releaseTimer=setTimeout(()=>{
+   if(current!==-1)return;
+   tower.replaceChildren();
+   tower.style.transform='';
+   units.forEach(u=>delete u.el);
+   ready=false;
+  },reduce.matches?0:620)
  }
  function hover(){
   if(current<0||reduce.matches||run)return;

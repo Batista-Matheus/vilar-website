@@ -36,7 +36,10 @@ const chapters = [
     "/residents/",
   ],
 ];
+const compact = () => window.matchMedia("(max-width: 700px), (pointer: coarse) and (max-height: 600px)").matches;
+
 function Film() {
+  const { closePromo } = usePromo();
   const ref = useRef<HTMLVideoElement>(null);
   const [time, update] = useState(0),
     [playing, set] = useState(false),
@@ -55,7 +58,15 @@ function Film() {
           preload="auto"
           poster="/models/tower.webp"
           onError={() => fail(true)}
-          onTimeUpdate={(e) => update(e.currentTarget.currentTime)}
+          onTimeUpdate={({ currentTarget }) => {
+            const t = currentTarget.currentTime;
+            if (Number.isFinite(t)) update(Math.max(0, Math.min(15, t)));
+          }}
+          onEnded={() => {
+            set(false);
+            update(15);
+            if (compact()) closePromo();
+          }}
           onPlay={() => set(true)}
           onPause={() => set(false)}
           src="/models/tour.mp4"
@@ -72,7 +83,7 @@ function Film() {
       </div>
       <div className="film-controls">
         <button
-          onClick={() => (playing ? ref.current?.pause() : ref.current?.play())}
+          onClick={() => (playing ? ref.current?.pause() : ref.current?.play().catch(() => set(false)))}
           aria-label={playing ? "Pause tour" : "Play tour"}
         >
           {playing ? <Pause /> : time >= 14.99 ? <RotateCcw /> : <Play />}
@@ -111,15 +122,29 @@ function Film() {
 export function Cinema() {
   const { open, setOpen } = usePromo(),
     [product, choose] = useState(false);
+  const restore = useRef<number | null>(null);
   return (
     <Dialog
       open={open}
+      onOpenChangeComplete={(visible) => {
+        if (!visible && restore.current !== null) {
+          const top = restore.current;
+          restore.current = null;
+          window.scrollTo({ top, behavior: "instant" });
+        }
+      }}
       onOpenChange={(v) => {
         setOpen(v);
         if (!v) choose(false);
       }}
     >
-      <DialogContent className="cinema">
+      <DialogContent
+        className="cinema"
+        initialFocus={() => {
+          if (compact()) restore.current = window.scrollY;
+          return true;
+        }}
+      >
         <DialogTitle className="sr-only">Vilar walkthrough</DialogTitle>
         <div className="film-tabs">
           <button aria-pressed={!product} onClick={() => choose(false)}>

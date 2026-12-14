@@ -14,7 +14,12 @@ import { APP_URL, DEMO_URL } from "@/lib/links";
 import { isProductPath, leadingNav, primaryNav, productNav } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
-const company = [{href:"/about",label:"About Vilar"},{href:"/pilot",label:"60-day pilot"},{href:"/fr",label:"Français"}];
+import { LanguageLink, useFrench } from "./language";
+
+function useCompanyLinks() {
+  const fr = useFrench();
+  return [{href:"/about",label:"About Vilar"},{href:"/pilot",label:"60-day pilot"},{href:fr?"/fr/faq":"/faq",label:"FAQ"}];
+}
 const EASE = [0.2, 0.8, 0.2, 1] as const;
 
 function NavBadge({ label }: { label: string }) {
@@ -38,6 +43,7 @@ function Underline({ reduce }: { reduce: boolean | null }) {
 }
 
 function ProductMenu({ pathname, reduce }: { pathname: string; reduce: boolean | null }) {
+  const company = useCompanyLinks();
   const [open, setOpen] = useState(false);
   const wrapper = useRef<HTMLDivElement>(null);
   // Finance has its own top-level link, so only underline Product for the other modules.
@@ -162,6 +168,7 @@ function TopLink({
 export function SiteHeader() {
   const pathname = usePathname().replace(/\/$/,"") || "/";
   const { openWalkthrough } = useBooking();
+  const company = useCompanyLinks();
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const reduce = useReducedMotion();
@@ -230,6 +237,7 @@ export function SiteHeader() {
               >
                 <div className="flex h-14 items-center justify-between border-b border-white/[0.08] px-5">
                   <Logo />
+                  <LanguageLink compact />
                   <Button
                     type="button"
                     variant="ghost-dark"
@@ -307,7 +315,8 @@ export function SiteHeader() {
             </nav>
           </LayoutGroup>
 
-          <div className="flex shrink-0 items-center gap-3">
+          <div className="header-tools flex shrink-0 items-center gap-3">
+            <LanguageLink compact />
             <a
               href={APP_URL}
               className="flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 text-sm text-[#A1A1AA] transition-colors duration-150 hover:text-[#FAFAFA]"

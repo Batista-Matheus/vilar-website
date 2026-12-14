@@ -22,18 +22,25 @@ export function Scene({ mode, dark = false }: { mode: "building" | "voice"; dark
     const frame = ref.current!;
     const measure = () => {
       const el = frame.contentDocument?.querySelector("section");
-      if (el)
-        frame.style.height =
-          mode === "voice" || frame.clientWidth <= 700
-            ? el.offsetHeight + "px"
-            : "";
+      if (!el || !frame.clientWidth || !el.offsetHeight) return;
+      const height = mode === "voice" || frame.clientWidth <= 700 ? el.offsetHeight + "px" : "";
+      if (frame.style.height !== height) frame.style.height = height;
     };
     function receive(e: MessageEvent) {
       if (e.source !== frame.contentWindow || e.origin !== location.origin)
         return;
       if (e.data?.action === "pilot") openBooking();
       else if (e.data?.action === "promo") openPromo();
-      else measure();
+      else if (mode === "building" && e.data?.action === "show-unit") {
+        const panel = frame.contentDocument?.querySelector(".request-panel");
+        if (!panel) return;
+        const bottom = frame.getBoundingClientRect().top + panel.getBoundingClientRect().bottom;
+        const offset = bottom + 14 - (window.visualViewport?.height ?? window.innerHeight);
+        if (offset > 0) window.scrollBy({
+          top: offset,
+          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+        });
+      } else measure();
     }
     measure();
     frame.addEventListener("load", measure);

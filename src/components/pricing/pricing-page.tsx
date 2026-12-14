@@ -196,6 +196,7 @@ export function PricingPage() {
               </AccordionItem>
             ))}
           </Accordion>
+          <a href="/faq/" className="faq-more">Browse all FAQs →</a>
         </div>
       </section>
 
