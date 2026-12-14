@@ -71,6 +71,16 @@ export function NavigationEffects() {
   useEffect(() => {
     const page = path.split("/")[1];
     if(["demo","pricing","compare","pilot"].includes(page))interest(page);
+    const date = new Intl.DateTimeFormat("sv-SE", {timeZone:"America/Toronto"}).format(new Date());
+    try {
+      for(const event of (page==="demo" ? ["visit","demo_session"] : ["visit"])) {
+        const key="vilar-count-"+event;
+        if(sessionStorage.getItem(key)!==date) {
+          sessionStorage.setItem(key,date);
+          interest(event);
+        }
+      }
+    } catch { /* Skip measurement when storage is unavailable. */ }
     const root = document.documentElement;
     const update = () => {
       root.classList.toggle("past", scrollY > 32);
