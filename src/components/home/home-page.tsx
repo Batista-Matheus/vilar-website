@@ -657,8 +657,8 @@ const pricingRows = [
   },
   {
     name: "Enterprise",
-    price: "From CAD $6.95",
-    note: "Custom integrations and dedicated support",
+    price: "Custom Pricing",
+    note: "Choose your modules, integrations and support",
   },
 ];
 
@@ -701,7 +701,7 @@ function PricingStrip() {
                 </p>
                 <p className="font-mono text-sm tabular-nums text-brand">
                   {row.price}
-                  <span className="ml-2 text-zinc-300">/ unit / mo</span>
+                  {row.name!=="Enterprise" && <span className="ml-2 text-zinc-300">/ unit / mo</span>}
                 </p>
                 <p className="text-sm text-zinc-300">{row.note}</p>
               </div>

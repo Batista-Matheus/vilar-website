@@ -2,7 +2,8 @@
 import {useState} from "react";
 import Link from "next/link";
 import {PricingHoursVisual,featuresFr} from "../heroes/pricing-hours";
-import {tiers,regular,total,enterprise} from "@/lib/rates";
+import {EnterpriseRow} from "./enterprise";
+import {tiers,regular,total} from "@/lib/rates";
 import {Perpetual} from "./perpetual";
 const money=(n:number)=>n.toLocaleString("fr-CA",{style:"currency",currency:"CAD"});
 export function FrenchPricing(){
@@ -19,9 +20,9 @@ export function FrenchPricing(){
  <p>Tarifs mensuels pour un immeuble, minimums compris. <a href="#configure">Modifier le nombre de logements</a></p>
  <div className="tier-grid">{tiers.map((p,i)=><article key={p.name} className={regular(i)?"launch":""}>
  <div><h3>{p.name}{!!regular(i)&&<em>{i===3?"Meilleur choix · Lancement":"Lancement"}</em>}</h3><p>{featuresFr[i]}</p></div>
- <div><strong>{i===enterprise?"Dès ":""}{!!regular(i)&&<s>{money(regular(i)/100)}</s>}{money(p.rate/100)}</strong><small>par logement par mois</small></div>
- <div><b>{i===enterprise?"Dès ":""}{money(total(units,i))} / mois</b><small>Minimum de {money(p.min)}{i===enterprise?" · Sur devis":""}</small></div>
- <a href="#configure" onClick={()=>setPlan(i)}>{plan===i?"Voir le forfait":"Choisir"} →</a></article>)}</div>
+ <div><strong>{!!regular(i)&&<s>{money(regular(i)/100)}</s>}{money(p.rate/100)}</strong><small>par logement par mois</small></div>
+ <div><b>{money(total(units,i))} / mois</b><small>Minimum de {money(p.min)}</small></div>
+ <a href="#configure" onClick={()=>setPlan(i)}>{plan===i?"Voir le forfait":"Choisir"} →</a></article>)}<EnterpriseRow units={units}/></div>
  <div className="build-link"><div><h3>Des besoins particuliers?</h3><p>Ajoutez des modules au forfait Core.</p></div><a className="v-btn" href="#configure" onClick={()=>setPlan(-1)}>À la carte →</a></div>
  <p className="mt-6">Les abonnements mensuels sont sans frais d’ouverture. Le devis précise les minutes incluses, le matériel, les dépassements, la durée de l’offre et le renouvellement. <Link href="/fr/pilot">Découvrir l’essai gratuit de 60 jours</Link></p>
  <p><Link href="/fr/faq">Consulter la foire aux questions →</Link></p>
