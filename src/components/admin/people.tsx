@@ -72,7 +72,7 @@ export function People({leads,preview,close,request}:Props){
       {data&&<>
         <div className="va-full va-access-tabs">{["Directory","Residents","Staff","Modules"].map(n=><button key={n} className={"va-btn"+(tab===n?" primary":"")} disabled={busy} onClick={()=>go(n)}>{n}</button>)}</div>
         {tab==="Directory"&&<>
-          <div className="va-request va-grant"><strong>{data.people.length} people · {data.units.length} units</strong><p>{data.modules.length} enabled modules</p></div>
+          <div className="va-request va-grant"><strong>{data.people.length} {data.people.length===1?"person":"people"} · {data.units.length} {data.units.length===1?"unit":"units"}</strong><p>{data.modules.length} enabled {data.modules.length===1?"module":"modules"}</p></div>
           <label className="va-full">Find a person<input type="search" value={filter} onChange={e=>search(e.target.value)} placeholder="Name, email or unit"/></label>
           {!list.length&&<p className="va-note">No matching people. Import residents or add staff to this building.</p>}
           {list.map(p=><button key={p.id} className="va-full va-person" disabled={busy} onClick={()=>go("Profile",p)}>
@@ -90,8 +90,8 @@ export function People({leads,preview,close,request}:Props){
           }}/></label>
           <a className="va-import" download="Vilar-residents.csv" href="data:text/csv;charset=utf-8,Unit%2CName%2CEmail%0A101%2CAlex%20Sample%2Calex%40example.invalid">Template</a>
           <label className="va-full">CSV rows<textarea rows={5} value={raw} placeholder={"Unit,Name,Email\n101,Alex Sample,alex@example.invalid"} onChange={e=>{change(e.target.value);stage([]);warn("")}}/></label>
-          {drafts.length?<><div className="va-request va-list"><strong>{drafts.length} residents ready</strong>{drafts.map(d=><p key={d.email}>{d.unit} · {d.name} · {d.email}</p>)}</div>
-            <button className="va-full va-btn primary" disabled={busy} onClick={()=>void run("import",drafts)}>Save {drafts.length} residents</button></>:
+          {drafts.length?<><div className="va-request va-list"><strong>{drafts.length} {drafts.length===1?"resident":"residents"} ready</strong>{drafts.map(d=><p key={d.email}>{d.unit} · {d.name} · {d.email}</p>)}</div>
+            <button className="va-full va-btn primary" disabled={busy} onClick={()=>void run("import",drafts)}>Save {drafts.length} {drafts.length===1?"resident":"residents"}</button></>:
           <button className="va-full va-btn primary" disabled={busy} onClick={()=>{try{stage(residentRows(raw,data.units,data.people));warn("")}catch(e){warn((e as Error).message)}}}>Validate and review</button>}
         </>}
         {tab==="Staff"&&<form className="va-full va-staff" onSubmit={e=>{
