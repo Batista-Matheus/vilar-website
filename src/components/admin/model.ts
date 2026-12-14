@@ -3,9 +3,9 @@ export const stages = ["New","Contacted","Walkthrough","Pilot","Customer","Lost"
 export type Stage = typeof stages[number];
 export const colors = ["#4c85ed","#8a70e5","#f6ae42","#0bb6a2","#83bd29","#86949f"];
 export const plans = [...tiers.map(t=>t.name),"Custom"];
-export type Pilot = {lead_id:string;building:string;manager_email:string;modules:string[];starts:string;ends:string};
+export type Pilot = {units_loaded?:number;mail_state?:string;mailed_at?:string;valid_until?:string;activated_at?:string;lead_id:string;building:string;manager_email:string;modules:string[];starts:string;ends:string};
 export type Lead = {
-  pilot?:Pilot; approval?:Pilot & {address:string};
+  pilot?:Pilot; resend?:boolean; approval?:Pilot & {address:string;unit_numbers:string[]};
   id:string; revision:number; kind:"lead";company:string; name:string; email:string; units:number;
   stage:Stage; plan:string;amount:number; start:string;won:string;meeting:string;follow:string;
   next:string; owner:string; notes:string; created:string; request:string;

@@ -1,3 +1,4 @@
+import { Onboarding } from "./onboarding";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { X, ChevronDown } from "lucide-react";
 import { cad, dateLabel, plus, plans, price, stages, type RecordItem, type Lead, type Stage } from "./model";
@@ -18,7 +19,7 @@ export function Drawer({onClose,title,children}:{onClose:()=>void;title:string;c
 export function Editor({item,save,close,today,preview}:{item:RecordItem;save:(r:RecordItem)=>Promise<void>;close:()=>void;today:string;preview:boolean}){
   const [draft,set]=useState(item);
   const [setup,configure]=useState(false);
-  const [modules,choose]=useState(["work_orders","unit_turnovers","vendors","compliance_records"]);
+  const [resending,resend]=useState(false);
   const features=[["work_orders","Work orders"],["unit_turnovers","Turnovers"],["vendors","Vendors"],["compliance_records","Compliance"]];
   const [busy,lock]=useState(false), [error,warn]=useState("");
   const lead=draft.kind==="lead"?draft:null;
@@ -38,32 +39,10 @@ export function Editor({item,save,close,today,preview}:{item:RecordItem;save:(r:
   const title=(draft.id?"Edit ":"Add ")+(lead?"lead":"monthly cost");
   function dismiss(){if(!busy)close()}
   if(setup&&lead)return <Drawer onClose={dismiss} title="Approve a pilot">
-    <form onSubmit={async e=>{
-      e.preventDefault();if(busy)return;
-      const values=new FormData(e.currentTarget);
-      lock(true);warn("");
-      try{
-        await save({...lead,approval:{lead_id:lead.id,modules,building:String(values.get("building")).trim(),address:String(values.get("address")).trim(),
-          manager_email:String(values.get("manager")).trim(),starts:today,ends:plus(today,60)}});
-      }catch(e){warn(e instanceof Error?e.message:"Unable to activate.");lock(false)}
-    }}>
-      <div className="va-fields">
-        <div className="va-request va-grant"><strong>{lead.company} · {lead.units} units</strong>
-          <p>{preview?"Simulation only · Fictional data":"Vilar OS · One new building"}</p>
-          <p>{dateLabel(today,true)} – {dateLabel(plus(today,60),true)} · 60 days</p></div>
-        <label className="va-full">Building name<input name="building" required minLength={2} maxLength={140} placeholder="Maple Court"/></label>
-        <label className="va-full">Street address and city<input name="address" required minLength={4} maxLength={240} placeholder="100 Example St, Toronto"/></label>
-        <label className="va-full">Manager account<input name="manager" required type="email" maxLength={254} placeholder="manager@example.ca"/></label>
-        <p className="va-note">Use a confirmed Supabase account with no existing role. Verify the address with the client first. No invitation is sent here.</p>
-        <div className="va-full"><strong>Building modules</strong></div>
-        {features.map(([id,name])=><button type="button" className="va-option" key={id} disabled={id==="work_orders"} aria-pressed={modules.includes(id)} onClick={()=>choose(prev=>prev.includes(id)?prev.filter(v=>v!==id):[...prev,id])}>
-          <span>{modules.includes(id)?"✓":"+"}</span>{name}</button>)}
-        <label className="va-full va-consent"><input type="checkbox" required/><span>{preview?"Simulate this approval in my browser.":"Create the building and grant this manager access now."}</span></label>
-        <p className="va-note">Follow-up on day 55. Access ends on day 60 unless the lead becomes a customer. No automatic billing.</p>
-      </div>
-      <div className="va-dfoot">{error&&<p role="alert">{error}</p>}<button type="button" className="va-btn" disabled={busy} onClick={()=>{configure(false);warn("")}}>Back</button>
-        <button className="va-btn primary" disabled={busy} type="submit">{busy?"Saving…":preview?"Simulate pilot":"Activate pilot"}</button></div>
-    </form>
+    <Onboarding lead={lead} today={today} busy={busy} error={error} preview={preview} back={()=>{configure(false);warn("")}} submit={async record=>{
+      warn("");lock(true);
+      try{await save(record)}catch(e){warn((e as Error).message);lock(false)}
+    }}/>
   </Drawer>;
   return <Drawer onClose={dismiss} title={title}>
     <form onSubmit={async e=>{
@@ -77,6 +56,15 @@ export function Editor({item,save,close,today,preview}:{item:RecordItem;save:(r:
           {lead.pilot?<div className="va-request va-grant"><strong>{lead.pilot.building} · Vilar OS</strong>
             <p>{lead.pilot.manager_email}</p><p>{features.filter(([id])=>lead.pilot!.modules.includes(id)).map(([,name])=>name).join(" · ")}</p>
             <p>{lead.stage==="Customer"?"Customer access":lead.stage==="Lost"?"Access paused":"Access ends "+dateLabel(lead.pilot.ends,true)}</p>
+            {lead.pilot.units_loaded&&<>
+              <p>{lead.pilot.units_loaded} units imported · {preview?"Simulated":lead.pilot.activated_at?"Manager activated":lead.pilot.mail_state==="sent"?lead.pilot.valid_until?Date.parse(lead.pilot.valid_until)<Date.now()?"Invitation expired":"Invitation sent":"Sign-in instructions sent":lead.pilot.mail_state==="failed"?"Delivery failed":"Check email status"}</p>
+              {!preview&&!lead.pilot.activated_at&&item===draft&&(lead.stage==="Customer"||(lead.stage==="Pilot"&&today<lead.pilot.ends))&&
+                <button type="button" className="va-btn primary" style={{marginTop:12}} disabled={busy} onClick={async()=>{
+                  if(!resending){resend(true);return}
+                  lock(true);warn("");
+                  try{await save({...lead,resend:true})}catch(e){warn((e as Error).message);lock(false);resend(false)}
+                }}>{resending?"Confirm email resend":"Resend email"}</button>}
+            </>}
             <p>Saving Lost pauses access. Saving Customer keeps access active.</p></div>:
             lead.stage==="Pilot"?<p className="va-note">Tracking only. This record has no linked Vilar OS building.</p>:
             ["New","Contacted","Walkthrough"].includes(lead.stage)&&<div className="va-request">
