@@ -190,6 +190,68 @@ async function activate(input:Record<string,unknown>){
   return slot.email;
 }
 
+async function sendAccess(to:string,subject:string,text:string){
+  const key=env("RESEND_API_KEY").match(/re_[A-Za-z0-9_]+/)?.[0],from=env("PILOT_NOTIFY_FROM");
+  if(!key||!from)return false;
+  const res=await fetch("https://api.resend.com/emails",{method:"POST",redirect:"error",
+    headers:{"Content-Type":"application/json",Authorization:"Bearer "+key},
+    body:JSON.stringify({from,to:[to],subject,text}),signal:AbortSignal.timeout(7000)});
+  return res.ok;
+}
+async function recover(email:string){
+  const ack=()=>reply({ok:true},202);
+  if(!/^[a-z0-9._+-]+@[a-z0-9.-]+[.][a-z]+$/.test(email)||tooFrequent("recover:"+email))return ack();
+  try{
+    const slot=await call("rest/v1/rpc/vilar_begin_recovery",null,{method:"POST",body:JSON.stringify({p_email:email})});
+    if(!slot.ok||await slot.json()!==true)return ack();
+    const created=await call("auth/v1/admin/generate_link",null,{method:"POST",body:JSON.stringify({type:"recovery",email})});
+    if(!created.ok)return ack();
+    const link=await created.json();
+    if(link.email!==email||!/^\w{40,128}$/.test(link.hashed_token))return ack();
+    const sent=await sendAccess(email,"Vilar · Reset your password",
+      "Use this single-use link to set a new password. Do not forward it.\n\nhttps://app.vilar.ca/#recover="+link.hashed_token+
+      "\n\nYour authenticator is still required if you enabled two-step verification. If you did not request this, ignore this message.");
+    if(!sent)console.error("[vilar] recovery delivery unavailable");
+  }catch{console.error("[vilar] recovery unavailable")}
+  return ack();
+}
+
+async function secondFactor(token:string,code:unknown){
+  if(typeof code!=="string"||!/^\d{6}$/.test(code))return null;
+  const current=await call("auth/v1/user",token);
+  if(!current.ok)return null;
+  const factor=(await current.json()).factors?.find((f:{factor_type:string;status:string})=>f.factor_type==="totp"&&f.status==="verified");
+  if(!factor||!/^[a-f0-9-]{36}$/i.test(factor.id))return null;
+  const path="auth/v1/factors/"+factor.id;
+  const challenge=await call(path+"/challenge",token,{method:"POST",body:"{}"});
+  if(!challenge.ok)return null;
+  const verify=await call(path+"/verify",token,{method:"POST",body:JSON.stringify({challenge_id:(await challenge.json()).id,code})});
+  return verify.ok?await verify.json():null;
+}
+async function directory(actor:string,input:Record<string,unknown>){
+  const {lead,operation,values}=input;
+  if(typeof lead!=="string"||lead.length>100||typeof operation!=="string"||!["list","modules","import","permissions","revoke","invite"].includes(operation))return invalid();
+  const rpc=async(action:string,data:unknown)=>call("rest/v1/rpc/vilar_directory",null,{method:"POST",
+    body:JSON.stringify({p_actor:actor,p_lead:lead,p_action:action,p_input:data})});
+  const failed=()=>reply({error:"Check the building, unit and email. Accounts can only belong to one pilot. Wait one minute before resending."},409);
+  if(operation!=="invite"){
+    if(operation==="import"&&(!Array.isArray(values)||!values.length||values.length>500))return invalid();
+    const res=await rpc(operation,values||{});
+    return res.ok?reply(await res.json()):failed();
+  }
+  if(input.send!==true||typeof input.id!=="string")return invalid();
+  const secret=randomBytes(32).toString("hex"),hash=digest(secret);
+  const slot=await rpc("invite",{id:input.id,digest:hash});
+  if(!slot.ok)return failed();
+  const {email,kind,existing}=await slot.json();
+  const sent=await sendAccess(email,"Vilar OS · "+(kind==="resident"?"Resident":"Team")+" invitation",
+    "You have been invited to your building’s Vilar workspace.\n\n"+
+    (existing?"Use your existing password to accept.":"Choose your password to accept.")+
+    " This private link expires in 48 hours. Do not forward it.\n\nhttps://www.vilar.ca/admin/manager#"+
+    (existing?"existing":"person")+"="+secret+"\n\nIf you weren’t expecting this invitation, ignore it.").catch(()=>false);
+  await rpc("delivery",{digest:hash,sent});
+  return reply({sent});
+}
 async function managerMail(actor:string,id:string){
   const secret=randomBytes(32).toString("hex");
   const update=async(state:string)=>call("rest/v1/rpc/vilar_manager_mail",null,{method:"POST",body:JSON.stringify({
@@ -221,9 +283,10 @@ async function managerMail(actor:string,id:string){
 async function acceptManager(input:Record<string,unknown>){
   const expired=()=>reply({error:"This invitation is unavailable. Ask your Vilar contact for a fresh link."},400);
   const {token,password}=input;
-  if(typeof token!=="string"||!/^[a-f0-9]{64}$/.test(token)||typeof password!=="string"||password.length<12||Buffer.byteLength(password)>72)return invalid();
+  const person=input.action==="accept-person";
+  if(typeof token!=="string"||!/^[a-f0-9]{64}$/.test(token)||typeof password!=="string"||password.length<(person&&input.existing?1:12)||Buffer.byteLength(password)>72)return invalid();
   const claim=async (user:string|null)=>{
-    const res=await call("rest/v1/rpc/vilar_claim_manager",null,{method:"POST",body:JSON.stringify({p_digest:digest(token),p_user:user})});
+    const res=await call("rest/v1/rpc/"+(person?"vilar_claim_person":"vilar_claim_manager"),null,{method:"POST",body:JSON.stringify({p_digest:digest(token),p_user:user})});
     if(!res.ok)return null;
     return await res.json().catch(()=>null);
   };
@@ -231,7 +294,7 @@ async function acceptManager(input:Record<string,unknown>){
   if(!email||typeof email!=="string")return expired();
   if(tooFrequent("manager-"+digest(token)))return reply({error:"Please wait a minute before retrying."},429);
   // The secret was delivered exclusively to this address. Never change an existing account.
-  const create=await call("auth/v1/admin/users",null,{method:"POST",body:JSON.stringify({email,password,email_confirm:true})});
+  const create=person&&input.existing?new Response(null,{status:409}):await call("auth/v1/admin/users",null,{method:"POST",body:JSON.stringify({email,password,email_confirm:true})});
   let uid="";
   if(create.ok){
     const account=await create.json();
@@ -241,7 +304,10 @@ async function acceptManager(input:Record<string,unknown>){
     const login=await call("auth/v1/token?grant_type=password",null,{method:"POST",body:JSON.stringify({email,password})});
     if(login.ok){
       const s=await login.json();
-      if(s.user?.email===email&&s.user.email_confirmed_at&&!s.user.factors?.some((f:{status:string})=>f.status==="verified"))uid=s.user.id;
+      if(s.user?.email===email&&s.user.email_confirmed_at){
+        if(!s.user.factors?.some((f:{status:string})=>f.status==="verified"))uid=s.user.id;
+        else if((await secondFactor(s.access_token,input.code))?.access_token)uid=s.user.id;
+      }
       if(s.access_token)await call("auth/v1/logout?scope=local",s.access_token,{method:"POST"}).catch(()=>null);
     }
   }
@@ -264,7 +330,8 @@ export async function POST(req:Request){
       if(token)await call("auth/v1/logout?scope=local",token,{method:"POST"}).catch(()=>null);
       return reply({ok:true},200,"");
     }
-    if(input.action==="accept-manager")return await acceptManager(input);
+    if(input.action==="recover")return await recover(clean(input.email,254).toLowerCase());
+    if(input.action==="accept-person"||input.action==="accept-manager")return await acceptManager(input);
     if(input.action==="invite")return await invite(input);
     if(input.action==="activate"){
       const email=await activate(input);
@@ -279,15 +346,19 @@ export async function POST(req:Request){
       if(res.status===429)return reply({error:"Too many attempts. Please try again later."},429);
       if(res.status>=500)return unavailable();
       if(!res.ok)return denied();
-      const {access_token,expires_in}=await res.json();
+      const login=await res.json();
+      const verified=login.user?.factors?.some((f:{status:string})=>f.status==="verified");
+      if(verified&&!input.code)return reply({error:"Enter your six-digit authenticator code along with your email and password."},401);
+      const {access_token,expires_in}=verified?await secondFactor(login.access_token,input.code)||{}:login;
       if(!access_token||!await member(access_token))return denied();
       attempts.delete(email);
       console.info("[vilar] admin signed in");
       return reply({ok:true},200,access_token,Math.min(3600,Math.floor(Number(expires_in)||3600)));
     }
-    if(!["save","approve","onboard","resend-manager"].includes(input.action))return invalid();
+    if(!["save","approve","onboard","resend-manager","directory"].includes(input.action))return invalid();
     const user=await member(session(req));
     if(!user)return denied();
+    if(input.action==="directory")return await directory(user.id,input);
     if(input.action==="resend-manager"){
       if(typeof input.id!=="string"||input.send!==true)return invalid();
       return await managerMail(user.id,input.id)?reply({ok:true}):reply({error:"Unable to resend. Wait one minute, then check the pilot status and retry."},409);
@@ -296,7 +367,7 @@ export async function POST(req:Request){
       const {id,revision,modules}=input;
       if(typeof id!=="string"||!/^(lead|in)-[a-f0-9-]{1,70}$/i.test(id)||!Number.isSafeInteger(revision)||revision<1||
         !Array.isArray(modules)||!modules.includes("work_orders")||modules.length>4||
-        !modules.every(m=>["work_orders","unit_turnovers","vendors","compliance_records"].includes(m)))return invalid();
+        !modules.every(m=>["work_orders","unit_turnovers","vendors","compliance_records","inbox","amenities","parking","inspections","triage","access","finance","insights"].includes(m)))return invalid();
       const onboard=input.action==="onboard";
       const units=input.unit_numbers;
       if(onboard&&(input.send!==true||!Array.isArray(units)||!units.length||units.length>5000||

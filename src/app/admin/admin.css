@@ -263,3 +263,12 @@ body:has(.va-drawer[open]){overflow:hidden}
 .va-list{max-height:170px;overflow:auto;overflow-wrap:anywhere;margin-top:12px;font-size:.9rem}
 .va-fields summary{cursor:pointer;font-size:.92rem}
 .va-gate .join-copy{color:#d4e0e0;margin:14px 0 24px}
+
+.va .va-access-tabs{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:5px 0}
+.va .va-access-tabs .va-btn{font-size:.85rem;min-height:40px;padding:8px 12px}
+.va-fields .va-staff{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.va .va-person{background:#f5f7f8;border:1px solid #e0e6e7;border-radius:14px;padding:15px;display:grid;text-align:left;gap:5px;overflow-wrap:anywhere}
+.va .va-person:hover{border-color:#12635f}
+.va .va-person span{font-size:.9rem;color:#526369}
+.va .va-person small{color:#145b51;text-transform:capitalize}
+@media(max-width:420px){.va-fields .va-staff{grid-template-columns:minmax(0,1fr)}}

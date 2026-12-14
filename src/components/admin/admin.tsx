@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { LayoutDashboard, UsersRound, CalendarDays, Building2, ChartNoAxesCombined, Wallet, Search, Plus, X, Menu, Bell, ChevronRight, ChevronDown, BadgeCheck, RefreshCw, LogOut, RotateCcw, Download, Pencil, CircleDollarSign, Percent, LockKeyhole, CalendarCheck, MousePointerClick, Layers3, PanelLeft } from "lucide-react";
 import { asDay, blank, cad, dateLabel, daysLeft, fromAPI, plus, sample, stages, type Data, type Lead, type RecordItem } from "./model";
+import { People } from "./people";
 import { Drawer, Editor } from "./editor";
 import { Metric, Pipeline, Traffic } from "./charts";
 
@@ -43,7 +44,16 @@ export function Admin({preview}:{preview:boolean}){
       if(preview){
         let saved="";
         try{saved=localStorage.getItem(demoKey)||""}catch{}
-        set(saved?JSON.parse(saved):sample());
+        const initial:Data=saved?JSON.parse(saved):sample();
+        if(!initial.leads.some(l=>l.pilot)&&saved){
+          const example=initial.leads.find(l=>l.id==="sample-15"&&l.stage==="Pilot");
+          if(example)example.pilot=sample().leads.find(l=>l.id==="sample-15")?.pilot;
+        }
+        for(const l of initial.leads)if(l.pilot){
+          const local=localStorage.getItem("va-people-v1-"+l.id);
+          if(local)l.pilot.modules=JSON.parse(local).modules;
+        }
+        set(initial);
       }else {
         const snapshot=fromAPI(await api());
         if(current===sequence.current)set(snapshot);
@@ -83,7 +93,7 @@ export function Admin({preview}:{preview:boolean}){
       const password=values.get("password");
       if(activation && (password!==values.get("confirm")||new TextEncoder().encode(String(password)).length>72))
         throw Error("Passwords must match and fit within 72 bytes.");
-      await api({action:activation?"activate":"login",token:activation,email:values.get("email"),password});
+      await api({action:activation?"activate":"login",token:activation,email:values.get("email"),password,code:values.get("code")});
       if(activation)activate("");else await load();
     }
     catch(e){warn((e as Error).message);wait(false)}
@@ -91,6 +101,7 @@ export function Admin({preview}:{preview:boolean}){
   async function exit(){
     if(preview){
 
+      for(const key of Object.keys(localStorage))if(key.startsWith("va-people-v1-"))localStorage.removeItem(key);
       localStorage.removeItem(demoKey);set(sample());reset(n=>n+1);
     }else{
       try{await api({action:"logout"});sequence.current++;set(null);wait(false)}
@@ -132,10 +143,12 @@ export function Admin({preview}:{preview:boolean}){
         {sent?<p role="status">If you have a pending invitation, check your inbox for a private activation link.</p>:<>
         {!activation&&<label>Work email<input name="email" type="email" autoComplete="username" required/></label>}
         {!inviting&&<label>{activation?"New password · 12 characters minimum":"Password"}<input type="password" name="password" minLength={activation?12:1} autoComplete={activation?"new-password":"current-password"} required/></label>}
+        {!activation&&!inviting&&<label>Authenticator code if enabled<input inputMode="numeric" autoComplete="one-time-code" name="code" maxLength={6}/></label>}
         {activation&&<label>Confirm password<input type="password" name="confirm" autoComplete="new-password" minLength={12} required/></label>}
         <button type="submit" className="va-btn primary">{activation?"Activate and sign in":inviting?"Send activation email":"Sign in"}</button>
         </>}
         <button type="button" className="va-btn" onClick={()=>{invite(!activation&&!inviting);activate("");ack(false);warn("")}}>{activation||inviting?"Back to sign in":"Request my invitation"}</button>
+        {!activation&&!inviting&&<a href="/admin/recover" style={{textDecoration:"underline"}}>Forgot password?</a>}
         <small><LockKeyhole size={14}/> Authorized Vilar staff only</small>
       </form>}
     </div>
@@ -147,6 +160,7 @@ function Dashboard({data,preview,refresh,busy,error,exit,save}:{data:Data;previe
   const [page,select]=useState<Page>("Overview"),[menu,toggle]=useState(false),[collapsed,collapse]=useState(false);
   const [editing,edit]=useState<RecordItem|null>(null),[search,find]=useState(""),[filter,choose]=useState("All stages");
   const [notice,notify]=useState("");
+  const [directory,openPeople]=useState(false);
   const [resetting,confirmReset]=useState(false);
   const searchRef=useRef<HTMLInputElement>(null);
   const {leads,costs,traffic}=data;
@@ -209,9 +223,11 @@ function Dashboard({data,preview,refresh,busy,error,exit,save}:{data:Data;previe
             </button>
           </div>
         })}
+        <button title="People & access" onClick={()=>{toggle(false);openPeople(true)}}><UsersRound size={19}/><span>People &amp; access</span></button>
       </nav>
       <div className="va-base">
         <div className="va-env"><Layers3 size={18}/><span>{preview?"Preview mode":"Vilar Admin"}<small>{preview?"Sample data":"Supabase · Canada"}</small></span></div>
+        {!preview&&<button title="Two-step verification" onClick={()=>window.location.assign("https://app.vilar.ca/?security=1")}><LockKeyhole size={17}/><span>Two-step verification</span></button>}
         <button onClick={preview?()=>confirmReset(true):exit} title={preview?"Reset sample data":"Sign out"}>{preview?<RotateCcw size={17}/>:<LogOut size={17}/>}<span>{preview?"Reset sample data":"Sign out"}</span></button>
       </div>
     </aside>
@@ -291,6 +307,7 @@ function Dashboard({data,preview,refresh,busy,error,exit,save}:{data:Data;previe
         </div>}
       </div>
     </div>
+    {directory&&<People leads={leads} preview={preview} request={api} close={()=>{openPeople(false);refresh()}}/>}
     {editing&&<Editor item={editing} today={today} preview={preview} close={()=>edit(null)} save={async r=>{
       const msg=await save(r);edit(null);notify(msg||(r.kind==="lead"?r.approval?"Pilot simulated":"Lead saved":"Monthly cost saved"));
     }}/>}
