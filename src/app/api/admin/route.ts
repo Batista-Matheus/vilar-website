@@ -73,12 +73,13 @@ export async function GET(req:Request){
   try{
     const user=await member(session(req));
     if(!user)return denied();
-    const [inbox,records,traffic]=await Promise.all([
+    const [inbox,records,traffic,pilots]=await Promise.all([
       rows("rpc/vilar_admin_inbox?order=id.asc"),
       rows("vilar_admin_records?select=id,revision,kind,body,created_at&order=id.asc"),
-      rows("vilar_admin_traffic?order=day.desc&day=gte."+new Date(Date.now()-93*86400000).toISOString().slice(0,10))
+      rows("vilar_admin_traffic?order=day.desc&day=gte."+new Date(Date.now()-93*86400000).toISOString().slice(0,10)),
+      rows("vilar_admin_pilots?select=lead_id,building,manager_email,modules,starts,ends&order=lead_id.asc")
     ]);
-    return reply({email:user.email,inbox,records,traffic});
+    return reply({email:user.email,inbox,records,traffic,pilots});
   }catch{return unavailable()}
 }
 
@@ -120,6 +121,10 @@ async function save(input:Record<string,unknown>,user:string){
     if(imported && !rev){
       const existing=await rows("rpc/vilar_admin_inbox?select=id&id=eq."+id.slice(3));
       if(existing[0]?.id!==id.slice(3))return invalid();
+    }
+    if(rev){
+      const [pilot]=await rows("vilar_admin_pilots?select=starts&lead_id=eq."+id);
+      if(pilot&&(start!==pilot.starts||!["Pilot","Customer","Lost"].includes(stage)))return invalid();
     }
     body={...(imported?{}:contact),plan,stage,follow,meeting,start,won,amount,notes,
       owner:clean(input.owner,90),next:clean(input.next,200)};
@@ -219,9 +224,21 @@ export async function POST(req:Request){
       console.info("[vilar] admin signed in");
       return reply({ok:true},200,access_token,Math.min(3600,Math.floor(Number(expires_in)||3600)));
     }
-    if(input.action!=="save")return invalid();
+    if(input.action!=="save"&&input.action!=="approve")return invalid();
     const user=await member(session(req));
     if(!user)return denied();
+    if(input.action==="approve"){
+      const {id,revision,modules}=input;
+      if(typeof id!=="string"||!/^(lead|in)-[a-f0-9-]{1,70}$/i.test(id)||!Number.isSafeInteger(revision)||revision<1||
+        !Array.isArray(modules)||!modules.includes("work_orders")||modules.length>4||
+        !modules.every(m=>["work_orders","unit_turnovers","vendors","compliance_records"].includes(m)))return invalid();
+      const response=await call("rest/v1/rpc/vilar_approve_pilot",null,{method:"POST",body:JSON.stringify({
+        p_actor:user.id,p_id:id,p_revision:revision,p_modules:modules,p_building:clean(input.building,140),
+        p_address:clean(input.address,240),p_manager:clean(input.manager_email,254).toLowerCase()
+      })});
+      if(!response.ok)return reply({error:"Could not approve. Refresh the lead and check the building details. The manager needs a confirmed, unassigned Vilar OS account."},409);
+      return reply({ok:true});
+    }
     return await save(input,user.id);
   }catch{return unavailable()}
 }

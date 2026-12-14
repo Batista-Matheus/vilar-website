@@ -101,12 +101,20 @@ export function Admin({preview}:{preview:boolean}){
     if(preview&&data){
       const id=draft.id||crypto.randomUUID();
       const item={...draft,id,revision:draft.revision+1};
+      if(item.kind==="lead"&&item.approval){
+        item.pilot=item.approval;delete item.approval;
+        item.stage="Pilot";item.start=item.pilot.starts;item.follow=plus(item.start,55);item.next="Review pilot results";
+      }
       const next={...data};
       if(item.kind==="lead")next.leads=[item,...data.leads.filter(l=>l.id!==id)];
       else next.costs=[item,...data.costs.filter(c=>c.id!==id)];
       localStorage.setItem(demoKey,JSON.stringify(next));set(next);
     }else{
-      try{await api({...draft,action:"save"});await load(true)}
+      try{
+        if(draft.kind==="lead"&&draft.approval)await api({...draft.approval,id:draft.id,revision:draft.revision,action:"approve"});
+        else await api({...draft,action:"save"});
+        await load(true)
+      }
       catch(e){if((e as {status?:number}).status===401)set(null);throw e}
     }
   }
@@ -277,7 +285,7 @@ function Dashboard({data,preview,refresh,busy,error,exit,save}:{data:Data;previe
       </div>
     </div>
     {editing&&<Editor item={editing} today={today} preview={preview} close={()=>edit(null)} save={async r=>{
-      await save(r);edit(null);notify(r.kind==="lead"?"Lead saved":"Monthly cost saved");
+      await save(r);edit(null);notify(r.kind==="lead"?r.approval?preview?"Pilot simulated":"Pilot activated":"Lead saved":"Monthly cost saved");
     }}/>}
     {resetting&&<Drawer title="Reset sample data?" onClose={()=>confirmReset(false)}>
       <div className="va-fields"><p className="va-full">This replaces local changes with the original sample leads, costs and activity.</p></div>

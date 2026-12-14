@@ -19,6 +19,10 @@ global.fetch=async (target,options)=>{
     return Response.json(user);
   }
   assert.equal(options.headers.apikey,"sb_secret_fixture");
+  if(path.endsWith("/vilar_admin_pilots"))return Response.json([]);
+  if(path.endsWith("/vilar_approve_pilot")){
+    assert.equal(body.p_actor,user.id);assert.deepEqual(body.p_modules,["work_orders"]);return Response.json("building");
+  }
   if(path.endsWith("/vilar_admin_members"))return Response.json(access?[{user_id:user.id}]:[]);
   if(path.endsWith("/vilar_admin_count")){events.push(body.metric);return new Response(null,{status:204})}
   reads++;
@@ -47,6 +51,10 @@ const res=await POST(request(login));
 const cookie=res.headers.get("set-cookie").split(";")[0];
 assert.match(res.headers.get("set-cookie"),/Secure; HttpOnly; SameSite=Strict/);
 assert.equal((await res.text()).includes(token),false);
+const approval={action:"approve",id:"in-"+user.id,revision:1,modules:["work_orders"],manager_email:"manager@example.invalid",building:"Testing",address:"Test road"};
+assert.equal((await POST(request(approval))).status,401);
+assert.equal((await POST(request({...approval,modules:["private"]},cookie))).status,400);
+assert.equal((await POST(request({...approval,user:"fake"},cookie))).status,200);
 const get=()=>GET(request(undefined,cookie));
 const fetchData=await get();
 assert.match(fetchData.headers.get("cache-control"),/no-store/);

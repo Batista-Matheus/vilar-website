@@ -23,3 +23,9 @@ The commercial workspace lives at /admin in the Next.js website. It has no marke
 
 Run node tests/admin.mjs and node tests/requests.mjs on Node 24. Both suites use in-memory HTTP fixtures. Run npm run build for the server deployment and bash showcase.sh for the static sample. The static build must not receive live data.
 
+
+## Building approvals
+
+Apply the vilar_pilot_grants migration and deploy the Vilar OS pilot workspace first. Save a lead and reopen it from Leads. Choose Set up pilot. Verify building details and a dedicated, confirmed manager email independently. Manager accounts are provisioned separately. No outreach or invoice is generated. Each manager can hold one pilot grant. The pilot is isolated from regular roles, company data, and demo content. Only work orders and the selected turnover, vendor and compliance tools are active. The workspace shows the newest 200 records per module. Standard customer onboarding to the full platform remains separate.
+
+Approval creates an organization and building, binds the verified account, and starts a 60-day pilot in Toronto time. It requires the current lead revision. Customer keeps this grant active, Lost pauses it, and Pilot restores only the original time window. These stages change access immediately. A CRM-only pilot without a grant never authorizes a login. Use the static showcase for simulations.
