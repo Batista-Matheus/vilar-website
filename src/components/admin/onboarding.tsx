@@ -3,10 +3,10 @@ import { ArrowRight, Check, Upload, Download } from "lucide-react";
 import { dateLabel, plus, type Lead } from "./model";
 import { consecutive, parseUnits } from "./units";
 
-const features=[["work_orders","Work orders"],["unit_turnovers","Turnovers"],["vendors","Vendors"],["compliance_records","Compliance"]];
+import {features,bundled} from "./directory";
 const steps=["Building","Units","Review"];
 export function Onboarding({lead,busy,today,preview,back,submit,error}:{lead:Lead;busy:boolean;today:string;preview:boolean;back:()=>void;submit:(l:Lead)=>Promise<void>;error:string}){
-  const [step,go]=useState(0),[modules,choose]=useState(features.map(([id])=>id));
+  const [step,go]=useState(0),[modules,choose]=useState(bundled(lead.plan));
   const [building,name]=useState(""),[address,locate]=useState(""),[email,contact]=useState("");
   const [raw,change]=useState(""),[first,start]=useState("101"),[problem,warn]=useState("");
   const [reading,read]=useState(false);
@@ -31,7 +31,8 @@ export function Onboarding({lead,busy,today,preview,back,submit,error}:{lead:Lea
       <label className="va-full">Street address and city<input required minLength={4} maxLength={240} value={address} onChange={e=>locate(e.target.value)} placeholder="100 Example St, Toronto"/></label>
       <label className="va-full">Manager email<input required type="email" maxLength={254} value={email} onChange={e=>contact(e.target.value)} placeholder="manager@example.ca"/></label>
       <p className="va-note">A new manager will receive a private setup link. An existing, verified manager without another assignment can sign in directly.</p>
-      <div className="va-full"><strong>Building modules</strong></div>
+      <div className="va-full"><strong>Building modules · {lead.plan}</strong></div>
+      <p className="va-note">Adjust access for this building. Inspections, call triage, visitor logs and ledger entries are manual. AI, door hardware, phone lines and ERP sync require separate connections.</p>
       {features.map(([id,label])=><button type="button" className="va-option" key={id} disabled={id==="work_orders"} aria-pressed={modules.includes(id)} onClick={()=>choose(prev=>prev.includes(id)?prev.filter(v=>v!==id):[...prev,id])}>
           <span>{modules.includes(id)?"✓":"+"}</span>{label}</button>)}</>:step===1?<><div className="va-full"><strong>Import unit numbers</strong></div>
         <p className="va-note">Use one column with a Unit header. Leave out resident names, rent and contact information. You can also paste a list below.</p>

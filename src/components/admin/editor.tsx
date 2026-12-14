@@ -1,3 +1,4 @@
+import {features} from "./directory";
 import { Onboarding } from "./onboarding";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { X, ChevronDown } from "lucide-react";
@@ -20,7 +21,6 @@ export function Editor({item,save,close,today,preview}:{item:RecordItem;save:(r:
   const [draft,set]=useState(item);
   const [setup,configure]=useState(false);
   const [resending,resend]=useState(false);
-  const features=[["work_orders","Work orders"],["unit_turnovers","Turnovers"],["vendors","Vendors"],["compliance_records","Compliance"]];
   const [busy,lock]=useState(false), [error,warn]=useState("");
   const lead=draft.kind==="lead"?draft:null;
   const imported=lead?.id.startsWith("in-");

@@ -7,7 +7,7 @@ The commercial workspace lives at /admin in the Next.js website. It has no marke
 1. Keep NEXT_PUBLIC_SHOWCASE unset on Vercel. Production requires server-only SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY for the same project as pilot_requests. SUPABASE_PUBLISHABLE_KEY is an optional server-side override for Auth requests. Never copy production keys to a public preview.
 2. The migration 20261214105735_vilar_commercial_admin is already applied on Vilar-OS. For an independent test project, provision a compatible pilot_requests table before applying this migration. It creates no administrators.
 3. For a new user, apply the invites migration and have the database owner insert the approved lowercase email in vilar_admin_invites. Use Request my invitation on /admin once. The email links to the production origin and requires a strong password. The shorter of Supabase Auth expiry and 24 hours applies. Check sent_at and claimed_at, then confirm membership. Failed or expired links require a manual review and a fresh invitation or verified account recovery. Never forward activation links. For an existing account, verify the intended confirmed account and its UUID in Supabase Auth. Grant only this UUID membership in public.vilar_admin_members through an authorized database administrator. Verify a single matching record. Never grant all Auth users access or rely on client metadata. Remove that membership to revoke dashboard access on the next request.
-4. Test the authorized session over HTTPS, then sign out. A session uses a Secure, HttpOnly, SameSite=Strict cookie for at most one hour. The server checks the current user and the separate membership on every read and update. The current password form blocks password-only sessions for enrolled MFA accounts. Add the second-factor challenge before onboarding such an account.
+4. Test the authorized session over HTTPS, then sign out. A session uses a Secure, HttpOnly, SameSite=Strict cookie for at most one hour. The server checks the current user and the separate membership on every read and update. Enrolled accounts must also provide their authenticator code. Use Two-step verification to enrol a TOTP authenticator in the signed-in Vilar OS account. Recovery starts at /admin/recover, uses the registered mailbox and still requires an enrolled second factor.
 5. Check that the production API returns 401 while signed out. In an isolated test project verify that an incoming form becomes a new lead, assign a follow-up, edit from two sessions to confirm stale edits are rejected, then reconcile the saved record with Supabase.
 
 ## Operating conventions
@@ -19,9 +19,15 @@ The commercial workspace lives at /admin in the Next.js website. It has no marke
 - Analytics uses daily aggregate increments keyed to Toronto time. The browser counts each site visit and demo session at most once per tab per day when session storage is available and Do Not Track is off. Counts may include bots or repeated tabs. No visitor IDs are stored. Website visits and conversions have different denominators.
 - The dashboard refreshes while visible every two minutes. Data reads page through 500 rows per query with a 100-page safety limit per source. Private exports contain contact data. Store them only in approved locations.
 
+## People and modules
+
+Use People & access for a building provisioned with a unit list. Import CSV rows with Unit,Name,Email (up to 500 people per batch) or add an employee with selected modules. Review a profile and explicitly confirm its invitation. Revocation removes access on the next server request. Managers, employees and residents require distinct accounts. The pilot supports one building per email. A primary manager is assigned during onboarding, separately from the imported directory.
+
+Residents see their own requests and bookings. Employees receive work orders and individually selected tools. The Modules screen changes the building entitlement immediately without changing pricing or executing a charge. Disabled modules are removed from staff permissions. Re-enable each employee’s permissions as needed. The four original modules are joined by team inbox, amenity requests, inspections, parking assignments, call logging and routing, visitor records, a manual CAD ledger and order insights. These tools do not include connected AI, automatic translation, floor plan scanning, actual intercom control, payment processing or ERP synchronization. Never use the manual call log as an emergency dispatch service.
+
 ## Verification
 
-Run node tests/admin.mjs, node tests/invite.mjs, node tests/onboarding.mjs and node tests/requests.mjs on Node 24. Both suites use in-memory HTTP fixtures. Run npm run build for the server deployment and bash showcase.sh for the static sample. The static build must not receive live data.
+Run node tests/admin.mjs, node tests/invite.mjs, node tests/onboarding.mjs, node tests/access.mjs and node tests/requests.mjs on Node 24. Both suites use in-memory HTTP fixtures. Run npm run build for the server deployment and bash showcase.sh for the static sample. The static build must not receive live data.
 
 
 ## Building approvals

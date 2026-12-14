@@ -1,3 +1,4 @@
+import { bundled } from "./directory";
 import { tiers,total } from "@/lib/rates";
 export const stages = ["New","Contacted","Walkthrough","Pilot","Customer","Lost"] as const;
 export type Stage = typeof stages[number];
@@ -57,6 +58,7 @@ export function sample():Data {
     const start=stage==="Pilot"?plus(now,-[12,56,28,37,48][i-15]):"";
     const follow=i<2?now:i===7?plus(now,-1):stage==="Pilot"?plus(start,55):i<15?plus(now,1+i%6):"";
     return {...blank(),id:"sample-"+i,company,name:contacts[i%8],email:"inquiries"+i+"@example.invalid",units,stage,plan,amount:price(plan,units),
+      ...(i===15?{pilot:{lead_id:"sample-15",building:company,manager_email:"manager@example.invalid",modules:bundled(plan),starts:start,ends:plus(start,60),units_loaded:units,unit_numbers:Array.from({length:units},(_,i)=>String(i+101))}}:{}),
       created:plus(now,-(i<6?i:i<15?i*2:i<20?62:i*4)),start,follow,won:stage==="Customer"?plus(now,-(i-19)*5):"",
       meeting:stage==="Walkthrough"?follow+"T"+["09:30","11:00","15:00","13:30"][i-11]:"",
       next:stage==="Pilot"?"Review pilot results":stage==="Walkthrough"?"Present the resident app":stage==="New"?"Reply to inquiry":stage==="Contacted"?"Schedule a walkthrough":"",
