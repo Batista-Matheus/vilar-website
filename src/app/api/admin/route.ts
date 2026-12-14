@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 
 export const runtime = "nodejs";
 // Local burst guard supplements the Supabase Auth rate limit.
@@ -24,7 +24,7 @@ function connection() {
 }
 function call(path:string, token:string|null = null, init:RequestInit = {}) {
   const {base,key} = connection();
-  const auth = path.startsWith("auth/");
+  const auth = path.startsWith("auth/") && !path.startsWith("auth/v1/admin/");
   const apikey = auth ? env("SUPABASE_PUBLISHABLE_KEY") || key : key;
   const bearer = token || (!auth && key.startsWith("eyJ") ? key : null);
   return fetch(base+"/"+path, {
@@ -133,6 +133,58 @@ async function save(input:Record<string,unknown>,user:string){
   if(!res.ok)throw Error("write");
   return reply({ok:true,id});
 }
+const digest=(value:string)=>createHash("sha256").update(value).digest("hex");
+async function invitation(filter:string,values:object){
+  const result=await call("rest/v1/vilar_admin_invites?select=email,user_id&"+filter,null,{
+    method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify(values)
+  });
+  if(!result.ok)throw Error("invite");
+  return (await result.json())[0];
+}
+async function invite(input:Record<string,unknown>){
+  const email=clean(input.email,254).toLowerCase();
+  if(!/^[a-z0-9._+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(email))return invalid();
+  const key=env("RESEND_API_KEY").match(/re_[A-Za-z0-9_]+/)?.[0],from=env("PILOT_NOTIFY_FROM");
+  if(!key||!from)return unavailable();
+  const accepted=()=>reply({ok:true},202);
+  const now=new Date().toISOString();
+  const match="email=eq."+encodeURIComponent(email)+"&claimed_at=is.null&expires_at=gt."+now;
+  // Atomic reservation. There is no public path for adding addresses or reissuing tokens.
+  const slot=await invitation(match+"&reserved_at=is.null&user_id=is.null",{reserved_at:now});
+  if(slot?.email!==email)return accepted();
+  const result=await call("auth/v1/admin/generate_link",null,{method:"POST",body:JSON.stringify({type:"invite",email})});
+  if(!result.ok){console.error("[vilar] invite generation failed",result.status);return accepted()}
+  const grant=await result.json();
+  if(!grant.id||grant.email!==email||grant.email_confirmed_at||!/^\w{40,128}$/.test(grant.hashed_token))return accepted();
+  if(!await invitation(match+"&user_id=is.null",{user_id:grant.id,token_digest:digest(grant.hashed_token)}))return accepted();
+  const link="https://vilar.ca/admin#activate="+grant.hashed_token;
+  const mail=await fetch("https://api.resend.com/emails",{method:"POST",redirect:"error",
+    headers:{"Content-Type":"application/json",Authorization:"Bearer "+key,"Idempotency-Key":"staff-"+grant.id},
+    body:JSON.stringify({from,to:[email],subject:"Vilar Admin · Activate your account",
+      text:["You’ve been invited to manage Vilar’s sales and finance workspace.","Open this private link and set your password now. It can only be used once.",link,"If you weren’t expecting this invitation, ignore this email. Never forward the link.","Vilar Technologies Inc."].join("\n\n")}),
+    signal:AbortSignal.timeout(8000)});
+  if(mail.ok)await invitation("user_id=eq."+grant.id,{sent_at:new Date().toISOString()});
+  else console.error("[vilar] invitation delivery failed",mail.status);
+  return accepted();
+}
+async function activate(input:Record<string,unknown>){
+  if(typeof input.token!=="string"||!/^\w{40,128}$/.test(input.token)||typeof input.password!=="string"||
+    input.password.length<12||Buffer.byteLength(input.password)>72)return null;
+  const now=new Date().toISOString();
+  const slot=await invitation("token_digest=eq."+digest(input.token)+"&claimed_at=is.null&expires_at=gt."+now,
+    {claimed_at:now,token_digest:null});
+  if(!slot?.user_id)return null;
+  const check=await call("auth/v1/verify",null,{method:"POST",body:JSON.stringify({type:"invite",token_hash:input.token})});
+  if(!check.ok)return null;
+  const session=await check.json();
+  if(!session.access_token||session.user?.id!==slot.user_id||session.user.email!==slot.email||!session.user.email_confirmed_at)return null;
+  const changed=await call("auth/v1/user",session.access_token,{method:"PUT",body:JSON.stringify({password:input.password})});
+  if(!changed.ok)return null;
+  const finish=await call("rest/v1/rpc/vilar_finish_invite",null,{method:"POST",body:JSON.stringify({p_user:slot.user_id})});
+  if(!finish.ok||await finish.json()!==true)return null;
+  return slot.email;
+}
+
 export async function POST(req:Request){
   if(req.headers.get("origin")!==new URL(req.url).origin || !req.headers.get("content-type")?.startsWith("application/json"))return reply({error:"Invalid origin or content type."},403);
   if(Number(req.headers.get("content-length"))>16000)return invalid();
@@ -147,6 +199,12 @@ export async function POST(req:Request){
       if(token)await call("auth/v1/logout?scope=local",token,{method:"POST"}).catch(()=>null);
       return reply({ok:true},200,"");
     }
+    if(input.action==="invite")return await invite(input);
+    if(input.action==="activate"){
+      const email=await activate(input);
+      if(!email)return reply({error:"Activation failed. Your link may have expired or already been used. Contact Vilar for a new link."},400);
+      input={action:"login",email,password:input.password};
+    }
     if(input.action==="login"){
       const email=clean(input.email,254).toLowerCase();
       if(!email||typeof input.password!=="string"||!input.password)return invalid();
@@ -158,6 +216,7 @@ export async function POST(req:Request){
       const {access_token,expires_in}=await res.json();
       if(!access_token||!await member(access_token))return denied();
       attempts.delete(email);
+      console.info("[vilar] admin signed in");
       return reply({ok:true},200,access_token,Math.min(3600,Math.floor(Number(expires_in)||3600)));
     }
     if(input.action!=="save")return invalid();
