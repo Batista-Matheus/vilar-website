@@ -231,7 +231,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')endDrag()});
 window.addEventListener('blur',()=>endDrag());
 
 const entry=new URLSearchParams(location.search).get('view');
-if(entry==='resident'||entry==='portfolio'){role=entry==='resident'?1:3;go('dash')}
+const entryRole={resident:1,vendor:2,portfolio:3};
+if(Object.hasOwn(entryRole,entry)){role=entryRole[entry];go('dash')}
 else if(entry==='orders'||entry==='turns')go(entry);
 if (window.parent !== window) document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&!drawer.open&&!document.body.classList.contains('menu'))window.parent.postMessage('exit-vilar',location.origin)
