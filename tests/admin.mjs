@@ -74,6 +74,27 @@ const cost={kind:"cost",name:"Cloud",amount:100};
 assert.equal((await save({...cost,amount:-1})).status,400);
 assert.equal((await save(cost)).status,200);
 assert.equal((await save({...item,id:"",name:"Example",email:user.email,units:5,company:"Company"})).status,200);
+process.env.VILAR_SALES_RELEASE_AT="2026-12-14T18:00:00Z";
+process.env.VILAR_SALES_OWNER="Sales team";
+const snapshot=await (await get()).json();
+assert.equal(snapshot.release,process.env.VILAR_SALES_RELEASE_AT);
+assert.equal(snapshot.defaultOwner,"Sales team");
+process.env.VILAR_SALES_RELEASE_AT="2026-02-30T18:00:00Z";
+assert.equal((await (await get()).json()).release,"");
+const progress={building:"  Test  ",issue:"Work orders",qualified:"2026-01-01",proposal:"2026-03-05",agreement:"REF",teamChecked:true,receiptChecked:false,unknown:123};
+const change={...item,revision:2,sales:progress};
+for(const sales of [true,[],null,{confirmed:true},{internal:"yes"},{demo:"2100-01-01"},{activation:"2026-02-29"},{agreement:{}}]){
+  assert.equal((await save({...change,sales})).status,400);
+}
+assert.equal((await save(change)).status,200);
+assert.equal((await save(change)).status,409);
+const stored=(await (await get()).json()).records[0].body;
+assert.equal(stored.sales.building,"Test");
+assert.equal(stored.sales.teamChecked,true);
+assert.equal(stored.sales.receiptChecked,false);
+assert.equal(stored.sales.unknown,undefined);
+assert.equal(stored.stage,"Pilot");
+assert.equal(stored.sales.proposal,progress.proposal);
 fail=true;
 assert.equal((await get()).status,503);
 fail=false;

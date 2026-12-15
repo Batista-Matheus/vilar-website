@@ -79,7 +79,10 @@ export async function GET(req:Request){
       rows("vilar_admin_traffic?order=day.desc&day=gte."+new Date(Date.now()-93*86400000).toISOString().slice(0,10)),
       rows("vilar_admin_pilots?select=lead_id,building,manager_email,modules,starts,ends,mail_state,mailed_at,units_loaded,valid_until,activated_at&order=lead_id.asc")
     ]);
-    return reply({email:user.email,inbox,records,traffic,pilots});
+    const stamp=env("VILAR_SALES_RELEASE_AT");
+    const release=/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(stamp) && Number.isFinite(Date.parse(stamp)) &&
+      new Date(stamp).toISOString()===stamp.replace("Z",".000Z") ? stamp : "";
+    return reply({email:user.email,inbox,records,traffic,pilots,release,defaultOwner:env("VILAR_SALES_OWNER").slice(0,90)});
   }catch{return unavailable()}
 }
 
@@ -126,7 +129,27 @@ async function save(input:Record<string,unknown>,user:string){
       const [pilot]=await rows("vilar_admin_pilots?select=starts&lead_id=eq."+id);
       if(pilot&&(start!==pilot.starts||!["Pilot","Customer","Lost"].includes(stage)))return invalid();
     }
-    body={...(imported?{}:contact),plan,stage,follow,meeting,start,won,amount,notes,
+    const sales:Record<string,unknown>={};
+    if(input.sales!==undefined){
+      const values=input.sales;
+      if(!values||typeof values!=="object"||Array.isArray(values))return invalid();
+      const fields=values as Record<string,unknown>;
+      for(const [key,limit] of Object.entries({building:160,issue:350,agreement:200,scope:350,participants:350,exitPlan:350})){
+        if(fields[key]!==undefined && typeof fields[key]!=="string")return invalid();
+        sales[key]=clean(fields[key],limit);
+      }
+      for(const key of ["qualified","demo","proposal","activation"]){
+        const day=date(fields[key]===undefined?"":fields[key]);
+        if(day===null || (key!=="activation"&&day>today()))return invalid();
+        sales[key]=day;
+      }
+      for(const key of ["confirmed","teamChecked","receiptChecked","internal"]){
+        if(fields[key]!==undefined&&typeof fields[key]!=="boolean")return invalid();
+        sales[key]=fields[key]===true;
+      }
+      if((sales.confirmed&&!meeting)||(!imported&&(sales.teamChecked||sales.receiptChecked)))return invalid();
+    }
+    body={...(imported?{}:contact),plan,stage,follow,meeting,start,won,amount,notes,sales,
       owner:clean(input.owner,90),next:clean(input.next,200)};
   }
   const path="rest/v1/vilar_admin_records"+(rev?"?id=eq."+id+"&revision=eq."+rev:"");

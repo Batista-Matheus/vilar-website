@@ -21,7 +21,7 @@
 .va-logo>span{display:block;background:url(/vilar-logo.png) left center/95px auto no-repeat;width:109px;height:31px;position:relative}
 .va-logo>span:after{content:"";position:absolute;right:0;top:5px;bottom:5px;border-right:1px solid #ffffff3d}
 .va aside nav small{color:#879599;font-size:.74rem;letter-spacing:.095em;text-transform:uppercase;font-weight:570;padding:10px 15px 11px}
-.va aside nav>div:nth-child(6){border-top:1px solid #ffffff18;margin-top:23px;padding-top:14px}
+.va aside nav>div:nth-child(7){border-top:1px solid #ffffff18;margin-top:23px;padding-top:14px}
 .va aside button{width:100%;color:#c1cbcd;min-height:46px;border-radius:11px;padding:0 15px;gap:13px;font-size:.94rem;white-space:nowrap;margin:3px 0}
 .va aside button b{margin-left:auto;border-radius:7px;padding:3px 7px;font-size:.78rem;background:#ffffff15;color:#d7dfdf}
 .va aside button:hover{background:#ffffff10;color:white}
@@ -260,7 +260,7 @@ body:has(.va-drawer[open]){overflow:hidden}
 .va-fields .va-import{position:relative;display:flex;justify-content:center;align-items:center;gap:7px;padding:14px 6px;background:#f5f7f8;border:1px dashed #849896;color:#124742;cursor:pointer;font-weight:550;border-radius:12px;font-size:.88rem}
 .va-fields .va-import input{opacity:0;position:absolute;inset:0;cursor:pointer}
 .va-import:focus-within{outline:2px solid teal}
-.va-list{max-height:170px;overflow:auto;overflow-wrap:anywhere;margin-top:12px;font-size:.9rem}
+.va-fields .va-list{max-height:170px;overflow:auto;overflow-wrap:anywhere;margin-top:12px;font-size:.9rem}
 .va-fields summary{cursor:pointer;font-size:.92rem}
 .va-gate .join-copy{color:#d4e0e0;margin:14px 0 24px}
 
@@ -272,3 +272,68 @@ body:has(.va-drawer[open]){overflow:hidden}
 .va .va-person span{font-size:.9rem;color:#526369}
 .va .va-person small{color:#145b51;text-transform:capitalize}
 @media(max-width:420px){.va-fields .va-staff{grid-template-columns:minmax(0,1fr)}}
+
+/* Commercial opportunities */
+.op-targets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.va .op-targets button{display:grid;align-content:space-between;background:white;border:1px solid var(--line);padding:20px;border-radius:16px;gap:16px;min-width:0}
+.va .op-targets button:first-child{background:#123435;color:white}
+.va .op-targets button:hover,.va .op-targets button[aria-pressed=true]{box-shadow:0 0 0 2px #6f9d41}
+.op-targets span,.op-signals,.op-signals span{display:flex;align-items:center;gap:9px}
+.op-targets span{font-size:.93rem}
+.op-targets button strong{display:flex;align-items:baseline;gap:6px;font-size:2.1rem;letter-spacing:-.06em}
+.op-targets strong small{font-size:1rem}
+.op-targets button:first-child small{color:#d7e7e6}
+.op-targets button:first-child svg{color:var(--lime)}
+.op-targets progress{display:block;min-width:0;width:100%;height:6px;border-radius:5px;overflow:hidden;background:#e8eeee;border:0;accent-color:#52811e}
+.op-targets progress::-webkit-progress-bar{background:#e8eeee}
+.op-targets progress::-webkit-progress-value{background:#669227;border-radius:4px}
+.op-targets button:first-child progress::-webkit-progress-bar{background:#46625f}
+.op-targets button:first-child progress::-webkit-progress-value{background:var(--lime)}
+.op-signals{flex-wrap:wrap;gap:10px 24px;color:#395451;font-size:.9rem}
+.op-signals button:hover,.va-fields button.va-link:hover{text-decoration:underline}
+.op-panel .va-select{max-width:100%}
+.op-panel .va-select select{font-size:.9rem;max-width:100%}
+.va .op-grid{display:grid;grid-template-columns:1.35fr 1fr 1.2fr .95fr .83fr;padding:16px var(--pad);width:100%;gap:14px;border-top:1px solid #edf0f1;align-items:center;font-size:.91rem;line-height:1.42;font-weight:440}
+.va .op-head{background:#f5f8f8;color:#526460;font-size:.875rem;padding-block:10px}
+.va button.op-grid:hover{background:#f7fbf1}
+.op-grid span,.op-checks small{min-width:0;overflow-wrap:anywhere}
+.op-grid small{display:block;font-size:.875rem;margin-top:4px}
+.op-grid .op-rank{color:#326966}
+.op-grid .op-r0{color:#ad3628}
+.op-grid :is(.op-r1,.op-r2,.op-r3){color:#92500d}
+.op-tip{font-size:.88rem;color:#516563;border-top:1px solid var(--line);padding:14px var(--pad)}
+.op-launch .va-flex{flex-wrap:wrap;justify-content:flex-start;gap:12px}
+.op-launch b{background:#ebf1ed;padding:5px 10px;border-radius:7px;font-size:.9rem}
+.op-launch p{margin:12px 0;color:#526460;font-size:.94rem}
+.va-fields .op-check{display:flex;align-items:center;gap:9px;cursor:pointer}
+.va-fields .op-check input{appearance:auto;accent-color:#386924;min-height:0;width:18px;height:18px;margin:0;padding:0;flex:none}
+.op-agreement,.op-checks{padding:16px;border-radius:12px;background:#f3f7f6;min-width:0}
+.op-agreement summary{cursor:pointer;font-weight:600}
+.op-agreement label,.op-checks label,.op-agreement p,.op-agreement small{margin-top:12px}
+.op-checks small{display:block;margin-top:4px}
+.va-fields button.va-link{color:#3e6911}
+.va-fields .va-btn.va-full{white-space:normal}
+@media(max-width:1140px){
+  .op-targets{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:800px){
+  .va .op-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px}
+  .va .op-head{display:none}
+  .op-grid span:nth-child(3){grid-column:1/-1;color:#355935}
+  .op-grid span:nth-child(4):before{content:"Owner · "}
+  .op-grid span:nth-child(even):not(:nth-child(4)),.op-grid span:last-child{text-align:right}
+  .va .op-targets button{padding:14px;gap:12px}
+  .op-targets{gap:10px}
+  .op-targets span{align-items:flex-start;flex-direction:column;font-size:.875rem}
+}
+
+.op-launch{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:15px}
+.op-launch .va-flex h2{font-size:1rem}
+.op-launch p{margin:5px 0 0;font-size:.88rem}
+.op-launch .va-btn{font-size:.875rem;padding:9px 12px}
+.va .op-launch .op-pending{background:#edf7db;color:#355513;border-color:#d7eabb}
+.op-panel{max-height:min(76vh,1100px);overflow:auto;scroll-margin-top:80px}
+.op-panel>.va-flex{position:sticky;top:0;background:#fff;z-index:1}
+@media(max-width:800px){.op-panel{max-height:none}.op-panel>.va-flex{position:static}}
+.va-demo-tag{display:inline-block;vertical-align:middle;margin:0 0 4px 12px;font-size:.875rem;letter-spacing:0;background:#e0e9df;color:#345c49;padding:6px 10px;border-radius:8px}
+@media(max-width:560px){.va-demo-tag{display:none}}

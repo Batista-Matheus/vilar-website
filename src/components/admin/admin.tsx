@@ -2,19 +2,21 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { LayoutDashboard, UsersRound, CalendarDays, Building2, ChartNoAxesCombined, Wallet, Search, Plus, X, Menu, Bell, ChevronRight, ChevronDown, BadgeCheck, RefreshCw, LogOut, RotateCcw, Download, Pencil, CircleDollarSign, Percent, LockKeyhole, CalendarCheck, MousePointerClick, Layers3, PanelLeft } from "lucide-react";
 import { asDay, blank, cad, dateLabel, daysLeft, fromAPI, plus, sample, stages, type Data, type Lead, type RecordItem } from "./model";
+import { BriefcaseBusiness } from "lucide-react";
+import { Opportunities } from "./opportunities";
 import { People } from "./people";
 import { Drawer, Editor } from "./editor";
 import { Metric, Pipeline, Traffic } from "./charts";
 
-const pages=["Overview","Leads","Walkthroughs","Pilots","Customers","Finance","Analytics"] as const;
+const pages=["Overview","Leads","Walkthroughs","Pilots","Customers","Opportunities","Finance","Analytics"] as const;
 type Page=typeof pages[number];
-const symbols=[LayoutDashboard,UsersRound,CalendarDays,Building2,BadgeCheck,Wallet,ChartNoAxesCombined];
+const symbols=[LayoutDashboard,UsersRound,CalendarDays,Building2,BadgeCheck,BriefcaseBusiness,Wallet,ChartNoAxesCombined];
 const demoKey="vilar-admin-preview-v1";
 const brand=<span className="va-logo" aria-label="Vilar Admin"><span/>Admin</span>;
 const initials=(s:string)=>s.replace(/[^a-zA-Z0-9 ]/g," ").trim().split(/ +/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
 function exportLeads(rows:Lead[]){
-  const cells=[["Company","Name","Email","Units","Stage","Plan","Monthly CAD","Owner","Next step","Follow up","Walkthrough ET","Pilot start","Customer since"],
-    ...rows.map(r=>[r.company,r.name,r.email,r.units,r.stage,r.plan,r.amount,r.owner,r.next,r.follow,r.meeting,r.start,r.won])];
+  const cells=[["Company","Name","Email","Units","Stage","Plan","Monthly CAD","Owner","Next step","Follow up","Walkthrough ET","Pilot start","Customer since","Building","Main problem","Qualified","Meeting confirmed","Demo held","Proposal sent","Acceptance reference","Planned activation"],
+    ...rows.map(r=>[r.company,r.name,r.email,r.units,r.stage,r.plan,r.amount,r.owner,r.next,r.follow,r.meeting,r.start,r.won,r.sales?.building||"",r.sales?.issue||"",r.sales?.qualified||"",r.sales?.confirmed?"Yes":"No",r.sales?.demo||"",r.sales?.proposal||"",r.sales?.agreement||"",r.sales?.activation||""])];
   const csv=cells.map(row=>row.map(value=>{
     const text=String(value).replace(/[\r\n]/g," ");
     return '"'+(/^[\s]*[=+@-]/.test(text)?"'":"")+text.replaceAll('"','""')+'"';
@@ -45,6 +47,18 @@ export function Admin({preview}:{preview:boolean}){
         let saved="";
         try{saved=localStorage.getItem(demoKey)||""}catch{}
         const initial:Data=saved?JSON.parse(saved):sample();
+        // Extend untouched sample records without resetting edits made in an older preview.
+        if(saved&&!initial.release){
+          const examples=sample();
+          const originals=new Map(examples.leads.map(l=>[l.id,l]));
+          for(const l of initial.leads){
+            const original=originals.get(l.id);
+            if(!original||l.company!==original.company)continue;
+            if(l.revision===0&&!l.sales)l.sales=original.sales;
+            if(original.received&&l.request&&!l.received)l.received=original.received;
+          }
+          initial.release=examples.release;
+        }
         if(!initial.leads.some(l=>l.pilot)&&saved){
           const example=initial.leads.find(l=>l.id==="sample-15"&&l.stage==="Pilot");
           if(example)example.pilot=sample().leads.find(l=>l.id==="sample-15")?.pilot;
@@ -163,7 +177,9 @@ function Dashboard({data,preview,refresh,busy,error,exit,save}:{data:Data;previe
   const [directory,openPeople]=useState(false);
   const [resetting,confirmReset]=useState(false);
   const searchRef=useRef<HTMLInputElement>(null);
-  const {leads,costs,traffic}=data;
+  const {costs,traffic}=data;
+  const leads=data.leads.filter(l=>!l.sales?.internal);
+  const opportunities=page==="Opportunities";
   const today=asDay();
   const full=new Date(today+"T12:00Z").toLocaleDateString("en-CA",{weekday:"long",month:"long",day:"numeric",year:"numeric",timeZone:"UTC"});
   const customers=leads.filter(l=>l.stage==="Customer"),pilots=leads.filter(l=>l.stage==="Pilot"),walks=leads.filter(l=>l.stage==="Walkthrough");
@@ -177,8 +193,15 @@ function Dashboard({data,preview,refresh,busy,error,exit,save}:{data:Data;previe
   const active=pilots.filter(l=>daysLeft(l,today)>0);
   const overview=page==="Overview", finance=page==="Finance",analytics=page==="Analytics";
   function go(p:Page,f="All stages"){
+    if(p==="Opportunities"||location.hash==="#opportunities")history.replaceState(null,"",location.pathname+location.search+(p==="Opportunities"?"#opportunities":""));
     select(p);toggle(false);choose(f);find("");window.scrollTo(0,0);
   }
+  useEffect(()=>{
+    const locationPage=()=>{if(window.location.hash==="#opportunities")select("Opportunities")};
+    const initial=window.setTimeout(locationPage,0);
+    window.addEventListener("hashchange",locationPage);
+    return ()=>{window.clearTimeout(initial);window.removeEventListener("hashchange",locationPage)};
+  },[]);
   useEffect(()=>{
     const desktop=matchMedia("(min-width:981px)");
     const closeMenu=()=>toggle(false);
@@ -198,6 +221,7 @@ function Dashboard({data,preview,refresh,busy,error,exit,save}:{data:Data;previe
     if(finance)edit({kind:"cost",id:"",name:"",amount:0,notes:"",revision:0});
     else{
       const l=blank();
+      if(opportunities){l.follow=plus(today,1);l.next="Qualify contact";l.owner=preview?"Preview admin":data.email.slice(0,90)}
       if(page==="Walkthroughs")l.stage="Walkthrough";
       if(page==="Pilots"){l.stage="Pilot";l.start=today;l.follow=plus(today,55);l.next="Review pilot results"}
       if(page==="Customers"){l.stage="Customer";l.won=today}
@@ -217,7 +241,7 @@ function Dashboard({data,preview,refresh,busy,error,exit,save}:{data:Data;previe
         {pages.map((p,i)=>{
           const Icon=symbols[i];
           return <div key={p}>
-            {(i===0||i===5)&&<small>{i===0?"Workspace":"Performance"}</small>}
+            {(i===0||i===6)&&<small>{i===0?"Workspace":"Performance"}</small>}
             <button title={p} onClick={()=>go(p)} aria-current={page===p?"page":undefined}><Icon size={19}/><span>{p}</span>
               {i===1&&newCount>0&&<b>{newCount}</b>}
             </button>
@@ -237,7 +261,7 @@ function Dashboard({data,preview,refresh,busy,error,exit,save}:{data:Data;previe
         <button className="va-desktop" aria-label="Toggle sidebar" onClick={()=>collapse(!collapsed)}><PanelLeft size={19}/></button>
         <div className="va-crumb">Vilar Admin <ChevronRight size={14}/> <b>{page}</b></div>
         <label className="va-search"><Search size={17}/><input type="search" aria-label="Search leads" placeholder="Search leads…" ref={searchRef} value={search}
-          onChange={e=>{if(page!=="Leads")go("Leads");find(e.target.value)}}/><kbd>⌘ K</kbd></label>
+          onChange={e=>{if(page!=="Leads"&&!opportunities)go("Leads");find(e.target.value)}}/><kbd>⌘ K</kbd></label>
         <button title="Refresh" aria-label="Refresh" onClick={refresh} disabled={busy}><RefreshCw className={busy?"va-spin":""} size={18}/></button>
         <button className="va-bell" onClick={()=>go("Leads","Due now")} title={due.length+" follow-ups due"} aria-label={due.length+" follow-ups due"}><Bell size={20}/>{due.length>0&&<i/>}</button>
         <span className="va-user" title={data.email}>{preview?"VA":initials(data.email.split("@")[0])||"VA"}</span>
@@ -246,7 +270,7 @@ function Dashboard({data,preview,refresh,busy,error,exit,save}:{data:Data;previe
         {error&&<p role="alert">{error}</p>}
         <div className={overview?"va-hero va-flex":"va-title va-flex"}>
           <div><small><CalendarDays size={16}/>{full}</small>
-            <h1>{overview?"Commercial overview":page}</h1>
+            <h1>{overview?"Commercial overview":page}{preview&&opportunities&&<span className="va-demo-tag">Sample data</span>}</h1>
           </div>
           <button className="va-btn primary" onClick={add}><Plus size={18}/>{finance?"Add cost":page==="Pilots"?"Add pilot":page==="Customers"?"Add customer":page==="Walkthroughs"?"Add walkthrough":"New lead"}</button>
         </div>
@@ -282,7 +306,8 @@ function Dashboard({data,preview,refresh,busy,error,exit,save}:{data:Data;previe
             {!costs.length&&<p className="va-empty">Add your recurring costs to estimate operating profit.</p>}
           </div><p className="va-caption">Amounts are before tax. Only customer contracts count toward recurring revenue. Costs are entered manually.</p>
         </>}
-        {!analytics&&<div className="va-panel va-list">
+        {opportunities&&<Opportunities data={data} today={today} edit={edit} search={search}/>}
+        {!analytics&&!opportunities&&<div className="va-panel va-list">
           <div className="va-flex"><h2>{overview?"Upcoming follow-ups":finance?"Customer contracts":page==="Pilots"?"60-day pilots":page==="Walkthroughs"?"Scheduled visits · Toronto time":page==="Leads"?"Lead directory":"Active accounts"}</h2>
             {overview?<button className="va-link" onClick={()=>go("Leads")}>View all leads</button>:<>
               {page==="Leads"&&<label className="va-select"><select aria-label="Filter leads" value={filter} onChange={e=>choose(e.target.value)}>
@@ -307,8 +332,8 @@ function Dashboard({data,preview,refresh,busy,error,exit,save}:{data:Data;previe
         </div>}
       </div>
     </div>
-    {directory&&<People leads={leads} preview={preview} request={api} close={()=>{openPeople(false);refresh()}}/>}
-    {editing&&<Editor item={editing} today={today} preview={preview} close={()=>edit(null)} save={async r=>{
+    {directory&&<People leads={data.leads} preview={preview} request={api} close={()=>{openPeople(false);refresh()}}/>}
+    {editing&&<Editor commercial={opportunities} assignee={preview?"Preview admin":data.email} item={editing} today={today} preview={preview} close={()=>edit(null)} save={async r=>{
       const msg=await save(r);edit(null);notify(msg||(r.kind==="lead"?r.approval?"Pilot simulated":"Lead saved":"Monthly cost saved"));
     }}/>}
     {resetting&&<Drawer title="Reset sample data?" onClose={()=>confirmReset(false)}>
