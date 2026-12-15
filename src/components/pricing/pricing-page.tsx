@@ -28,7 +28,7 @@ const faqs = [
   },
   {
     q: "What services can we add to Self-Hosting?",
-    a: "Optional services include annual updates at 10% of the licence paid, technical support from $299 per month, Lya AI at $0.50 per unit per month and AI Phone Triage with OpenLobby at $0.30 per unit per month with a voice allowance. Additional training costs $150 per hour. Installation, migration, equipment and custom work require a separate quote. Your quote confirms included minutes and overage fees.",
+    a: "Optional services include annual updates at 10% of the licence paid, technical support from $299 per month, Lya AI at $0.50 per unit per month and AI Phone Triage with Vilar Access at $0.30 per unit per month with a voice allowance. Additional training costs $150 per hour. Installation, migration, equipment and custom work require a separate quote. Your quote confirms included minutes and overage fees.",
   },
   {
     q: "Can we keep Lya without Vilar Cloud?",
@@ -36,7 +36,7 @@ const faqs = [
   },
   {
     q: "What does Professional Plus add?",
-    a: "Professional Plus includes AI Phone Triage and the OpenLobby smart intercom on top of Professional. Launch pricing is CAD $4.25 per unit per month, with a $4.45 reference rate and a $499 building minimum at either rate. Your quote confirms the offer period, renewal terms, included minutes, overages and equipment requirements. Complete adds finance and ERP sync.",
+    a: "Professional Plus includes AI Phone Triage and the Vilar Access smart intercom on top of Professional. Launch pricing is CAD $4.25 per unit per month, with a $4.45 reference rate and a $499 building minimum at either rate. Your quote confirms the offer period, renewal terms, included minutes, overages and equipment requirements. Complete adds finance and ERP sync.",
   },
   {
     q: "How does the Complete launch offer work?",
@@ -52,7 +52,7 @@ const faqs = [
   },
   {
     q: "How does voice usage work?",
-    a: "AI Phone Triage and the OpenLobby smart intercom are included in Professional Plus and Complete. They are optional for Enterprise and available as an add-on to Core. Your quote specifies the shared voice allowance and any additional usage charges.",
+    a: "AI Phone Triage and the Vilar Access smart intercom are included in Professional Plus and Complete. They are optional for Enterprise and available as an add-on to Core. Your quote specifies the shared voice allowance and any additional usage charges.",
   },
   {
     q: "Is there an onboarding or setup fee?",
@@ -64,7 +64,7 @@ const faqs = [
   },
   {
     q: "What is included in the 60-day free pilot?",
-    a: "Complete modules for one building, Resident App access, ERP CSV/API import, and Canadian billing configuration — so regional teams can validate translation, turnovers, OpenLobby, and compliance before committing.",
+    a: "Complete modules for one building, Resident App access, ERP CSV/API import, and Canadian billing configuration — so regional teams can validate translation, turnovers, Vilar Access, and compliance before committing.",
   },
   {
     q: "Can we sync with our ERP during the pilot?",

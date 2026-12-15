@@ -5,10 +5,10 @@ import { Reveal } from "@/components/motion/reveal";
 import { FeatureBlock, MockFrame } from "@/components/shared/feature-block";
 
 export const metadata: Metadata = {
-  alternates: {canonical:"/openlobby"},
-  title: "OpenLobby Access",
+  alternates: { canonical: "/vilar-access", languages: { "en-CA": "/vilar-access", "fr-CA": "/fr/vilar-access" } },
+  title: "Vilar Access",
   description:
-    "When a courier buzzes and the resident can't pick up, the parcel doesn't have to go back. OpenLobby lets couriers and guests in with a PIN the resident set up ahead of time.",
+    "When a courier buzzes and the resident can't pick up, the parcel doesn't have to go back. Vilar Access lets couriers and guests in with a PIN the resident set up ahead of time.",
 };
 
 const steps = [
@@ -21,7 +21,7 @@ const steps = [
     body: "A 4-digit delivery PIN the resident shared with the carrier, or a guest pass. For a bulk drop they first list the units, and the PIN has to belong to one of them.",
   },
   {
-    title: "OpenLobby checks it",
+    title: "Vilar Access checks it",
     body: "The PIN must be active and inside the resident's auto-off window. Guest passes must be live and unused. Anything else is denied.",
   },
   {
@@ -110,11 +110,11 @@ const logRows = [
   ["7:03 PM", "Single delivery", "—", false],
 ] as const;
 
-export default function OpenLobbyPage() {
+export default function VilarAccessPage() {
   return (
     <>
       <PageHero
-        eyebrow="[ Vilar AI // OpenLobby Access ]"
+        eyebrow="[ Vilar AI // Vilar Access ]"
         title="A delivery without the missed call."
         description="Residents set a time window and share a PIN. Couriers can deliver while residents are working, sleeping or away."
         visual={<IntercomVisual />}
@@ -123,7 +123,7 @@ export default function OpenLobbyPage() {
       <HowItWorks />
 
       <FeatureBlock
-        eyebrow="OpenLobby · Resident delivery PIN"
+        eyebrow="Vilar Access · Resident delivery PIN"
         title="The resident decides when their PIN works."
         description="Each unit has a personal 4-digit delivery PIN. Residents turn it on when they're expecting something and let it switch itself off, so a shared code doesn't stay open forever."
         bullets={[
@@ -133,7 +133,7 @@ export default function OpenLobbyPage() {
           "A blocked or expired PIN is denied at the door",
         ]}
       >
-        <MockFrame title="Resident App · OpenLobby Access">
+        <MockFrame title="Resident App · Vilar Access">
           <div className="space-y-3">
             <div className="flex items-center justify-between rounded-2xl border border-zinc-200/70 bg-zinc-surface px-4 py-3 text-sm">
               <span>Personal delivery PIN</span>
@@ -163,7 +163,7 @@ export default function OpenLobbyPage() {
 
       <FeatureBlock
         reverse
-        eyebrow="OpenLobby · Guest passes"
+        eyebrow="Vilar Access · Guest passes"
         title="A one-time code for a guest, gone after one use."
         description="Residents create a single-use guest pass in a tap and share it. It opens the main door once, for the next four hours, and then it's spent."
         bullets={[
@@ -186,7 +186,7 @@ export default function OpenLobbyPage() {
       </FeatureBlock>
 
       <FeatureBlock
-        eyebrow="OpenLobby · Bulk deliveries"
+        eyebrow="Vilar Access · Bulk deliveries"
         title="One courier, ten parcels, one door opening."
         description="Carriers with packages for several units list them at the intercom and enter a PIN from one of those units. The door opens once and the courier is told where packages go."
         bullets={[
@@ -215,9 +215,9 @@ export default function OpenLobbyPage() {
 
       <FeatureBlock
         reverse
-        eyebrow="OpenLobby · Self-guided tours"
+        eyebrow="Vilar Access · Self-guided tours"
         title="Prospects tour the model suite on their own."
-        description="When a prospect books a self-guided tour and their ID is verified, they get an OpenLobby pass for the tour window. It opens each door on the route, in order, and nothing else."
+        description="When a prospect books a self-guided tour and their ID is verified, they get a Vilar Access pass for the tour window. It opens each door on the route, in order, and nothing else."
         bullets={[
           "Route checked in order: lobby, tour-floor elevator, model suite",
           "Each checkpoint opens once",
@@ -250,7 +250,7 @@ export default function OpenLobbyPage() {
       </FeatureBlock>
 
       <FeatureBlock
-        eyebrow="OpenLobby · Access log"
+        eyebrow="Vilar Access · Access log"
         title="Every attempt at the door, on one list."
         description="Opened or denied, each attempt is recorded with its type, units and time. Managers see it in Manager OS; Head Office tracks how many deliveries got in on the first try, month by month."
         bullets={[
@@ -288,7 +288,7 @@ export default function OpenLobbyPage() {
       </FeatureBlock>
 
       <ConversionBanner
-        title="See OpenLobby on a live building."
+        title="See Vilar Access on a live building."
         subtitle="Try a courier PIN, a guest pass and a bulk delivery at the demo building's front door."
       />
     </>

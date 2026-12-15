@@ -46,8 +46,8 @@ export const topics: Topic[] = [
       },
       {
         q: ["How do Professional Plus and Complete compare?", "Quelle est la différence entre Professional Plus et Complete?"],
-        a: [`Professional Plus includes AI Phone Triage and the OpenLobby smart intercom. Complete adds finance, the rent ledger and ERP sync. Launch rates are CAD $${rate(plus.rate)} and $${rate(complete.rate)} per unit per month, with respective building minimums of $${plus.min} and $${complete.min} before tax. Your quote confirms renewal terms, voice minutes and equipment.`,
-            `Professional Plus comprend le triage téléphonique par IA et l’interphone intelligent OpenLobby. Complete ajoute les finances, le registre des loyers et la synchronisation avec votre ERP. Les tarifs de lancement sont de ${rate(plus.rate,true)} $ et de ${rate(complete.rate,true)} $ CA par logement par mois, avec des minimums respectifs de ${plus.min} $ et de ${complete.min} $ par immeuble avant taxes. Votre devis précise les conditions de renouvellement, les minutes incluses et le matériel requis.`],
+        a: [`Professional Plus includes AI Phone Triage and the Vilar Access smart intercom. Complete adds finance, the rent ledger and ERP sync. Launch rates are CAD $${rate(plus.rate)} and $${rate(complete.rate)} per unit per month, with respective building minimums of $${plus.min} and $${complete.min} before tax. Your quote confirms renewal terms, voice minutes and equipment.`,
+            `Professional Plus comprend le triage téléphonique par IA et l’interphone intelligent Vilar Access. Complete ajoute les finances, le registre des loyers et la synchronisation avec votre ERP. Les tarifs de lancement sont de ${rate(plus.rate,true)} $ et de ${rate(complete.rate,true)} $ CA par logement par mois, avec des minimums respectifs de ${plus.min} $ et de ${complete.min} $ par immeuble avant taxes. Votre devis précise les conditions de renouvellement, les minutes incluses et le matériel requis.`],
       },
       {
         q: ["What does Self-Hosting cost?", "Combien coûte l’autohébergement?"],
@@ -55,7 +55,7 @@ export const topics: Topic[] = [
       },
       {
         q: ["Which Self-Hosting services are optional?", "Quels services sont facultatifs en autohébergement?"],
-        a: ["Optional services include annual updates at 10% of the licence paid, technical support from $299 per month, Lya AI at $0.50 per unit per month and AI Phone Triage with OpenLobby at $0.30 per unit per month with a voice allowance. Additional training costs $150 per hour. Installation, migration, equipment and custom work require a separate quote.", "Les options comprennent les mises à jour annuelles à 10 % du prix payé pour la licence, le soutien technique dès 299 $ par mois, Lya AI à 0,50 $ par logement par mois et le triage téléphonique par IA avec OpenLobby à 0,30 $ par logement par mois avec un quota de minutes. La formation supplémentaire coûte 150 $ l’heure. Installation, migration, équipement et travaux sur mesure sur devis."],
+        a: ["Optional services include annual updates at 10% of the licence paid, technical support from $299 per month, Lya AI at $0.50 per unit per month and AI Phone Triage with Vilar Access at $0.30 per unit per month with a voice allowance. Additional training costs $150 per hour. Installation, migration, equipment and custom work require a separate quote.", "Les options comprennent les mises à jour annuelles à 10 % du prix payé pour la licence, le soutien technique dès 299 $ par mois, Lya AI à 0,50 $ par logement par mois et le triage téléphonique par IA avec Vilar Access à 0,30 $ par logement par mois avec un quota de minutes. La formation supplémentaire coûte 150 $ l’heure. Installation, migration, équipement et travaux sur mesure sur devis."],
       },
       {
         q: ["Is there a perpetual licence?", "Offrez-vous une licence perpétuelle?"],

@@ -16,7 +16,7 @@ const fade = {
 const sceneNav = {
   translation: "Work Orders",
   turnovers: "Turnovers",
-  openlobby: "OpenLobby",
+  "vilar-access": "Vilar Access",
   accounting: "ERP Sync",
 } as const;
 
@@ -33,7 +33,7 @@ export function PromoScene({ scene }: { scene: PromoSceneId }) {
       >
         {scene === "translation" ? <TranslationScene /> : null}
         {scene === "turnovers" ? <TurnoverScene /> : null}
-        {scene === "openlobby" ? <OpenLobbyScene /> : null}
+        {scene === "vilar-access" ? <VilarAccessScene /> : null}
         {scene === "accounting" ? <AccountingScene /> : null}
       </motion.div>
     </AnimatePresence>
@@ -279,7 +279,7 @@ function TurnoverScene() {
   );
 }
 
-function OpenLobbyScene() {
+function VilarAccessScene() {
   const logs = [
     { time: "20:41", text: "Courier PIN verified", delay: 0.6 },
     { time: "20:41", text: "Lobby door unlocked", delay: 1.0 },
@@ -287,7 +287,7 @@ function OpenLobbyScene() {
   ];
 
   return (
-    <OsShell moduleLabel="OpenLobby" activeNav={sceneNav.openlobby}>
+    <OsShell moduleLabel="Vilar Access" activeNav={sceneNav["vilar-access"]}>
       <div className="flex h-full flex-col justify-between gap-3 p-3 md:p-4">
         <div>
           <p className="text-[10px] font-medium uppercase tracking-[0.08em] text-zinc-500">

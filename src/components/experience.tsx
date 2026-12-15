@@ -114,7 +114,7 @@ const samples: Record<string, string[][]> = {
     ["Broken hinge","A kitchen cabinet door is hanging loose.","Maintenance","Send a repair request to the building team for review."],
     ["Visitor parking","Where can my parents park this weekend?","Resident services","Look up the visitor parking policy for this building."],
   ],
-  openlobby: [
+  "vilar-access": [
     [
       "8 AM",
       "Courier enters the PIN before the 9–11 AM delivery window.",
@@ -238,7 +238,7 @@ function TryIt({ page }: { page: string }) {
       </div>
     </section>
   );
-  if(page==="openlobby")return (
+  if(page==="vilar-access")return (
     <section className="lab window-example" id="example">
       <div className="labgrid">
         <div><span className="eyeline">Delivery window · 9–11 AM</span>
@@ -486,7 +486,7 @@ export function HeroLinks() {
               ? "Try the board"
               : page === "demo" || page === "platform"
                 ? "Explore demo"
-                : ({"ai-triage":"Route a call",openlobby:"Test entry times",residents:"Try a request",vendors:"Check documents",finance:"Record a payment",automations:"Review drafts",compliance:"See the steps","parking-lockers":"Try the floor plan"} as Record<string,string>)[page] || "Try an example"}
+                : ({"ai-triage":"Route a call","vilar-access":"Test entry times",residents:"Try a request",vendors:"Check documents",finance:"Record a payment",automations:"Review drafts",compliance:"See the steps","parking-lockers":"Try the floor plan"} as Record<string,string>)[page] || "Try an example"}
         <ArrowRight size={18} />
       </a>
       {page === "pricing" ? <a href="#licence" className="lic-jump">Perpetual licence <ArrowRight size={16}/></a> : <button onClick={()=>openBooking("walkthrough")}>

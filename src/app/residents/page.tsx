@@ -9,13 +9,13 @@ export const metadata: Metadata = {
   alternates: {canonical:"/residents"},
   title: "Resident Experience",
   description:
-    "Mobile resident portal for OpenLobby PINs, guest passes, amenity booking, parcel alerts, and native-language maintenance chat.",
+    "Mobile resident portal for Vilar Access PINs, guest passes, amenity booking, parcel alerts, and native-language maintenance chat.",
 };
 
 const features = [
   {
     label: "Access",
-    title: "OpenLobby Access PIN & 1× Guest Pass",
+    title: "Vilar Access PIN & 1× Guest Pass",
     copy: "Residents issue time-boxed guest passes and delivery PINs without calling the desk.",
     screen: (
       <>

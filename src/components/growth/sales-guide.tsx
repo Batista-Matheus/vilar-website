@@ -17,7 +17,7 @@ function reply(q:string){
  const index= /complete/.test(t)?4:/plus|intercom|triage/.test(t)?3:/professional/.test(t)?2:/essential/.test(t)?1:/core/.test(t)?0:4;
  const plan=tiers[index], units=Number(match?.[1]);
  const amount=units?("For one "+units+"-unit building, "+plan.name+" is CAD $"+total(units,index).toFixed(2)+" per month before tax. "):"";
- return [amount+plan.name+" costs CAD $"+(plan.rate/100).toFixed(2)+" per unit per month, with a CAD $"+plan.min+" building minimum."+(index===3||index===4?" This launch price includes AI Phone Triage and OpenLobby. Confirm voice allowances in your quote.":""),"/pricing","Compare all plans"];
+ return [amount+plan.name+" costs CAD $"+(plan.rate/100).toFixed(2)+" per unit per month, with a CAD $"+plan.min+" building minimum."+(index===3||index===4?" This launch price includes AI Phone Triage and Vilar Access. Confirm voice allowances in your quote.":""),"/pricing","Compare all plans"];
  }
  if(/compare|condo control|rentcafe|building stack/.test(t))return ["Bring one work request to both demos. Follow who receives it, who can see its status and how the resident hears back.","/compare","Open comparison"];
  if(/demo|booking|meeting|walkthrough/.test(t))return ["You can try the sample workspace without signing in or request a walkthrough with our team.","/demo","Try the demo"];

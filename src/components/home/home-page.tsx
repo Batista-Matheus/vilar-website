@@ -278,7 +278,7 @@ const workspaces = [
     title: "What residents actually need from the building",
     items: [
       "Maintenance requests in their own language",
-      "OpenLobby PINs, guest passes and parcel alerts",
+      "Vilar Access PINs, guest passes and parcel alerts",
       "Amenity bookings, parking and building notices",
     ],
     href: "/residents",
@@ -648,7 +648,7 @@ const pricingRows = [
   {
     name: "Professional Plus",
     price: "CAD $4.25",
-    note: "Launch offer · AI Phone Triage and OpenLobby smart intercom",
+    note: "Launch offer · AI Phone Triage and Vilar Access smart intercom",
   },
   {
     name: "Complete",

@@ -12,7 +12,7 @@
 @keyframes riseInk{from{opacity:0;transform:scale(1.2) rotate(4deg)}}
 .in-pop,.flow-ticket,.call-copy q,.call-copy strong,.call-outcome,.graph-value b,.pass-time,.trust-hub,.phone-notice,.demo-stage iframe{animation:sceneIn .45s both}
 /* Lobby */
-.v-hero[data-topic*="OpenLobby"] .v-arch{background:linear-gradient(90deg,#080e10ef,#0b1013bd 42%,#0b101325 76%),url(/experience/lobby.webp) center/cover}
+.v-hero[data-topic*="Vilar Access"] .v-arch{background:linear-gradient(90deg,#080e10ef,#0b1013bd 42%,#0b101325 76%),url(/experience/lobby.webp) center/cover}
 .entry-dock{width:min(306px,100%);margin:auto;padding:16px 19px 19px;border:1px solid #899192;border-radius:32px;background:linear-gradient(128deg,#414749,#171e20 30%,#1c2223 65%,#343839);box-shadow:inset 0 0 0 4px #181b1daf,0 0 0 3px #101213,0 24px 54px #0008}
 .entry-brand{display:flex;align-items:center;justify-content:space-between;margin:3px 5px 14px;font-weight:650;font-size:14px}
 .entry-brand span{width:21px;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 2px #16191a,0 1px 2px 2px #ffffff51;background:radial-gradient(circle at 45% 38%,#aac4dd,#39476a 10%,#071017 22%,#283338 40%,#060b0c 51%)}
@@ -197,8 +197,8 @@
 .demo-bar>button:hover{color:#b1f33d}
 .demo-stage iframe{width:100%;height:clamp(610px,80vh,860px);background:white;border:0;border-radius:18px;box-shadow:0 28px 65px -24px #111b1940}
 @media(max-width:1023px){
- .v-hero[data-topic*="OpenLobby"] .v-arch,.v-hero[data-topic*="Residents"] .v-arch{background-position:70% center}
- .v-hero:is([data-topic*="OpenLobby"],[data-topic*="Residents"]) .v-arch:before{content:"";position:absolute;inset:0;background:linear-gradient(#081013e6 5%,#081013b0 34%,transparent 66%)}
+ .v-hero[data-topic*="Vilar Access"] .v-arch,.v-hero[data-topic*="Residents"] .v-arch{background-position:70% center}
+ .v-hero:is([data-topic*="Vilar Access"],[data-topic*="Residents"]) .v-arch:before{content:"";position:absolute;inset:0;background:linear-gradient(#081013e6 5%,#081013b0 34%,transparent 66%)}
  .pass-strip i:after{height:56px}
  .demo-bar>div{margin-inline:auto}
 }
