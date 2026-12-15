@@ -2,14 +2,15 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { LayoutDashboard, UsersRound, CalendarDays, Building2, ChartNoAxesCombined, Wallet, Search, Plus, X, Menu, Bell, ChevronRight, ChevronDown, BadgeCheck, RefreshCw, LogOut, RotateCcw, Download, Pencil, CircleDollarSign, Percent, LockKeyhole, CalendarCheck, MousePointerClick, Layers3, PanelLeft } from "lucide-react";
 import { asDay, blank, cad, dateLabel, daysLeft, fromAPI, plus, sample, stages, type Data, type Lead, type RecordItem } from "./model";
-import { BriefcaseBusiness } from "lucide-react";
+import { Rehearsal } from "./pilot-rehearsal";
+import { BriefcaseBusiness, FlaskConical } from "lucide-react";
 import { Opportunities } from "./opportunities";
 import { People } from "./people";
 import { Drawer, Editor } from "./editor";
 import { Metric, Pipeline, Traffic } from "./charts";
 
 const pages=["Overview","Leads","Walkthroughs","Pilots","Customers","Opportunities","Finance","Analytics"] as const;
-type Page=typeof pages[number];
+type Page=typeof pages[number]|"Pilot rehearsal";
 const symbols=[LayoutDashboard,UsersRound,CalendarDays,Building2,BadgeCheck,BriefcaseBusiness,Wallet,ChartNoAxesCombined];
 const demoKey="vilar-admin-preview-v1";
 const brand=<span className="va-logo" aria-label="Vilar Admin"><span/>Admin</span>;
@@ -180,6 +181,7 @@ function Dashboard({data,preview,refresh,busy,error,exit,save}:{data:Data;previe
   const {costs,traffic}=data;
   const leads=data.leads.filter(l=>!l.sales?.internal);
   const opportunities=page==="Opportunities";
+  const rehearsal=preview && page==="Pilot rehearsal";
   const today=asDay();
   const full=new Date(today+"T12:00Z").toLocaleDateString("en-CA",{weekday:"long",month:"long",day:"numeric",year:"numeric",timeZone:"UTC"});
   const customers=leads.filter(l=>l.stage==="Customer"),pilots=leads.filter(l=>l.stage==="Pilot"),walks=leads.filter(l=>l.stage==="Walkthrough");
@@ -193,15 +195,19 @@ function Dashboard({data,preview,refresh,busy,error,exit,save}:{data:Data;previe
   const active=pilots.filter(l=>daysLeft(l,today)>0);
   const overview=page==="Overview", finance=page==="Finance",analytics=page==="Analytics";
   function go(p:Page,f="All stages"){
-    if(p==="Opportunities"||location.hash==="#opportunities")history.replaceState(null,"",location.pathname+location.search+(p==="Opportunities"?"#opportunities":""));
+    const fragment=p==="Opportunities"?"#opportunities":p==="Pilot rehearsal"&&preview?"#phase-3":"";
+    if(fragment||["#opportunities","#phase-3"].includes(location.hash))history.replaceState(null,"",location.pathname+location.search+fragment);
     select(p);toggle(false);choose(f);find("");window.scrollTo(0,0);
   }
   useEffect(()=>{
-    const locationPage=()=>{if(window.location.hash==="#opportunities")select("Opportunities")};
+    const locationPage=()=>{
+      if(window.location.hash==="#opportunities")select("Opportunities");
+      if(preview&&window.location.hash==="#phase-3")select("Pilot rehearsal");
+    };
     const initial=window.setTimeout(locationPage,0);
     window.addEventListener("hashchange",locationPage);
     return ()=>{window.clearTimeout(initial);window.removeEventListener("hashchange",locationPage)};
-  },[]);
+  },[preview]);
   useEffect(()=>{
     const desktop=matchMedia("(min-width:981px)");
     const closeMenu=()=>toggle(false);
@@ -247,6 +253,7 @@ function Dashboard({data,preview,refresh,busy,error,exit,save}:{data:Data;previe
             </button>
           </div>
         })}
+        {preview&&<button title="Pilot rehearsal" aria-current={rehearsal?"page":undefined} onClick={()=>go("Pilot rehearsal")}><FlaskConical size={19}/><span>Pilot rehearsal</span></button>}
         <button title="People & access" onClick={()=>{toggle(false);openPeople(true)}}><UsersRound size={19}/><span>People &amp; access</span></button>
       </nav>
       <div className="va-base">
@@ -268,6 +275,7 @@ function Dashboard({data,preview,refresh,busy,error,exit,save}:{data:Data;previe
       </div>
       <div className="va-wrap">
         {error&&<p role="alert">{error}</p>}
+        {rehearsal?<Rehearsal today={today}/>:<>
         <div className={overview?"va-hero va-flex":"va-title va-flex"}>
           <div><small><CalendarDays size={16}/>{full}</small>
             <h1>{overview?"Commercial overview":page}{preview&&opportunities&&<span className="va-demo-tag">Sample data</span>}</h1>
@@ -330,6 +338,7 @@ function Dashboard({data,preview,refresh,busy,error,exit,save}:{data:Data;previe
             {!filtered.length&&<p className="va-empty">{overview?"No follow-ups scheduled. Set a date on a lead to see it here.":search?"No matching contacts.":"No records in this view yet."}</p>}
           </div>
         </div>}
+        </>}
       </div>
     </div>
     {directory&&<People leads={data.leads} preview={preview} request={api} close={()=>{openPeople(false);refresh()}}/>}

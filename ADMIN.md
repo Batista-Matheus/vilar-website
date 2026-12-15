@@ -54,3 +54,16 @@ Open /admin/#opportunities. The website and the commercial queue share the exist
 - Compare incoming requests against the team inbox and the receipt delivery evidence separately. Check the two boxes only after verification. The counters show database rows and outstanding checks, not proof that no mail was lost. Investigate missing IDs and provider logs. Add email-only fallbacks manually, record the reference in notes and keep a separate discrepancy log. An ended window does not authorize launch or activation.
 
 Run node tests/opportunities.mjs and node tests/admin.mjs on Node 24. The static preview simulates a launch with fictitious requests. Use test data only.
+
+## Phase 3 · Vilar Test Residence rehearsal
+
+The private static showcase exposes /admin/#phase-3 under Pilot rehearsal. The server version hides this screen. It is a standalone exercise with ten units and synthetic results. It does not create a lead, provision an account, send email, record payment, call a voice provider or open a door.
+
+The first view shows the D60 review of an illustrative run. Recomeçar starts a guided run without changing the CRM sample. The rehearsal has a separate browser-local key, vilar-vtr-rehearsal-v1. Export as text before leaving or starting over. Only enter fictional information.
+
+1. Choose a Toronto start date, a percentage target and the minimum sample per period. Defaults are 20 percent and ten tickets.
+2. At D0 check each training item. At D7 play M01, F01 and G01 in order. A staff reply is distinct from completion.
+3. At D30 record an action, owner, due date and resolution. At D55 review illustrative monthly CAD costs and offer, purchase intent and data disposition.
+4. At D60 compare D−30 through D−1 with D30 through D59. The end date is exclusive. Scenarios change only the sample, payment and critical flags. The D55 commercial record is preserved. A declined offer disables the paid scenarios. Compare the median minutes until a first human response. Inadequate samples are inconclusive. Only sufficient samples, a met target, a simulated paid contract, completed checks, no unresolved issue and no critical failure can make the example eligible for review. No real sign-off follows.
+
+Run node --test tests/rehearsal.mjs with Node 24. The test covers all checkpoints and five final cases. A rehearsal never substitutes for real voice calls, agreement by a pilot building, actual measurements or authorization to launch.
