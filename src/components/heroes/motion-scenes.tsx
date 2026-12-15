@@ -20,7 +20,7 @@ function EntryPanel(){
       e.preventDefault(); digit(e.key==="Backspace"?"delete":e.key==="Escape"?"clear":e.key);
     }
   }}>
-    <div className="entry-brand"><span/>OpenLobby<i/></div>
+    <div className="entry-brand"><span/>Vilar Access<i/></div>
     <div className="entry-display" data-status={success?"open":complete?"retry":"idle"} aria-live="polite">
       {complete?<div key={pin} className="in-pop">{success?<DoorOpen/>:<LockKeyhole/>}
       <strong>{success?"Door unlocked":"PIN not recognized"}</strong>
@@ -183,7 +183,7 @@ function TrustOrbit(){
 }
 
 const scenes = {
-  openlobby:[EntryPanel,"Intercom","Delivery options"],
+  "vilar-access":[EntryPanel,"Intercom","Delivery options"],
   "ai-triage":[CallTrace,"Sample calls","Triage queue"],
   compliance:[Report,"Inspection","Compliance status"],
   finance:[RentGraph,"Collection chart","View ledger"],

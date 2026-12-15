@@ -5,7 +5,7 @@ export const extras = [
   ["Ontario compliance & vendors", 60],
   ["Automations & insights", 65],
   ["Finance, ledger & ERP sync", 90],
-  ["AI Phone Triage & OpenLobby", 145],
+  ["AI Phone Triage & Vilar Access", 145],
 ] as const;
 export const tiers = [
   {
@@ -34,14 +34,14 @@ export const tiers = [
     rate: 425,
     min: 499,
     features:
-      "Everything in Professional, plus AI Phone Triage and the OpenLobby smart intercom.",
+      "Everything in Professional, plus AI Phone Triage and the Vilar Access smart intercom.",
   },
   {
     name: "Complete",
     rate: 495,
     min: 649,
     features:
-      "Everything in Professional Plus, including AI Phone Triage and OpenLobby, plus finance, ledger and ERP sync.",
+      "Everything in Professional Plus, including AI Phone Triage and Vilar Access, plus finance, ledger and ERP sync.",
   },
 ] as const;
 export const regular = (i: number) => [0, 0, 0, 445, 545, 0][i] || 0;

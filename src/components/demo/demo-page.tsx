@@ -24,10 +24,10 @@ const steps = [
     "/workspace/index.html?view=portfolio",
   ],
   [
-    "OpenLobby",
+    "Vilar Access",
     "Time a delivery",
     "Test a courier PIN before, during and after its delivery window. Explore guest access, tours and elevator bookings.",
-    "/openlobby/#example",
+    "/vilar-access#example",
   ],
   [
     "App sign-in",

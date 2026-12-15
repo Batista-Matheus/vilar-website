@@ -38,7 +38,7 @@ export function Perpetual({units,change}:{units:number;change:(n:number)=>void})
  const labels:Record<Extra,string>={
    support:t("Technical support","Soutien technique"),
    lya:"Lya AI",
-   voice:t("AI Phone Triage + OpenLobby","Triage par IA + OpenLobby"),
+   voice:t("AI Phone Triage + Vilar Access","Triage par IA + Vilar Access"),
    updates:t("Annual updates","Mises à jour annuelles"),
  };
  const monthlyExtras=self?added.reduce((sum,k)=>sum+(k==="updates"?0:options[k]),0):0;
@@ -73,7 +73,7 @@ export function Perpetual({units,change}:{units:number;change:(n:number)=>void})
  <h2>{t("One licence per building.","Une licence par immeuble.")}</h2>
  <p>{t("Permanent and Permanent Plus cost $59.95 per unit, with a $5,995 building minimum. All three licences include the first 12 months of service after activation.","Les licences Permanent et Permanent Plus coûtent 59,95 $ par logement, avec un minimum de 5 995 $ par immeuble. Les trois licences incluent les 12 premiers mois de service après l’activation.")}</p>
  <div className="perp-feature"><CheckCircle2/><div><strong>Permanent</strong><p>{t("Vilar Cloud hosting and backups, Lya chat and translation, support and updates.","Hébergement et sauvegardes Vilar Cloud, clavardage et traduction avec Lya, soutien et mises à jour.")}</p></div></div>
- <div className="perp-feature"><PhoneCall/><div><strong>Permanent Plus</strong><p>{t("Add AI phone triage and the OpenLobby smart intercom for $0.30 more per unit per month before minimums.","Ajoutez le triage téléphonique par IA et l’interphone OpenLobby pour 0,30 $ de plus par logement par mois avant les minimums.")}</p></div></div>
+ <div className="perp-feature"><PhoneCall/><div><strong>Permanent Plus</strong><p>{t("Add AI phone triage and the Vilar Access smart intercom for $0.30 more per unit per month before minimums.","Ajoutez le triage téléphonique par IA et l’interphone Vilar Access pour 0,30 $ de plus par logement par mois avant les minimums.")}</p></div></div>
  <div className="perp-feature"><Server/><div><strong>{t("Self-Hosting","Autohébergement")}</strong>
  <p>{t("Pay $74.95 per unit at launch (regularly $89.95), with a $7,495 minimum. From month 13, run the paid-up version on your own compatible server with no required monthly Vilar fees.","Payez 74,95 $ par logement au lancement (tarif courant de 89,95 $), avec un minimum de 7 495 $. Dès le 13ᵉ mois, utilisez la version acquise sur votre serveur compatible sans mensualité obligatoire à Vilar.")}</p></div></div>
  <details><summary>{t("How do activation and hosting work?","Comment fonctionnent l’activation et l’hébergement?")}</summary>

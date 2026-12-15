@@ -24,7 +24,7 @@ const sections = [
         </p>
         <p>
           For operational building and resident data — including units, work
-          orders, amenity reservations, and OpenLobby access control — the
+          orders, amenity reservations, and access control through Vilar Access — the
           property administrator or owner (the{" "}
           <strong className="font-semibold text-obsidian">
             Property Operator
@@ -73,7 +73,7 @@ const sections = [
           </li>
           <li>
             <span className="font-medium text-obsidian">
-              Temporary visitor / delivery access logs (OpenLobby)
+              Temporary visitor / delivery access logs (Vilar Access)
             </span>{" "}
             — QR credentials, PINs, visit windows, and entry events for
             temporary access workflows.

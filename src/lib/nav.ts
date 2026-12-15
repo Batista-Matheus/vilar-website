@@ -16,8 +16,8 @@ export const productNav: NavItem[] = ([
     badge: "New",
   },
   {
-    href: "/openlobby",
-    label: "OpenLobby Access",
+    href: "/vilar-access",
+    label: "Vilar Access",
     description: "Courier PINs, guest passes and tour access at the front door.",
   },
   {
@@ -75,7 +75,7 @@ export const isProductPath = (pathname: string) =>
 
 const frenchLabels:Record<string,string>={
  "/platform":"Plateforme", "/automations":"Automatisation", "/ask-lya":"Parler à Lya",
- "/pricing":"Tarifs", "/compare":"Comparer", "/ai-triage":"Triage par IA", "/openlobby":"Accès OpenLobby",
+ "/pricing":"Tarifs", "/compare":"Comparer", "/ai-triage":"Triage par IA", "/vilar-access":"Vilar Access",
  "/compliance":"Conformité en Ontario", "/parking-lockers":"Stationnement et casiers",
  "/finance":"Loyers et registre", "/residents":"Appli des résidents", "/turnovers":"Remise en état",
  "/vendors":"Fournisseurs et entrepreneurs", "/about":"À propos", "/pilot":"Essai de 60 jours",
@@ -84,7 +84,7 @@ const frenchLabels:Record<string,string>={
 };
 const frenchDescriptions:Record<string,string>={
  "/ai-triage":"Repérez les urgences et répartissez les demandes.",
- "/openlobby":"Créez des accès temporaires pour les livraisons et les visites.",
+ "/vilar-access":"Créez des accès temporaires pour les livraisons et les visites.",
  "/compliance":"Suivez les avis, les inspections et les attestations.",
  "/parking-lockers":"Trouvez une place, un casier ou une plaque.",
  "/finance":"Suivez les paiements et les arriérés, avec ou sans ERP.",

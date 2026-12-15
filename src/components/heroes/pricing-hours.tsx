@@ -19,11 +19,11 @@ export const featuresFr=[
  "Bons de travail, boîte de réception partagée, appli des résidents, traduction, réservations et clavardage avec Lya.",
  "Core avec remise en état, inspections photo par IA, stationnement et casiers.",
  "Essential avec conformité en Ontario, contrôle des fournisseurs, automatisations et analyses.",
- "Professional avec triage téléphonique par IA et interphone intelligent OpenLobby.",
+ "Professional avec triage téléphonique par IA et interphone intelligent Vilar Access.",
  "Professional Plus avec finances, registre des loyers et synchronisation ERP.",
 
 ];
-const extrasFr=["Remise en état et inspections par IA","Stationnement et casiers","Conformité et fournisseurs","Automatisations et analyses","Finances, registre et ERP","Triage par IA et OpenLobby"];
+const extrasFr=["Remise en état et inspections par IA","Stationnement et casiers","Conformité et fournisseurs","Automatisations et analyses","Finances, registre et ERP","Triage par IA et Vilar Access"];
 export function PricingHoursVisual({
   units,
   onUnitsChange,

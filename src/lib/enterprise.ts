@@ -11,7 +11,7 @@ export const enterpriseOptions = [
   ["Automations & reports", "Automatisations et rapports"],
   ["Lya AI & translation", "Lya IA et traduction"],
   ["AI Phone Triage", "Triage téléphonique par IA"],
-  ["OpenLobby", "OpenLobby"],
+  ["Vilar Access", "Vilar Access"],
   ["Finance & ledger", "Finances et registre"],
   ["ERP & custom integrations", "ERP et autres intégrations"],
   ["Portfolio management", "Gestion du portefeuille"],

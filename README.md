@@ -9,7 +9,7 @@ The commercial preview includes a sample workspace at /demo/. See README-design.
 | Route | Purpose |
 | --- | --- |
 | `/` | Home — hero showcase, benchmarks, role pillars |
-| `/platform` | Modules — turnovers, WOs, OpenLobby, calendar, accounting |
+| `/platform` | Modules — turnovers, WOs, Vilar Access, calendar, accounting |
 | `/automations` | Translation, Outlook triage, AI Central Call, ERP sync |
 | `/compliance` | Ontario LTB forms, inspections, Fire/AODA, tax & offline |
 | `/residents` | Resident App mobile experience |
