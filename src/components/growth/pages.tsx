@@ -2,7 +2,7 @@
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { CalendarDays, Check, Printer, ClipboardCheck, DoorOpen, Wrench } from "lucide-react";
+import { CalendarDays, ClipboardCheck, DoorOpen, Wrench } from "lucide-react";
 import { useBooking } from "@/components/booking/booking-context";
 
 
@@ -31,26 +31,6 @@ export function About(){
  <section className="g-piece g-paper"><div className="g-wrap g-grid"><h2>Start with the way your building works.</h2><div><p>Vilar Technologies Inc. builds software in Ontario for Canadian multifamily teams. Some operators already have a rent ledger. Others still run the building from a spreadsheet. Both need to know who owns the next step.</p><p>Keep your existing property system where it fits. Bring one building and one recurring problem to a walkthrough, and we’ll trace it together.</p><div className="g-acts"><Link className="g-fill" href="/compare">Compare platforms</Link><a href="mailto:support@vilar.ca">Contact Vilar</a></div></div></div></section></div>
 }
 
-const providers=[
- {name:"Condo Control",offer:"Residents can attach photos to service requests, book amenities and pay applicable deposits in the app.",test:"Reserve a move-in elevator, change the date and check who can see the deposit.",url:"https://www.condocontrol.com/mobile-app/",vilar:"Follow the reservation from the resident app to the building calendar. Then review guest access and delivery PINs.",page:"/residents"},
- {name:"Yardi RentCafe",offer:"The Resident Portal supports rent payments, lease renewals and repair requests. Work orders sync with Yardi Voyager.",test:"File a repair by phone and follow it into Voyager. What does the resident see when it closes?",url:"https://www.yardi.com/product/rentcafe-resident-portal/",vilar:"Follow a translated request into the staff queue. Confirm which records your existing ERP will keep and how they can be exchanged.",page:"/automations"},
- {name:"Building Stack",offer:"Teams can automate maintenance assignments, track work order costs and manage lease renewals.",test:"Assign a repair, add labour and materials, then look up the cost for that suite.",url:"https://www.buildingstack.com/features",vilar:"Track a suite through repairs, painting, cleaning and inspection. Check how a delay affects the rent at risk.",page:"/turnovers"}
-];
-const checks=["Open a request in a second language. Show the original message and the staff ticket.","Route an urgent after-hours call. Who takes over if the first person is unavailable?","Move a suite through painting and cleaning. Find the task holding up move-in.","Get a written quote for the same unit count, including minimums, voice usage, hardware and onboarding.","Export the building’s records. Confirm the format, cost and access after cancellation."];
-export function Compare(){
- const [i,set]=useState(0),p=providers[i], [records,mark]=useState<Record<number,boolean[]>>({}),{openWalkthrough}=useBooking();
- const done=records[i]||[];
- return <div className="growth g-compare"><Hero label="Compare platforms" title="Bring the same job to every demo." body="Choose a platform you’re considering. See what its provider documents and pick a real building task to test side by side." actions={<><a className="g-fill" href="#checklist">Use the checklist</a><Link href="/pricing">Calculate Vilar pricing</Link></>}>
- <div className="g-panel"><div className="g-switch">{providers.map(({name},j)=><button key={name} aria-pressed={i===j} onClick={()=>set(j)}>{name}</button>)}</div>
- <div key={p.name} aria-live="polite" className="g-pop"><h3>{p.name}</h3><p>{p.offer}</p><a href={p.url} target="_blank" rel="noopener noreferrer" className="g-text">View provider source</a>
- <hr/><span className="g-tag">Vilar</span><p>{["Connect resident bookings with work orders, turnover schedules and a shared suite history.","Keep your existing rent ledger while the site team handles new requests and translations in Vilar.","See active repairs alongside vacancy days, contractor checks and upcoming move-ins."][i]}</p></div></div>
- </Hero>
- <section className="g-piece"><div className="g-wrap"><span className="g-tag">What to look for</span><h2>Vilar and {p.name}</h2>
- <div className="g-grid g-versus" key={i}><div><h3>Try in Vilar</h3><p>{p.vilar}</p><Link href={p.page} className="g-text">Try this example</Link></div><div><h3>Ask {p.name}</h3><p>{p.test}</p><a className="g-text" href={p.url} target="_blank" rel="noopener noreferrer">Read the product overview</a></div></div>
- <small>Provider descriptions reviewed December 14, 2026. These examples cover selected workflows. Verify availability, integrations and pricing directly with each provider.</small></div></section>
- <section className="g-piece g-paper" id="checklist"><div className="g-wrap g-grid"><div><span className="g-tag">Walkthrough checklist</span><h2>Five things to verify.</h2><p aria-live="polite">{p.name} · {done.filter(Boolean).length} of 5 reviewed</p><div className="g-acts"><button className="g-fill" onClick={()=>window.print()}><Printer size={17}/>Print comparison</button><button onClick={openWalkthrough}>Schedule a walkthrough</button></div></div>
- <div>{checks.map((line,j)=><label className="g-check" key={line}><input type="checkbox" checked={!!done[j]} onChange={e=>{const next=[...done];next[j]=e.target.checked;mark({...records,[i]:next})}}/><span><Check size={16}/></span>{line}</label>)}</div></div></section></div>
-}
 const milestones=[
  ["Start","Prepare your building","Choose one site lead, a building and a workflow. Agree on what a good result looks like and capture the previous 30 days of activity."],
  ["Day 7","Close the first request","Invite your team and test a resident request from intake to completion. Confirm who can see the record."],
