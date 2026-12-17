@@ -25,6 +25,10 @@ export function Perpetual({units,change}:{units:number;change:(n:number)=>void})
  const self=plan===2;
  const {upfront,rate,floor,payment,last,monthly,fiveYears}=estimate(units,founding,plan,count);
  const name=self?t("Self-Hosting","Autohébergement"):servicePlans[plan].name;
+ const service=plan===2?null:servicePlans[plan];
+ const minimumApplies=service!==null && units*service.rate<service.min;
+ const rateNote=service && (cash(service.rate)+" / "+t("unit","logement")+" · "+
+   t("Monthly minimum","Minimum mensuel")+" "+cash(service.min)+(minimumApplies?t(" (applied)"," (appliqué)"):""));
  const mo=t("/mo","/mois");
  const unit=t("unit","logement");
  const hostingCost=parseCost(hosting),migrationCost=parseCost(migration);
@@ -55,6 +59,7 @@ export function Perpetual({units,change}:{units:number;change:(n:number)=>void})
     units+" "+t("units","logements")+" × "+cash(rate)+" · "+t("Minimum ","Minimum ")+cash(floor),
     t("Licence total","Total de la licence")+" · CAD "+cash(upfront)+" · "+schedule,
     t("Vilar from month 13","Vilar dès le 13ᵉ mois")+" · "+cash(monthly+monthlyExtras)+mo,
+    ...(rateNote?[rateNote]:[]),
     ...(self?[
       t("Hosting estimate","Hébergement estimé")+" · "+cash(hostingCost!)+mo,
       t("Migration","Migration")+" · "+cash(migrationCost!),
@@ -126,6 +131,7 @@ export function Perpetual({units,change}:{units:number;change:(n:number)=>void})
  </details>
  </>}
  <div className="perp-row perp-month" aria-live="polite"><strong>{t("Vilar from month 13","Vilar dès le 13ᵉ mois")}</strong><b data-testid="monthly">{cash(monthly+monthlyExtras)}{mo}</b>
+ {minimumApplies&&<small className="w-full">{t("The monthly minimum applies. Effective rate per unit","Le minimum mensuel s’applique. Tarif effectif par logement")} · {cash(monthly/units)}{mo}</small>}
  {annual>0&&<small className="w-full">+ {cash(annual)} {t("billed annually for updates","par an pour les mises à jour")}</small>}</div>
  {self&&<div className="payback" aria-live="polite">
  <small>{t("Estimated break-even vs Vilar OS","Seuil de rentabilité estimé par rapport à Vilar OS")}</small>

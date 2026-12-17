@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
-import {estimate,selfOptions,compareHosting,parseCost} from '../src/lib/permanent.ts';
+import {estimate,selfOptions,compareHosting,parseCost,managedPricing} from '../src/lib/permanent.ts';
 import {total} from '../src/lib/rates.ts';
-for (const [units,price,base,plus] of [[1,599500,34900,37900],[30,599500,34900,37900],[100,599500,34900,42500],[150,899250,34900,63750],[169,1013155,34900,71825],[290,1738550,56550,123250],[2000,11990000,390000,850000],[2500,14987500,487500,1062500]]){
+for (const [units,price,base,plus] of [[1,599500,34900,37900],[30,599500,34900,37900],[100,599500,34900,37900],[150,899250,34900,44250],[169,1013155,34900,49855],[290,1738550,56550,85550],[2000,11990000,390000,590000],[2500,14987500,487500,737500]]){
  for(const count of [1,3,6])for(const promo of [true,false])for(const plan of [0,1,2]){
   const q=estimate(units,promo,plan,count);
   const expected=plan===2 ? Math.max(749500,units*(promo?6995:7495)) : promo?Math.max(599500,units*4495):price;
@@ -11,8 +11,15 @@ for (const [units,price,base,plus] of [[1,599500,34900,37900],[30,599500,34900,3
   assert.equal(q.payment*(count-1)+q.last,q.upfront);
  }
 }
-assert.equal(estimate(100,false,1,1).fiveYears,2639500);
-assert.equal(total(100,2)*60-estimate(100,false,1,1).fiveYears/100,3305);
+assert.equal(estimate(100,false,1,1).fiveYears,2418700);
+assert.equal(total(100,2)*60-estimate(100,false,1,1).fiveYears/100,5513);
+assert.equal(estimate(128,false,1,1).monthly,37900);
+assert.equal(estimate(129,false,1,1).monthly,38055);
+assert.equal(estimate(200,false,1,1).monthly,59000);
+assert.equal(estimate(200,false,1,1).fiveYears,4031000);
+assert.equal(total(200,2)*60-estimate(200,false,1,1).fiveYears/100,19090);
+assert.match(managedPricing(),/Permanent Pro is estimated at \$2\.95/);
+assert.match(managedPricing(true),/Permanent Pro est de 2,95/);
 assert.equal(estimate(2500,false,2,1).upfront,18737500);
 assert.equal(estimate(282,true,2,1).upfront,1972590);
 const price=estimate(282,false,2,1).upfront;

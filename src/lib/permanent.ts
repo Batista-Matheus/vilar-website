@@ -3,7 +3,7 @@ export const licence = { standard:5995, founding:4495, floor:599500 };
 export const selfHosted = { standard:8995, launch:7495, founding:6995, floor:749500 };
 export const servicePlans = [
   {name:"Permanent",rate:195,min:34900},
-  {name:"Permanent Pro",rate:425,min:37900},
+  {name:"Permanent Pro",rate:295,min:37900},
 ] as const;
 
 export function estimate(units:number,founding:boolean,plan:0|1|2,count:1|3|6) {
