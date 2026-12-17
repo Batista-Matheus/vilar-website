@@ -1,6 +1,18 @@
 "use client";
 import { Children, useState, useEffect, useRef, type ReactNode } from "react";
 import Link from "next/link";
+import {
+  ArrowUpRight, Boxes, Building2, CalendarDays, ClipboardCheck, DoorOpen, FileCheck2,
+  HardHat, KeyRound, Package, Smartphone, Truck, Users, Wrench,
+} from "lucide-react";
+
+const icons: Record<string, typeof Wrench> = {
+  "#work-orders": ClipboardCheck, "#preventive": Wrench, "#vendors": HardHat,
+  "#head-office": Building2, "#leasing": Users, "#turnovers": KeyRound,
+  "#moves": Truck, "/compliance": FileCheck2, "/residents": Smartphone,
+  "/vilar-access": DoorOpen, "#amenities": CalendarDays, "#parking": Boxes,
+  "#guest-access": KeyRound, "#parcels": Package,
+};
 type Choice = { name: string; href: string };
 export function ToolExplorer({
   children,
@@ -46,12 +58,14 @@ export function ToolExplorer({
       <div className="te-wrap">
         <span className="v15-tag">{label}</span>
         <h2>{heading}</h2>
-        <div className="te-switch">
+        <div className="te-switch" data-compact={options.length <= 3} role="group" aria-label={heading}>
           {options.map(({ name, href }) => {
             const i = local.findIndex((o) => o.href === href);
+            const Icon = icons[href] || ClipboardCheck;
+            const label = <><Icon aria-hidden size={18} strokeWidth={1.8} /><span>{name}</span></>;
             return i === -1 ? (
               <Link key={href} href={href}>
-                {name}
+                {label}<ArrowUpRight className="te-link" aria-hidden size={15} />
               </Link>
             ) : (
               <button
@@ -61,7 +75,7 @@ export function ToolExplorer({
                 aria-controls="tool-sample"
                 onClick={() => show(i)}
               >
-                {name}
+                {label}
               </button>
             );
           })}

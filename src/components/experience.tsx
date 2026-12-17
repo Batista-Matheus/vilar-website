@@ -151,6 +151,11 @@ const samples: Record<string, string[][]> = {
       "The PIN expired at 11 AM.",
     ],
   ],
+  finance: [
+    ["Before the due date", "When is my rent due?", "Rent is due on Friday.", "Lya sends an in-app reminder three days before the due date."],
+    ["Confirmed overdue", "I need more time. What are my options?", "Suggest a date or instalments.", "Lya follows up 24 hours after management or the connected system confirms an overdue payment."],
+    ["Proposal", "Could I pay in two instalments starting Friday?", "Sent to your building manager.", "Your proposal needs approval. Your payment terms have not changed."],
+  ],
   residents: [
     [
       "Maintenance",
@@ -213,22 +218,13 @@ function Chips({
 }
 function TryIt({ page }: { page: string }) {
   const [i, set] = useState(0),
-    [amount, pay] = useState(1200),
     [coi, approve] = useState(false),
     [wsib, verify] = useState(true);
   const items = samples[page],
     vendor = page === "vendors",
     finance = page === "finance";
-  if (!items && !vendor && !finance) return null;
-  const [question, result, detail] = finance
-    ? [
-        "Unit 604 · Monthly rent $2,000",
-        "$" + (2000 - amount).toLocaleString("en-CA") + " outstanding",
-        amount === 2000
-          ? "Paid in full"
-          : "Payment recorded · $" + amount.toLocaleString("en-CA"),
-      ]
-    : vendor
+  if (!items && !vendor) return null;
+  const [question, result, detail] = vendor
       ? [
           "Maple Electric · Contractor check",
           coi && wsib ? "Ready to dispatch" : "Dispatch on hold",
@@ -275,36 +271,15 @@ function TryIt({ page }: { page: string }) {
     <section className={"lab sample-"+page} id="example">
       <div className="labgrid">
         <div>
-          <span className="eyeline">{finance?"Unit ledger":vendor?"Before dispatch":page==="residents"?"From the resident app":"Routing rules"}</span>
+          <span className="eyeline">
+            {finance ? "Example · Rent follow-up" : vendor ? "Before dispatch" :
+              page === "residents" ? "From the Resident App" : "Routing rules"}
+          </span>
           <h2>
-            {finance
-              ? "Record a payment"
-              : vendor
-                ? "Check a contractor"
-                : (
-                    {
-                      "ai-triage": "Where should the call go?",
-
-
-
-                      residents: "Choose a resident request",
-
-                    } as Record<string, string>
-                  )[page]}
+            {finance ? "See how Lya follows up" : vendor ? "Check a contractor" :
+              page === "residents" ? "Choose a resident request" : "Where should the call go?"}
           </h2>
-          {finance ? (
-            <label className="range">
-              Payment · {"$" + amount.toLocaleString("en-CA")}
-              <input
-                type="range"
-                min={0}
-                max={2000}
-                step={50}
-                value={amount}
-                onChange={(e) => pay(+e.target.value)}
-              />
-            </label>
-          ) : vendor ? (
+          {vendor ? (
             <div className="chips">
               {["Insurance", "WSIB"].map((s, k) => (
                 <button
@@ -321,16 +296,33 @@ function TryIt({ page }: { page: string }) {
             <Chips labels={items.map((a) => a[0])} index={i} change={set} />
           )}
         </div>
-        <div className="result" data-priority={page==="ai-triage"?["urgent","routine","info"][i]:undefined} aria-live="polite">
-          <div key={finance?"balance":question + detail}>
-            {finance&&<div className="receipt-top">Rent statement <span>CAD</span></div>}
-            {page==="ai-triage"&&<span className="priority-label">{["High priority","Routine repair","Information only"][i]}</span>}
-            <p>{question}</p>
-            <b>{result}</b>
-            <p>{detail}</p>
-            {finance&&<div className="task-line"><i style={{width:amount/20+"%"}}/></div>}
+        {page === "residents" || finance ? (
+          <div className="request-preview" aria-live="polite" aria-atomic="true">
+            <div key={question}>
+              <div className="request-note">
+                <span>Resident</span>
+                <p>{question}</p>
+              </div>
+              <div className="request-reply">
+                <LyaOrb decorative size={30} />
+                <div>
+                  <span>Lya</span>
+                  <strong>{result}</strong>
+                  <p>{detail}</p>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className="result" data-priority={page === "ai-triage" ? ["urgent","routine","info"][i] : undefined} aria-live="polite">
+            <div key={question + detail}>
+              {page === "ai-triage" && <span className="priority-label">{["High priority","Routine repair","Information only"][i]}</span>}
+              <p>{question}</p>
+              <b>{result}</b>
+              <p>{detail}</p>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
@@ -504,7 +496,7 @@ export function HeroLinks() {
               ? "Try the board"
               : page === "demo" || page === "platform"
                 ? "Explore demo"
-                : ({"ai-triage":"Route a call","vilar-access":"Test entry times",residents:"Try a request",vendors:"Check documents",finance:"Record a payment",automations:"Set autonomy",compliance:"See the steps","parking-lockers":"Try the floor plan"} as Record<string,string>)[page] || "Try an example"}
+                : ({"ai-triage":"Route a call","vilar-access":"Test entry times",residents:"Try a request",vendors:"Check documents",finance:"See an example",automations:"Set autonomy",compliance:"See the steps","parking-lockers":"Try the floor plan"} as Record<string,string>)[page] || "Try an example"}
         <ArrowRight size={18} />
       </a>
       {page === "pricing" ? <a href="#licence" className="lic-jump">Perpetual licence <ArrowRight size={16}/></a> : <button onClick={()=>openBooking("walkthrough")}>

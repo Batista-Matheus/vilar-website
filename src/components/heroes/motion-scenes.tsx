@@ -5,7 +5,7 @@ import {
   ArrowRight, ArrowUpRight, BadgeCheck,  Building2, CalendarDays, Check, 
   ClipboardCheck,  Database, Delete, DoorOpen, FileCheck2, Fingerprint, HardHat,
     Layers, LockKeyhole, Mail, MessageCircle, Package,  Phone,
-  PhoneCall,  RefreshCcw, ShieldCheck,  TrendingUp, Wrench, X
+  PhoneCall,  RefreshCcw, ShieldCheck, Wrench, X
 } from "lucide-react";
 import { LyaOrb } from "@/components/brand/lya-orb";
 
@@ -112,32 +112,33 @@ function Report(){
   </div>
 }
 
-const balance=[
- ["Jul",438200,467500],["Aug",454400,471000],["Sep",432500,478000],
- ["Oct",461350,487000],["Nov",474200,491600],["Dec",451080,493275]
+const rentOptions = [
+  ["New date", "Could I pay on Friday?", "Your suggested date is ready for the building manager to review."],
+  ["Instalments", "Could I split this into two payments?", "I’ll share your proposal with management. Your terms stay the same until an agreement is finalized."],
+  ["Already paid", "I’ve already paid.", "I’ve stopped reminders for this date and asked management to verify the payment."],
 ] as const;
-const cad=(n:number)=>'$'+n.toLocaleString("en-CA");
-function RentGraph(){
- const [i,select]=useState(5);
- const [month,received,billed]=balance[i];
- const y=(n:number)=>168-(n-422000)/540;
- const path=balance.map(([,n],k)=> (k?'L':'M')+(k*90+15)+' '+y(n)).join(' ');
- return <div className="rent-graph">
-  <div className="graph-head"><span><TrendingUp size={19}/> Rent collected</span><small>Sample · CAD</small></div>
-  <div className="graph-value" aria-live="polite"><b key={month}>{cad(received)}</b><span>{(100*received/billed).toFixed(1)}% of rent</span></div>
-  <div className="graph-chart" role="group" aria-label="Monthly rent collected">
-   <svg viewBox="0 0 480 180" aria-hidden="true" preserveAspectRatio="none">
-    <defs><linearGradient id="rent-fill" x1="0" x2="0" y1="0" y2="1"><stop stopColor="#abf543" stopOpacity=".36"/><stop offset="1" stopColor="#abf543" stopOpacity="0"/></linearGradient></defs>
-    {[24,68,112,156].map(v=><path key={v} d={"M0 "+v+"h480"} stroke="#ffffff26" strokeDasharray="3 5"/>)}
-    <path d={path+" L465 180H15Z"} fill="url(#rent-fill)"/>
-    <path d={path} stroke="#b1f33d" strokeWidth="3" strokeLinejoin="round" fill="none" pathLength="1" className="graph-draw"/>
-   </svg>
-   {balance.map(([label,n],k)=><button key={label} aria-label={label+" "+cad(n)} aria-pressed={i===k} onFocus={()=>select(k)} onPointerEnter={e=>{if(e.pointerType==='mouse')select(k)}} onClick={()=>select(k)} style={{left:(k*90+15)/4.8+'%'}}>
-      <i style={{top:y(n)/1.8+'%'}}/><span>{label}</span>
-   </button>)}
-  </div>
-  <div className="graph-bottom"><span>{month} billed <b>{cad(billed)}</b></span><span>Unpaid <b>{cad(billed-received)}</b></span></div>
- </div>
+
+function RentConversation() {
+  const [step, select] = useState(0);
+  const [, question, reply] = rentOptions[step];
+  return (
+    <div className="rent-conversation">
+      <div className="rent-sender">
+        <LyaOrb decorative size={36} />
+        <strong>Lya</strong>
+        <span>Resident App · Example</span>
+      </div>
+      <div className="rent-exchange" key={step} aria-live="polite">
+        <p>{question}</p>
+        <p>{reply}</p>
+      </div>
+      <div className="rent-choices" role="group" aria-label="Sample resident responses">
+        {rentOptions.map(([title], i) => (
+          <button type="button" key={title} aria-pressed={step === i} onClick={() => select(i)}>{title}</button>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 function VendorPass(){
@@ -186,7 +187,7 @@ const scenes = {
   "vilar-access":[EntryPanel,"Intercom","Delivery options"],
   "ai-triage":[CallTrace,"Sample calls","Triage queue"],
   compliance:[Report,"Inspection","Compliance status"],
-  finance:[RentGraph,"Collection chart","View ledger"],
+  finance:[RentConversation,"Resident reply","Reminder timeline"],
   vendors:[VendorPass,"Contractor pass","Vendor list"],
   security:[TrustOrbit,"Security controls","Hosting details"],
   automations:[FlowMap,"Workflow map","Work order timeline"]

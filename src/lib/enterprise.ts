@@ -12,7 +12,7 @@ export const enterpriseOptions = [
   ["Lya AI & translation", "Lya IA et traduction"],
   ["AI Phone Triage", "Triage téléphonique par IA"],
   ["Vilar Access", "Vilar Access"],
-  ["Finance & ledger", "Finances et registre"],
+  ["Rent reminders & proposals", "Rappels de loyer et propositions"],
   ["ERP & custom integrations", "ERP et autres intégrations"],
   ["Portfolio management", "Gestion du portefeuille"],
   ["Dedicated support & SLA", "Soutien dédié et niveaux de service"],

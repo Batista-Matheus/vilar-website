@@ -65,7 +65,7 @@ const frenchLabels:Record<string,string>={
  "/platform":"Vilar OS", "/automations":"Lya Pro", "/ask-lya":"Découvrir Lya",
  "/pricing":"Tarifs", "/compare":"Comparer", "/ai-triage":"Triage par IA", "/vilar-access":"Vilar Access",
  "/compliance":"Conformité en Ontario", "/parking-lockers":"Stationnement et casiers",
- "/finance":"Loyers et registre", "/residents":"Appli des résidents", "/turnovers":"Remise en état",
+ "/finance":"Rappels de loyer", "/residents":"Appli des résidents", "/turnovers":"Remise en état",
  "/vendors":"Fournisseurs et entrepreneurs", "/about":"À propos", "/pilot":"Essai de 30 jours",
  "/pricing#licence":"Licence perpétuelle", "/demo":"Démo interactive", "/privacy":"Confidentialité",
  "/terms":"Conditions", "/security":"Sécurité", "mailto:support@vilar.ca":"Nous joindre"
@@ -75,7 +75,7 @@ const frenchDescriptions:Record<string,string>={
  "/vilar-access":"Créez des accès temporaires pour les livraisons et les visites.",
  "/compliance":"Suivez les avis, les inspections et les attestations.",
  "/parking-lockers":"Trouvez une place, un casier ou une plaque.",
- "/finance":"Suivez les paiements et les arriérés, avec ou sans ERP.",
+ "/finance":"Lya envoie des rappels et transmet les propositions au gestionnaire.",
  "/residents":"Demandes, accès, colis et réservations.",
  "/turnovers":"Préparez le logement et suivez les loyers à risque.",
  "/vendors":"Vérifiez les assurances, les visites et les factures."

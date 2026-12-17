@@ -15,15 +15,17 @@ export const metadata: Metadata = {
 
 const modules = [
   { name: "Work Orders", href: "#work-orders" },
-  { name: "Turnovers", href: "#turnovers" },
   { name: "Preventive", href: "#preventive" },
-  { name: "Compliance & Notices", href: "/compliance" },
   { name: "Vendors", href: "#vendors" },
+  { name: "Head Office", href: "#head-office" },
   { name: "Leasing & Tours", href: "#leasing" },
+  { name: "Turnovers", href: "#turnovers" },
   { name: "Move-In / Out", href: "#moves" },
+  { name: "Compliance & Notices", href: "/compliance" },
+  { name: "Resident App", href: "/residents" },
+  { name: "Vilar Access", href: "/vilar-access" },
   { name: "Amenities", href: "#amenities" },
   { name: "Parking & Stock", href: "#parking" },
-  { name: "Head Office", href: "#head-office" },
 ] as const;
 
 function StatusRow({
@@ -119,38 +121,6 @@ export default function PlatformPage() {
         </FeatureBlock>
 
         <FeatureBlock
-          reverse
-          eyebrow="Turnovers"
-          title="From notice to keys, on one board."
-          description="Each vacancy moves through four stages with an eight-task checklist, so everyone can see which unit is ready for its move-in date."
-          bullets={[
-            "Notice Given → Move-Out Inspection → Repairs & Cleaning → Ready for Move-In",
-            "Drag cards between stages",
-            "Move-in date and task progress on every card",
-            "Guest suites tracked alongside regular units",
-          ]}
-        >
-          <MockFrame title="Manager OS · Turnovers">
-            <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
-              {turnoverColumns.map(([stage, unit, status]) => (
-                <div
-                  key={stage}
-                  className="rounded-2xl border border-zinc-200/70 bg-zinc-surface p-3"
-                >
-                  <p className="mb-2 text-[10px] font-semibold uppercase tracking-wide text-zinc-500">
-                    {stage}
-                  </p>
-                  <div className="rounded-xl border border-zinc-200/70 bg-white p-2.5 text-xs">
-                    <p className="font-medium tabular-nums">{unit}</p>
-                    <p className="mt-1 text-zinc-500">{status}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </MockFrame>
-        </FeatureBlock>
-
-        <FeatureBlock
           eyebrow="Preventive"
           title="Know every suite’s equipment before it fails."
           description="Each suite keeps its own equipment list, warranty dates and AI Vision inspection photos — so a repair call starts with the history, not a guess."
@@ -223,6 +193,45 @@ export default function PlatformPage() {
         </FeatureBlock>
 
         <FeatureBlock
+          eyebrow="Head Office"
+          title="The portfolio, building by building."
+          description="Head Office sees occupancy, overdue turnovers, open emergencies, compliance score and key deposits for every property — and signs off CapEx, finance and the monthly digest from the same inbox."
+          bullets={[
+            "Live KPIs and property-by-property comparison",
+            "CapEx and asset approvals against reserves",
+            "Finance and invoice variances",
+            "Monthly Executive Digest",
+          ]}
+        >
+          <MockFrame title="Head Office · Portfolio">
+            <div className="space-y-3">
+              <div className="grid grid-cols-3 gap-2 text-center text-xs">
+                {[
+                  ["Occupancy", "95.3%"],
+                  ["Emergencies", "0"],
+                  ["Compliance", "67%"],
+                ].map(([label, value]) => (
+                  <div
+                    key={label}
+                    className="rounded-2xl border border-zinc-200/70 bg-zinc-surface p-3"
+                  >
+                    <p className="text-zinc-500">{label}</p>
+                    <p className="metric mt-1 text-lg font-semibold text-obsidian">
+                      {value}
+                    </p>
+                  </div>
+                ))}
+              </div>
+              <PillRow
+                title="CapEx · Boiler VRP replacement"
+                meta="Tower A · Q1 reserve"
+                pill="Review"
+              />
+            </div>
+          </MockFrame>
+        </FeatureBlock>
+
+        <FeatureBlock
           eyebrow="Leasing & Tours"
           title="Show a vacant unit at 9 PM without staff on site."
           description="Book an agent-led tour or a 24/7 AI self-guided tour. The prospect gets a Vilar Access pass for the model unit once their ID is verified."
@@ -245,6 +254,38 @@ export default function PlatformPage() {
                 meta="Saturday 11:00 AM"
                 pill="Scheduled"
               />
+            </div>
+          </MockFrame>
+        </FeatureBlock>
+
+        <FeatureBlock
+          reverse
+          eyebrow="Turnovers"
+          title="From notice to keys, on one board."
+          description="Each vacancy moves through four stages with an eight-task checklist, so everyone can see which unit is ready for its move-in date."
+          bullets={[
+            "Notice Given → Move-Out Inspection → Repairs & Cleaning → Ready for Move-In",
+            "Drag cards between stages",
+            "Move-in date and task progress on every card",
+            "Guest suites tracked alongside regular units",
+          ]}
+        >
+          <MockFrame title="Manager OS · Turnovers">
+            <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
+              {turnoverColumns.map(([stage, unit, status]) => (
+                <div
+                  key={stage}
+                  className="rounded-2xl border border-zinc-200/70 bg-zinc-surface p-3"
+                >
+                  <p className="mb-2 text-[10px] font-semibold uppercase tracking-wide text-zinc-500">
+                    {stage}
+                  </p>
+                  <div className="rounded-xl border border-zinc-200/70 bg-white p-2.5 text-xs">
+                    <p className="font-medium tabular-nums">{unit}</p>
+                    <p className="mt-1 text-zinc-500">{status}</p>
+                  </div>
+                </div>
+              ))}
             </div>
           </MockFrame>
         </FeatureBlock>
@@ -337,45 +378,6 @@ export default function PlatformPage() {
                 title="Purchase order"
                 meta="Subtotal over $150"
                 pill="Ready"
-              />
-            </div>
-          </MockFrame>
-        </FeatureBlock>
-
-        <FeatureBlock
-          eyebrow="Head Office"
-          title="The portfolio, building by building."
-          description="Head Office sees occupancy, overdue turnovers, open emergencies, compliance score and key deposits for every property — and signs off CapEx, finance and the monthly digest from the same inbox."
-          bullets={[
-            "Live KPIs and property-by-property comparison",
-            "CapEx and asset approvals against reserves",
-            "Finance and invoice variances",
-            "Monthly Executive Digest",
-          ]}
-        >
-          <MockFrame title="Head Office · Portfolio">
-            <div className="space-y-3">
-              <div className="grid grid-cols-3 gap-2 text-center text-xs">
-                {[
-                  ["Occupancy", "95.3%"],
-                  ["Emergencies", "0"],
-                  ["Compliance", "67%"],
-                ].map(([label, value]) => (
-                  <div
-                    key={label}
-                    className="rounded-2xl border border-zinc-200/70 bg-zinc-surface p-3"
-                  >
-                    <p className="text-zinc-500">{label}</p>
-                    <p className="metric mt-1 text-lg font-semibold text-obsidian">
-                      {value}
-                    </p>
-                  </div>
-                ))}
-              </div>
-              <PillRow
-                title="CapEx · Boiler VRP replacement"
-                meta="Tower A · Q1 reserve"
-                pill="Review"
               />
             </div>
           </MockFrame>

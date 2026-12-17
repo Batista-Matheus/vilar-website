@@ -60,14 +60,14 @@ export function ProductComparison({ fr = false }: { fr?: boolean }) {
     ? [
         "Les quatre modules ci-dessous",
         "Centre de décision",
-        "Suivi des loyers et paiements",
+        "Rappels de loyer et propositions de paiement",
         "Gestion du portefeuille",
         "Rapports du siège social",
       ]
     : [
         "All four add-ons below",
         "Decision centre",
-        "Rent and payment tracking",
+        "Rent reminders and repayment proposals",
         "Portfolio management",
         "Head office reporting",
       ];
@@ -161,7 +161,9 @@ export function ProductComparison({ fr = false }: { fr?: boolean }) {
                     {[text.core, text.pro, os][i].map((x) => (
                       <li key={x}>
                         <Check size={17} aria-hidden />
-                        {x}
+                        {i === 2 && x === os[2] ? (
+                          <Link className={styles.followUp} href={fr ? "/fr/finance" : "/finance"}>{x}</Link>
+                        ) : <span>{x}</span>}
                       </li>
                     ))}
                   </ul>
