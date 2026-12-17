@@ -6,6 +6,6 @@ export const metadata = {
   robots: {index:false,follow:false},
 };
 export default function AdminPage() {
-  return <Admin preview={process.env.NEXT_PUBLIC_SHOWCASE==="1"}/>;
+  return <Admin preview={process.env.NEXT_PUBLIC_SHOWCASE==="1"||(process.env.VERCEL_ENV==="preview"&&!process.env.SUPABASE_SERVICE_ROLE_KEY)}/>;
 }
 

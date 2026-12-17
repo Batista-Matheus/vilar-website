@@ -1,96 +1,101 @@
 "use client";
-import { usePromo } from "@/components/promo/promo-context";
-import { ConversionBanner } from "@/components/layout/conversion-banner";
-import { useState } from "react";
-import { ArrowUpRight, Play } from "lucide-react";
-import { APP_URL } from "@/lib/links";
-const steps = [
-  [
-    "Manager OS",
-    "Assign a repair",
-    "Review a multilingual request, assign it to maintenance and check vendor arrivals.",
-    "/workspace/index.html?view=dash",
-  ],
-  [
-    "Vendor",
-    "Complete an assigned repair",
-    "Open an assigned work order, review the unit and repair details, then update the job status.",
-    "/workspace/index.html?view=vendor",
-  ],
-  [
-    "Head Office",
-    "Compare buildings",
-    "Review portfolio performance, executive summaries, cheque batches and debit slips.",
-    "/workspace/index.html?view=portfolio",
-  ],
-  [
-    "OpenLobby",
-    "Time a delivery",
-    "Test a courier PIN before, during and after its delivery window. Explore guest access, tours and elevator bookings.",
-    "/openlobby/#example",
-  ],
-  [
-    "App sign-in",
-    "Return to your building",
-    "Use your Vilar account to switch from the sample data to your own live building.",
-    APP_URL,
-  ],
-];
-const desks=[["Manager OS","dash"],["Vendor","vendor"],["Resident","resident"],["Head office","portfolio"]];
-export function DemoPage() {
-  const {openPromo}=usePromo();
-  const [active,switchTo]=useState(0);
-  const sample="/workspace/index.html?view="+desks[active][1];
-  const [i, select] = useState(0);
-  return (
-    <>
-      <section className="demo-stage" id="workspace">
-        <span className="eyeline">Limited demo · Sample data</span>
-        <h1>Step inside <em>Vilar.</em></h1>
-        <p>Assign a repair, complete a job as a vendor or follow a resident’s request. This demo covers the basics. <a className="underline" href="/pilot">Try the full platform for 60 days.</a></p>
-        <div className="demo-bar">
-          <div role="group" aria-label="Choose a workspace">
-            {desks.map(([name],k)=><button key={name} onClick={()=>switchTo(k)} aria-pressed={active===k}>{name}</button>)}
+import {useEffect,useState,useRef,type FormEvent} from "react";
+import {ArrowUpRight,MailCheck} from "lucide-react";
+import {LyaOrb} from "@/components/brand/lya-orb";
+import {consent} from "@/lib/demo-copy";
+import "./demo-gate.css";
+
+async function post(body:object){
+  const res=await fetch("/api/demo",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),cache:"no-store",signal:AbortSignal.timeout(18000)});
+  if(!res.ok)throw new Error(String(res.status));
+  return res.json();
+}
+function enter(data:{desk:string;analytics:boolean}){
+  if(!/^[a-f0-9]{64}$/.test(data.desk))throw new Error();
+  try{localStorage.setItem("vilar-demo-stats",data.analytics?"1":"0")}catch{}
+  // Submit the isolated demo credential in the body so it never appears in URLs or referrers.
+  const form=document.createElement("form"),ticket=document.createElement("input");
+  form.method="post";form.action="https://demo.vilar.ca/_demo/open";
+  ticket.type="hidden";ticket.name="ticket";ticket.value=data.desk;
+  form.append(ticket);document.body.append(form);form.submit();form.remove();
+}
+type Step="request"|"confirm"|"sent"|"resume";
+export function DemoPage({fr=false,preview=false}:{fr?:boolean;preview?:boolean}){
+  const t=(en:string,frText:string)=>fr?frText:en;
+  const [step,set]=useState<Step>("request"),[error,fail]=useState(""),[busy,wait]=useState(false);
+  const [address,setAddress]=useState(""),[privateMode,protect]=useState(true),[until,expires]=useState("");
+  const code=useRef(""),changed=useRef(false);
+  useEffect(()=>{
+    let active=true;
+    const hash=new URLSearchParams(location.hash.slice(1));
+    const key=hash.get("access");
+    if(key!==null){code.current=key;history.replaceState(history.state,"",location.pathname+location.search)}
+    protect(navigator.doNotTrack==="1"||!!(navigator as Navigator&{globalPrivacyControl?:boolean}).globalPrivacyControl);
+    if(code.current){
+      set("confirm");
+      fetch("/api/demo",{cache:"no-store"}).then(r=>r.json()).then(r=>{if(active&&r.address)setAddress(r.address)}).catch(()=>{});
+    }else if(!preview)post({op:"check"}).then(d=>{if(active&&!changed.current&&d.expires){expires(d.expires);set("resume")}}).catch(()=>{});
+    return ()=>{active=false};
+  },[preview]);
+  async function submit(e:FormEvent<HTMLFormElement>){
+    e.preventDefault();if(busy)return;
+    wait(true);fail("");changed.current=true;
+    const form=new FormData(e.currentTarget),lang=fr?"fr":"en";
+    try{
+      if(preview){set("sent");return}
+      if(step==="request"){
+        await post({...Object.fromEntries(form),op:"request",lang});set("sent");
+      }else if(step==="confirm"){
+        enter(await post({op:"verify",code:code.current,mail:!!address&&form.has("mail"),stats:!privateMode&&form.has("stats"),lang}));
+      }else if(step==="resume")enter(await post({op:"launch"}));
+    }catch(err){
+      const status=err instanceof Error?err.message:"";
+      if(status==="401"||(step==="confirm"&&status==="400")){
+        set("request");fail(t("That link or session has expired. Request a new link below.","Ce lien ou cet accès a expiré. Demandez un nouveau lien."));
+      }else fail(status==="400"?t("Check your contact details and unit count.","Vérifiez vos coordonnées et le nombre de logements."):t("Demo access is temporarily unavailable. Please try again or contact support@vilar.ca.","Accès temporairement indisponible. Réessayez ou écrivez à support@vilar.ca."));
+    }finally{wait(false)}
+  }
+  const field=(name:string,label:string,auto:string,max:number,type="text",required=true)=><label>{label}<input name={name} type={type} required={required} autoComplete={auto} maxLength={max} pattern={type==="tel"?"[0-9 ()+.#xX\\-]{6,40}":undefined}/></label>;
+  return <section className="vd-entry" lang={fr?"fr-CA":"en-CA"}>
+    <div className="vd-frame">
+      <div className="vd-story">
+        <div className="vd-eyebrow"><i/>Vilar OS · {t("Interactive demo","Démo interactive")}</div>
+        <h1>{t("Run a building with ","Gérez un immeuble avec ")}<em>Lya.</em></h1>
+        <p>{t("Follow one repair from the resident’s first message to the building manager’s decision and the vendor’s visit.","Suivez une réparation, du premier message du résident à la décision du gestionnaire et à la visite du fournisseur.")}</p>
+        <div className="vd-sample"><LyaOrb size={48} decorative/><div><b>{t("Alderwynn Place · Sample data","Alderwynn Place · Données fictives")}</b><span>{t("4 perspectives · 7 days of access","4 points de vue · 7 jours d’accès")}</span></div></div>
+      </div>
+      <form className="vd-form" key={step} onSubmit={submit} onChange={()=>{changed.current=true}}>
+        {step==="request"&&<>
+          {preview&&<small>Preview · Use sample details. Nothing will be saved or emailed.</small>}
+          <h2>{t("Get your demo link","Recevez votre lien")}</h2>
+          <p>{t("Use your work email. No password or credit card required.","Utilisez votre courriel professionnel. Aucun mot de passe ni carte de crédit requis.")}</p>
+          <div className="vd-fields">
+            {field("name",t("Full name","Nom complet"),"name",120)}
+            {field("email",t("Work email","Courriel professionnel"),"email",254,"email")}
+            {field("company",t("Company","Entreprise"),"organization",160)}
+            <label>{t("Units managed","Logements gérés")}<input required name="units" min={1} max={1000000} step={1} type="number" inputMode="numeric" placeholder="150"/></label>
+            <input hidden tabIndex={-1} name="fax" autoComplete="off"/>
           </div>
-          <button onClick={openPromo}><Play size={14}/> Watch tour · 15s</button>
-          <a target="_blank" rel="noopener" href={sample}>Open workspace <ArrowUpRight size={17}/></a>
-        </div>
-        <iframe key={sample} src={sample} title={desks[active][0]+" sample workspace"}/>
-      </section>
-      <section className="lab demo-tour">
-        <div className="labgrid">
-          <div>
-            <span className="eyeline">Guided tour</span>
-            <h2>Choose a task.</h2>
-            <div className="chips">
-              {steps.map(([name], k) => (
-                <button
-                  key={name}
-                  onClick={() => select(k)}
-                  aria-pressed={i === k}
-                >
-                  {name}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="result" aria-live="polite">
-            <div key={i}>
-              <span>0{i + 1} / 0{steps.length}</span>
-              <b>{steps[i][1]}</b>
-              <p>{steps[i][2]}</p>
-              <a className="v-btn" href={steps[i][3]}>
-                {steps[i][3] === APP_URL ? "Sign in" : "Try this task"}{" "}
-                <ArrowUpRight size={17} />
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-      <ConversionBanner
-        title="Bring your own building to the demo."
-        subtitle="Book a walkthrough or try a 60-day pilot with your team."
-      />
-    </>
-  );
+          <details><summary>{t("Role, phone and plan (optional)","Poste, téléphone et forfait (facultatifs)")}</summary>
+            <div className="vd-fields">{field("title",t("Job title","Poste"),"organization-title",90,"text",false)}
+            {field("phone",t("Phone","Téléphone"),"tel",40,"tel",false)}
+            <label>{t("Plan of interest","Forfait envisagé")}<select name="plan"><option value="">{t("Undecided","À déterminer")}</option><option>Lya</option><option>Lya Pro</option><option>Vilar OS</option></select></label></div>
+          </details>
+          <small>{t("We send a one-time access link and register your confirmed details in Vilar’s CRM. Optional preferences come next.","Nous envoyons un lien à usage unique et enregistrons vos coordonnées confirmées dans le CRM de Vilar. Vos préférences suivront.")}</small>
+        </>}
+        {step==="sent"&&preview&&<><h2>Access request preview</h2><p>In production the visitor receives a one-time link. This preview uses sample leads in the admin panel.</p><a href="/admin">View sample leads →</a></>}
+        {step==="sent"&&!preview&&<><MailCheck size={38}/><h2>{t("Check your inbox","Vérifiez vos courriels")}</h2><p>{t("Open the link within 30 minutes. Your seven days start when you confirm. If you don’t see it, check spam or request another link after 90 seconds.","Ouvrez le lien dans les 30 minutes. Les sept jours commencent à la confirmation. Vérifiez vos indésirables ou réessayez après 90 secondes.")}</p></>}
+        {step==="confirm"&&<>
+          <h2>{t("Confirm your access","Confirmez votre accès")}</h2>
+          <p>{t("Explore Vilar OS in English using sample data only. All preferences are optional.","Explorez Vilar OS en anglais avec des données fictives uniquement. Toutes les préférences sont facultatives.")}</p>
+          {!privateMode&&<label className="vd-choice"><input type="checkbox" name="stats"/>{t("Link my demo sessions, active time, roles, tools and pricing visits to my contact record. I can turn this off in the demo.","Associer mes sessions, mon temps actif, mes rôles, mes outils et mes visites des tarifs à ma fiche. Je peux arrêter ce suivi dans la démo.")}</label>}
+          {address&&<><label className="vd-choice"><input type="checkbox" name="mail"/>{consent(fr)}</label><small>Vilar Technologies Inc. · {address} · support@vilar.ca</small></>}
+        </>}
+        {step==="resume"&&<><h2>{t("Welcome back","Bon retour")}</h2><p>{t("Access ends on ","Accès jusqu’au ")}{new Date(until).toLocaleString(fr?"fr-CA":"en-CA")}.</p></>}
+        {error&&<p role="alert">{error}</p>}
+        {step!=="sent"&&<button className="vd-go" disabled={busy} type="submit">{busy?t("Please wait…","Un instant…"):step==="request"?t("Email my access link","Envoyer mon lien"):step==="confirm"?t("Confirm & open demo","Confirmer et ouvrir"):t("Resume demo","Reprendre la démo")}<ArrowUpRight size={19}/></button>}
+        {step!=="request"&&<button type="button" className="vd-back" disabled={busy} onClick={async()=>{if(step==="resume"){try{await post({op:"logout"})}catch{fail(t("Could not sign out.","Déconnexion impossible."));return}}code.current="";fail("");set("request")}}>{step==="resume"?t("Sign out everywhere","Déconnexion de tous les appareils"):t("Request another link","Demander un autre lien")}</button>}
+        <a href={fr?"/fr/privacy":"/privacy"}>{t("Privacy policy","Politique de confidentialité")}</a>
+      </form>
+    </div></section>;
 }

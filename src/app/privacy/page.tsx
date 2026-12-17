@@ -10,6 +10,12 @@ export const metadata: Metadata = {
 
 const sections = [
   {
+    number:"D", title:"Seven-day interactive demo",
+    body:<><p>We use your contact and portfolio details to send a one-time link and register verified requests in our private CRM. Access uses essential session cookies and expires after seven days. Unverified requests are purged on the daily cleanup after 24 hours. Please use fictional data only.</p>
+    <p>With your separate permission, we associate active time, visits, roles, tools and pricing visits with your contact record. We do not collect messages for these metrics. Turn off collection in the demo. We clear these metrics on the daily cleanup 90 days after access ends. Contact support@vilar.ca to request access or deletion of your CRM details.</p>
+    <p>If you opt in, Vilar may send one follow-up after the demo. You can withdraw at any time using the unsubscribe link or by emailing support@vilar.ca.</p></>
+  },
+  {
     number: "1",
     title: "Scope & Data Controller vs. Processor Roles",
     body: (
@@ -24,7 +30,7 @@ const sections = [
         </p>
         <p>
           For operational building and resident data — including units, work
-          orders, amenity reservations, and OpenLobby access control — the
+          orders, amenity reservations, and Vilar Access access control — the
           property administrator or owner (the{" "}
           <strong className="font-semibold text-obsidian">
             Property Operator
@@ -73,7 +79,7 @@ const sections = [
           </li>
           <li>
             <span className="font-medium text-obsidian">
-              Temporary visitor / delivery access logs (OpenLobby)
+              Temporary visitor / delivery access logs (Vilar Access)
             </span>{" "}
             — QR credentials, PINs, visit windows, and entry events for
             temporary access workflows.

@@ -272,3 +272,20 @@ body:has(.va-drawer[open]){overflow:hidden}
 .va .va-person span{font-size:.9rem;color:#526369}
 .va .va-person small{color:#145b51;text-transform:capitalize}
 @media(max-width:420px){.va-fields .va-staff{grid-template-columns:minmax(0,1fr)}}
+
+.va-demos,.va-demo-empty{padding:var(--pad)}
+.va-demos>.va-flex{flex-wrap:wrap;justify-content:flex-start;margin-bottom:14px}
+.va-demos>.va-flex>h2{margin-right:auto}
+.va-demos select{padding:8px 12px;border-radius:9px;border:1px solid #bbc9c6;font-size:14px}
+.va-demos .va-note{margin-bottom:20px;line-height:1.6}
+.va-demo-info{background:#e5efe9;color:#154b44;border-radius:10px;padding:13px 16px;margin-bottom:18px;font-size:14px}
+.va-demos article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(180px,.8fr);gap:28px;padding:26px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.va-demos article>div{display:flex;align-items:flex-start;flex-direction:column;gap:8px;font-size:14px;color:#405556}
+.va-demos article :is(strong,h2){color:#112b29}
+.va-demos .va-heat{font-size:12px;padding:5px 11px;border-radius:20px;background:#e5edeb;color:#174942;font-weight:660}
+.va-demos .va-heat.hot{color:#d8ff9f;background:#05453f}
+.va-demos .va-btn{margin-top:8px;width:100%}
+.va-demos details summary{font-weight:620;color:#0c5b54;cursor:pointer;padding:5px 0}
+.va-demos details p{margin:10px 0}
+@media(max-width:1100px){.va-demos article{grid-template-columns:1fr 1fr}.va-demos article>div:last-child{grid-column:1/-1}.va-demos .va-btn{max-width:280px}}
+@media(max-width:620px){.va-demos article{grid-template-columns:1fr;gap:20px}.va-demos select{width:100%}}

@@ -1,0 +1,33 @@
+.vd-entry{background:#eef2ef;padding:clamp(100px,10vw,150px) 5vw 80px;color:#0d2524}
+.vd-frame{max-width:1160px;margin:auto;display:grid;grid-template-columns:1fr 1.1fr;background:#fff;border-radius:26px;box-shadow:0 24px 70px #0a2d2712;overflow:hidden}
+.vd-story,.vd-form{display:flex;flex-direction:column;align-items:stretch;justify-content:center;padding:clamp(28px,4.2vw,65px);gap:21px}
+.vd-story{isolation:isolate;position:relative;background:linear-gradient(145deg,#050f10,#06403e);color:#fff;min-height:570px;justify-content:flex-start}
+.vd-story:before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,#030e10 8%,#082b2cdd 46%,#05252644 76%,#020c0ef5),url('/workspace/residence.webp') center/cover;z-index:-1}
+.vd-entry .vd-eyebrow{display:flex;align-items:center;gap:10px;color:#bcf75c;font-weight:680;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.vd-eyebrow i{height:7px;width:7px;border-radius:50%;background:currentColor}
+.vd-entry h1,.vd-entry h2,.vd-entry p{margin:0;line-height:1.07;letter-spacing:-.05em;color:inherit;font-weight:610}
+.vd-entry h1{font-size:clamp(42px,4.7vw,68px);max-width:11ch;text-wrap:balance}
+.vd-entry em{font-style:normal;color:#b1f33d}
+.vd-entry h2{font-size:clamp(29px,3vw,38px)}
+.vd-entry p{color:#465f5c;letter-spacing:0;line-height:1.55;font-size:16px;font-weight:430}
+.vd-story p{color:#f4faf9;max-width:38ch}
+.vd-sample{display:flex;align-items:center;gap:14px;margin-top:auto;background:#062324e8;border:1px solid #ffffff38;border-radius:17px;padding:16px}
+.vd-sample b,.vd-sample span{display:block;font-size:14px;line-height:1.5}
+.vd-sample span{color:#c4d5d4;font-size:13px;margin-top:3px}
+.vd-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.vd-fields label,.vd-form summary,.vd-choice{font-weight:590;font-size:14px;line-height:1.5}
+.vd-fields input,.vd-fields select{display:block;width:100%;font:inherit;background:#fafcfa;padding:11px 12px;color:#062b2a;border:1px solid #a1b3af;border-radius:10px;margin-top:6px}
+.vd-fields input::placeholder{color:#657772}
+.vd-entry :focus-visible{outline:3px solid #00796c;outline-offset:3px}
+.vd-form summary{cursor:pointer;color:#145d57;padding:5px 0}
+.vd-form details[open] summary{margin-bottom:12px}
+.vd-form small,.vd-form a,.vd-form .vd-back{font-size:13px;color:#48615d;line-height:1.55;overflow-wrap:anywhere}
+.vd-form a,.vd-form .vd-back{align-self:center;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.vd-form .vd-go{display:flex;align-items:center;justify-content:center;gap:15px;min-height:52px;font-size:16px;background:#b1f33d;color:#0d2421;border-radius:99px;font-weight:680;cursor:pointer;padding:12px 18px}
+.vd-go:hover{box-shadow:0 4px 18px #0b2b2525}
+.vd-go:disabled{opacity:.7;cursor:wait}
+.vd-entry [role=alert]{color:#a33021}
+.vd-choice{display:flex;align-items:flex-start;gap:12px;font-weight:450;cursor:pointer}
+.vd-choice input{width:18px;height:18px;accent-color:#07534f;flex-shrink:0;margin-top:2px}
+@media(max-width:890px){.vd-frame{grid-template-columns:1fr;max-width:620px}.vd-story{min-height:0}.vd-story h1{max-width:16ch}.vd-sample{padding:10px}.vd-entry{padding-bottom:42px}}
+@media(max-width:530px){.vd-fields{grid-template-columns:1fr}.vd-entry{padding-inline:13px}.vd-story,.vd-form{padding:28px 21px}.vd-fields input,.vd-fields select{font-size:16px}.vd-entry h1{font-size:39px}}

@@ -2,13 +2,14 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { LayoutDashboard, UsersRound, CalendarDays, Building2, ChartNoAxesCombined, Wallet, Search, Plus, X, Menu, Bell, ChevronRight, ChevronDown, BadgeCheck, RefreshCw, LogOut, RotateCcw, Download, Pencil, CircleDollarSign, Percent, LockKeyhole, CalendarCheck, MousePointerClick, Layers3, PanelLeft } from "lucide-react";
 import { asDay, blank, cad, dateLabel, daysLeft, fromAPI, plus, sample, stages, type Data, type Lead, type RecordItem } from "./model";
+import { DemoAnalytics } from "./demo-analytics";
 import { People } from "./people";
 import { Drawer, Editor } from "./editor";
 import { Metric, Pipeline, Traffic } from "./charts";
 
-const pages=["Overview","Leads","Walkthroughs","Pilots","Customers","Finance","Analytics"] as const;
+const pages=["Overview","Leads","Walkthroughs","Pilots","Customers","Finance","Analytics","Demo Analytics"] as const;
 type Page=typeof pages[number];
-const symbols=[LayoutDashboard,UsersRound,CalendarDays,Building2,BadgeCheck,Wallet,ChartNoAxesCombined];
+const symbols=[LayoutDashboard,UsersRound,CalendarDays,Building2,BadgeCheck,Wallet,ChartNoAxesCombined,MousePointerClick];
 const demoKey="vilar-admin-preview-v1";
 const brand=<span className="va-logo" aria-label="Vilar Admin"><span/>Admin</span>;
 const initials=(s:string)=>s.replace(/[^a-zA-Z0-9 ]/g," ").trim().split(/ +/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
@@ -175,7 +176,7 @@ function Dashboard({data,preview,refresh,busy,error,exit,save}:{data:Data;previe
   const expenses=costs.reduce((n,c)=>n+c.amount,0);
   const rate=(n:number,d:number)=>d?(n*100/d).toFixed(1)+"%":"—";
   const active=pilots.filter(l=>daysLeft(l,today)>0);
-  const overview=page==="Overview", finance=page==="Finance",analytics=page==="Analytics";
+  const overview=page==="Overview", finance=page==="Finance",analytics=page==="Analytics",demos=page==="Demo Analytics";
   function go(p:Page,f="All stages"){
     select(p);toggle(false);choose(f);find("");window.scrollTo(0,0);
   }
@@ -237,7 +238,7 @@ function Dashboard({data,preview,refresh,busy,error,exit,save}:{data:Data;previe
         <button className="va-desktop" aria-label="Toggle sidebar" onClick={()=>collapse(!collapsed)}><PanelLeft size={19}/></button>
         <div className="va-crumb">Vilar Admin <ChevronRight size={14}/> <b>{page}</b></div>
         <label className="va-search"><Search size={17}/><input type="search" aria-label="Search leads" placeholder="Search leads…" ref={searchRef} value={search}
-          onChange={e=>{if(page!=="Leads")go("Leads");find(e.target.value)}}/><kbd>⌘ K</kbd></label>
+          onChange={e=>{if(page!=="Leads"&&!demos)go("Leads");find(e.target.value)}}/><kbd>⌘ K</kbd></label>
         <button title="Refresh" aria-label="Refresh" onClick={refresh} disabled={busy}><RefreshCw className={busy?"va-spin":""} size={18}/></button>
         <button className="va-bell" onClick={()=>go("Leads","Due now")} title={due.length+" follow-ups due"} aria-label={due.length+" follow-ups due"}><Bell size={20}/>{due.length>0&&<i/>}</button>
         <span className="va-user" title={data.email}>{preview?"VA":initials(data.email.split("@")[0])||"VA"}</span>
@@ -260,6 +261,8 @@ function Dashboard({data,preview,refresh,busy,error,exit,save}:{data:Data;previe
           </div>
           {chart}
         </>}
+        {demos&&<DemoAnalytics data={data} search={search} edit={edit} preview={preview}
+          stop={async id=>{await api({action:"stop-demo",id});refresh()}}/>}
         {analytics&&<>
           <div className="va-stats">
             <Metric label="Leads" value={String(leads.length)} hint="All recorded inquiries" color="#538919" icon={UsersRound}/>
@@ -282,7 +285,7 @@ function Dashboard({data,preview,refresh,busy,error,exit,save}:{data:Data;previe
             {!costs.length&&<p className="va-empty">Add your recurring costs to estimate operating profit.</p>}
           </div><p className="va-caption">Amounts are before tax. Only customer contracts count toward recurring revenue. Costs are entered manually.</p>
         </>}
-        {!analytics&&<div className="va-panel va-list">
+        {!analytics&&!demos&&<div className="va-panel va-list">
           <div className="va-flex"><h2>{overview?"Upcoming follow-ups":finance?"Customer contracts":page==="Pilots"?"60-day pilots":page==="Walkthroughs"?"Scheduled visits · Toronto time":page==="Leads"?"Lead directory":"Active accounts"}</h2>
             {overview?<button className="va-link" onClick={()=>go("Leads")}>View all leads</button>:<>
               {page==="Leads"&&<label className="va-select"><select aria-label="Filter leads" value={filter} onChange={e=>choose(e.target.value)}>

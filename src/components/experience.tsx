@@ -73,7 +73,10 @@ export function NavigationEffects() {
     if(["demo","pricing","compare","pilot"].includes(page))interest(page);
     const date = new Intl.DateTimeFormat("sv-SE", {timeZone:"America/Toronto"}).format(new Date());
     try {
-      for(const event of (page==="demo" ? ["visit","demo_session"] : ["visit"])) {
+      if(page==="pricing"&&navigator.doNotTrack!=="1"&&!(navigator as Navigator&{globalPrivacyControl?:boolean}).globalPrivacyControl&&localStorage.getItem("vilar-demo-stats")==="1"){
+        void fetch("/api/demo",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({op:"pricing"}),keepalive:true}).catch(()=>{});
+      }
+      for(const event of ["visit"]) {
         const key="vilar-count-"+event;
         if(sessionStorage.getItem(key)!==date) {
           sessionStorage.setItem(key,date);
@@ -401,7 +404,7 @@ export function Desk() {
           </p>
           <a
             className="v-btn"
-            href={"/workspace/index.html?view=" + views[view][1]}
+            href="/demo"
             target="_blank"
             rel="noopener"
           >
@@ -460,7 +463,7 @@ export function HeroLinks() {
   if (["privacy", "terms", "security"].includes(page)) return null;
   const link =
     page === "turnovers"
-      ? "/workspace/index.html?view=turns"
+      ? "/demo"
       : page === "demo"
         ? "#workspace"
         : page === "pricing"

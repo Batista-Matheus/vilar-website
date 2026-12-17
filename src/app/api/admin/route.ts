@@ -73,13 +73,14 @@ export async function GET(req:Request){
   try{
     const user=await member(session(req));
     if(!user)return denied();
-    const [inbox,records,traffic,pilots]=await Promise.all([
+    const [inbox,records,traffic,pilots,demos]=await Promise.all([
       rows("rpc/vilar_admin_inbox?order=id.asc"),
       rows("vilar_admin_records?select=id,revision,kind,body,created_at&order=id.asc"),
       rows("vilar_admin_traffic?order=day.desc&day=gte."+new Date(Date.now()-93*86400000).toISOString().slice(0,10)),
-      rows("vilar_admin_pilots?select=lead_id,building,manager_email,modules,starts,ends,mail_state,mailed_at,units_loaded,valid_until,activated_at&order=lead_id.asc")
+      rows("vilar_admin_pilots?select=lead_id,building,manager_email,modules,starts,ends,mail_state,mailed_at,units_loaded,valid_until,activated_at&order=lead_id.asc"),
+      rows("vilar_demo_leads?select=id,inquiry,job_title,phone,plan,verified,expires,analytics,sessions,last_seen,seconds,tools,roles,pricing_at,follow_state,consent_at,sent,unsubscribed_at&order=verified.desc,id.asc").catch(()=>null)
     ]);
-    return reply({email:user.email,inbox,records,traffic,pilots});
+    return reply({email:user.email,inbox,records,traffic,pilots,demos,followupEnabled:!!env("CRON_SECRET")&&!!env("VILAR_MAILING_ADDRESS")&&env("VILAR_DEMO_FOLLOWUP")==="1"});
   }catch{return unavailable()}
 }
 
@@ -113,7 +114,7 @@ async function save(input:Record<string,unknown>,user:string){
     const contact={company:clean(input.company,160),name,email:clean(input.email,254),units:Number(input.units)};
     const follow=date(input.follow), meeting=date(input.meeting,true), start=date(input.start), won=date(input.won);
     if(!["New","Contacted","Walkthrough","Pilot","Customer","Lost"].includes(stage)||
-       !["Core","Essential","Professional","Professional Plus","Complete","Enterprise","Custom"].includes(plan)||
+       !["Core","Essential","Professional","Professional Plus","Complete","Enterprise","Lya","Lya Pro","Vilar OS","Custom"].includes(plan)||
        [follow,meeting,start,won].includes(null) || (stage==="Pilot"&&(!start || start>today())) ||
        (stage==="Customer"&&(!won || won>today())) || (stage==="Walkthrough"&&!meeting))return invalid();
     if(!imported && (!name||!contact.company||!/^\S+@\S+\.\S+$/.test(contact.email)||
@@ -355,9 +356,18 @@ export async function POST(req:Request){
       console.info("[vilar] admin signed in");
       return reply({ok:true},200,access_token,Math.min(3600,Math.floor(Number(expires_in)||3600)));
     }
-    if(!["save","approve","onboard","resend-manager","directory"].includes(input.action))return invalid();
+    if(!["save","approve","onboard","resend-manager","directory","stop-demo"].includes(input.action))return invalid();
     const user=await member(session(req));
     if(!user)return denied();
+    if(input.action==="stop-demo"){
+      if(typeof input.id!=="string"||!/^[0-9a-f-]{36}$/.test(input.id))return invalid();
+      const r=await call("rest/v1/vilar_demo_leads?id=eq."+input.id+"&follow_state=eq.waiting&select=id",null,{
+        method:"PATCH",headers:{Prefer:"return=representation"},
+        body:JSON.stringify({follow_state:"stopped",unsubscribed_at:new Date().toISOString()})
+      });
+      if(!r.ok)return unavailable();
+      return (await r.json()).length===1?reply({ok:true}):reply({error:"Follow-up is no longer pending. Refresh to see its status."},409);
+    }
     if(input.action==="directory")return await directory(user.id,input);
     if(input.action==="resend-manager"){
       if(typeof input.id!=="string"||input.send!==true)return invalid();
