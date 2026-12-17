@@ -6,6 +6,16 @@
   {floor:8,unit:804,face:0,texture:3,icon:'tools',title:'Kitchen faucet leak',status:'Completed'}
  ];
  const tower=$('.tower'),panel=$('.request-panel'),exit=$('#exit-tour'),tabs=$$('.unit-switch button');
+ if(french) {
+  const labels=[['Inspection d’entrée','Planifiée'],['Réservation de l’ascenseur','Confirmée'],['Fuite du robinet de cuisine','Réparée']];
+  units.forEach((u,i)=>{
+   [u.title,u.status]=labels[i];
+   spots[i].title=u.title;
+   spots[i].setAttribute('aria-label','Logement '+u.unit+' en 3D, '+u.title);
+   spots[i].querySelector('small').lastChild.nodeValue=i===0?'Voir en 3D':u.title;
+   tabs[i].textContent='Log. '+u.unit;
+  });
+ }
  const turn=36, radius=300/Math.tan(Math.PI/10), height=275;
  let current=-1,zoom=1,pose={yaw:0,pitch:0,y:0,distance:0},run=0,ready=false,glide=0,dx=0,dy=0;
  let releaseTimer;
@@ -78,7 +88,7 @@
   current=k;
   const u=units[k];tabs.forEach((b,i)=>b.setAttribute('aria-pressed',k===i));
   $('.request-head .status-icon').innerHTML=icon(u.icon);
-  $('.request-copy small').textContent='Floor '+u.floor+' · '+u.status;
+  $('.request-copy small').textContent=(french?'Étage ':'Floor ')+u.floor+' · '+u.status;
   $('.request-copy b').textContent=u.title;
   move(k,enter);
   if(enter){

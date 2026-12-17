@@ -3,14 +3,22 @@ const hero=$('.hero'), scene=$('.building-scene'),canvas=$('#blueprint'),ctx=can
 let W,H,offsetX,offsetY,scale,pixel,near=false,seeHero=false,seeVoice=false,raf=0,px=0,py=0,x=0,y=0,trail=0,tx=0,ty=0,depth=0,side=0;
 const wire=document.createElement('canvas'),pen=wire.getContext('2d');
 wire.width=1774;wire.height=887;
-function line(a,b){pen.beginPath();pen.moveTo(...a);pen.lineTo(...b);pen.stroke()}
+// The opening uses the same paths as the interactive mouse highlight.
+const framework=[];
+function recordEdge(a,b){
+ if(pen.lineWidth>1)framework.push([a,b,pen.globalAlpha]);
+}
+function line(a,b){recordEdge(a,b);pen.beginPath();pen.moveTo(...a);pen.lineTo(...b);pen.stroke()}
 // Trace the architectural edges in the photograph's intrinsic coordinates.
 function facade(){
  pen.lineWidth=1.25;pen.strokeStyle='#d7ff94';
  pen.lineJoin='round';pen.lineCap='round';
  function trace(...points){
   pen.beginPath();
-  points.forEach(([x,y],i)=>i?pen.lineTo(x,y):pen.moveTo(x,y));
+  points.forEach(([x,y],i)=>{
+   if(i){recordEdge(points[i-1], points[i]);pen.lineTo(x,y)}
+   else pen.moveTo(x,y)
+  });
   pen.stroke();
  }
  // Each column has one x coordinate from its top to the bottom of the frame.
@@ -87,19 +95,24 @@ function resize(){
  px=x=W*.72;py=y=H*.5;draw(performance.now())
 }
 function point(e){
- if(reduce.matches)return;
+ if(reduce.matches||buildingOpening)return;
  const r=hero.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top-scene.offsetTop;near=true;
+ if(!raf)raf=requestAnimationFrame(draw);
  if(e.pointerType==='touch') {clearTimeout(point.timeout);point.timeout=setTimeout(()=>near=false,1100)}
 }
 hero.addEventListener('pointermove',point,{passive:true});
 hero.addEventListener('pointerdown',point,{passive:true});
 hero.onpointerleave=()=>near=false;
+let previousPaint=0;
 function paint(t){
- x+=(px-x)*.103;y+=(py-y)*.103;trail+=((near?1:0)-trail)*.1;
+ if(buildingOpening)return;
+ const dt=Math.min(.06,Math.max(0,t-previousPaint))||1/60;previousPaint=t;
+ const ease=1-Math.exp(-dt*6.5),drift=1-Math.exp(-dt*3.4);
+ x+=(px-x)*ease;y+=(py-y)*ease;trail+=((near?1:0)-trail)*ease;
  const amp=mobile.matches?5:14;
- tx+=((.5-x/W)*amp*2*trail-tx)*.055;ty+=((.5-y/H)*amp*1.5*trail-ty)*.055;
- depth=reduce.matches?1:1.035+Math.min(.09,scrollY*.00015)+.0055*Math.sin(t*.43);
- side=reduce.matches?0:Math.min(scrollY*.05,18);
+ tx+=((.5-x/W)*amp*2*trail-tx)*drift;ty+=((.5-y/H)*amp*1.5*trail-ty)*drift;
+ depth=reduce.matches?1:1+.035*trail;
+ side=0;
  scene.style.transform='translate3d('+tx+'px,'+(ty+side)+'px,0) scale('+depth+')';
  signals.style.transformOrigin='50% '+(scene.offsetTop+H/2)+'px';
  signals.style.transform=scene.style.transform;
@@ -135,7 +148,7 @@ function draw(now){
  cancelAnimationFrame(raf);raf=0;
  const t=reduce.matches?0:now*.001;
  if(seeHero&&!hero.classList.contains("inspecting"))paint(t);if(seeVoice)waves(t);
- if(((seeHero&&!hero.classList.contains("inspecting"))||seeVoice)&&!document.hidden&&!reduce.matches)raf=requestAnimationFrame(draw)
+ if(((seeHero&&!hero.classList.contains("inspecting")&&(near||trail>.001))||seeVoice)&&!document.hidden&&!reduce.matches)raf=requestAnimationFrame(draw)
 }
 const views=new IntersectionObserver(entries=>{for(const e of entries){if(e.target===hero)seeHero=e.isIntersecting;else seeVoice=e.isIntersecting}draw(performance.now())});
 views.observe(hero);views.observe(voice);

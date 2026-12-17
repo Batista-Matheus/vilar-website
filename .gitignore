@@ -46,3 +46,6 @@ next-env.d.ts
 # design-taste-frontend build folder (the published Home lives in public/)
 home-build/
 .taste-skill/
+
+# Reassembled by scripts/prepare-tour.mjs
+/public/film/ride.mp4

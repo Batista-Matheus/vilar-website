@@ -8,6 +8,9 @@ import "./studio.css";
 import "./scenes.css";
 import "./turnover-board.css";
 import "./growth.css";
+import "./lya-site.css";
+import "./building-ride.css";
+import "./showcase.css";
 
 
 /** Browser extensions (e.g. Bitdefender) inject bis_skin_checked before React hydrates. */
@@ -16,11 +19,11 @@ const STRIP_EXTENSION_ATTRS = `(function(){try{var A=["bis_skin_checked","bis_re
 export const metadata: Metadata = {
   metadataBase: new URL("https://vilar.ca"),
   title: {
-    default: "Vilar AI — Building Operations OS",
+    default: "Lya by Vilar | Your AI employee for property management",
     template: "%s | Vilar AI",
   },
   description:
-    "Manage work orders, suite turnovers and resident communication in one place. Built in Canada for multifamily teams. Try Vilar OS free for 30 days.",
+    "Lya answers resident calls 24/7. Lya Pro books repairs and follows up within your rules. Compare three plans for Canadian rental buildings and request a 30-day pilot.",
   icons: {
     icon: [
       { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
@@ -29,17 +32,17 @@ export const metadata: Metadata = {
     apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
   },
   openGraph: {
-    title: "Vilar AI — Building Operations OS",
+    title: "Lya by Vilar | Your AI employee for property management",
     description:
-      "Work orders, turnovers and resident communication for Canadian multifamily teams. Try one building for 30 days.",
+      "Meet Lya, the AI employee for Canadian rental buildings. Follow a repair from the first call to resident confirmation.",
     type: "website",
     images: ["/experience/apartments.webp"],
   },
   twitter: {
     card: "summary",
-    title: "Vilar AI — Building Operations OS",
+    title: "Lya by Vilar | Your AI employee for property management",
     description:
-      "Work orders, turnovers and resident communication for Canadian multifamily teams. Try one building for 30 days.",
+      "Meet Lya, the AI employee for Canadian rental buildings. Follow a repair from the first call to resident confirmation.",
   },
 };
 
