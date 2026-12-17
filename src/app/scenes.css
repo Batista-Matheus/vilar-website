@@ -3,14 +3,14 @@
 .v-hero:has(.motion-scene,.resident-phone) > .absolute:nth-child(2){display:none}
 .motion-scene{width:100%;min-width:0;color:white}
 .motion-scene .model-ui{max-width:560px;margin:auto;text-align:left}
-.scene-change,.entry-footer,.call-copy small,.call-outcome,.paper-unit,.paper-result button,.graph-head span,.pass-tags span,.pass-card button,.trust-link,.phone-status,.phone-body label,.phone-body button,.demo-bar,.demo-bar>div,.demo-bar a,.demo-bar>button{display:flex;align-items:center;gap:8px}
+.scene-change,.entry-footer,.call-copy small,.call-outcome,.paper-unit,.paper-result button,.pass-tags span,.pass-card button,.trust-link,.phone-status,.phone-body label,.phone-body button,.demo-bar,.demo-bar>div,.demo-bar a,.demo-bar>button{display:flex;align-items:center;gap:8px}
 .scene-change{padding:9px 16px;background:#0a1317e8;color:#fff;border:1px solid #ffffff45;font-size:13px;border-radius:30px;margin:24px auto 0;transition:.25s}
 .scene-change:hover,.scene-change[aria-pressed=true]{color:#bbff54;border-color:#aeef54}
 .motion-scene button,.resident-phone button,.demo-stage button,.resident-phone select{cursor:pointer}
 .motion-scene :is(button,a):focus-visible,.resident-phone :focus-visible,.demo-bar :focus-visible{outline:3px solid #5aacff;outline-offset:3px}
 @keyframes sceneIn{from{opacity:0;transform:translateY(12px)}}
 @keyframes riseInk{from{opacity:0;transform:scale(1.2) rotate(4deg)}}
-.in-pop,.flow-ticket,.call-copy q,.call-copy strong,.call-outcome,.graph-value b,.pass-time,.trust-hub,.phone-notice,.demo-stage iframe{animation:sceneIn .45s both}
+.in-pop,.flow-ticket,.call-copy q,.call-copy strong,.call-outcome,.pass-time,.trust-hub,.phone-notice,.demo-stage iframe{animation:sceneIn .45s both}
 /* Lobby */
 .v-hero[data-topic*="Vilar Access"] .v-arch{background:linear-gradient(90deg,#080e10ef,#0b1013bd 42%,#0b101325 76%),url(/experience/lobby.webp) center/cover}
 .entry-dock{width:min(306px,100%);margin:auto;padding:16px 19px 19px;border:1px solid #899192;border-radius:32px;background:linear-gradient(128deg,#414749,#171e20 30%,#1c2223 65%,#343839);box-shadow:inset 0 0 0 4px #181b1daf,0 0 0 3px #101213,0 24px 54px #0008}
@@ -80,7 +80,7 @@
 .paper{position:relative;padding:26px 28px 29px;background:#fdfdf7;color:#1c2c2d;border-radius:7px;box-shadow:0 24px 45px #05080a50}
 .paper:after,.paper:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:7px;background:#adc6cf;transform:rotate(-5deg);box-shadow:0 9px 32px #0003}
 .paper:after{background:#e2e8e4;transform:rotate(3deg)}
-.paper-meta,.paper-result,.graph-head,.graph-bottom,.pass-title,.pass-tags{display:flex;gap:10px;justify-content:space-between;align-items:center}
+.paper-meta,.paper-result,.graph-head,.pass-title,.pass-tags{display:flex;gap:10px;justify-content:space-between;align-items:center}
 .paper-meta{font-size:12px;color:#5d6864;border-bottom:1px solid #c9d1cb;padding-bottom:14px}
 .paper-meta b{font-size:21px;color:#192925;letter-spacing:-.06em}
 .paper>strong{display:block;font-size:24px;letter-spacing:-.04em;margin:19px 0 3px}
@@ -99,29 +99,28 @@
 .paper-result button{color:#42524c;font-size:13px;padding-block:7px}
 .paper-progress{height:5px;background:#dde3dc;border-radius:5px;overflow:hidden;margin-top:15px}
 .paper-progress i{display:block;height:100%;background:#298456;transition:width .4s}
-/* Finance */
-.v-hero[data-topic*="Ledger"] .v-arch{background:radial-gradient(ellipse at 22% 46%,#1e393a 0%,#102023 34%,#0b1013 72%)}
-.scene-finance .rent-graph{border:1px solid #ffffff24}
+/* Rent follow-up */
+.v-hero[data-topic*="Rent follow-up"] .v-arch{background:radial-gradient(ellipse at 22% 46%,#1e393a 0%,#102023 34%,#0b1013 72%)}
 .scene-finance .model-ui{border-radius:22px;background:#10231f;padding:12px}
-.rent-graph{max-width:535px;margin:auto;background:linear-gradient(145deg,#203f36,#0f201d);padding:30px 34px;box-shadow:0 28px 44px -20px #1228205e;border-radius:24px;font-variant-numeric:tabular-nums}
-.graph-head svg{color:#bcff62}
-.graph-head span{font-size:16px;font-weight:550}
-.graph-head small{font-size:12px;color:#cbdbd8}
-.graph-value{display:flex;flex-wrap:wrap;gap:3px 14px;align-items:center;margin-top:16px}
-.graph-value b{font-size:clamp(32px,3.3vw,52px);font-weight:550;letter-spacing:-.055em}
-.graph-value span{font-size:13px;color:#b4f547}
-.graph-chart{position:relative;height:170px;margin:2px 0 42px}
-.graph-chart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.graph-draw{stroke-dasharray:1;animation:rentLine 1.3s ease-out}
-@keyframes rentLine{from{stroke-dashoffset:1}}
-.graph-chart button{position:absolute;top:0;width:17%;height:100%;transform:translateX(-50%)}
-.graph-chart i{position:absolute;left:50%;border:2px solid #b1f33d;background:#172923;width:11px;height:11px;border-radius:50%;transform:translate(-50%,-50%);transition:.23s}
-.graph-chart span{position:absolute;top:100%;left:50%;transform:translateX(-50%);color:#c7d3cd;font-size:13px}
-.graph-chart [aria-pressed=true] i{box-shadow:0 0 0 8px #b1f33d36;background:#b1f33d;width:15px;height:15px}
-.graph-chart [aria-pressed=true] span{color:#b1f33d;font-weight:bold}
-.graph-bottom{padding-top:18px;border-top:1px solid #ffffff2b;color:#c7d3cd;font-size:13px}
-.graph-bottom b{display:block;font-size:20px;margin-top:3px;font-weight:530;letter-spacing:-.03em;color:white}
-.graph-bottom span:last-child{text-align:right}
+.rent-conversation {
+  max-width:535px;
+  margin:auto;
+  border-radius:24px;
+  background:linear-gradient(140deg,#183533,#091417);
+  padding:clamp(16px,2.5vw,28px);
+  border:1px solid #ffffff2b;
+  box-shadow:0 24px 50px #00131333;
+}
+.rent-sender,.rent-choices {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rent-sender span {margin-left:auto;color:#d1e1de;font-size:.79rem}
+.rent-exchange {display:grid;gap:12px;margin:22px 0;animation:sceneIn .28s both}
+.rent-exchange p {padding:14px 17px;margin:0;max-width:92%;font-size:1rem;line-height:1.5}
+.rent-exchange p:first-child {justify-self:end;background:#ffffff17;color:white;border-radius:16px 16px 4px 16px}
+.rent-exchange p:last-child {justify-self:start;background:#ecf5f1;color:#103936;border-radius:16px 16px 16px 4px}
+.rent-choices {gap:8px}
+.rent-choices button {flex:auto;min-height:44px;line-height:1.35;font-size:.86rem;border:1px solid #ffffff50;padding:10px 12px;border-radius:999px;color:#fff}
+.rent-choices button[aria-pressed=true] {background:#b1f33d;color:#0c201e;border-color:transparent;font-weight:600}
+
 @media(min-width:1024px){.v-hero[data-topic*="Ledger"] > .relative>.grid>div:last-child{order:-1}}
 /* Contractor check-in */
 .v-hero[data-topic*="Vendors"] .v-arch{background:repeating-linear-gradient(115deg,transparent 0 14px,#fff1 15px,transparent 16px 36px) right/24% 100% no-repeat,radial-gradient(circle at 79% 35%,#475338,#121b1a 44%,#0a0f12)}
@@ -219,8 +218,6 @@
  .paper{padding:20px 16px}
  .paper-desk{padding-inline:8px}
  .paper-tasks button{font-size:13px;gap:6px}
- .rent-graph{padding:21px}
- .graph-chart{height:142px}
  .call-wave{height:104px;margin-block:16px}
  .demo-stage{padding:36px 16px}
  .demo-stage iframe{height:72svh;min-height:470px}
@@ -229,7 +226,7 @@
  .demo-bar>div{display:grid;width:100%;grid-template-columns:1fr 1fr;border-radius:18px;gap:5px}
  .demo-bar>div button,.demo-bar a{padding:12px 9px}
 }
-@media(max-width:380px){.paper-tasks span{display:none}.call-options button{font-size:12px}.pass-card{padding-inline:16px}.graph-head span{font-size:14px}}
+@media(max-width:380px){.paper-tasks span{display:none}.call-options button{font-size:12px}.pass-card{padding-inline:16px}}
 @media(prefers-reduced-motion:reduce){:is(.motion-scene,.resident-phone,.demo-stage) *{animation:none!important;transition:none!important}}
 /* Interactive home previews */
 .task-sample,.portfolio-sample{min-width:0;color:#172626;background:white;border:1px solid #dce2dc;border-radius:24px;box-shadow:0 18px 44px -20px #1b2d3245;animation:sceneIn .4s both;overflow:hidden}
