@@ -22,6 +22,7 @@ global.fetch=async(url,opts)=>{
   requests.push({url,body});
   if(url.endsWith("vilar_demo_request"))return Response.json(true);
   if(url.endsWith("vilar_demo_verify"))return Response.json({expires,analytics:body.p_stats});
+  if(url.endsWith("vilar_demo_tour"))return Response.json({expires,analytics:true});
   if(url.endsWith("vilar_demo_session"))return Response.json({expires,analytics:true});
   if(url.endsWith("vilar_demo_claim"))return Response.json(due.splice(0));
   if(url.includes("/vilar_demo_leads?")&&opts.method==="GET")return Response.json(willing?[{id}]:[]);
@@ -51,6 +52,16 @@ const {desk}=await session.json();
 assert.equal((await send({op:"launch"},{authorization:"Bearer "+desk})).status,401);
 assert.equal((await send({op:"active",role:"Resident",tool:"free text"},{authorization:"Bearer "+desk})).status,200);
 assert.equal(requests.at(-1).body.p_role,"Resident");assert.equal(requests.at(-1).body.p_tool,null);
+const marker={op:"tour",step:4,lang:"fr",event:"requote",extra:"untrusted"};
+const auth={authorization:"Bearer "+desk};
+assert.equal((await send(marker)).status,401);
+for(const params of [{event:"message"},{step:8},{step:5},{lang:"bad"},{step:4.1},{event:"finish"}]){
+  assert.equal((await send({...marker,...params},auth)).status,400);
+}
+assert.equal((await send(marker,auth)).status,200);
+assert.ok(requests.at(-1).url.endsWith("/vilar_demo_tour"));
+assert.deepEqual(Object.keys(requests.at(-1).body).sort(),["p_event","p_hash","p_lang","p_step"]);
+assert.notEqual(requests.at(-1).body.p_hash,desk);
 const run=(secret="fake_secret")=>cron(new Request(main+"/api/demo-followup",{headers:{authorization:"Bearer "+secret}}));
 assert.equal((await run("bad")).status,401);assert.equal((await (await run()).json()).enabled,false);
 process.env.VILAR_MAILING_ADDRESS="Example PO Box, QA only";

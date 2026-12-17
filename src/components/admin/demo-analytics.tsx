@@ -17,6 +17,35 @@ function signals(d:Demo){
 function counts(items:Record<string,number>){
   return Object.entries(items).sort((a,b)=>b[1]-a[1]).map(([key,n])=>key+" × "+n).join(" · ")||"—";
 }
+const topics = ["Decision centre","Resident App","AI triage","Quote approval","Repair follow-up","Repeat repairs","Vilar Access"];
+const tourFilters = ["Started tour","Completed tour","Exited early","Saved topics","Pilot link opened","Pilot form submitted"];
+function matches(d:Demo, filter:string) {
+ const t=d.tour;
+ if(!d.analytics||!t?.started)return false;
+ return !![true,t.completed,t.state==="skipped",Object.keys(t.interests||{}).length,t.pilot_click,d.pilotFormAt][tourFilters.indexOf(filter)];
+}
+const interests=(d:Demo)=>topics.filter((_,i)=>d.analytics&&d.tour?.interests?.[i+1]);
+function TourReport({d}:{d:Demo}){
+ const t=d.tour;
+ if(!d.analytics)return null;
+ if(!t?.started)return <span>Lya tour · No start recorded</span>;
+ const marked=interests(d),step=t.step||1;
+ return <div className="va-tour-lead">
+   <strong>Lya tour · {t.state==="completed"?"Completed":t.state==="skipped"?"Exited early":"In progress"} · {t.lang==="fr"?"FR":"EN"}</strong>
+   <progress max="7" value={step} aria-label="Last tour step"/>
+   <span>{step}/7 · {topics[step-1]}</span>
+   {marked.length>0&&<span>Saved · {marked.join(" · ")}</span>}
+   {d.pilotFormAt?<b>Pilot form submitted · same email</b>:t.pilot_click?<b>Pilot link opened</b>:null}
+   <details><summary>Tour activity</summary>
+    <p>First started {stamp(t.started)}</p>
+    <p>Last activity {stamp(t.updated||null)}</p>
+    {t.decision&&<p>Simulation · {t.decision==="approve"?"Approved quote":"Requested another quote"}</p>}
+    {t.completed&&<p>Completed {stamp(t.completed)}</p>}
+    {t.pilot_click&&<p>Pilot link {stamp(t.pilot_click)}</p>}
+    {d.pilotFormAt&&<p>Form received {stamp(d.pilotFormAt)} · email match only</p>}
+   </details>
+ </div>;
+}
 const mailLabels:Record<string,string>={waiting:"Scheduled",off:"No opt-in",stopped:"Stopped",sent:"Accepted by provider",sending:"Processing",failed:"Needs review",skipped:"Skipped"};
 export function DemoAnalytics({data,edit,stop,preview,search}:{data:Data;edit:(l:Lead)=>void;stop:(id:string)=>Promise<void>;preview:boolean;search:string}){
  const [order,sort]=useState("Interest"),[filter,choose]=useState("All"),[pending,set]=useState(""),[error,warn]=useState("");
@@ -30,8 +59,10 @@ export function DemoAnalytics({data,edit,stop,preview,search}:{data:Data;edit:(l
    const eligible=d.follow_state==="waiting"&&lead.stage==="New"&&!lead.pilot&&!!d.consent_at&&!d.unsubscribed_at;
    return [{d,lead,label,score,amount,eligible}];
  });
- const visible=all.filter(({d,lead,label,eligible})=>(filter==="All"||label===filter||(filter==="Pending email"&&eligible))&&
-   [lead.name,lead.email,lead.company,d.plan,d.job_title,...Object.keys(d.tools)].join(" ").toLowerCase().includes(search.toLowerCase().trim()));
+ const metrics=tourFilters.map(f=>all.filter(({d})=>matches(d,f)).length);
+ const topicCounts=topics.map(name=>({name,count:all.filter(({d})=>interests(d).includes(name)).length})).filter(v=>v.count).sort((a,b)=>b.count-a.count);
+ const visible=all.filter(({d,lead,label,eligible})=>(filter==="All"||label===filter||matches(d,filter)||(filter==="Pending email"&&eligible))&&
+   [lead.name,lead.email,lead.company,d.plan,d.job_title,...interests(d),...Object.keys(d.tools)].join(" ").toLowerCase().includes(search.toLowerCase().trim()));
  visible.sort((a,b)=>a.d.id==="sample-registration"?-1:b.d.id==="sample-registration"?1:order==="Monthly estimate"?b.amount-a.amount:order==="Last active"?(b.d.last_seen||"").localeCompare(a.d.last_seen||""):
   (order==="Interest"?b.score-a.score:0)||b.d.verified.localeCompare(a.d.verified));
  const potential=all.filter(({lead})=>!["Lost","Customer"].includes(lead.stage)).reduce((n,r)=>n+r.amount,0);
@@ -47,9 +78,20 @@ export function DemoAnalytics({data,edit,stop,preview,search}:{data:Data;edit:(l
     <Metric label="Pending emails" value={data.followupEnabled?String(all.filter(r=>r.eligible).length):"Off"} hint="One follow-up after 7 days" color="#725ecf" icon={CalendarCheck}/>
     <Metric label="Potential MRR" value={cad(potential)} hint="Open leads · selected plans" color="#008875" icon={CircleDollarSign}/>
    </div>
+   <section className="va-panel va-tour" aria-label="Lya tour">
+     <div><h2>Lya guided tour</h2><span>Opted-in contacts · All time</span></div>
+     <div className="va-tour-metrics">
+       {[0,1,2,4,5].map(i=><button key={i} aria-pressed={filter===tourFilters[i]} onClick={()=>choose(filter===tourFilters[i]?"All":tourFilters[i])}>
+         <strong>{metrics[i]}{i===1&&metrics[0]>0&&<small>{Math.round(100*metrics[1]/metrics[0])}%</small>}</strong>
+         {tourFilters[i]}
+       </button>)}
+     </div>
+     <div className="va-tour-topics"><b>Saved topics</b>{topicCounts.length?topicCounts.map(v=><span key={v.name}>{v.name} · {v.count}</span>):"No topics saved yet"}</div>
+     <p>Counts can overlap on repeat visits. Forms match the same email after a tour starts. A click alone is counted only as a link opened.</p>
+   </section>
    <section className="va-panel va-demos">
     <div className="va-flex"><h2>Demo activity · {visible.length}</h2>
-      <select value={filter} onChange={e=>choose(e.target.value)} aria-label="Filter demo activity">{["All","High interest","Returning","Exploring","Verified","Private","Pending email"].map(k=><option key={k}>{k}</option>)}</select>
+      <select value={filter} onChange={e=>choose(e.target.value)} aria-label="Filter demo activity">{["All","High interest","Returning","Exploring","Verified","Private",...tourFilters,"Pending email"].map(k=><option key={k}>{k}</option>)}</select>
       <select value={order} onChange={e=>sort(e.target.value)} aria-label="Sort demos">{["Interest","Most recent","Last active","Monthly estimate"].map(k=><option key={k}>{k}</option>)}</select>
     </div>
     <p className="va-note">Toronto time · Activity requires opt-in. Estimates use the selected plan and unit count. They exclude add-ons and are not booked revenue.</p>
@@ -67,6 +109,7 @@ export function DemoAnalytics({data,edit,stop,preview,search}:{data:Data;edit:(l
        <strong>Confirmed {stamp(d.verified)}</strong><span>Expires {stamp(d.expires)}</span>
        {d.analytics?<><span>{d.sessions} sessions · {Math.floor(d.seconds/60)}m {d.seconds%60}s active</span>
          <span>Last active {stamp(d.last_seen)}</span><span>Pricing {stamp(d.pricing_at)}</span>
+         <TourReport d={d}/>
          <details><summary>Roles and tools</summary><p>{counts(d.roles)}</p><p>{counts(d.tools)}</p></details>
        </>:<span>Usage tracking off</span>}
       </div>

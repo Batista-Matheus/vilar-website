@@ -14,3 +14,5 @@ if (signature !== "3498b1455a1842cd9774833859d76eb57dd1d01a8fb4d2cc95c9164055009
 const dir = new URL("../public/film/", import.meta.url);
 mkdirSync(dir, {recursive:true});
 writeFileSync(new URL("ride.mp4",dir),film);
+
+await import("./prepare-lya.mjs");

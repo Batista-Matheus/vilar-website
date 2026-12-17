@@ -6,7 +6,13 @@ export const colors = ["#4c85ed","#8a70e5","#f6ae42","#0bb6a2","#83bd29","#86949
 // Continue to recognize past agreements without offering them as new plans.
 const prior:Record<string,[number,number]>={Core:[195,299],Essential:[295,399],Professional:[395,499],"Professional Plus":[425,499],Complete:[495,649]};
 export const plans = [...tiers.map(t=>t.name),"Custom"];
+export type Tour={
+  started?:string; completed?:string; updated?:string; state?:"started"|"completed"|"skipped";
+  interests?:Record<string,boolean>; step?:number; decision?:"approve"|"requote";
+  lang?:"en"|"fr"; pilot_click?:string;
+};
 export type Demo={
+ tour?:Tour;pilotFormAt?:string;
  id:string;inquiry:string;job_title:string|null;phone:string|null;plan:string|null;
  verified:string;expires:string;analytics:boolean;sessions:number;seconds:number;last_seen:string|null;
  tools:Record<string,number>;roles:Record<string,number>;pricing_at:string|null;
@@ -53,6 +59,20 @@ export function fromAPI({inbox,records,traffic,email,pilots=[],demos=null,follow
     if(body.kind==="cost" || r.kind==="cost")costs.push({...body,kind:"cost",id,revision});
     else if(!id.startsWith("in-"))leads.push({...blank(),...body,kind:"lead",id,revision,created:asDay(new Date(r.created_at))});
   }
+  // Match only a later, submitted pilot form to the verified demo email.
+  // The form itself isn't verified and is not proof of pilot activation.
+  const forms=new Map<string,string>();
+  for(const p of inbox) {
+    if(p.notes?.split("\n",1)[0]!=="30-day pilot")continue;
+    const key=p.email.trim().toLowerCase(), last=forms.get(key);
+    if(!last||Date.parse(p.received)>Date.parse(last))forms.set(key,p.received);
+  }
+  const deskEmail=new Map(inbox.map(p=>[p.id,p.email.trim().toLowerCase()]));
+  demos=demos?.map(d=>{
+    if(!d.analytics||!d.tour?.started)return {...d,tour:undefined,pilotFormAt:undefined};
+    const at=forms.get(deskEmail.get(d.inquiry)||"");
+    return {...d,pilotFormAt:at&&Date.parse(at)>=Date.parse(d.tour.started)?at:undefined};
+  })??null;
   const verified=new Map((demos||[]).map(d=>[d.inquiry,d]));
   for(const p of inbox){
     const id="in-"+p.id, r=imported.get(id);
@@ -95,6 +115,10 @@ export function sample():Data {
     const plan=["Lya Pro","Vilar OS","Lya","Lya Pro",null][i];
     l.plan=plan||"Custom";l.amount=price(l.plan,l.units);
     return {id:l.id,inquiry:l.id,job_title:"Property Manager",phone:null,plan,verified:l.created,expires:plus(l.created,7),
+      tour:i<3?{started:l.created,updated:l.created,state:i===1?"skipped":"completed",
+        lang:i===1?"fr":"en",step:i===1?3:7,interests:{[i===1?"3":"7"]:true},
+        completed:i===1?undefined:l.created,decision:i===1?undefined:"approve",pilot_click:i===0?l.created:undefined}:undefined,
+      pilotFormAt:i===0?l.created:undefined,
       analytics:i!==4,sessions:[3,1,2,1,0][i],seconds:[660,53,179,320,0][i],last_seen:i===4?null:l.created,
       tools:i===4?{}:{"Work orders":2,"Ask Lya":3},roles:i===4?{}:{"Building Manager":2,Resident:1},
       pricing_at:i===0?now:null,follow_state:i<2?"waiting":"off",consent_at:i<2?now:null,sent:null,unsubscribed_at:null};

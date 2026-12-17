@@ -78,7 +78,7 @@ export async function GET(req:Request){
       rows("vilar_admin_records?select=id,revision,kind,body,created_at&order=id.asc"),
       rows("vilar_admin_traffic?order=day.desc&day=gte."+new Date(Date.now()-93*86400000).toISOString().slice(0,10)),
       rows("vilar_admin_pilots?select=lead_id,building,manager_email,modules,starts,ends,mail_state,mailed_at,units_loaded,valid_until,activated_at&order=lead_id.asc"),
-      rows("vilar_demo_leads?select=id,inquiry,job_title,phone,plan,verified,expires,analytics,sessions,last_seen,seconds,tools,roles,pricing_at,follow_state,consent_at,sent,unsubscribed_at&order=verified.desc,id.asc").catch(()=>null)
+      rows("vilar_demo_leads?select=id,inquiry,job_title,phone,plan,verified,expires,analytics,sessions,last_seen,seconds,tools,roles,pricing_at,tour,follow_state,consent_at,sent,unsubscribed_at&order=verified.desc,id.asc").catch(()=>null)
     ]);
     return reply({email:user.email,inbox,records,traffic,pilots,demos,followupEnabled:env("VERCEL_ENV")!=="preview"&&!!env("CRON_SECRET")&&!!env("VILAR_MAILING_ADDRESS")&&env("VILAR_DEMO_FOLLOWUP")==="1"});
   }catch{return unavailable()}

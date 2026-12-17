@@ -145,7 +145,7 @@ function reply(q: string) {
     ];
   if (/demo|booking|meeting|walkthrough/.test(t))
     return [
-      "You can try a sample repair without signing in or request a walkthrough with our team.",
+      "Use your work email to get seven days of demo access. I’ll walk you through a sample repair, and then you can explore on your own.",
       "/demo",
       "Try the demo",
     ];
@@ -154,6 +154,20 @@ function reply(q: string) {
     "/pricing",
     "Explore pricing",
   ];
+}
+// Select a fixed recording from the answer, never send questions to a voice service.
+export function recording([copy,href]: string[]) {
+  if (href === "/pricing#modules") {
+    if (copy.includes("for 100 units") && copy.includes("545.00") && copy.includes("50.00")) return "all100";
+    if (copy.includes("intercom hardware") && !/compliance|turnovers|parking/i.test(copy)) return "access";
+    return "modules";
+  }
+  if (href === "/pricing") {
+    if (copy.startsWith("I can answer")) return "help";
+    if (copy.startsWith("Lya Pro ") && copy.includes("590.00") && copy.includes("for 200 units")) return "pro200";
+    return "pricing";
+  }
+  return ({"/residents":"resident","/pricing#licence":"licence","/pilot":"pilot","/#decisions":"approval","/compare":"compare","/demo":"demo"} as Record<string,string>)[href] || "help";
 }
 const subscribe = () => () => {};
 const server = () => false;
@@ -173,32 +187,45 @@ export function SalesGuide() {
   );
   const read = useSyncExternalStore(
     subscribe,
-    () => "speechSynthesis" in window,
+    () => "Audio" in window,
     server,
   );
   const { openWalkthrough } = useBooking(),
     mic = useRef<Recognition | null>(null);
-  useEffect(
-    () => () => {
+  const player = useRef<HTMLAudioElement|null>(null);
+  useEffect(() => {
+    const stopHidden = () => { if (document.hidden) stop(); };
+    document.addEventListener("visibilitychange",stopHidden);
+    return () => {
+      document.removeEventListener("visibilitychange",stopHidden);
       mic.current?.abort();
-      window.speechSynthesis?.cancel();
-    },
-    [],
-  );
+      mic.current = null;
+      player.current?.pause();
+      player.current = null;
+    };
+  }, []);
   function stop() {
     mic.current?.abort();
     mic.current = null;
-    window.speechSynthesis?.cancel();
+    player.current?.pause();
+    player.current = null;
     mode("idle");
   }
-  function speak(text: string) {
-    if (!window.speechSynthesis) return;
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "en-CA";
-    u.onend = () => mode("idle");
-    u.onerror = () => mode("idle");
+  function speak(response: string[]) {
+    if (!window.Audio) return;
+    warn("");
+    player.current?.pause();
+    const clip = new Audio("/lya-audio/"+recording(response)+".mp3");
+    player.current = clip;
+    const failed = () => {
+      if(player.current !== clip)return;
+      stop();
+      warn("Audio unavailable. Read Lya’s answer above or try again.");
+    };
+    clip.onended = () => { if(player.current === clip)stop(); };
+    clip.onerror = failed;
     mode("speaking");
-    window.speechSynthesis.speak(u);
+    clip.play().catch(failed);
   }
   function send(q: string, audio = false) {
     if (!q.trim()) return;
@@ -208,7 +235,7 @@ export function SalesGuide() {
     set("");
     const r = reply(q);
     show(r);
-    if (audio) speak(r[0]);
+    if (audio) speak(r);
   }
   function listen() {
     if (state !== "idle") {
@@ -308,7 +335,7 @@ export function SalesGuide() {
             {read && state !== "listening" && (
               <button
                 onClick={() =>
-                  state === "speaking" ? stop() : speak(answer[0])
+                  state === "speaking" ? stop() : speak(answer)
                 }
               >
                 {state === "speaking" ? (
@@ -316,11 +343,12 @@ export function SalesGuide() {
                 ) : (
                   <Volume2 size={17} />
                 )}
-                {state === "speaking" ? "Stop" : "Listen"}
+                {state === "speaking" ? "Stop" : "Hear summary"}
               </button>
             )}
           </div>
           <small role="status">
+            AI-generated voice. See the full answer above.{" "}
             {error ||
               (voice
                 ? "Your browser may send speech to its recognition service. Keep personal details out of questions."

@@ -26,7 +26,8 @@ function LyaHeroVisual() {
     <div className="flex flex-col items-center rounded-3xl border border-white/[0.08] bg-white/[0.02] px-6 py-10 md:py-12">
       <LyaOrb state="speaking" size={176} />
       <p className="mt-8 font-semibold tracking-tight">Lya · Vilar</p>
-      <p className="metric mt-1 text-xs text-zinc-500">Speaking</p>
+      <p className="mt-1 text-xs text-zinc-300">AI-generated voice</p>
+      <audio aria-label="Hear Lya’s greeting" className="mt-5 w-full max-w-xs" controls preload="none" src="/lya-audio/hello.mp3" />
       <p className="mt-6 max-w-xs text-center text-sm leading-relaxed text-[#A1A1AA]">
         “Hi, this is Lya, Vilar’s AI assistant for your building. What’s going
         on in your unit?”
