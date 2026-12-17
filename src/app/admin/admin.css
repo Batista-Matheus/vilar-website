@@ -95,6 +95,40 @@
 .va-ringkeys button:hover{text-decoration:underline}
 .va-ringkeys b{margin-left:auto}
 .va-list,.va-costs{padding:0;overflow:hidden}
+.va-panel.va-list{scroll-margin-top:92px}
+.va-list .va-count{display:inline-block;vertical-align:2px;padding:3px 8px;margin-left:10px;font-size:.78rem;letter-spacing:0;line-height:1.35;background:#ecf3f1;color:#245248;border-radius:7px}
+.va-list .va-paging{display:flex;align-items:center;justify-content:flex-end;gap:10px;border-top:1px solid var(--line);padding:14px var(--pad);font-size:.85rem;color:#405452;font-variant-numeric:tabular-nums}
+.va-paging span{margin-right:auto}
+.va-list .va-row{font-variant-numeric:tabular-nums}
+.va-list .va-company,.va-list .va-company>span{min-width:0}
+.va-company>i{flex-shrink:0}
+.va-list .va-mobile-hint,.va .va-list .va-mobile-units{display:none}
+.va .va-pilots .va-progress{font-weight:550;color:#146054}
+.va .va-pilots .va-soon{color:#924608}
+.va-pilots .va-soon progress::-webkit-progress-value{background:#c5791b}
+.va-pilots .va-soon progress{accent-color:#c5791b}
+@media(min-width:806px){
+ .va-list .va-table .va-row{grid-template-columns:minmax(0,1.55fr) minmax(110px,.9fr) minmax(0,1.25fr) minmax(110px,1fr) minmax(56px,.45fr) 16px;padding-block:16px}
+ .va-list .va-table .va-labels{padding-block:12px;font-weight:560;color:#425653;background:#f4f7f6}
+ .va-list .va-row>span:nth-child(5){text-align:right;padding-right:6px}
+ .va-list .va-row .va-progress progress{max-width:185px;width:86%;height:7px}
+ .va-table button.va-row:focus-visible{outline-offset:-4px}
+}
+@media(max-width:805px){
+ .va-list .va-table button.va-row{grid-template-columns:minmax(0,1fr) minmax(90px,auto);gap:15px 10px;padding-block:20px}
+ .va-list .va-mobile-hint,.va .va-list .va-mobile-units{display:block;color:#596e71;font-size:.78rem;line-height:1.55}
+ .va-list .va-mobile-hint{margin-bottom:2px}
+ .va-list .va-company>i{align-self:start}
+ .va-list .va-row>span:nth-child(4){align-self:end}
+ .va-pilots .va-row>span:nth-child(2){font-size:.82rem}
+ .va-list .va-paging .va-btn{padding:8px 10px;font-size:.8rem}
+}
+@media(max-width:445px){
+ .va-list .va-company>i{display:none}
+ .va-list .va-row .va-company b{font-size:.89rem}
+ .va-list .va-paging{gap:6px;font-size:.78rem}
+ .va-list .va-paging .va-btn{padding:7px}
+}
 .va-list>.va-flex,.va-costs>h2{padding:20px var(--pad);flex-wrap:wrap}
 .va-list>.va-flex h2{margin-right:auto}
 .va-list .va-link{color:#406515;font-weight:590;padding:5px 0}
@@ -260,7 +294,7 @@ body:has(.va-drawer[open]){overflow:hidden}
 .va-fields .va-import{position:relative;display:flex;justify-content:center;align-items:center;gap:7px;padding:14px 6px;background:#f5f7f8;border:1px dashed #849896;color:#124742;cursor:pointer;font-weight:550;border-radius:12px;font-size:.88rem}
 .va-fields .va-import input{opacity:0;position:absolute;inset:0;cursor:pointer}
 .va-import:focus-within{outline:2px solid teal}
-.va-list{max-height:170px;overflow:auto;overflow-wrap:anywhere;margin-top:12px;font-size:.9rem}
+.va-request.va-list{max-height:170px;overflow:auto;overflow-wrap:anywhere;margin-top:12px;font-size:.9rem}
 .va-fields summary{cursor:pointer;font-size:.92rem}
 .va-gate .join-copy{color:#d4e0e0;margin:14px 0 24px}
 

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {estimate,selfOptions,compareHosting,parseCost} from '../src/lib/permanent.ts';
 import {total} from '../src/lib/rates.ts';
-for (const [units,price,base,plus] of [[1,599500,34900,37900],[30,599500,34900,37900],[100,599500,34900,37900],[150,899250,34900,37900],[169,1013155,34900,38025],[290,1738550,56550,65250],[2000,11990000,390000,450000],[2500,14987500,487500,562500]]){
+for (const [units,price,base,plus] of [[1,599500,34900,37900],[30,599500,34900,37900],[100,599500,34900,42500],[150,899250,34900,63750],[169,1013155,34900,71825],[290,1738550,56550,123250],[2000,11990000,390000,850000],[2500,14987500,487500,1062500]]){
  for(const count of [1,3,6])for(const promo of [true,false])for(const plan of [0,1,2]){
   const q=estimate(units,promo,plan,count);
   const expected=plan===2 ? Math.max(749500,units*(promo?6995:7495)) : promo?Math.max(599500,units*4495):price;
@@ -11,15 +11,17 @@ for (const [units,price,base,plus] of [[1,599500,34900,37900],[30,599500,34900,3
   assert.equal(q.payment*(count-1)+q.last,q.upfront);
  }
 }
+assert.equal(estimate(100,false,1,1).fiveYears,2639500);
+assert.equal(total(100,2)*60-estimate(100,false,1,1).fiveYears/100,3305);
 assert.equal(estimate(2500,false,2,1).upfront,18737500);
 assert.equal(estimate(282,true,2,1).upfront,1972590);
 const price=estimate(282,false,2,1).upfront;
 const sub=Math.round(total(282,2)*100);
-assert.deepEqual(compareHosting(price,sub,20000,0),{fiveYears:3073590,breakEven:21});
-assert.equal(60*sub-3073590,3609810);
+assert.deepEqual(compareHosting(price,sub,20000,0),{fiveYears:3073590,breakEven:16});
+assert.equal(60*sub-3073590,5301810);
 assert.equal(compareHosting(price,sub,200000,0).breakEven,null);
 assert.equal(compareHosting(price,sub,sub,0).breakEven,null);
-assert.equal(compareHosting(price,sub,20000,100000).breakEven,22);
+assert.equal(compareHosting(price,sub,20000,100000).breakEven,17);
 assert.equal(compareHosting(price,sub,20000,0,0,12*(sub-20000)).breakEven,null);
 assert.deepEqual(selfOptions(282,price),{support:29900,lya:14100,voice:8460,updates:211359});
 for(const n of [1,99,107,108,150,282,290,2500,10000]){

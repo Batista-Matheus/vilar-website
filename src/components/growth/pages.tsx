@@ -12,7 +12,7 @@ function Hero({label,title,body,children,actions}:{label:string;title:string;bod
 }
 function Start({fr=false}:{fr?:boolean}){
  const { openBooking, openWalkthrough }=useBooking();
- return <div className="g-acts"><button className="g-fill" onClick={()=>openBooking(fr?"fr":"pilot")}>{fr?"Demander un essai gratuit":"Request a 60-day pilot"}</button><button onClick={openWalkthrough}>{fr?"Planifier une visite guidée":"Schedule a walkthrough"}</button></div>
+ return <div className="g-acts"><button className="g-fill" onClick={()=>openBooking(fr?"fr":"pilot")}>{fr?"Demander un essai gratuit":"Request a 30-day pilot"}</button><button onClick={openWalkthrough}>{fr?"Planifier une visite guidée":"Schedule a walkthrough"}</button></div>
 }
 const moments=[
  ["Resident","7:10 am","The light is out.","A resident reports a burnt-out ceiling light in their own language. The request stays attached to the suite.","resident","/residents"],
@@ -55,33 +55,33 @@ export function Compare(){
 const milestones=[
  ["Start","Prepare your building","Choose one site lead, a building and a workflow. Agree on what a good result looks like and capture the previous 30 days of activity."],
  ["Day 7","Close the first request","Invite your team and test a resident request from intake to completion. Confirm who can see the record."],
- ["Day 30","Review the first month","Look at adoption and handoffs with your site lead. Adjust routing, assignments and training where work still stalls."],
- ["Day 55","Review a written quote","Confirm your unit count, building minimum and any voice, integration or equipment costs before deciding."],
- ["Day 60","Decide what to keep","Choose a paid agreement or stop. Review the return or deletion of your data under the agreed terms."] 
+ ["Day 15","Check progress with your manager","Review response times, pending repairs and vendor follow-ups. Adjust the rules for Lya before the second half of the pilot."],
+ ["Day 25","Review a written quote","Confirm your unit count, selected modules and any voice, integration or equipment costs before deciding."],
+ ["Day 30","Decide what to keep","Choose a paid agreement or stop. Review the return or deletion of your data under the agreed terms."] 
 ];
 const trials=[
- ["Work requests","Compare the median time to a first human reply in the 30 days before activation and the final 30 days of the pilot.",Wrench],
+ ["Work requests","Compare the median time to a first human reply in the 30 days before activation and the 30 days of the pilot.",Wrench],
  ["Turnovers","Track days from key return to move-in readiness. Identify which trade caused each delay and compare similar units.",ClipboardCheck],
  ["Entry and calls","Review after-hours calls routed to the right person and count access issues that needed staff help. Confirm intercom compatibility before testing.",DoorOpen]
 ] as const;
 export function Pilot(){
  const [i,set]=useState(0),[j,choose]=useState(0),m=milestones[i];
- return <div className="growth"><Hero label="Complete · One building" title="Try Vilar in one building for 60 days." body="Your free Complete pilot starts at activation. Choose one workflow, track it with your team and review the results before you commit." actions={<Start/>}>
+ return <div className="growth"><Hero label="Vilar OS · One building" title="Try Vilar in one building for 30 days." body="Your free Vilar OS pilot starts at activation. Choose one workflow, track it with your team and review the results before you commit." actions={<Start/>}>
  <div className="g-panel"><span className="g-tag"><CalendarDays size={18}/> Pilot timeline</span><div className="g-track">{milestones.map(([day],k)=><button key={day} aria-pressed={k===i} onClick={()=>set(k)}>{day}</button>)}</div>
  <div className="g-pop" key={i} aria-live="polite"><h3>{m[1]}</h3><p>{m[2]}</p></div><button className="g-text" onClick={()=>set((i+1)%5)}>{i===4?"Back to start":"Next milestone"}</button></div>
  </Hero>
  <section className="g-piece"><div className="g-wrap g-grid"><div><span className="g-tag">Your evaluation</span><h2>What would make a difference?</h2><p>Select a workflow to see how to measure it. Set a target with your team before activation.</p></div><div>{trials.map(([name,detail,Icon],idx)=><div className="g-option" key={name}><button aria-expanded={idx===j} onClick={()=>choose(idx===j?-1:idx)}><Icon size={22}/>{name}<span>{idx===j?"−":"+"}</span></button>{idx===j&&<p className="g-pop">{detail}</p>}</div>)}</div></div></section>
  <section className="g-piece g-paper"><div className="g-wrap g-grid"><div><span className="g-tag">Before you start</span><h2>Bring your team. Keep your options open.</h2><Link href="/pricing" className="g-text">See pricing after the pilot</Link></div><div>
- <p>Complete includes the resident and staff portals, work orders, turnovers and reporting. We’ll review CSV import or ERP compatibility with you before activation.</p><p>Confirm voice allowances, hardware and any external costs in writing. Continuing after day 60 requires a paid agreement. See our <Link className="underline" href="/terms">terms</Link> for data return and deletion.</p><Start/></div></div></section>
+ <p>Vilar OS includes the resident and staff portals, work orders, turnovers and reporting. We’ll review CSV import or ERP compatibility with you before activation.</p><p>Confirm voice allowances, hardware and any external costs in writing. Continuing after day 30 requires a paid agreement. See our <Link className="underline" href="/terms">terms</Link> for data return and deletion.</p><Start/></div></div></section>
  <SalesGuide/></div>
 }
 export function French(){
- const [n,change]=useState("200"),[idx,pick]=useState(3);
+ const [n,change]=useState("200"),[idx,pick]=useState(1);
  const valid=/^[1-9]\d{0,5}$/.test(n);
  const format=(value:number)=>value.toLocaleString("fr-CA",{style:"currency",currency:"CAD"});
- return <div className="growth" lang="fr-CA"><Hero label="Vilar · Canada" title="Un seul endroit pour gérer votre immeuble." body="Du premier appel à la fin des travaux, les résidents, le personnel sur place et le siège social suivent la même demande. Essayez le forfait Complete gratuitement pendant 60 jours dans un immeuble." actions={<Start fr/>}>
- <div className="g-panel"><span className="g-tag">Tarifs de lancement · CAD</span><h3>Votre budget mensuel</h3><label className="g-number">Nombre de logements<input inputMode="numeric" value={n} onChange={e=>change(e.target.value)} /></label><div className="g-switch">{tiers.map((t,i)=><button key={t.name} aria-pressed={idx===i} onClick={()=>pick(i)}>{t.name}</button>)}<button aria-pressed={idx===enterprise} onClick={()=>pick(enterprise)}>Enterprise</button></div>
+ return <div className="growth" lang="fr-CA"><Hero label="Vilar · Canada" title="Un seul endroit pour gérer votre immeuble." body="Du premier appel à la fin des travaux, les résidents, le personnel sur place et le siège social suivent la même demande. Essayez le forfait Vilar OS gratuitement pendant 30 jours dans un immeuble." actions={<Start fr/>}>
+ <div className="g-panel"><span className="g-tag">Abonnements · CAD</span><h3>Votre budget mensuel</h3><label className="g-number">Nombre de logements<input inputMode="numeric" value={n} onChange={e=>change(e.target.value)} /></label><div className="g-switch">{tiers.map((t,i)=><button key={t.name} aria-pressed={idx===i} onClick={()=>pick(i)}>{t.name}</button>)}<button aria-pressed={idx===enterprise} onClick={()=>pick(enterprise)}>Enterprise</button></div>
  {idx===enterprise?<><h3>Tarif sur devis</h3><p>Choisissez vos modules et vos services pour un ou plusieurs immeubles.</p><EnterpriseButton units={valid?+n:undefined} className="g-fill"/></>:<>
- <h3 aria-live="polite">{valid?format(total(+n,idx))+" / mois":"Vérifiez le nombre de logements."}</h3><p>{format(tiers[idx].rate/100)} par logement, minimum de {format(tiers[idx].min)} par immeuble. Taxes en sus.</p></>}</div>
- </Hero><section className="g-piece"><div className="g-wrap g-grid"><h2>Un essai adapté à votre équipe.</h2><div>{["Choisissez un immeuble et une priorité, comme le délai de réponse aux demandes.","Importez vos logements et invitez le personnel. Nous vérifierons la compatibilité avec vos outils.","Après 60 jours, évaluez les résultats et décidez de la suite. La poursuite du service exige une entente payante."].map(t=><div key={t} className="g-fr"><CircleCheck size={22}/><p>{t}</p></div>)}<Start fr/><Link className="faq-more" href="/fr/faq">Consulter la foire aux questions →</Link><br/><Link className="faq-more" href="/fr/pricing#licence">Comparer les licences perpétuelles →</Link></div></div></section></div>
+ <h3 aria-live="polite">{valid?format(total(+n,idx))+" / mois":"Vérifiez le nombre de logements."}</h3><p>{format(tiers[idx].rate/100)} par logement par mois. Taxes en sus.</p></>}</div>
+ </Hero><section className="g-piece"><div className="g-wrap g-grid"><h2>Un essai adapté à votre équipe.</h2><div>{["Choisissez un immeuble et une priorité, comme le délai de réponse aux demandes.","Importez vos logements et invitez le personnel. Nous vérifierons la compatibilité avec vos outils.","Au jour 15, faites le point. Après 30 jours, évaluez les résultats et décidez de la suite. La poursuite du service exige une entente payante."].map(t=><div key={t} className="g-fr"><CircleCheck size={22}/><p>{t}</p></div>)}<Start fr/><Link className="faq-more" href="/fr/faq">Consulter la foire aux questions →</Link><br/><Link className="faq-more" href="/fr/pricing#licence">Comparer les licences perpétuelles →</Link></div></div></section></div>
 }

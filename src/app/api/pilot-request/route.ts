@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 /**
  * POST /api/pilot-request
  *
- * Receives the "Start your 60-day pilot" form, stores it in Supabase
+ * Receives the "Start your 30-day pilot" form, stores it in Supabase
  * (public.pilot_requests) and emails it to support@vilar.ca through Resend.
  * A request counts as received when at least one of the two succeeds, so a
  * lead is never lost because only the email or only the database is down.
@@ -109,8 +109,8 @@ function logFailure(step: string, error: unknown) {
 }
 
 const topics = {
- pilot:"60-day pilot", walkthrough:"Walkthrough request", quote:"Enterprise quote",
- licence:"Perpetual licence review", fr:"Essai de 60 jours"
+ pilot:"30-day pilot", walkthrough:"Walkthrough request", quote:"Enterprise quote",
+ licence:"Perpetual licence review", fr:"Essai de 30 jours"
 };
 type Intent=keyof typeof topics;
 async function store(request:PilotRequest,id:string){

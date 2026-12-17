@@ -8,11 +8,11 @@ import {Button} from "@/components/ui/button";
 import {CheckCircle2} from "lucide-react";
 
 const labels = {
- pilot:["Request your 60-day pilot","Try Complete free in one building. We’ll contact you to plan activation.","Request pilot access"],
+ pilot:["Request your 30-day pilot","Try Vilar OS free in one building. We’ll contact you to plan activation.","Request pilot access"],
  walkthrough:["Schedule a walkthrough","Choose a preferred time for a 30-minute call. Our team will confirm availability by email.","Request this time"],
  quote:["Enterprise quote","Select the modules and services you need. You can also describe your priorities below.","Request a custom quote"],
  licence:["Request a licence review","We’ll review hosting, optional services and the payment schedule with you.","Request a review"],
- fr:["Demander un essai de 60 jours","Essayez Complete gratuitement dans un immeuble. Nous vous contacterons pour organiser le démarrage.","Demander un essai"]
+ fr:["Demander un essai de 30 jours","Essayez Vilar OS gratuitement dans un immeuble. Nous vous contacterons pour organiser le démarrage.","Demander un essai"]
 };
 const showcase=process.env.NEXT_PUBLIC_SHOWCASE==="1";
 function dateOptions(fr:boolean){

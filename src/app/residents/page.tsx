@@ -189,7 +189,7 @@ export default function ResidentsPage() {
 
       <ConversionBanner
         title="Give residents a portal they’ll actually use."
-        subtitle="Include Resident App access in your 60-day pilot — no separate mobile project required."
+        subtitle="Include Resident App access in your 30-day pilot — no separate mobile project required."
       />
     </>
   );

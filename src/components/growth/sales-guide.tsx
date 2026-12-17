@@ -2,7 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Mic, Volume2, Square } from "lucide-react";
 import { LyaOrb } from "@/components/brand/lya-orb";
-import { total, tiers } from "@/lib/rates";
+import { managedPricing } from "@/lib/permanent";
+import { total, tiers, extras, modular } from "@/lib/rates";
 import {useBooking} from "@/components/booking/booking-context";
 import Link from "next/link";
 
@@ -10,18 +11,27 @@ type Recognition={lang:string;start():void;abort():void;onresult:(e:{results:Arr
 type SpeechWindow=Window & {SpeechRecognition?:new()=>Recognition;webkitSpeechRecognition?:new()=>Recognition};
 function reply(q:string){
  const t=q.toLowerCase(), match=t.replace(/,(?=\d{3})/g,"").match(/\b(\d{1,6})\s*(units?|suites?|apartments?|homes?|doors?)\b/);
- if(/enterprise|custom (plan|pricing|quote)/.test(t))return ["Enterprise is priced by quote. Choose the modules, integrations and support you need for your portfolio. You can request individual features without buying Complete.","/pricing#enterprise","Customize Enterprise"];
- if(/licen[cs]|perpetual|self.host/.test(t))return ["Permanent starts at $59.95 per unit ($5,995 minimum). Self-Hosting is $74.95 per unit at launch ($7,495 minimum). With Self-Hosting you run both portals on your own server after year one. No monthly Vilar fee is required.","/pricing/#licence","Review the proposal"];
- if(/pilot|trial|start|free|60 day/.test(t))return ["Try Complete free for 60 days in one building. You choose a workflow and review the results before deciding on a paid agreement.","/pilot","See the timeline"];
- if(match||/pric|cost|how much|plan|intercom|triage|monthly/.test(t)){
- const index= /complete/.test(t)?4:/plus|intercom|triage/.test(t)?3:/professional/.test(t)?2:/essential/.test(t)?1:/core/.test(t)?0:4;
- const plan=tiers[index], units=Number(match?.[1]);
- const amount=units?("For one "+units+"-unit building, "+plan.name+" is CAD $"+total(units,index).toFixed(2)+" per month before tax. "):"";
- return [amount+plan.name+" costs CAD $"+(plan.rate/100).toFixed(2)+" per unit per month, with a CAD $"+plan.min+" building minimum."+(index===3||index===4?" This launch price includes AI Phone Triage and OpenLobby. Confirm voice allowances in your quote.":""),"/pricing","Compare all plans"];
+ const units=Number(match?.[1]);
+ if(/enterprise|custom (plan|pricing|quote)/.test(t))return ["Request a quote for custom integrations, support or multiple buildings.","/pricing#enterprise","Request a quote"];
+ if(/self.host/.test(t))return ["Self-Hosting starts at CAD $74.95 per unit at launch ($7,495 minimum). Run the paid-up version on your own compatible server from month 13 with no required monthly Vilar fee.","/pricing#self-hosting","Compare hosting"];
+ if(/licen[cs]|perpetual|perman/.test(t))return [managedPricing(),"/pricing#licence","Estimate a licence"];
+ if(/pilot|trial|30 day/.test(t))return ["Try Vilar free for 30 days in one building. Review results with your manager on day 15. Continuing after the pilot requires a paid agreement.","/pilot","See the timeline"];
+ if(/resident app/.test(t)&&!units)return ["The Resident App is included in Lya Pro and Vilar OS. It is not an extra charge.","/pricing#plans","Compare plans"];
+ const modules=extras.flatMap((_,i)=>[/turnover/,/compliance/,/vilar access|intercom/,/parking|locker/][i].test(t)?[i]:[]);
+ const picks=/all (four|4)|all add.ons/.test(t)?[0,1,2,3]:modules;
+ if(picks.length&&!/vilar os/.test(t)){
+   const amount=units?(" For "+units+" units, Lya Pro with this selection costs CAD $"+modular(units,picks).toFixed(2)+" per month before tax."):"";
+   return [picks.map(i=>extras[i][0]+" adds CAD $"+(extras[i][1]/100).toFixed(2)+" per unit per month to Lya Pro.").join(" ")+amount+" Vilar OS includes all four modules.","/pricing#configure","Configure add-ons"];
+ }
+ if(match||/lya|vilar os|pric|cost|how much|plan|triage|monthly/.test(t)){
+   const index=/vilar os|complete/.test(t)?2:/lya pro|resident app/.test(t)?1:0;
+   const plan=tiers[index];
+   const amount=units?"For "+units+" units, "+plan.name+" costs CAD $"+total(units,index).toFixed(2)+" per month before tax. ":"";
+   return [amount+plan.name+" is CAD $"+(plan.rate/100).toFixed(2)+" per unit per month. "+plan.features,"/pricing","Compare plans"];
  }
  if(/compare|condo control|rentcafe|building stack/.test(t))return ["Bring one work request to both demos. Follow who receives it, who can see its status and how the resident hears back.","/compare","Open comparison"];
- if(/demo|booking|meeting|walkthrough/.test(t))return ["You can try the sample workspace without signing in or request a walkthrough with our team.","/demo","Try the demo"];
- return ["I can answer common sales questions about plans, pricing, the pilot and licensing. Try asking how much Complete costs for 200 units.","/pricing","Explore pricing"];
+ if(/demo|booking|meeting|walkthrough/.test(t))return ["Confirm your email to try the sample workspace for seven days or request a walkthrough with our team.","/demo","Try the demo"];
+ return ["I can answer common sales questions about plans, pricing, the pilot and licensing. Try asking how much Lya Pro costs for 200 units.","/pricing","Explore pricing"];
 }
 export function SalesGuide(){
  const [question,set]=useState(""), [answer,show]=useState(reply("pilot")), [asked,ask]=useState("What’s included in the pilot?"),[state,mode]=useState<"idle"|"listening"|"speaking">("idle"), [error,warn]=useState(""),[voice,enable]=useState(false),[read,allow]=useState(false);
@@ -45,7 +55,7 @@ export function SalesGuide(){
  return <section className="growth g-piece g-sales" id="sales-guide"><div className="g-wrap g-grid"><div>
  <span className="g-tag">Ask Lya · Sales guide</span><h2>What would it cost for your building?</h2>
  <p>Try a question about plans, pilot access or licensing. This interactive guide uses preset answers and the Vilar calculator.</p>
- <div className="g-switch">{["Complete for 200 units","Which plan has intercom?","Can we self-host?"].map(q=><button key={q} onClick={()=>send(q)}>{q}</button>)}</div></div>
+ <div className="g-switch">{["Lya Pro for 200 units","Which plan has intercom?","Can we self-host?"].map(q=><button key={q} onClick={()=>send(q)}>{q}</button>)}</div></div>
  <div className="g-panel"><div className="g-ask"><LyaOrb size={56} state={state}/><strong>{state==="listening"?"Listening…":asked}</strong></div>
  <p aria-live="polite">{answer[0]}</p>
  <div className="g-links"><Link className="g-text" href={answer[1]}>{answer[2]}</Link><button className="g-text" onClick={openWalkthrough}>Meet the team</button></div>

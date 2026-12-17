@@ -972,3 +972,16 @@ button.rate-note {
 .home-content>section:is(#workspaces,#finance,#controls,#pricing-strip) h2{font-size:clamp(32px,3.2vw,48px);font-weight:620}
 .home-content .tech-label[class*="84CC16"]{color:#b1f33d}
 @media(max-width:760px){.home-content>section:is(#workspaces,#finance,#controls,#pricing-strip)>div{padding-inline:6vw}.home-flow .flow-copy{margin-top:20px}}
+
+.perp-est{font-size:11px;font-style:normal;display:inline-block;margin:3px 0 3px 7px;letter-spacing:.02em;color:inherit;border:1px solid currentColor;border-radius:12px;padding:2px 6px;vertical-align:middle}
+.perp-save{margin-top:20px;display:flex;gap:10px;align-items:center;font-weight:600;color:#114d48;text-align:left}
+.perp-save:hover{text-decoration:underline;text-underline-offset:5px}
+.perp-print{display:none}
+@media print{
+ body:has(.perp-print){background:white!important;color:#10211e!important;display:block!important}
+ body:has(.perp-print)>:not(main),main:has(.perp-print)>:not(.perp):not(:has(.perp-print)),main:has(.perp-print) [lang="fr-CA"]>:not(.perp):not(:has(.perp-print)),.perp-panel,.perp-copy>:not(.perp-print){display:none!important}
+ .perp,.perp-grid,.perp-copy,.perp-print{display:block!important;position:static!important;background:white!important;margin:0;padding:0}
+ .perp-print{padding:12mm}
+ .perp-print h2{font-size:32pt}
+ .perp-print p{margin:18pt 0;font-size:12pt;line-height:1.6}
+}

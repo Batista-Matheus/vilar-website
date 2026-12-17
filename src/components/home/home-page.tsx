@@ -1,5 +1,6 @@
 "use client";
 
+import {tiers,money} from "@/lib/rates";
 import { Scene, Desk } from "@/components/experience";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
@@ -278,7 +279,7 @@ const workspaces = [
     title: "What residents actually need from the building",
     items: [
       "Maintenance requests in their own language",
-      "OpenLobby PINs, guest passes and parcel alerts",
+      "Vilar Access PINs, guest passes and parcel alerts",
       "Amenity bookings, parking and building notices",
     ],
     href: "/residents",
@@ -630,31 +631,11 @@ function OperatorSurface() {
 /* ────────────────────────────────────────────────────────────────────────── */
 
 const pricingRows = [
-  {
-    name: "Core + modules",
-    price: "From CAD $1.95",
-    note: "$299 building minimum before add-ons",
-  },
-  {
-    name: "Essential",
-    price: "CAD $2.95",
-    note: "Turnovers, AI inspections and parking",
-  },
-  {
-    name: "Professional",
-    price: "CAD $3.95",
-    note: "Compliance, vendors and automations",
-  },
-  {
-    name: "Professional Plus",
-    price: "CAD $4.25",
-    note: "Launch offer · AI Phone Triage and OpenLobby smart intercom",
-  },
-  {
-    name: "Complete",
-    price: "CAD $4.95",
-    note: "Launch offer · Regularly $5.45 · All modules",
-  },
+  ...tiers.map((t,i)=>({name:t.name,price:"CAD "+money(t.rate/100),note:[
+    "24/7 calls, multilingual triage and tickets",
+    "Vendor coordination, scheduling, follow-ups and the Resident App",
+    "Full operations platform and all four Lya Pro add-ons",
+  ][i]})),
   {
     name: "Enterprise",
     price: "Custom Pricing",
@@ -713,13 +694,13 @@ function PricingStrip() {
           <div>
             <strong>Prefer a perpetual licence?</strong>
             <p>
-              Permanent starts at $59.95 per unit ($5,995 minimum). Self-Hosting launches at $74.95 per unit ($7,495 minimum). Both include the first year of service.
+              Permanent and Permanent Pro start at $59.95 per unit ($5,995 minimum). Self-Hosting launches at $74.95 per unit ($7,495 minimum). The first year of service is included.
             </p>
           </div>
           <span>Explore the proposal →</span>
         </a>
         <p className="tech-label mt-6 text-zinc-300">
-          <Link className="underline underline-offset-4" href="/pilot">60-day free pilot · One building · Complete</Link>
+          <Link className="underline underline-offset-4" href="/pilot">30-day free pilot · One building · Vilar OS</Link>
         </p>
       </div>
     </section>
@@ -747,7 +728,7 @@ export function HomePage() {
       </div>
       <ConversionBanner
         title="See Vilar with your own units."
-        subtitle="Try one building free for 60 days. Start with a five-minute CSV import or connect your ERP."
+        subtitle="Try one building free for 30 days. Start with a five-minute CSV import or connect your ERP."
       />
     </>
   );

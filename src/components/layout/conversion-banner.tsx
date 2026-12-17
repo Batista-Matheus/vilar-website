@@ -21,7 +21,7 @@ export function ConversionBanner({
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-5 md:flex-row md:items-center lg:px-8">
         <div className="max-w-xl">
           <p className="tech-label mb-3 text-[#84CC16]">
-            <a className="underline underline-offset-4" href="/pilot">Explore the 60-day pilot</a>
+            <a className="underline underline-offset-4" href="/pilot">Explore the 30-day pilot</a>
           </p>
           <h2 className="font-display text-3xl font-semibold tracking-display leading-monument md:text-4xl">
             {title}

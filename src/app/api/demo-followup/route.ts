@@ -10,8 +10,8 @@ async function send(d:Due,address:string){
   if(!fresh?.length)return false;
   const code=preference(id),url=web+"/demo/unsubscribe#stop="+code;
   const letter=fr?
-    "Bonjour,\n\nVotre démo de sept jours est terminée. Quelle tâche aimeriez-vous confier à Lya en premier ? Répondez à ce courriel pour en discuter ou demandez un essai de 60 jours dans un immeuble.\n\n"+web+"/fr/pilot":
-    "Hi,\n\nYour seven-day Vilar demo has ended. Which task would you like Lya to handle first? Reply to this email to talk it through, or request a 60-day pilot in one building.\n\n"+web+"/pilot";
+    "Bonjour,\n\nVotre démo de sept jours est terminée. Quelle tâche aimeriez-vous confier à Lya en premier ? Répondez à ce courriel pour en discuter ou demandez un essai de 30 jours dans un immeuble.\n\n"+web+"/fr/pilot":
+    "Hi,\n\nYour seven-day Vilar demo has ended. Which task would you like Lya to handle first? Reply to this email to talk it through, or request a 30-day pilot in one building.\n\n"+web+"/pilot";
   const text=letter+"\n\nVilar Technologies Inc.\n"+address+"\nsupport@vilar.ca\n\n"+(fr?"Se désabonner":"Unsubscribe")+"\n"+url;
   const provider=await deliver(d.recipient,fr?"Votre démo Vilar · Quelle tâche pour Lya ?":"Your Vilar demo · What would you hand over to Lya?",text,"demo-followup-"+id,web+"/api/demo/stop?code="+code);
   await database(path,{sent:new Date().toISOString(),follow_state:"sent",provider_id:provider},"PATCH");return true;

@@ -3,7 +3,7 @@ export const licence = { standard:5995, founding:4495, floor:599500 };
 export const selfHosted = { standard:8995, launch:7495, founding:6995, floor:749500 };
 export const servicePlans = [
   {name:"Permanent",rate:195,min:34900},
-  {name:"Permanent Plus",rate:225,min:37900},
+  {name:"Permanent Pro",rate:425,min:37900},
 ] as const;
 
 export function estimate(units:number,founding:boolean,plan:0|1|2,count:1|3|6) {
@@ -36,7 +36,7 @@ export function compareHosting(upfront:number,subscription:number,hosting:number
   const fiveYears=upfront+migration+48*expense+4*annualExtras;
   const gain=subscription-expense;
   const yearGain=12*gain-annualExtras;
-  // All self-hosted licence prices exceed 12 months of Professional.
+  // All self-hosted licence prices exceed 12 months of Vilar OS.
   const gap=upfront+migration-12*subscription;
   if(yearGain<=0) return {fiveYears,breakEven:null};
   // Find the last year that starts at or above the subscription cost.
@@ -49,4 +49,12 @@ export function compareHosting(upfront:number,subscription:number,hosting:number
 export function parseCost(value:string){
   const v=value.trim().replace(",",".");
   return /^\d{1,7}(\.\d{1,2})?$/.test(v)?Math.round(Number(v)*100):null;
+}
+
+export function managedPricing(fr=false){
+  const rate=(v:number)=>(v/100).toLocaleString(fr?"fr-CA":"en-CA",{style:"currency",currency:"CAD",minimumFractionDigits:v%100?2:0});
+  const [base,pro]=servicePlans;
+  return fr
+    ? "Permanent et Permanent Pro coûtent "+rate(licence.standard)+" par logement, avec un minimum de "+rate(licence.floor)+" par immeuble. Les services sont inclus pendant 12 mois. Dès le 13ᵉ mois, Permanent coûte "+rate(base.rate)+" par logement par mois (minimum mensuel de "+rate(base.min)+"). Le tarif estimé de Permanent Pro est de "+rate(pro.rate)+" par logement par mois (minimum de "+rate(pro.min)+"), sous réserve du devis."
+    : "Permanent and Permanent Pro cost CAD "+rate(licence.standard)+" per unit, with a building minimum of "+rate(licence.floor)+". Services are included for the first 12 months. From month 13, Permanent costs "+rate(base.rate)+" per unit per month ("+rate(base.min)+" monthly minimum). Permanent Pro is estimated at "+rate(pro.rate)+" per unit per month ("+rate(pro.min)+" minimum), subject to quote.";
 }

@@ -14,7 +14,7 @@ The commercial workspace lives at /admin in the Next.js website. It has no marke
 
 - A website lead represents one pilot_requests record. Its original contact information and request remain read-only. Email-only fallbacks from a failed database insert require manual entry. New manual leads are CRM-only and do not dispatch messages.
 - Confirm a meeting with the prospect first. Set the Walkthrough stage and record the Toronto time. The dashboard does not send calendar invitations.
-- The Pilot stage defaults to a day 55 follow-up and a day 60 review. Expired pilots remain visible until a human records the outcome. A paid contract must be recorded as Customer to count toward recurring revenue.
+- The Pilot stage defaults to a day 15 review and a day 30 decision. Expired pilots remain visible until a human records the outcome. A paid contract must be recorded as Customer to count toward recurring revenue.
 - Monthly amounts are in CAD before tax. A CRM quote starts with the published single-building minimum and rate. Adjust the amount for negotiated contracts, multiple buildings or custom pricing. Costs are manual monthly equivalents. Profit and margin are management estimates, not accounting statements.
 - Analytics uses daily aggregate increments keyed to Toronto time. The browser counts each site visit and demo session at most once per tab per day when session storage is available and Do Not Track is off. Counts may include bots or repeated tabs. No visitor IDs are stored. Website visits and conversions have different denominators.
 - The dashboard refreshes while visible every two minutes. Data reads page through 500 rows per query with a 100-page safety limit per source. Private exports contain contact data. Store them only in approved locations.
@@ -36,8 +36,12 @@ Apply the migrations in chronological order. Save a lead and reopen it in Leads.
 
 1. Configure the building, manager and modules. Work orders are always included.
 2. Upload a UTF-8 CSV with a Unit column, paste a list or generate consecutive numbers. Only identifiers are accepted. Preserve leading zeros, one per row, with no resident details. Current limit is 5,000 per building. Review the exact count against the lead before approval.
-3. Confirm to create the organization, building, module permissions and unit directory together. The 60 days start at approval in Toronto time. No invoice is created. Opening the preview simulates this flow locally.
+3. Confirm to create the organization, building, module permissions and unit directory together. The 30 days start at approval in Toronto time. No invoice is created. Opening the preview simulates this flow locally.
 4. Delivery uses the existing server-only Resend settings. A new manager sets a password via the private 48-hour link and signs in to app.vilar.ca. A confirmed, eligible manager receives sign-in instructions. No password reset is performed. Reopen the lead for delivery status. Resend after one minute to rotate a pending link. A failed delivery does not duplicate the building. Email acceptance by the provider does not attest to inbox placement.
 5. Work orders accept a registered unit or common area. Turnovers require a listed unit. The newest 200 records are visible per module. Normal full-platform onboarding beyond the pilot workspace is separate.
 
-Approval creates an organization and building, binds the verified account, and starts a 60-day pilot in Toronto time. It requires the current lead revision. Customer keeps this grant active, Lost pauses it, and Pilot restores only the original time window. These stages change access immediately. A CRM-only pilot without a grant never authorizes a login. Use the static showcase for simulations.
+Approval creates an organization and building, binds the verified account, and starts a 30-day pilot in Toronto time. It requires the current lead revision. Customer keeps this grant active, Lost pauses it, and Pilot restores only the original time window. These stages change access immediately. A CRM-only pilot without a grant never authorizes a login. Use the static showcase for simulations.
+
+## Pilot duration
+
+Apply 20261217170000_pilot_30_days.sql before enabling new 30-day pilots. Both server onboarding paths store the midpoint review 15 days after activation. Existing buildings retain their approved dates. CRM-only records have no tenant access. Their stored duration is independent of the access grant.

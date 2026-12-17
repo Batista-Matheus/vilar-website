@@ -2,7 +2,7 @@ import {features} from "./directory";
 import { Onboarding } from "./onboarding";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { X, ChevronDown } from "lucide-react";
-import { cad, dateLabel, plus, plans, price, stages, type RecordItem, type Lead, type Stage } from "./model";
+import { cad, dateLabel, plus, checkpoint, pilotEnd, plans, price, stages, type RecordItem, type Lead, type Stage } from "./model";
 
 export function Drawer({onClose,title,children}:{onClose:()=>void;title:string;children:ReactNode}) {
   const ref=useRef<HTMLDialogElement>(null);
@@ -32,7 +32,7 @@ export function Editor({item,save,close,today,preview}:{item:RecordItem;save:(r:
     if(!lead)return;
     const start=lead.start||today;
     change({stage,
-      ...(stage==="Pilot"?{start,follow:plus(start,55),next:"Review pilot results"}:{}),
+      ...(stage==="Pilot"?{start,follow:lead.follow||plus(start,checkpoint),next:"Mid-pilot review"}:{}),
       ...(stage==="Customer"?{won:lead.won||today,follow:"",next:""}:{}),
       ...(stage==="Lost"?{follow:"",next:""}:{})});
   }
@@ -68,7 +68,7 @@ export function Editor({item,save,close,today,preview}:{item:RecordItem;save:(r:
             <p>Saving Lost pauses access. Saving Customer keeps access active.</p></div>:
             lead.stage==="Pilot"?<p className="va-note">Tracking only. This record has no linked Vilar OS building.</p>:
             ["New","Contacted","Walkthrough"].includes(lead.stage)&&<div className="va-request">
-              <strong>60-day pilot</strong>
+              <strong>30-day pilot</strong>
               {lead.id&&(preview||lead.revision>0)&&item===draft?<><p>Choose a building, manager and modules.</p>
                 <button className="va-btn primary" type="button" style={{marginTop:12}} onClick={()=>{warn("");configure(true)}}>Set up pilot →</button></>:
                 <p>Save this lead and reopen it to approve a building in Vilar OS.</p>}</div>}
@@ -81,13 +81,13 @@ export function Editor({item,save,close,today,preview}:{item:RecordItem;save:(r:
           <label className="va-full">Walkthrough · Toronto time<input type="datetime-local" required={lead.stage==="Walkthrough"} value={lead.meeting} onChange={e=>change({meeting:e.target.value})}/></label>
           <p className="va-note">Internal schedule only. Confirm the time with the contact separately.</p>
           {lead.stage==="Pilot"&&<>
-            <label>Pilot start<input required type="date" readOnly={!!lead.pilot} max={today} value={lead.start} onChange={e=>change({start:e.target.value,follow:e.target.value?plus(e.target.value,55):""})}/></label>
-            <label>60-day review<output>{lead.start?dateLabel(plus(lead.start,60),true):"—"}</output></label>
+            <label>Pilot start<input required type="date" readOnly={!!lead.pilot} max={today} value={lead.start} onChange={e=>change({start:e.target.value,follow:e.target.value?plus(e.target.value,checkpoint):""})}/></label>
+            <label>Access ends<output>{lead.start?dateLabel(pilotEnd(lead),true):"—"}</output></label>
           </>}
           {lead.stage==="Customer"&&<label className="va-full">Customer since<input type="date" required max={today} value={lead.won} onChange={e=>change({won:e.target.value})}/></label>}
           <label>Next action<input maxLength={200} placeholder="Call prospect" value={lead.next} onChange={e=>change({next:e.target.value})}/></label>
           <label>Follow-up date<input type="date" value={lead.follow} onChange={e=>change({follow:e.target.value})}/></label>
-          <label>Plan<span className="va-select"><select value={lead.plan} onChange={e=>change({plan:e.target.value,amount:price(e.target.value,lead.units)})}>{plans.map(p=><option key={p}>{p}</option>)}</select><ChevronDown size={16}/></span></label>
+          <label>Plan<span className="va-select"><select value={lead.plan} onChange={e=>change({plan:e.target.value,amount:price(e.target.value,lead.units)})}>{!plans.includes(lead.plan)&&<option value={lead.plan}>{lead.plan} (legacy)</option>}{plans.map(p=><option key={p}>{p}</option>)}</select><ChevronDown size={16}/></span></label>
         </>:<label className="va-full">Cost name<input required maxLength={120} placeholder="e.g. Cloud hosting" value={draft.name} onChange={e=>set({...draft,name:e.target.value})}/></label>}
         <label className={lead?"":"va-full"}>{lead&&lead.stage!=="Customer"?"Quote":"Amount"} · CAD / mo<input type="number" required min={0} max={100000000} step=".01" value={draft.amount} onChange={e=>set({...draft,amount:+e.target.value})}/></label>
         <p className="va-note">{lead?(lead.plan==="Custom"?"Enter the agreed amount.":"One-building estimate "+cad(price(lead.plan,lead.units))+". Adjust for the actual agreement.")+" Only customers count toward revenue.":"Use a monthly equivalent. Set the amount to zero to stop including this cost."}</p>

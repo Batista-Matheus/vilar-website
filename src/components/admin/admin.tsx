@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { LayoutDashboard, UsersRound, CalendarDays, Building2, ChartNoAxesCombined, Wallet, Search, Plus, X, Menu, Bell, ChevronRight, ChevronDown, BadgeCheck, RefreshCw, LogOut, RotateCcw, Download, Pencil, CircleDollarSign, Percent, LockKeyhole, CalendarCheck, MousePointerClick, Layers3, PanelLeft } from "lucide-react";
-import { asDay, blank, cad, dateLabel, daysLeft, fromAPI, plus, sample, stages, type Data, price, type Lead, type RecordItem } from "./model";
+import { asDay, blank, cad, dateLabel, daysLeft, duration, pilotEnd, checkpoint, fromAPI, plus, sample, stages, type Data, price, type Lead, type RecordItem } from "./model";
 import { DemoAnalytics } from "./demo-analytics";
 import { People } from "./people";
 import { Drawer, Editor } from "./editor";
@@ -47,6 +47,7 @@ export function Admin({preview}:{preview:boolean}){
         try{saved=localStorage.getItem(demoKey)||""}catch{}
         const initial:Data=saved?JSON.parse(saved):sample();
         // This fixture is used only by the existing sample dashboard, never by the authenticated API.
+        if(saved)for(const row of initial.leads)if(row.stage==="Pilot"&&!row.pilot&&!row.pilotDays)row.pilotDays=60;
         if(typeof initial.demos==="undefined")initial.demos=sample().demos;
         try{
           const review=JSON.parse(sessionStorage.getItem("vilar-review-verified")||"null");
@@ -130,7 +131,7 @@ export function Admin({preview}:{preview:boolean}){
       const item={...draft,id,revision:draft.revision+1};
       if(item.kind==="lead"&&item.approval){
         item.pilot={...item.approval,units_loaded:item.approval.unit_numbers.length,mail_state:"simulated"};delete item.approval;
-        item.stage="Pilot";item.start=item.pilot.starts;item.follow=plus(item.start,55);item.next="Review pilot results";
+        item.stage="Pilot";item.start=item.pilot.starts;item.follow=plus(item.start,checkpoint);item.next="Mid-pilot review";
       }
       const next={...data};
       if(item.kind==="lead")next.leads=[item,...data.leads.filter(l=>l.id!==id)];
@@ -174,6 +175,9 @@ function Dashboard({data,preview,refresh,busy,error,exit,save}:{data:Data;previe
   const [page,select]=useState<Page>(()=>typeof window!=="undefined"&&location.hash==="#demos"?"Demo Analytics":"Overview"),[menu,toggle]=useState(false),[collapsed,collapse]=useState(false);
   const [editing,edit]=useState<RecordItem|null>(null),[search,find]=useState(""),[filter,choose]=useState("All stages");
   const [notice,notify]=useState("");
+  const [offset,setOffset]=useState(0);
+  const pageSize=10;
+  const directoryRef=useRef<HTMLDivElement>(null);
   const [directory,openPeople]=useState(false);
   const [resetting,confirmReset]=useState(false);
   const searchRef=useRef<HTMLInputElement>(null);
@@ -191,7 +195,7 @@ function Dashboard({data,preview,refresh,busy,error,exit,save}:{data:Data;previe
   const active=pilots.filter(l=>daysLeft(l,today)>0);
   const overview=page==="Overview", finance=page==="Finance",analytics=page==="Analytics",demos=page==="Demo Analytics";
   function go(p:Page,f="All stages"){
-    select(p);toggle(false);choose(f);find("");window.scrollTo(0,0);
+    select(p);toggle(false);choose(f);find("");setOffset(0);window.scrollTo(0,0);
   }
   useEffect(()=>{
     const desktop=matchMedia("(min-width:981px)");
@@ -213,7 +217,7 @@ function Dashboard({data,preview,refresh,busy,error,exit,save}:{data:Data;previe
     else{
       const l=blank();
       if(page==="Walkthroughs")l.stage="Walkthrough";
-      if(page==="Pilots"){l.stage="Pilot";l.start=today;l.follow=plus(today,55);l.next="Review pilot results"}
+      if(page==="Pilots"){l.stage="Pilot";l.start=today;l.follow=plus(today,checkpoint);l.next="Mid-pilot review"}
       if(page==="Customers"){l.stage="Customer";l.won=today}
       edit(l);
     }
@@ -222,6 +226,12 @@ function Dashboard({data,preview,refresh,busy,error,exit,save}:{data:Data;previe
     page==="Customers"||finance?customers:page==="Walkthroughs"?[...walks].sort((a,b)=>a.meeting.localeCompare(b.meeting)):
     overview?next.slice(0,5):filter==="Due now"?due:filter==="All stages"?leads:leads.filter(l=>l.stage===filter);
   const filtered=list.filter(l=>[l.name,l.company,l.email,l.owner].join(" ").toLowerCase().includes(search.toLowerCase().trim()));
+  const first=Math.min(offset,Math.max(0,Math.floor((filtered.length-1)/pageSize)*pageSize));
+  const visible=filtered.slice(first,first+pageSize);
+  function turnPage(n:number){
+    setOffset(n);
+    directoryRef.current?.scrollIntoView({block:"start"});
+  }
   const chart=<div className="va-charts"><Traffic rows={traffic} today={today}/><Pipeline leads={leads} show={s=>go("Leads",s)}/></div>;
   return <div className={"va va-app"+(menu?" va-open":"")+(collapsed?" va-collapse":"")}>
     {menu&&<button className="va-scrim" aria-label="Close menu" onClick={()=>toggle(false)}/>}
@@ -250,8 +260,8 @@ function Dashboard({data,preview,refresh,busy,error,exit,save}:{data:Data;previe
         <button className="va-mobile" aria-label="Open navigation" onClick={()=>toggle(true)}><Menu/></button>
         <button className="va-desktop" aria-label="Toggle sidebar" onClick={()=>collapse(!collapsed)}><PanelLeft size={19}/></button>
         <div className="va-crumb">Vilar Admin <ChevronRight size={14}/> <b>{page}</b></div>
-        <label className="va-search"><Search size={17}/><input type="search" aria-label="Search leads" placeholder="Search leads…" ref={searchRef} value={search}
-          onChange={e=>{if(page!=="Leads"&&!demos)go("Leads");find(e.target.value)}}/><kbd>⌘ K</kbd></label>
+        <label className="va-search"><Search size={17}/><input type="search" aria-label={"Search "+page} placeholder={page==="Pilots"?"Search pilots…":"Search leads…"} ref={searchRef} value={search}
+          onChange={e=>{if(overview||analytics)go("Leads");setOffset(0);find(e.target.value)}}/><kbd>⌘ K</kbd></label>
         <button title="Refresh" aria-label="Refresh" onClick={refresh} disabled={busy}><RefreshCw className={busy?"va-spin":""} size={18}/></button>
         <button className="va-bell" onClick={()=>go("Leads","Due now")} title={due.length+" follow-ups due"} aria-label={due.length+" follow-ups due"}><Bell size={20}/>{due.length>0&&<i/>}</button>
         <span className="va-user" title={data.email}>{preview?"VA":initials(data.email.split("@")[0])||"VA"}</span>
@@ -298,28 +308,33 @@ function Dashboard({data,preview,refresh,busy,error,exit,save}:{data:Data;previe
             {!costs.length&&<p className="va-empty">Add your recurring costs to estimate operating profit.</p>}
           </div><p className="va-caption">Amounts are before tax. Only customer contracts count toward recurring revenue. Costs are entered manually.</p>
         </>}
-        {!analytics&&!demos&&<div className="va-panel va-list">
-          <div className="va-flex"><h2>{overview?"Upcoming follow-ups":finance?"Customer contracts":page==="Pilots"?"60-day pilots":page==="Walkthroughs"?"Scheduled visits · Toronto time":page==="Leads"?"Lead directory":"Active accounts"}</h2>
+        {!analytics&&!demos&&<div ref={directoryRef} className={"va-panel va-list"+(page==="Pilots"?" va-pilots":"")}>
+          <div className="va-flex"><h2>{overview?"Upcoming follow-ups":finance?"Customer contracts":page==="Pilots"?"Building pilots":page==="Walkthroughs"?"Scheduled visits · Toronto time":page==="Leads"?"Lead directory":"Active accounts"}{!overview&&<span className="va-count">{filtered.length}</span>}</h2>
             {overview?<button className="va-link" onClick={()=>go("Leads")}>View all leads</button>:<>
-              {page==="Leads"&&<label className="va-select"><select aria-label="Filter leads" value={filter} onChange={e=>choose(e.target.value)}>
+              {page==="Leads"&&<label className="va-select"><select aria-label="Filter leads" value={filter} onChange={e=>{choose(e.target.value);setOffset(0)}}>
                 {["All stages","Due now",...stages].map(s=><option key={s}>{s}</option>)}</select><ChevronDown size={15}/></label>}
               <button className="va-btn" disabled={!filtered.length} onClick={()=>exportLeads(filtered)}><Download size={15}/>CSV</button>
             </>}
           </div>
           <div className="va-table">
-            <div className="va-row va-labels"><span>Company</span><span>Stage</span><span>{page==="Pilots"?"Pilot progress":finance||page==="Customers"?"Plan":"Next action"}</span><span>{page==="Walkthroughs"?"Walkthrough":page==="Pilots"?"Review date":finance||page==="Customers"?"CAD / month":"Follow-up"}</span><span>Units</span></div>
-            {filtered.map(l=><button key={l.id} className="va-row" onClick={()=>edit(l)}>
-              <span className="va-company"><i>{initials(l.company)}</i><span><b>{l.company}</b><small>{l.name}</small></span></span>
-              <span><b className={"va-stage va-s"+stages.indexOf(l.stage)}>{l.stage}</b></span>
-              {page==="Pilots"?<span className="va-progress">{daysLeft(l,today)>0?daysLeft(l,today)+" days left":"Review due"}<progress max={60} value={Math.min(60,Math.max(0,60-daysLeft(l,today)))}/></span>:
+            <div className="va-row va-labels"><span>Company</span><span>{page==="Pilots"?"Start date":"Stage"}</span><span>{page==="Pilots"?"Pilot progress":finance||page==="Customers"?"Plan":"Next action"}</span><span>{page==="Walkthroughs"?"Walkthrough":page==="Pilots"?"Access ends":finance||page==="Customers"?"CAD / month":"Follow-up"}</span><span>Units</span></div>
+            {visible.map(l=><button key={l.id} className="va-row" onClick={()=>edit(l)}>
+              <span className="va-company"><i>{initials(l.company)}</i><span><b>{l.company}</b><small>{l.name}</small><small className="va-mobile-units">{l.units.toLocaleString("en-CA")} {l.units===1?"unit":"units"}</small></span></span>
+              <span>{page==="Pilots"?<><span className="va-mobile-hint">Started</span>{dateLabel(l.start,true)}</>:<b className={"va-stage va-s"+stages.indexOf(l.stage)}>{l.stage}</b>}</span>
+              {page==="Pilots"?<span className={"va-progress"+(daysLeft(l,today)<=7?" va-soon":"")}>{daysLeft(l,today)>0?daysLeft(l,today)+(daysLeft(l,today)===1?" day left":" days left"):daysLeft(l,today)===0?"Ends today":"Ended"}<progress aria-label="Days elapsed in pilot" max={duration(l)} value={Math.min(duration(l),Math.max(0,duration(l)-daysLeft(l,today)))}/></span>:
                 <span>{finance||page==="Customers"?l.plan:l.next||"—"}</span>}
               <span className={l.follow&&l.follow<today&&["Overview","Leads"].includes(page)?"va-due":""}>
-                {page==="Walkthroughs"?dateLabel(l.meeting)+" · "+l.meeting.slice(11):page==="Pilots"&&l.start?dateLabel(plus(l.start,60),true):
+                {page==="Pilots"&&<span className="va-mobile-hint">Access ends</span>}{page==="Walkthroughs"?dateLabel(l.meeting)+" · "+l.meeting.slice(11):page==="Pilots"&&l.start?dateLabel(pilotEnd(l),true):
                   finance||page==="Customers"?cad(l.amount):l.follow===today?"Today":dateLabel(l.follow,true)}
-              </span><span>{l.units}</span><ChevronRight size={16}/>
+              </span><span>{l.units.toLocaleString("en-CA")}</span><ChevronRight size={16}/>
             </button>)}
             {!filtered.length&&<p className="va-empty">{overview?"No follow-ups scheduled. Set a date on a lead to see it here.":search?"No matching contacts.":"No records in this view yet."}</p>}
           </div>
+          {filtered.length>pageSize&&<div className="va-paging">
+            <span aria-live="polite">{first+1}–{first+visible.length} of {filtered.length}</span>
+            <button type="button" className="va-btn" disabled={first===0} onClick={()=>turnPage(first-pageSize)}>Previous</button>
+            <button type="button" className="va-btn" disabled={first+pageSize>=filtered.length} onClick={()=>turnPage(first+pageSize)}>Next</button>
+          </div>}
         </div>}
       </div>
     </div>

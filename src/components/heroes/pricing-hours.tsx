@@ -9,21 +9,11 @@ import {
   modular,
   money as dollars,
   total,
-  regular,
-
   enterprise,
-  matchingPlan,
 } from "@/lib/rates";
 import {useFrench} from "../layout/language";
-export const featuresFr=[
- "Bons de travail, boîte de réception partagée, appli des résidents, traduction, réservations et clavardage avec Lya.",
- "Core avec remise en état, inspections photo par IA, stationnement et casiers.",
- "Essential avec conformité en Ontario, contrôle des fournisseurs, automatisations et analyses.",
- "Professional avec triage téléphonique par IA et interphone intelligent OpenLobby.",
- "Professional Plus avec finances, registre des loyers et synchronisation ERP.",
-
-];
-const extrasFr=["Remise en état et inspections par IA","Stationnement et casiers","Conformité et fournisseurs","Automatisations et analyses","Finances, registre et ERP","Triage par IA et OpenLobby"];
+export const featuresFr=tiers.map(t=>t.fr);
+const extrasFr=extras.map(t=>t[2]);
 export function PricingHoursVisual({
   units,
   onUnitsChange,
@@ -47,23 +37,22 @@ export function PricingHoursVisual({
   const custom = plan === -1;
   const byQuote = plan === enterprise;
   const price = byQuote ? null : custom ? modular(units, picks) : total(units, plan);
-  const saved = custom || price === null ? 0 : total(units, plan, true) - price;
   const title = custom
-    ? "Core" +
+    ? "Lya Pro" +
       extras
         .map(([label], i) => (picks.includes(i) ? " + " + (fr?extrasFr[i]:label) : ""))
         .join("")
-    : byQuote ? "Enterprise" : tiers[plan].name + (!!regular(plan) ? fr?" · Lancement":" · Launch offer" : "");
-  const best = matchingPlan(picks);
+    : byQuote ? "Enterprise" : tiers[plan].name;
+  const best = 2;
   const cheaper = price !== null && custom && best >= 0 && price > total(units, best);
   return (
     <div className="quote" id="configure">
       <div className="rate-toggle">
-        <button aria-pressed={!custom} onClick={() => setPlan(3)}>
+        <button aria-pressed={!custom} onClick={() => setPlan(1)}>
           {fr?"Comparer":"Compare plans"}
         </button>
         <button aria-pressed={custom} onClick={() => setPlan(-1)}>
-          {fr?"À la carte":"Build by module"}
+          {fr?"Options Lya Pro":"Lya Pro add-ons"}
         </button>
       </div>
       <div className="flex justify-between items-center">
@@ -94,10 +83,10 @@ export function PricingHoursVisual({
       {custom ? (
         <>
           <div className="flex justify-between gap-3 font-semibold">
-            <span>{fr?"Core · Forfait de base":"Core · Included base"}</span>
-            <span>$1.95</span>
+            <span>{fr?"Lya Pro · Forfait de base":"Lya Pro · Base plan"}</span>
+            <span>{money(tiers[1].rate/100)}</span>
           </div>
-          <small>{fr?"CAD par logement par mois · Minimum de 299 $ avant les options":"CAD per unit per month · $299 minimum before add-ons"}</small>
+          <small>{fr?"CAD par logement par mois · Appli des résidents incluse":"CAD per unit per month · Resident App included"}</small>
           <div className="modules">
             {extras.map(([label, c], i) => (
               <label key={fr?extrasFr[i]:label}>
@@ -137,10 +126,8 @@ export function PricingHoursVisual({
               >
                 <span>
                   {t.name}
-                  {!!regular(i) && <em>{fr?"Lancement":"Launch"}</em>}
                 </span>
                 <span>
-                  {!!regular(i) && <s>{money(regular(i) / 100)}</s>}
                   {money(t.rate / 100)}
                 </span>
               </button>
@@ -155,13 +142,7 @@ export function PricingHoursVisual({
           <p key={plan} className="rate-note">
             {fr?featuresFr[plan]:tiers[plan].features}
           </p>
-          <small className="mb-4">
-            {fr?"Minimum mensuel par immeuble de "+money(tiers[plan].min)+".":"Building minimum of " + money(tiers[plan].min) + " / month."}
-            {!!regular(plan) &&
-              (saved > 0
-                ? fr?" Économies de "+money(saved)+" par mois.":" You save " + money(saved) + " / month."
-                : fr?" Le minimum s’applique aux deux tarifs.":" The minimum applies at both rates.")}
-          </small>
+          {plan===1&&<small className="mb-4">{fr?"L’appli des résidents est incluse. Les quatre options sont incluses dans Vilar OS.":"The Resident App is included. All four optional modules are included in Vilar OS."}</small>}
           </>}
         </>
       )}
@@ -192,20 +173,20 @@ export function PricingHoursVisual({
             openBooking(fr?"fr":"pilot");
           }}
         >
-          {fr?"Demander un essai de 60 jours":"Request 60-day pilot"}
+          {fr?"Demander un essai de 30 jours":"Request 30-day pilot"}
         </button>
       </div>
       <div className={`flex mt-4 gap-4 text-xs ${custom ? "justify-between" : "justify-center"}`}>
         {custom ? (
           <>
-            <button onClick={() => choose([])}>{fr?"Core seulement":"Core only"}</button>
+            <button onClick={() => choose([])}>{fr?"Lya Pro seulement":"Lya Pro only"}</button>
             <button onClick={() => choose(extras.map((_, i) => i))}>
               {fr?"Tout sélectionner":"Select all modules"}
             </button>
           </>
         ) : (
           <button onClick={() => setPlan(-1)}>
-            {fr?"Choisir les modules →":"Choose individual modules →"}
+            {fr?"Options Lya Pro →":"Configure Lya Pro add-ons →"}
           </button>
         )}
       </div>

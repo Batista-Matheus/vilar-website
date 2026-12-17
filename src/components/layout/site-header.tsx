@@ -18,7 +18,7 @@ import { localPath, LanguageLink, useFrench } from "./language";
 
 function useCompanyLinks() {
   const fr = useFrench();
-  return [{href:"/about",label:fr?"À propos":"About Vilar"},{href:"/pilot",label:fr?"Essai de 60 jours":"60-day pilot"},{href:fr?"/fr/faq":"/faq",label:"FAQ"}];
+  return [{href:"/about",label:fr?"À propos":"About Vilar"},{href:"/pilot",label:fr?"Essai de 30 jours":"30-day pilot"},{href:fr?"/fr/faq":"/faq",label:"FAQ"}];
 }
 const EASE = [0.2, 0.8, 0.2, 1] as const;
 

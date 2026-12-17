@@ -22,8 +22,8 @@ export function EnterpriseRow({units}: {units: number}) {
       <div>
         <h3>Enterprise</h3>
         <p>{fr
-          ? "Choisissez les modules dont vos équipes ont besoin pour un ou plusieurs immeubles. Le forfait Complete est facultatif."
-          : "Choose the modules your teams need across one or more buildings. The Complete plan is optional."}</p>
+          ? "Choisissez les modules dont vos équipes ont besoin pour un ou plusieurs immeubles."
+          : "Choose the modules your teams need across one or more buildings."}</p>
       </div>
       <div>
         <strong>{fr ? "Sur devis" : "Custom Pricing"}</strong>

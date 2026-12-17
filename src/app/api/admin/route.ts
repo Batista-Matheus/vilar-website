@@ -128,6 +128,7 @@ async function save(input:Record<string,unknown>,user:string){
       if(pilot&&(start!==pilot.starts||!["Pilot","Customer","Lost"].includes(stage)))return invalid();
     }
     body={...(imported?{}:contact),plan,stage,follow,meeting,start,won,amount,notes,
+      ...(stage==="Pilot"?{pilotDays:rev&&input.pilotDays===60?60:30}:{}),
       owner:clean(input.owner,90),next:clean(input.next,200)};
   }
   const path="rest/v1/vilar_admin_records"+(rev?"?id=eq."+id+"&revision=eq."+rev:"");

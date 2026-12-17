@@ -1,84 +1,26 @@
-// Per-unit rates in CAD cents, minimums in CAD per building.
-export const extras = [
-  ["Turnovers & AI inspections", 75],
-  ["Parking & lockers", 45],
-  ["Ontario compliance & vendors", 60],
-  ["Automations & insights", 65],
-  ["Finance, ledger & ERP sync", 90],
-  ["AI Phone Triage & OpenLobby", 145],
-] as const;
+// CAD cents per unit per month. These are the current subscription offers.
+// Managed licences have a separate fee schedule in permanent.ts.
 export const tiers = [
-  {
-    name: "Core",
-    rate: 195,
-    min: 299,
-    features:
-      "Work orders, team inbox, resident app, translation, amenities and Lya chat.",
-  },
-  {
-    name: "Essential",
-    rate: 295,
-    min: 399,
-    features:
-      "Everything in Core, plus unit turnovers, AI photo inspections, parking and lockers.",
-  },
-  {
-    name: "Professional",
-    rate: 395,
-    min: 499,
-    features:
-      "Everything in Essential, plus Ontario compliance, vendor checks, automations and insights.",
-  },
-  {
-    name: "Professional Plus",
-    rate: 425,
-    min: 499,
-    features:
-      "Everything in Professional, plus AI Phone Triage and the OpenLobby smart intercom.",
-  },
-  {
-    name: "Complete",
-    rate: 495,
-    min: 649,
-    features:
-      "Everything in Professional Plus, including AI Phone Triage and OpenLobby, plus finance, ledger and ERP sync.",
-  },
+  {name:"Lya",rate:149,
+    features:"Lya answers calls 24/7 in multiple languages, follows up by text or email, triages repairs and creates tickets in your connected PMS.",
+    fr:"Lya répond aux appels en plusieurs langues, jour et nuit. Elle traite les SMS et courriels, trie les demandes et crée les billets dans votre logiciel de gestion."},
+  {name:"Lya Pro",rate:295,
+    features:"Everything in Lya, plus vendor calls, scheduling, automatic follow-ups, proactive monitoring and the full Resident App.",
+    fr:"Tout le forfait Lya, avec les appels aux fournisseurs, la planification, les suivis automatiques, la surveillance proactive et l’appli complète des résidents."},
+  {name:"Vilar OS",rate:495,
+    features:"Everything in Lya Pro plus the full operations platform, including Turnovers, Compliance, Vilar Access and Parking & Lockers.",
+    fr:"Lya Pro et la plateforme complète, avec la remise en état, la conformité, Vilar Access, le stationnement et les casiers."},
 ] as const;
-export const regular = (i: number) => [0, 0, 0, 445, 545, 0][i] || 0;
-export const complete = tiers.findIndex((t) => t.name === "Complete");
-export const enterprise = tiers.length;
-const included: number[][] = [
-  [],
-  [0, 1],
-  [0, 1, 2, 3],
-  [0, 1, 2, 3, 5],
-  [0, 1, 2, 3, 4, 5],
-];
-export const matchingPlan = (picks: number[]) =>
-  included.findIndex((modules) => picks.every((i) => modules.includes(i)));
-export const money = (n: number) =>
-  n.toLocaleString("en-CA", {
-    style: "currency",
-    currency: "CAD",
-    minimumFractionDigits: 2,
-  });
-export function total(units: number, tier: number, standard = false) {
-  const { rate, min } = tiers[tier];
-  return (
-    Math.max(
-      min * 100,
-      (standard && regular(tier) ? regular(tier) : rate) * units,
-    ) / 100
-  );
-}
-export function modular(units: number, picks: number[]) {
-  return (
-    (Math.max(tiers[0].min * 100, tiers[0].rate * units) +
-      units *
-        extras.reduce(
-          (sum, [, c], i) => sum + (picks.includes(i) ? c : 0),
-          0,
-        )) /
-    100
-  );
+export const extras = [
+  ["Turnovers",75,"Remise en état"],
+  ["Compliance",50,"Conformité"],
+  ["Vilar Access",85,"Vilar Access"],
+  ["Parking & Lockers",40,"Stationnement et casiers"],
+] as const;
+export const enterprise=tiers.length;
+export const money=(amount:number)=>amount.toLocaleString("en-CA",{style:"currency",currency:"CAD"});
+export const total=(units:number,tier:number)=>units*tiers[tier].rate/100;
+export function modular(units:number,picks:number[]){
+  const cents=extras.reduce((sum,[,rate],index)=>sum+(picks.includes(index)?rate:0),tiers[1].rate as number);
+  return units*cents/100;
 }

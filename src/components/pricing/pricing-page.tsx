@@ -4,14 +4,8 @@ import { EnterpriseRow } from "./enterprise";
 import { Perpetual } from "./perpetual";
 import { motion } from "framer-motion";
 import { useState } from "react";
-import {
-  tiers,
-  regular,
-
-
-  total,
-  money,
-} from "@/lib/rates";
+import {tiers,total,money} from "@/lib/rates";
+import {managedPricing} from "@/lib/permanent";
 import { PricingHoursVisual } from "@/components/heroes/pricing-hours";
 import { ConversionBanner } from "@/components/layout/conversion-banner";
 import { PageHero } from "@/components/layout/page-hero";
@@ -28,47 +22,43 @@ const faqs = [
   },
   {
     q: "What services can we add to Self-Hosting?",
-    a: "Optional services include annual updates at 10% of the licence paid, technical support from $299 per month, Lya AI at $0.50 per unit per month and AI Phone Triage with OpenLobby at $0.30 per unit per month with a voice allowance. Additional training costs $150 per hour. Installation, migration, equipment and custom work require a separate quote. Your quote confirms included minutes and overage fees.",
+    a: "Optional services include annual updates at 10% of the licence paid, technical support from $299 per month, Lya AI at $0.50 per unit per month and AI Phone Triage with Vilar Access at $0.30 per unit per month with a voice allowance. Additional training costs $150 per hour. Installation, migration, equipment and custom work require a separate quote. Your quote confirms included minutes and overage fees.",
   },
   {
     q: "Can we keep Lya without Vilar Cloud?",
     a: "Yes. Request a custom quote for individual services, subject to compatibility review. Without Lya, staff can still route requests manually and view messages in their original language.",
   },
   {
-    q: "What does Professional Plus add?",
-    a: "Professional Plus includes AI Phone Triage and the OpenLobby smart intercom on top of Professional. Launch pricing is CAD $4.25 per unit per month, with a $4.45 reference rate and a $499 building minimum at either rate. Your quote confirms the offer period, renewal terms, included minutes, overages and equipment requirements. Complete adds finance and ERP sync.",
+    q: "Is the Resident App included?",
+    a: "Yes. Lya Pro and Vilar OS include the full Resident App. Lya handles requests by phone, text and email."
   },
   {
-    q: "How does the Complete launch offer work?",
-    a: "Complete is available at CAD $4.95 per unit per month during launch, down from $5.45. The $649 monthly minimum per building applies to both rates. Your order form confirms the promotional term and renewal rate.",
+    q: "Which modules can I add to Lya Pro?",
+    a: "Choose Turnovers, Compliance, Vilar Access or Parking & Lockers. Each selected module applies to every unit. The calculator shows when Vilar OS costs less than your selection."
   },
   {
-    q: "Can I choose individual modules?",
-    a: "Yes. Start with Core and add the tools your team uses. Core includes work orders, the resident app, translation, amenity bookings and Lya chat. Each add-on is billed on all units in the building, after the Core minimum.",
-  },
-  {
-    q: "How are monthly minimums applied?",
-    a: "For each building, we charge the higher of the unit total or the monthly plan minimum. Core starts at $299, Essential at $399, Professional and Professional Plus at $499 and Complete at $649. Enterprise pricing is quoted individually for the modules, integrations and support your team selects.",
+    q: "How much are Permanent and Permanent Pro?",
+    a: managedPricing()
   },
   {
     q: "How does voice usage work?",
-    a: "AI Phone Triage and the OpenLobby smart intercom are included in Professional Plus and Complete. They are optional for Enterprise and available as an add-on to Core. Your quote specifies the shared voice allowance and any additional usage charges.",
+    a: "All three subscriptions include phone triage. Your quote confirms included minutes, overages and any equipment needed for Vilar Access."
   },
   {
     q: "Is there an onboarding or setup fee?",
-    a: "Monthly plans have no building setup fee. Self-hosted migration and equipment are quoted separately. Guided onboarding and ERP mapping are included on annual Complete plans.",
+    a: "Monthly plans have no building setup fee. Self-hosted migration and equipment are quoted separately.",
   },
   {
     q: "Are prices inclusive of tax?",
     a: "All list prices are in Canadian dollars (CAD) before applicable provincial taxes (HST/GST). Invoices support provincial tax lines and PAD settlement.",
   },
   {
-    q: "What is included in the 60-day free pilot?",
-    a: "Complete modules for one building, Resident App access, ERP CSV/API import, and Canadian billing configuration — so regional teams can validate translation, turnovers, OpenLobby, and compliance before committing.",
+    q: "What is included in the 30-day free pilot?",
+    a: "Test one workflow in one building. Agree on the scope and connections before activation, review results on day 15 and decide by day 30 whether to continue.",
   },
   {
     q: "Can we sync with our ERP during the pilot?",
-    a: "Yes. The pilot includes CSV template import and optional API/webhook relay for MRI, AppFolio, Entrata, and GL ledgers — residents, leases, work orders, and deposits.",
+    a: "We’ll review your CSV import or PMS integration before activation and confirm any setup requirements.",
   },
   {
     q: "Where is data hosted?",
@@ -78,7 +68,7 @@ const faqs = [
 
 export function PricingPage() {
   const [units, setUnits] = useState(200),
-    [plan, setPlan] = useState(3),
+    [plan, setPlan] = useState(1),
     [picks, choose] = useState<number[]>([]);
   const [openFaq, setOpenFaq] = useState<string | null>(faqs[0].q);
   const prices = tiers.map((_, i) => total(units, i));
@@ -87,7 +77,7 @@ export function PricingPage() {
       <PageHero
         eyebrow="[ Vilar AI // Pricing ]"
         title="Your building. Your plan."
-        description="Subscribe from CAD $1.95 per unit per month, build your own plan, or explore a perpetual licence for one building. Start with a free 60-day pilot."
+        description="Lya starts at CAD $1.49 per unit per month. Compare monthly plans or buy a licence for one building. Try a 30-day pilot for free."
         visual={
           <PricingHoursVisual
             units={units}
@@ -99,28 +89,27 @@ export function PricingPage() {
           />
         }
       />
-      <Perpetual units={units} change={setUnits} />
       <section className="plans" id="plans">
         <div>
           <span className="eyeline">Subscriptions · CAD before tax</span>
           <h2>Compare plans for {units.toLocaleString("en-CA")} units.</h2>
           <p>
-            Monthly estimates for one building, including plan minimums.{" "}
+            Monthly estimates for one building, before tax.{" "}
             <a href="#configure">Change unit count</a>
           </p>
           <div className="tier-grid">
             {tiers.map((t, i) => (
-              <article key={t.name} className={!!regular(i) ? "launch" : ""}>
+              <article key={t.name} className={plan===i?"launch":""}>
                 <div>
                   <h3>
                     {t.name}
-                    {!!regular(i) && <em>{i===3?"Best value · Launch":"Launch offer"}</em>}
+
                   </h3>
                   <p>{t.features}</p>
                 </div>
                 <div>
                   <strong>
-                    {!!regular(i) && <s>{money(regular(i) / 100)}</s>}
+
                     {money(t.rate / 100)}
                   </strong>
                   <small>per unit / month</small>
@@ -130,7 +119,7 @@ export function PricingPage() {
                     {money(prices[i])} / mo
                   </b>
                   <small>
-                    {money(t.min)} minimum
+                    {units.toLocaleString("en-CA")} units
                   </small>
                 </div>
                 <a href="#configure" onClick={() => setPlan(i)}>
@@ -142,21 +131,19 @@ export function PricingPage() {
           </div>
           <div className="build-link">
             <div>
-              <h3>Prefer individual modules?</h3>
-              <p>Mix and match six add-ons with Core.</p>
+              <h3>Customize Lya Pro</h3>
+              <p>Choose from four add-ons. The full Resident App is already included.</p>
             </div>
             <a href="#configure" className="v-btn" onClick={() => setPlan(-1)}>
-              Build by module →
+              Choose add-ons →
             </a>
           </div>
           <p className="mt-6 text-sm">
-            No setup fee. The free 60-day pilot includes one building, ERP
-            import and Canadian billing configuration. Cancel anytime during the
-            pilot. Voice usage and promotional terms are confirmed in your
-            quote. <a href="/pilot" className="underline">See the pilot timeline</a>
+            The 30-day pilot covers one building. Confirm voice allowances, equipment and any integration costs in your quote. <a href="/pilot" className="underline">See the pilot timeline</a>
           </p>
         </div>
       </section>
+      <Perpetual units={units} change={setUnits} />
       <section className="border-b border-zinc-200/70 bg-white py-16 md:py-24">
         <div className="mx-auto max-w-3xl px-5 lg:px-8">
           <h2 className="text-3xl font-semibold font-display tracking-display leading-monument text-obsidian">
@@ -204,7 +191,7 @@ export function PricingPage() {
 
       <ConversionBanner
         title="Ready when your next building is."
-        subtitle="Try Complete free on one building for 60 days. Paid subscriptions are billed in CAD."
+        subtitle="Try Vilar free in one building for 30 days. Paid subscriptions are billed in CAD."
       />
     </>
   );

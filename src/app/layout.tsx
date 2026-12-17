@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     template: "%s | Vilar AI",
   },
   description:
-    "Manage work orders, suite turnovers and resident communication in one place. Built in Canada for multifamily teams. Try Vilar Complete free for 60 days.",
+    "Manage work orders, suite turnovers and resident communication in one place. Built in Canada for multifamily teams. Try Vilar OS free for 30 days.",
   icons: {
     icon: [
       { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Vilar AI — Building Operations OS",
     description:
-      "Work orders, turnovers and resident communication for Canadian multifamily teams. Try one building for 60 days.",
+      "Work orders, turnovers and resident communication for Canadian multifamily teams. Try one building for 30 days.",
     type: "website",
     images: ["/experience/apartments.webp"],
   },
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: "Vilar AI — Building Operations OS",
     description:
-      "Work orders, turnovers and resident communication for Canadian multifamily teams. Try one building for 60 days.",
+      "Work orders, turnovers and resident communication for Canadian multifamily teams. Try one building for 30 days.",
   },
 };
 

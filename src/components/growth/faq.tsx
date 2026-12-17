@@ -100,7 +100,7 @@ export function FAQ({fr = false}:{fr?: boolean}) {
         <p>{fr?"Parlez-nous de votre immeuble et des outils que vous utilisez.":"Tell us about your building and the tools your team uses today."}</p>
         <div className="g-acts">
           <a href="mailto:support@vilar.ca">support@vilar.ca <ArrowUpRight size={16}/></a>
-          <button className="g-fill" onClick={()=>openBooking(fr?"fr":"pilot")}>{fr?"Demander un essai de 60 jours":"Request a 60-day pilot"}</button>
+          <button className="g-fill" onClick={()=>openBooking(fr?"fr":"pilot")}>{fr?"Demander un essai de 30 jours":"Request a 30-day pilot"}</button>
         </div>
       </div>
     </section>

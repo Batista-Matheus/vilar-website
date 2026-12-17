@@ -1,8 +1,10 @@
 import { tiers, total } from "@/lib/rates";
 
+import { managedPricing } from "@/lib/permanent";
+
 type Text = [string, string];
 type Topic = { label: Text; items: { q: Text; a: Text }[] };
-const [core, , , plus, complete] = tiers;
+const [lya,pro,os] = tiers;
 const rate = (cents: number, fr = false) => (cents / 100).toFixed(2).replace(".", fr ? "," : ".");
 
 export const topics: Topic[] = [
@@ -16,16 +18,16 @@ export const topics: Topic[] = [
       },
       {
         q: ["What’s the difference between the demo and the pilot?", "Quelle est la différence entre la démo et l’essai?"],
-        a: ["The interactive demo uses sample data and a limited set of tools. A walkthrough is a guided conversation with our team. The free 60-day pilot lets your staff use Complete in one of your own buildings.",
-            "La démo interactive présente quelques outils avec des données fictives. Vous pouvez aussi demander une présentation guidée. L’essai gratuit de 60 jours permet à votre équipe d’utiliser le forfait Complete dans un de vos immeubles."],
+        a: ["Use the seven-day demo with sample data after confirming your email. A walkthrough is a guided conversation with us. The 30-day pilot starts at activation in one of your buildings, with a review on day 15.",
+            "La démo de sept jours utilise des données fictives après confirmation du courriel. Vous pouvez aussi demander une présentation guidée. L’essai de 30 jours commence à l’activation dans un de vos immeubles, avec un bilan au jour 15."],
       },
       {
-        q: ["How do we start the 60-day pilot?", "Comment lancer l’essai de 60 jours?"],
+        q: ["How do we start the 30-day pilot?", "Comment lancer l’essai de 30 jours?"],
         a: ["Choose one building and a goal, such as reducing the time it takes to assign repairs. Send a pilot request with your unit count. We’ll confirm the scope, import method and start date with you.",
             "Choisissez un immeuble et un objectif, comme réduire le délai d’attribution des réparations. Indiquez le nombre de logements dans votre demande. Nous confirmerons ensemble la portée de l’essai, la méthode d’importation et la date de début."],
       },
       {
-        q: ["What happens after 60 days?", "Que se passe-t-il après les 60 jours?"],
+        q: ["What happens after 30 days?", "Que se passe-t-il après les 30 jours?"],
         a: ["Review the results with your team and decide whether to continue. Continuing requires a paid agreement. Before the pilot ends, confirm the export and retention arrangements for your building’s records.",
             "Évaluez les résultats avec votre équipe et décidez de la suite. Une entente payante est requise pour continuer. Avant la fin de l’essai, confirmez les modalités d’exportation et de conservation de vos données."],
       },
@@ -36,18 +38,18 @@ export const topics: Topic[] = [
     items: [
       {
         q: ["Can we pay only for the modules we need?", "Peut-on choisir les modules à la carte?"],
-        a: [`Yes. Core starts at CAD $${rate(core.rate)} per unit per month, with a $${core.min} minimum per building before add-ons. Choose modules such as turnovers or parking. Each one applies to every unit in that building. Prices exclude tax.`,
-            `Oui. Core coûte ${rate(core.rate,true)} $ CA par logement par mois, avec un minimum de ${core.min} $ par immeuble avant les ajouts. Chaque module choisi, comme le stationnement, s’applique à tous les logements de l’immeuble. Taxes en sus.`],
+        a: ["Lya Pro already includes the full Resident App. Add Turnovers, Compliance, Vilar Access or Parking & Lockers as needed. Vilar OS includes all four.",
+            "L’appli complète des résidents est incluse dans Lya Pro. Ajoutez la remise en état, la conformité, Vilar Access ou le stationnement et les casiers. Vilar OS inclut les quatre options."],
       },
       {
-        q: ["How does the building minimum work?", "Comment le minimum par immeuble est-il calculé?"],
-        a: [`For each building, multiply the number of units by the monthly rate and compare it with the plan minimum. You pay the higher amount. At the Complete launch rate, 100 units cost CAD $${total(100,4)} and 200 units cost CAD $${total(200,4)} per month before tax.`,
-            `Pour chaque immeuble, multipliez le nombre de logements par le tarif mensuel. Vous payez le plus élevé de ce montant et du minimum prévu. Au tarif de lancement de Complete, 100 logements coûtent ${total(100,4)} $ CA et 200 logements coûtent ${total(200,4)} $ CA par mois, avant taxes.`],
+        q: ["How is the monthly subscription calculated?", "Comment calcule-t-on l’abonnement mensuel?"],
+        a: ["Multiply the unit count by the plan rate and selected add-ons. For 100 units, Lya costs CAD $"+total(100,0)+", Lya Pro $"+total(100,1)+" and Vilar OS $"+total(100,2)+" per month before tax.",
+            "Multipliez le nombre de logements par le tarif et les options. Pour 100 logements, Lya coûte "+total(100,0)+" $, Lya Pro "+total(100,1)+" $ et Vilar OS "+total(100,2)+" $ CA par mois avant taxes."],
       },
       {
-        q: ["How do Professional Plus and Complete compare?", "Quelle est la différence entre Professional Plus et Complete?"],
-        a: [`Professional Plus includes AI Phone Triage and the OpenLobby smart intercom. Complete adds finance, the rent ledger and ERP sync. Launch rates are CAD $${rate(plus.rate)} and $${rate(complete.rate)} per unit per month, with respective building minimums of $${plus.min} and $${complete.min} before tax. Your quote confirms renewal terms, voice minutes and equipment.`,
-            `Professional Plus comprend le triage téléphonique par IA et l’interphone intelligent OpenLobby. Complete ajoute les finances, le registre des loyers et la synchronisation avec votre ERP. Les tarifs de lancement sont de ${rate(plus.rate,true)} $ et de ${rate(complete.rate,true)} $ CA par logement par mois, avec des minimums respectifs de ${plus.min} $ et de ${complete.min} $ par immeuble avant taxes. Votre devis précise les conditions de renouvellement, les minutes incluses et le matériel requis.`],
+        q: ["How do the plans compare?", "Quel forfait choisir?"],
+        a: ["Lya handles calls and opens tickets for CAD $"+rate(lya.rate)+" per unit per month. Lya Pro adds scheduling, vendor coordination and the Resident App for $"+rate(pro.rate)+". Vilar OS includes the full operating platform for $"+rate(os.rate)+".",
+            "Lya prend les appels et ouvre les billets pour "+rate(lya.rate,true)+" $ CA par logement par mois. Lya Pro ajoute la planification, les fournisseurs et l’appli des résidents pour "+rate(pro.rate,true)+" $. Vilar OS offre la plateforme complète pour "+rate(os.rate,true)+" $."],
       },
       {
         q: ["What does Self-Hosting cost?", "Combien coûte l’autohébergement?"],
@@ -55,12 +57,11 @@ export const topics: Topic[] = [
       },
       {
         q: ["Which Self-Hosting services are optional?", "Quels services sont facultatifs en autohébergement?"],
-        a: ["Optional services include annual updates at 10% of the licence paid, technical support from $299 per month, Lya AI at $0.50 per unit per month and AI Phone Triage with OpenLobby at $0.30 per unit per month with a voice allowance. Additional training costs $150 per hour. Installation, migration, equipment and custom work require a separate quote.", "Les options comprennent les mises à jour annuelles à 10 % du prix payé pour la licence, le soutien technique dès 299 $ par mois, Lya AI à 0,50 $ par logement par mois et le triage téléphonique par IA avec OpenLobby à 0,30 $ par logement par mois avec un quota de minutes. La formation supplémentaire coûte 150 $ l’heure. Installation, migration, équipement et travaux sur mesure sur devis."],
+        a: ["Optional services include annual updates at 10% of the licence paid, technical support from $299 per month, Lya AI at $0.50 per unit per month and AI Phone Triage with Vilar Access at $0.30 per unit per month with a voice allowance. Additional training costs $150 per hour. Installation, migration, equipment and custom work require a separate quote.", "Les options comprennent les mises à jour annuelles à 10 % du prix payé pour la licence, le soutien technique dès 299 $ par mois, Lya AI à 0,50 $ par logement par mois et le triage téléphonique par IA avec Vilar Access à 0,30 $ par logement par mois avec un quota de minutes. La formation supplémentaire coûte 150 $ l’heure. Installation, migration, équipement et travaux sur mesure sur devis."],
       },
       {
         q: ["Is there a perpetual licence?", "Offrez-vous une licence perpétuelle?"],
-        a: ["A Permanent or Permanent Plus licence costs CAD $59.95 per unit ($44.95 for the first three approved Founding Partner companies), with a $5,995 minimum per building. After 12 included months, Permanent is $1.95 per unit monthly ($349 minimum) and Permanent Plus is $2.25 ($379 minimum). Self-Hosting has a separate licence.",
-            "La licence Permanent ou Permanent Plus coûte 59,95 $ CA par logement (44,95 $ pour les trois premières entreprises approuvées au programme Founding Partner), avec un minimum de 5 995 $ par immeuble. Après les 12 mois inclus, Permanent coûte 1,95 $ par logement par mois (minimum de 349 $) et Permanent Plus, 2,25 $ (minimum de 379 $). L’autohébergement fait l’objet d’une licence distincte."],
+        a: [managedPricing(),managedPricing(true)],
       },
     ],
   },

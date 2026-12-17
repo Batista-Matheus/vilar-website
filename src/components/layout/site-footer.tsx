@@ -1,4 +1,5 @@
 "use client";
+import {tiers} from "@/lib/rates";
 import Link from "next/link";
 import { localPath, LanguageLink, useFrench } from "./language";
 import { Logo } from "@/components/brand/logo";
@@ -15,7 +16,7 @@ const productLinks: FooterLink[] = [
 
 const companyLinks: FooterLink[] = [
   { href: "/about", label: "About Vilar" },
-  { href: "/pilot", label: "60-Day Pilot" },
+  { href: "/pilot", label: "30-Day Pilot" },
   { href: "/pricing/#licence", label: "Perpetual licence" },
   { href: DEMO_URL, label: "Interactive demo" },
   { href: APP_URL, label: "App Login", external: true },
@@ -71,12 +72,10 @@ export function SiteFooter() {
             {fr?"Vilar AI simplifie la gestion des immeubles locatifs au Canada. Une plateforme de Vilar Technologies Inc.":"Vilar AI — Building Operations OS for Canadian multifamily portfolios. Built by Vilar Technologies Inc."}
           </p>
           <dl className="mt-6 space-y-2.5">
-            {(fr?[["Région","ca-central-1"],["Conformité","LPRPDE + LAPHO"],["Core","Dès 1,95 $ CA / logement"],["Professional Plus","Lancement · 4,25 $ CA / logement"],["Complete","Lancement · 4,95 $ CA / logement"]]:[
+            {(fr?[["Région","ca-central-1"],["Conformité","LPRPDE + LAPHO"],...tiers.map(t=>[t.name,(t.rate/100).toFixed(2).replace(".",",")+" $ CA / logement / mois"])]:[
               ["Region", "ca-central-1"],
               ["Compliance", "PIPEDA + AODA"],
-              ["Core", "From CAD $1.95 / unit"],
-              ["Professional Plus","Launch · CAD $4.25 / unit"],
-              ["Complete", "Launch · CAD $4.95 / unit"],
+              ...tiers.map(t=>[t.name,"CAD $"+(t.rate/100).toFixed(2)+" / unit / mo"]),
             ]).map(([term, value]) => (
               <div key={term} className="flex flex-wrap gap-x-3 gap-y-1">
                 <dt className="tech-label text-[#84CC16]">{term}</dt>

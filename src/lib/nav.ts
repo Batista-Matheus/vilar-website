@@ -78,7 +78,7 @@ const frenchLabels:Record<string,string>={
  "/pricing":"Tarifs", "/compare":"Comparer", "/ai-triage":"Triage par IA", "/openlobby":"Accès OpenLobby",
  "/compliance":"Conformité en Ontario", "/parking-lockers":"Stationnement et casiers",
  "/finance":"Loyers et registre", "/residents":"Appli des résidents", "/turnovers":"Remise en état",
- "/vendors":"Fournisseurs et entrepreneurs", "/about":"À propos", "/pilot":"Essai de 60 jours",
+ "/vendors":"Fournisseurs et entrepreneurs", "/about":"À propos", "/pilot":"Essai de 30 jours",
  "/pricing/#licence":"Licence perpétuelle", "/demo":"Démo interactive", "/privacy":"Confidentialité",
  "/terms":"Conditions", "/security":"Sécurité", "mailto:support@vilar.ca":"Nous joindre"
 };
