@@ -10,18 +10,6 @@ import { moduleRates, availability } from "@/lib/lya-pricing";
 import { FloorView } from "./floor-view";
 import { navLabel } from "@/lib/nav";
 import type { frenchPages } from "@/lib/fr-pages";
-const checks = [
-  "Envoyer une demande dans une autre langue et retrouver le message original.",
-  "Suivre un appel urgent si la première personne ne répond pas.",
-  "Identifier ce qui retarde la remise en état d’un logement.",
-  "Vérifier les minimums, la téléphonie, le matériel et la formation.",
-  "Confirmer les modalités d’exportation à la fin du contrat.",
-];
-const docs = [
-  "https://www.condocontrol.com/mobile-app/",
-  "https://www.yardi.com/product/rentcafe-resident-portal/",
-  "https://www.buildingstack.com/features",
-];
 export function FrenchSection({
   slug,
   page,
@@ -86,13 +74,9 @@ export function FrenchSection({
             <h2>
               {slug === "pilot"
                 ? "Votre calendrier"
-                : slug === "compare"
-                  ? "Choisissez une plateforme"
-                  : slug === "security"
-                    ? "Nos pratiques"
-                    : slug === "demo"
-                      ? "Choisissez un rôle"
-                      : "Un exemple concret"}
+                : slug === "security"
+                  ? "Nos pratiques"
+                  : "Un exemple concret"}
             </h2>
             <div className="g-switch">
               {page.examples.map(([label], i) => (
@@ -121,41 +105,9 @@ export function FrenchSection({
             {slug === "automations" && (
               <Link className="g-text" href="/fr#decisions">Essayer une approbation →</Link>
             )}
-            {slug === "compare" && (
-              <p>
-                <a
-                  href={docs[index]}
-                  className="underline"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Documentation de {title} ↗
-                </a>
-              </p>
-            )}
           </div>
         </div>
       </section>
-      {slug === "compare" && (
-        <section className="g-piece" id="checklist">
-          <div className="g-wrap g-grid">
-            <div>
-              <h2>Points à vérifier</h2>
-              <button className="g-text" onClick={() => window.print()}>
-                Imprimer la liste
-              </button>
-            </div>
-            <div>
-              {checks.map((s) => (
-                <label className="flex gap-3 py-3" key={s}>
-                  <input type="checkbox" />
-                  {s}
-                </label>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
       <section className="g-piece">
         <div className="g-wrap">
           {slug === "security" && (
