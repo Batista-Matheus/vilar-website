@@ -5,9 +5,9 @@ import { useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 
 const steps = [
-  { label: "Inbox", icon: Mail, title: "ana@resident.ca", detail: "Kitchen leak · Unit 318" },
-  { label: "AI triage", icon: Sparkles, title: "Classified · Maintenance", detail: "High priority · Manager OS" },
-  { label: "Work Order", icon: ClipboardCheck, title: "WO-1842 created", detail: "Vendor queue · SLA 4h" },
+  { label: "Intake", icon: Mail, title: "Resident call", detail: "Light out · Unit 604" },
+  { label: "AI triage", icon: Sparkles, title: "Vendor contacted", detail: "$85 within $150 limit" },
+  { label: "Work Order", icon: ClipboardCheck, title: "Visit confirmed", detail: "Resident chose 10 AM" },
 ];
 
 export function AutomationsPipelineVisual() {
@@ -23,10 +23,10 @@ export function AutomationsPipelineVisual() {
   }, [playing]);
 
   return (
-    <div className="route-timeline" role="group" aria-label="AI triage pipeline">
+    <div className="route-timeline" role="group" aria-label="Lya Pro · Sample repair">
       <div className="route-heading">
-        <strong>AI triage pipeline</strong>
-        <span>{step === 2 ? "Work order ready" : "Auto-route on"}</span>
+        <strong>Lya Pro · Sample repair</strong>
+        <span>{step === 2 ? "Booked" : "Auto-route on"}</span>
         <button aria-label={playing ? "Pause timeline" : "Play timeline"}
           onClick={() => setPaused(playing)}>
           {playing ? <Pause size={14}/> : <Play size={14}/>}

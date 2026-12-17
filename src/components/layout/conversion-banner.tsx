@@ -5,8 +5,8 @@ import { Button } from "@/components/ui/button";
 
 
 export function ConversionBanner({
-  title = "Walk through Vilar AI on a live building.",
-  subtitle = "A short walkthrough on a live building — Head Office, Manager OS and the Resident App.",
+  title = "See how Lya handles a repair.",
+  subtitle = "Follow a resident request through scheduling, approval and confirmation with Lya Pro.",
 }: {
   title?: string;
   subtitle?: string;
@@ -37,7 +37,7 @@ export function ConversionBanner({
           <Button
             nativeButton={false}
             render={
-              <a href="/demo/#workspace" />
+              <a href="/demo" />
             }
             size="lg"
             variant="outline-dark"

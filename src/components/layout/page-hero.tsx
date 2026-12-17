@@ -1,3 +1,4 @@
+import { availability as moduleLabel, moduleRates } from "@/lib/lya-pricing";
 import { Showroom } from "./showroom";
 import { AfterHero, HeroLinks } from "@/components/experience";
 import type { ReactNode } from "react";
@@ -18,6 +19,17 @@ export function PageHero({
   description: string;
   visual?: ReactNode;
 }) {
+  const topic = eyebrow.replace("[ Vilar AI // ", "").replace(" ]", "");
+  const extra = moduleRates.find((m) => m.topic === topic);
+  const availability = extra
+    ? moduleLabel(extra.cents)
+    : topic === "Residents" ? "Included in Lya Pro and Vilar OS" : topic === "Vendors & Contractors"
+      ? "Lya Pro · Vilar OS"
+      : topic === "Rent & Ledger"
+        ? "Vilar OS"
+        : topic === "AI Triage"
+          ? "All three plans"
+          : "";
   return (
     <>
       <section
@@ -42,7 +54,21 @@ export function PageHero({
             <HeroStagger className="lg:col-span-6">
               <HeroItem>
                 <p className="tech-label mb-3 text-[#84CC16]">
-                  {eyebrow.replace("[ Vilar AI // ", "").replace(" ]", "")}
+                  {topic}
+                  {extra ? (
+                    <a
+                      className="block mt-2 text-zinc-300 hover:underline"
+                      href="/pricing#modules"
+                    >
+                      {availability}
+                    </a>
+                  ) : (
+                    availability && (
+                      <span className="block mt-2 text-zinc-300">
+                        {availability}
+                      </span>
+                    )
+                  )}
                 </p>
               </HeroItem>
               <HeroItem>

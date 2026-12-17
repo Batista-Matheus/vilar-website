@@ -107,7 +107,7 @@ const samples = [
 ];
 
 export function TranslationDemo() {
-  const [activeId, setActiveId] = useState(samples[0].id);
+  const [activeId, setActiveId] = useState("fr");
   const [customPhrase, setCustomPhrase] = useState("");
   const [showNativeReply, setShowNativeReply] = useState(false);
 
@@ -216,7 +216,7 @@ export function TranslationDemo() {
             </Button>
           </div>
           <p className="mt-3 text-[11px] text-zinc-500">
-            Detected: {result.langName} → English
+            {result.langName==="English"?"Received in English":result.langName+" → English"}
           </p>
           <AnimatePresence mode="wait">
             <motion.p
@@ -226,7 +226,7 @@ export function TranslationDemo() {
               exit={{ opacity: 0, y: -4 }}
               className="mt-1 text-sm leading-relaxed"
             >
-              {english}
+              {english===phrase?"Original message received. No translation needed.":english}
             </motion.p>
           </AnimatePresence>
           <motion.div

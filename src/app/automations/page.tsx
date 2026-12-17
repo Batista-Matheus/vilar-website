@@ -9,18 +9,18 @@ import { FeatureBlock, MockFrame } from "@/components/shared/feature-block";
 
 export const metadata: Metadata = {
   alternates: {canonical:"/automations"},
-  title: "AI & Automations",
+  title: "Lya Pro | Autonomous repair coordination",
   description:
-    "Lya, the AI assistant on the building phone line, shift briefings and building rules, plus Outlook inbox drafts, noise complaints with courtesy notices and resident translation — with an AI Switch.",
+    "Lya Pro calls approved vendors, books visits, monitors deadlines and follows up until the resident confirms the repair.",
 };
 
 export default function AutomationsPage() {
   return (
     <>
       <PageHero
-        eyebrow="[ Vilar AI // Automations ]"
-        title="AI drafts. Your team decides."
-        description="Vilar reads the calls, emails and requests a building gets, drafts the next step, and waits for a person to approve it. One switch turns it all off."
+        eyebrow="[ Vilar AI // Lya Pro ]"
+        title="Let Lya book the repair."
+        description="Lya Pro checks your spending limit and contacts approved vendors. Residents choose a time in the included Resident App. You review quotes over the limit."
         visual={<AutomationsPipelineVisual />}
       />
 
@@ -48,12 +48,10 @@ export default function AutomationsPage() {
           <div className="max-w-2xl">
             <p className="tech-label mb-2 text-brand-text">Ask Lya</p>
             <h2 className="font-display text-3xl font-semibold tracking-display leading-monument text-obsidian md:text-4xl">
-              Lya answers the phone line, briefs the shift and knows the rules.
+              If the fix fails, Lya reopens the ticket.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-zinc-600">
-              Vilar’s AI assistant triages calls to the building line 24/7,
-              opens every shift with a briefing from live data and answers
-              residents from the building’s own rules.
+              If a resident says the problem persists, Lya keeps the repair history together. If the resident does not reply, she follows up and flags the open case for your team.
             </p>
             <Link
               href="/ask-lya"
@@ -143,7 +141,7 @@ export default function AutomationsPage() {
 
       <ConversionBanner
         title="Automate the busywork. Keep the judgment."
-        subtitle="See Lya, the Outlook inbox and resident translation running on a live building."
+        subtitle="See how Lya handles an unanswered request, a second quote and a follow-up with a resident."
       />
     </>
   );

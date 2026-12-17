@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { ScanLine, RotateCcw, Check } from "lucide-react";
+import { ScanLine, RotateCcw } from "lucide-react";
 const start = [
   "604",
   "308",
@@ -153,64 +153,19 @@ export function ParkingDemo() {
     </section>
   );
 }
-const shift = [
-  [
-    "8:00 AM",
-    "Unit 604 · Plumbing",
-    "A resident reports a dripping faucet.",
-    "Review the work order",
-    "The work order is ready for maintenance to schedule.",
-  ],
-  [
-    "10:30 AM",
-    "Unit 906 · Turnover",
-    "Painting is complete. Cleaning is next.",
-    "Review the cleaning task",
-    "The cleaning task is ready for the turnover team.",
-  ],
-  [
-    "3:00 PM",
-    "Unit 703 · Move-in",
-    "The elevator reservation is confirmed.",
-    "Review the reminder",
-    "The move-in reminder is ready for the resident.",
-  ],
+const levels=[
+ ["Assist","Lya suggests a repair","She identifies the trade and prepares a recommendation. You review the next step."],
+ ["Coordinate","Lya prepares the request","You approve the outreach before Lya contacts a vendor."],
+ ["Execute","Lya arranges the visit","She requests two times and books authorized work. Your team approves each cost."],
+ ["Autonomous","Lya works within your rules","An $85 quote fits a $150 limit. Lya can book it and follow up. A $480 quote waits for approval. If the vendor does not reply within 48 hours, Lya can use an eligible backup."],
 ];
-export function AutomationDemo() {
-  const [i, set] = useState(0),
-    [done, update] = useState<boolean[]>([false, false, false]);
-  const [, title, body, action, result] = shift[i];
-  return (
-    <section id="example" className="lab">
-      <div className="labgrid">
-        <div>
-          <span className="eyeline">Interactive example · One shift</span>
-          <h2>What needs your approval today?</h2>
-          <div className="chips">
-            {shift.map(([t], j) => (
-              <button key={j} aria-pressed={i === j} onClick={() => set(j)}>
-                {done[j] && <Check size={14} />}
-                {t}
-              </button>
-            ))}
-          </div>
-          <p className="mt-5 text-sm">
-            {done.filter(Boolean).length} of 3 reviewed · Sample activity
-          </p>
-        </div>
-        <div className="result" aria-live="polite">
-          <div key={title + done[i]}>
-            <p>{title}</p>
-            <b>{done[i] ? "Reviewed" : action}</b>
-            <p>{done[i] ? result : body}</p>
-          </div>
-          <button
-            onClick={() => update(done.map((d, j) => (j === i ? !d : d)))}
-          >
-            {done[i] ? "Undo review" : "Mark as reviewed →"}
-          </button>
-        </div>
-      </div>
-    </section>
-  );
+export function AutomationDemo(){
+ const [i,set]=useState(3);
+ const [level,title,body]=levels[i];
+ return <section id="example" className="lab"><div className="labgrid"><div>
+ <span className="eyeline">Lya Pro · Example settings</span>
+ <h2>How much can Lya do on her own?</h2>
+ <div className="chips">{levels.map(([name],j)=><button key={name} aria-pressed={i===j} onClick={()=>set(j)}>{name}</button>)}</div></div>
+ <div className="result" aria-live="polite"><div key={level}><p>{level}</p><b>{title}</b><p>{body}</p></div>
+ <a href="/#decisions" className="v-btn">Try an approval →</a></div></div></section>
 }

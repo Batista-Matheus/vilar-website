@@ -253,7 +253,7 @@ export function BuildingMonitor({
           <div className="ly-paths">
             <Link
               className="v15-text"
-              href="#decisions"
+              href={detail ? (fr ? "/fr#decisions" : "/#decisions") : "#decisions"}
             >
               {t("Try a spending decision", "Essayer une approbation")}
             </Link>

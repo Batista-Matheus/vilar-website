@@ -1,12 +1,14 @@
-import { LyaOrb } from "@/components/brand/lya-orb";
+import { ResidentStory } from "@/components/home/resident-story";
+
 import type { Metadata } from "next";
 import { ResidentsMobileVisual } from "@/components/heroes/residents-mobile";
 import { ConversionBanner } from "@/components/layout/conversion-banner";
 import { PageHero } from "@/components/layout/page-hero";
+import { ToolExplorer } from "@/components/shared/tool-explorer";
 import { PhoneMock } from "@/components/residents/phone-mock";
 
 export const metadata: Metadata = {
-  alternates: {canonical:"/residents"},
+  alternates: { canonical: "/residents" },
   title: "Resident Experience",
   description:
     "Mobile resident portal for Vilar Access PINs, guest passes, amenity booking, parcel alerts, and native-language maintenance chat.",
@@ -14,8 +16,8 @@ export const metadata: Metadata = {
 
 const features = [
   {
-    label: "Access",
-    title: "Vilar Access PIN & 1× Guest Pass",
+    label: "Requires Vilar Access",
+    title: "One-time guest passes",
     copy: "Residents issue time-boxed guest passes and delivery PINs without calling the desk.",
     screen: (
       <>
@@ -30,19 +32,16 @@ const features = [
           </p>
           <p className="mt-2 text-xs text-zinc-400">Expires tonight 9:00 PM</p>
         </div>
-        <button
-          type="button"
-          className="mt-4 w-full rounded-xl bg-brand py-3 text-sm font-medium text-obsidian"
-        >
+        <span className="mt-4 block text-center w-full rounded-xl bg-brand py-3 text-sm font-medium text-obsidian">
           Share pass
-        </button>
+        </span>
       </>
     ),
   },
   {
     label: "Amenities",
-    title: "Instant Amenity Booking",
-    copy: "Any bookable building amenity — configured with custom property rates, live availability, and automated local tax totals.",
+    title: "Reserve a shared space",
+    copy: "Residents can check available times and see applicable fees and taxes before booking.",
     screen: (
       <>
         <p className="text-xs text-zinc-500">Amenities</p>
@@ -61,22 +60,22 @@ const features = [
             >
               <div className="flex justify-between gap-2">
                 <span className="font-medium">{day}</span>
-                <span className="text-right text-[11px] font-medium text-zinc-600">
-                  Property-defined rate
+                <span className="text-right text-xs font-medium text-zinc-600">
+                  {["2–4 pm", "10 am – noon", "4–6 pm"][i]}
                 </span>
               </div>
-              <p className="mt-1 text-xs text-zinc-500">
-                Custom rate & local tax rules
-              </p>
             </div>
           ))}
+          <p className="text-xs text-zinc-600">
+            Building rates and local taxes apply.
+          </p>
         </div>
       </>
     ),
   },
   {
     label: "Parcels",
-    title: "Parcel Pickup Alerts",
+    title: "Know when a parcel arrives",
     copy: "Expedibox locker sync notifies the unit the moment a parcel is ready.",
     screen: (
       <>
@@ -95,30 +94,6 @@ const features = [
       </>
     ),
   },
-  {
-    label: "Maintenance",
-    title: "Native-Language Maintenance Chat",
-    copy: "Residents write in English, Mandarin Chinese (中文), Hindi (हिन्दी), Spanish (Español), French (Français), Arabic (العربية), Bengali (বাংলা), Portuguese (Português), Russian (Русский), or Urdu (اردو) — managers still work in English.",
-    screen: (
-      <>
-        <p className="flex items-center gap-2 text-xs text-zinc-500"><LyaOrb size={21} /> Ask Lya</p>
-        <p className="mt-1 text-lg font-semibold tracking-tight text-obsidian">
-          Manutenção
-        </p>
-        <div className="mt-4 space-y-2">
-          <div className="ml-6 rounded-2xl rounded-tr-md bg-brand px-3 py-2 text-sm text-obsidian">
-            A torneira da cozinha está pingando.
-          </div>
-          <div className="mr-6 rounded-2xl rounded-tl-md bg-zinc-surface px-3 py-2 text-sm text-zinc-700">
-            Recebido — abrimos a ordem de serviço WO-1842.
-          </div>
-        </div>
-        <p className="mt-4 text-[10px] text-zinc-500">
-          Manager thread shows English source + translation status.
-        </p>
-      </>
-    ),
-  },
 ];
 
 export default function ResidentsPage() {
@@ -127,16 +102,22 @@ export default function ResidentsPage() {
       <PageHero
         eyebrow="[ Vilar AI // Residents ]"
         title="A resident app in their language."
-        description="Mobile-first access, amenities, parcels, and maintenance chat designed for how people actually live in the building."
+        description="Residents can report a problem, book a time and confirm a repair in their own language."
         visual={<ResidentsMobileVisual />}
       />
+      <ResidentStory detail />
 
-      <div className="bg-zinc-surface">
+      <ToolExplorer
+        label="Building services"
+        heading="Everyday tasks in the app."
+        options={[
+          { name: "Guest access", href: "#guest-access" },
+          { name: "Amenities", href: "#amenities" },
+          { name: "Parcels", href: "#parcels" },
+        ]}
+      >
         {features.map((feature, index) => (
-          <section
-            key={feature.title}
-            className="border-b border-zinc-200/70 py-16 md:py-24"
-          >
+          <section key={feature.title} className="rs-feature">
             <div
               className={`mx-auto grid max-w-6xl items-center gap-10 px-5 lg:grid-cols-2 lg:gap-16 lg:px-8 ${
                 index % 2 === 1 ? "lg:[&>*:first-child]:order-2" : ""
@@ -157,22 +138,33 @@ export default function ResidentsPage() {
             </div>
           </section>
         ))}
-      </div>
+      </ToolExplorer>
 
       <section className="border-b border-zinc-200/70 bg-white py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-5 lg:px-8">
           <div className="max-w-2xl">
-            <p className="tech-label mb-2 text-brand-text">Also in the Resident App</p>
             <h2 className="font-display text-3xl font-semibold tracking-display leading-monument text-obsidian md:text-4xl">
-              Everything else they would call the office for.
+              What residents can do on their own.
             </h2>
           </div>
           <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-zinc-200/70 bg-zinc-200/70 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              ["Parking & Lockers", "Their stall, plate and locker in one place."],
-              ["Visitors", "One-time guest passes issued from the phone."],
-              ["Emergency help", "A direct path to on-call help, day or night."],
-              ["Building Notices", "Entry notices and announcements, acknowledged in the app."],
+              [
+                "Parking & Lockers",
+                "Stalls, plates and lockers appear when the module is enabled.",
+              ],
+              [
+                "Maintenance history",
+                "Follow open requests and check past repairs.",
+              ],
+              [
+                "Emergency help",
+                "A direct path to on-call help, day or night.",
+              ],
+              [
+                "Building Notices",
+                "Entry notices and announcements, acknowledged in the app.",
+              ],
               ["Welcome Pack", "Move-in information for new residents."],
               ["Ask Lya", "Questions answered from the building’s own rules."],
             ].map(([title, body]) => (
@@ -180,7 +172,9 @@ export default function ResidentsPage() {
                 <p className="font-display text-base font-semibold tracking-tight text-obsidian">
                   {title}
                 </p>
-                <p className="mt-1.5 text-sm leading-relaxed text-zinc-600">{body}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-zinc-600">
+                  {body}
+                </p>
               </div>
             ))}
           </div>
@@ -189,7 +183,7 @@ export default function ResidentsPage() {
 
       <ConversionBanner
         title="Give residents a portal they’ll actually use."
-        subtitle="Include Resident App access in your 30-day pilot — no separate mobile project required."
+        subtitle="Try the full Resident App with Lya Pro or Vilar OS in a 30-day pilot."
       />
     </>
   );

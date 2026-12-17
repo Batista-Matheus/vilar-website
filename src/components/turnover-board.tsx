@@ -136,7 +136,7 @@ export function TurnoverBoard(){
     const dest=targetAt(e);
     if(dest>=0)move(d.index,dest);
   }
-  return <div ref={root} className="unit-board" role="group" aria-label="Interactive turnover board"
+  return <div id="turnover-board" ref={root} className="unit-board" role="group" aria-label="Interactive turnover board"
     onKeyDown={e=>{if(e.key==="Escape"){stop.current();select(-1)}}}>
     <div className="unit-head">
       <strong><Columns3 size={19}/> Turnovers</strong>

@@ -9,31 +9,31 @@ const chapters = [
     "The building",
     "Inside Unit 604.",
     "Follow one maintenance request from the resident’s phone to the completed repair.",
-    "/platform/",
+    "/platform",
   ],
   [
     "The request",
     "The ceiling bulb burns out.",
     "The resident messages Lya, who opens a work order for Unit 604.",
-    "/?role=resident#workspace",
+    "/residents#resident-app",
   ],
   [
     "Assignment",
     "The manager assigns the job.",
     "Maintenance gets the unit number, the location of the light and the resident’s message.",
-    "/platform/#work-orders",
+    "/platform#work-orders",
   ],
   [
     "Repair",
     "The light comes back on.",
     "Maintenance replaces the bulb, tests the light and marks the job complete.",
-    "/platform/#work-orders",
+    "/platform#work-orders",
   ],
   [
     "Confirmation",
     "“It’s working again. Thanks!”",
     "Lya notifies the resident, who confirms the fix. The repair stays in Unit 604’s history.",
-    "/residents/",
+    "/residents",
   ],
 ];
 const compact = () => window.matchMedia("(max-width: 700px), (pointer: coarse) and (max-height: 600px)").matches;

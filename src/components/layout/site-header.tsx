@@ -18,7 +18,7 @@ import { localPath, LanguageLink, useFrench } from "./language";
 
 function useCompanyLinks() {
   const fr = useFrench();
-  return [{href:"/about",label:fr?"À propos":"About Vilar"},{href:"/pilot",label:fr?"Essai de 30 jours":"30-day pilot"},{href:fr?"/fr/faq":"/faq",label:"FAQ"}];
+  return [{href:"/compare",label:fr?"Comparer":"Compare"},{href:"/about",label:fr?"À propos":"About Vilar"},{href:"/pilot",label:fr?"Essai de 30 jours":"30-day pilot"},{href:fr?"/fr/faq":"/faq",label:"FAQ"}];
 }
 const EASE = [0.2, 0.8, 0.2, 1] as const;
 
@@ -47,7 +47,6 @@ function ProductMenu({ pathname, reduce }: { pathname: string; reduce: boolean |
   const fr = useFrench();
   const [open, setOpen] = useState(false);
   const wrapper = useRef<HTMLDivElement>(null);
-  // Finance has its own top-level link, so only underline Product for the other modules.
   const active = isProductPath(pathname) && !primaryNav.some((l) => l.href === pathname);
 
   useEffect(() => {
@@ -92,7 +91,7 @@ function ProductMenu({ pathname, reduce }: { pathname: string; reduce: boolean |
           active || open ? "text-[#FAFAFA]" : "text-[#A1A1AA] hover:text-[#FAFAFA]",
         )}
       >
-        {fr?"Produits":"Product"}
+        {fr?"Outils":"Tools"}
         <ChevronDown
           className={cn("size-3.5 transition-transform duration-150", open && "rotate-180")}
           strokeWidth={1.75}
@@ -254,7 +253,7 @@ export function SiteHeader() {
                 </div>
                 <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-3 py-4">
                   {leadingNav.map((link) => mobileLink(link.href, link.label))}
-                  <p className="tech-label px-3 pb-1 pt-2 text-zinc-500">{fr?"Produits":"Product"}</p>
+                  <p className="tech-label px-3 pb-1 pt-2 text-zinc-500">{fr?"Outils":"Tools"}</p>
                   {productNav.map((item) => mobileLink(item.href, item.label, item.badge))}
                   <div className="my-2 border-t border-white/[0.08]" />
                   {[...primaryNav,...company]
@@ -301,7 +300,7 @@ export function SiteHeader() {
 
   return (
     <>
-      <header lang={fr?"fr-CA":"en-CA"} className="sticky top-0 z-40 border-b border-white/[0.08] bg-obsidian/90 backdrop-blur-md">
+      <header lang={fr?"fr-CA":"en-CA"} className="sticky top-0 z-40 border-b border-white/[0.08] bg-obsidian">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-5 lg:h-16 lg:px-8">
           <div className="shrink-0">
             <Logo />
