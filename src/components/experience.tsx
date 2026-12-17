@@ -13,7 +13,13 @@ import {
   Check,
 } from "lucide-react";
 
-export function Scene({ mode, dark = false }: { mode: "building" | "voice"; dark?: boolean }) {
+export function Scene({ mode, dark = false, fr = false, skipIntro = false, onTour }: {
+  mode: "building" | "voice";
+  dark?: boolean;
+  fr?: boolean;
+  skipIntro?: boolean;
+  onTour?: () => void;
+}) {
   const ref = useRef<HTMLIFrameElement>(null);
   const { openBooking } = useBooking(),
     { openPromo } = usePromo();
@@ -22,13 +28,16 @@ export function Scene({ mode, dark = false }: { mode: "building" | "voice"; dark
     const measure = () => {
       const el = frame.contentDocument?.querySelector("section");
       if (!el || !frame.clientWidth || !el.offsetHeight) return;
-      const height = mode === "voice" || frame.clientWidth <= 700 ? el.offsetHeight + "px" : "";
+      const content = el.querySelector<HTMLElement>(".intro");
+      const height = mode === "voice" ? el.offsetHeight + "px"
+        : frame.clientWidth <= 700 && content ? "max(100svh, " + content.offsetHeight + "px)" : "";
       if (frame.style.height !== height) frame.style.height = height;
     };
     function receive(e: MessageEvent) {
       if (e.source !== frame.contentWindow || e.origin !== location.origin)
         return;
-      if (e.data?.action === "pilot") openBooking();
+      if (e.data?.action === "pilot") openBooking(fr ? "fr" : "pilot");
+      else if (mode === "building" && e.data?.action === "tour") onTour?.();
       else if (e.data?.action === "promo") openPromo();
       else if (mode === "building" && e.data?.action === "show-unit") {
         const panel = frame.contentDocument?.querySelector(".request-panel");
@@ -50,17 +59,19 @@ export function Scene({ mode, dark = false }: { mode: "building" | "voice"; dark
       window.removeEventListener("message", receive);
       window.removeEventListener("resize", measure);
     };
-  }, [mode, dark, openBooking, openPromo]);
+  }, [mode, dark, fr, onTour, openBooking, openPromo]);
   return (
     <iframe
       className={"scene " + mode}
+      data-language={fr ? "fr" : "en"}
+      data-skip={skipIntro ? "yes" : "no"}
       ref={ref}
       title={
         mode === "building"
-          ? "Every building. One platform. Explore requests in 3D"
+          ? fr ? "Chaque immeuble. Une plateforme. Explorez les demandes en 3D." : "Every building. One platform. Explore requests in 3D"
           : "Try a sample briefing with Lya"
       }
-      src={"/experience/" + mode + ".html" + (dark ? "?theme=dark" : "")}
+      src={mode === "building" ? "/experience/building.html?v=lya1" : "/experience/voice.html" + (dark ? "?theme=dark" : "")}
       allow={mode === "voice" ? "microphone" : undefined}
       loading={mode === "voice" ? "lazy" : "eager"}
     />

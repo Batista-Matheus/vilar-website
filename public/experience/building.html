@@ -1,4 +1,11 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Vilar AI</title><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="building.css"><link rel="stylesheet" href="commercial.css"><style>html,body{overflow:hidden} .hero{min-height:100svh}@media(max-width:700px){.hero{min-height:auto}}</style><body><svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Vilar AI</title><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="building.css"><link rel="stylesheet" href="commercial.css"><link rel="stylesheet" href="opening.css?v=lya1"><style>html,body{overflow:hidden} .hero{min-height:100svh}@media(max-width:700px){.hero{min-height:auto}}.intro .btn:not(.outline){background:#b1f33d;color:#0b1718}</style><body><script>
+const frameOwner = window.frameElement;
+const french = frameOwner?.dataset.language === 'fr';
+const skipOpening = frameOwner?.dataset.skip === 'yes';
+let buildingOpening = !skipOpening && !matchMedia('(prefers-reduced-motion:reduce)').matches;
+if (buildingOpening) document.documentElement.classList.add('tracing');
+if (french) document.documentElement.lang = 'fr-CA';
+</script><svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
 <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 <symbol id="login" viewBox="0 0 24 24"><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5M8 7l5 5-5 5m5-5H2"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor" stroke-width="1"/></symbol>
@@ -15,11 +22,12 @@
 <section id="top">
 <div class="hero">
 <div class="building-scene" aria-hidden="true"><img src="residence.webp" width="1774" height="887" alt="" fetchpriority="high"><canvas id="blueprint"></canvas></div>
+<canvas id="drawing" aria-hidden="true" hidden></canvas>
 <div class="shade"></div><div class="glow"></div>
 <div class="wrap intro">
 <div class="eyebrow"><svg><use href="#leaf"/></svg> Built in Canada</div>
 <h1><span>Every building.</span><span>One platform.</span></h1>
-<p>Manage repairs, turnovers and resident updates in one AI workspace built for multifamily teams.</p>
+<p>Lya, your AI employee, takes calls 24/7 and opens work orders. Lya Pro schedules repairs and checks that they’re done.</p>
 <div class="cta"><button class="btn" data-request="pilot">Start a 30-day pilot</button><button class="btn outline" id="play-tour"><svg><use href="#play"/></svg>See how it works</button></div>
 </div>
 <div class="signals" role="group" aria-label="Explore three sample requests in 3D">
@@ -41,9 +49,24 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
 const reduce=matchMedia('(prefers-reduced-motion:reduce)'), mobile=matchMedia('(max-width:700px)');
 const update=()=>parent.postMessage({height:document.querySelector('section').offsetHeight},location.origin);
-new ResizeObserver(update).observe(document.querySelector('section'));window.addEventListener('load',update);
+const sizes = new ResizeObserver(update);
+sizes.observe($('section')); sizes.observe($('.intro'));
+window.addEventListener('load',update);
 
 const spots=$$('.signal'),signals=$('.signals');let burst=0;
-$('#play-tour').onclick=()=>parent.postMessage({action:'promo'},location.origin);
+$('#play-tour').onclick=()=>parent.postMessage({action:'tour'},location.origin);
 $('[data-request="pilot"]').onclick=()=>parent.postMessage({action:'pilot'},location.origin);
-</script><script src="motion.js"></script><script src="building.js"></script></body></html>
+if (french) {
+  $('.eyebrow').lastChild.nodeValue = ' Conçu au Canada';
+  $('.intro h1 span').textContent = 'Chaque immeuble.';
+  $('.intro h1 span + span').textContent = 'Une plateforme.';
+  $('.intro p').textContent = 'Lya, votre employée IA, répond aux appels 24 h sur 24 et crée des bons de travail. Lya Pro planifie les réparations et en assure le suivi.';
+  $('[data-request="pilot"]').textContent = 'Essai de 30 jours';
+  $('#play-tour').lastChild.nodeValue = 'Voir la visite';
+  signals.setAttribute('aria-label', 'Explorer trois demandes en 3D');
+  $('.request-panel').setAttribute('aria-label', 'Visite en 3D');
+  $('.unit-switch').setAttribute('aria-label', 'Choisir un autre logement');
+  $('#exit-tour').setAttribute('aria-label', 'Revenir à la façade');
+  $('#exit-tour').title = 'Revenir à la façade';
+}
+</script><script src="motion.js?v=lya1"></script><script src="building.js?v=lya1"></script><script src="opening.js?v=lya1"></script></body></html>
