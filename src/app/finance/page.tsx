@@ -267,7 +267,7 @@ export default function FinancePage() {
           "Billed, collected and arrears for the month at a glance",
         ]}
       >
-        <MockFrame title="Rent & Ledger · Month end">
+        <MockFrame title="Posting history · Sample building">
           <div className="space-y-3">
             <div className="rounded-2xl border border-brand/30 bg-brand-tint px-4 py-3">
               <p className="text-xs text-brand-text">January 2027</p>
@@ -288,7 +288,7 @@ export default function FinancePage() {
       <Included />
 
       <ConversionBanner
-        title="See Rent & Ledger on a live building."
+        title="See Rent & Ledger in a walkthrough."
         subtitle="A short walkthrough of rent posting, payments and arrears in Manager OS — in Native or ERP mode."
       />
     </>

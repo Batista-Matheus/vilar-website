@@ -48,14 +48,14 @@ export default function VendorsPage() {
       <PageHero
         eyebrow="[ Vilar AI // Vendors & Contractors ]"
         title="Track each visit from dispatch to invoice."
-        description="Check insurance and WSIB status, record key handoffs and compare on-site hours with the invoice."
+        description="Lya Pro checks approaching insurance and WSIB deadlines, contacts eligible vendors and follows up on unanswered requests. Vendors use a link for each job."
         visual={<VendorGateVisual />}
       />
 
       <FeatureBlock
         eyebrow="Vendors · The gate"
         title="No valid insurance or WSIB, no job."
-        description="Each vendor's certificate of insurance and WSIB clearance are kept with their expiry dates. A vendor with either one missing or expired can't be dispatched, and the team gets a warning a week before anything lapses."
+        description="Each vendor's certificate of insurance and WSIB clearance are kept with their expiry dates. A vendor with either one missing or expired can't be dispatched, and the team gets a warning 14 days before anything lapses."
         bullets={[
           "Certificate of insurance and WSIB clearance on file, with expiry dates",
           "Missing or expired documents block dispatch",
@@ -76,7 +76,7 @@ export default function VendorsPage() {
       <FeatureBlock
         reverse
         eyebrow="Vendors · Job links"
-        title="Send the job, not a login."
+        title="One link for each job."
         description="Vendors get a link that opens one job: what to do, where, and when. They finish it from their phone with photos. No account, no password, and the link stops working after seven days."
         bullets={[
           "One link per job, nothing else visible",
@@ -142,7 +142,7 @@ export default function VendorsPage() {
       </FeatureBlock>
 
       <ConversionBanner
-        title="See Vendors & Contractors on a live building."
+        title="See Vendors & Contractors in a walkthrough."
         subtitle="Try to dispatch a vendor with expired WSIB, send a job link and check an invoice against time on site."
       />
     </>

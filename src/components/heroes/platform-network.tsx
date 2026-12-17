@@ -78,9 +78,9 @@ export function PlatformNetworkVisual() {
         <div className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2">
           <div className="rounded-2xl border border-[#84CC16]/40 bg-obsidian px-3 py-2 text-center shadow-[0_0_24px_rgba(132,204,22,0.2)]">
             <p className="text-[10px] uppercase tracking-[0.08em] text-zinc-500">
-              Core
+              Vilar OS
             </p>
-            <p className="text-sm font-semibold text-white">Vilar Core</p>
+            <p className="text-sm font-semibold text-white">Lya</p>
           </div>
         </div>
 

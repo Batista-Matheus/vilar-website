@@ -129,7 +129,7 @@ export default function TurnoversPage() {
       </FeatureBlock>
 
       <ConversionBanner
-        title="See the turnover board on a live building."
+        title="See the turnover board in a walkthrough."
         subtitle="Move a unit from notice to ready, run the room-by-room inspection and send a cleaning job to a vendor."
       />
     </>

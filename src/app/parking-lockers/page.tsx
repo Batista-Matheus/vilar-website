@@ -159,7 +159,7 @@ export default function ParkingLockersPage() {
       </FeatureBlock>
 
       <ConversionBanner
-        title="See Parking & Lockers on a live building."
+        title="See Parking & Lockers in a walkthrough."
         subtitle="Open the P1 floor plan, assign a stall and look up a licence plate."
       />
     </>

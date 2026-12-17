@@ -1,5 +1,4 @@
 "use client";
-import {tiers} from "@/lib/rates";
 import Link from "next/link";
 import { localPath, LanguageLink, useFrench } from "./language";
 import { Logo } from "@/components/brand/logo";
@@ -15,9 +14,10 @@ const productLinks: FooterLink[] = [
 ];
 
 const companyLinks: FooterLink[] = [
+  { href: "/compare", label:"Compare" },
   { href: "/about", label: "About Vilar" },
   { href: "/pilot", label: "30-Day Pilot" },
-  { href: "/pricing/#licence", label: "Perpetual licence" },
+  { href: "/pricing#licence", label: "Perpetual licence" },
   { href: DEMO_URL, label: "Interactive demo" },
   { href: APP_URL, label: "App Login", external: true },
   { href: "mailto:support@vilar.ca", label: "Contact" },
@@ -69,20 +69,8 @@ export function SiteFooter() {
         <div>
           <Logo />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-[#A1A1AA]">
-            {fr?"Vilar AI simplifie la gestion des immeubles locatifs au Canada. Une plateforme de Vilar Technologies Inc.":"Vilar AI — Building Operations OS for Canadian multifamily portfolios. Built by Vilar Technologies Inc."}
+            {fr?"Lya, votre employée IA pour la gestion des immeubles locatifs au Canada.":"Lya is Vilar’s AI employee for Canadian rental buildings. She answers residents, coordinates repairs and follows up."}
           </p>
-          <dl className="mt-6 space-y-2.5">
-            {(fr?[["Région","ca-central-1"],["Conformité","LPRPDE + LAPHO"],...tiers.map(t=>[t.name,(t.rate/100).toFixed(2).replace(".",",")+" $ CA / logement / mois"])]:[
-              ["Region", "ca-central-1"],
-              ["Compliance", "PIPEDA + AODA"],
-              ...tiers.map(t=>[t.name,"CAD $"+(t.rate/100).toFixed(2)+" / unit / mo"]),
-            ]).map(([term, value]) => (
-              <div key={term} className="flex flex-wrap gap-x-3 gap-y-1">
-                <dt className="tech-label text-[#84CC16]">{term}</dt>
-                <dd className="tech-label text-[#A1A1AA]">{value}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
 
         <FooterColumn title="Product" links={productLinks} />

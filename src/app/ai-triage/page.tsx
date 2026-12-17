@@ -158,7 +158,7 @@ export default function AiTriagePage() {
       </FeatureBlock>
 
       <ConversionBanner
-        title="See AI Triage on a live building."
+        title="See AI Triage in a walkthrough."
         subtitle="Report an emergency, try a request that gets a quick check first, and watch the alert land in Manager OS."
       />
     </>

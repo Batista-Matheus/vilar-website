@@ -9,8 +9,9 @@
     if (canvas.width !== d) canvas.width = canvas.height = d;
     const c=s.ctx, state=canvas.dataset.state;
     const power=state === 'speaking' ? 1 : state === 'listening' ? 0.67 : 0;
-    s.energy+=(power-s.energy)*.09;
-    s.x+=(s.tx-s.x)*.09; s.y+=(s.ty-s.y)*.09;
+    const ease=1-Math.exp(-Math.max(0,delta)*5.65);
+    s.energy+=(power-s.energy)*ease;
+    s.x+=(s.tx-s.x)*ease; s.y+=(s.ty-s.y)*ease;
     s.time+=delta*(.55+s.energy*.65);
     let t=s.time, a=s.energy, x=s.x, y=s.y;
     c.setTransform(d/2,0,0,d/2,d/2,d/2);
@@ -73,7 +74,7 @@
       const s=states.get(orb);
       const go=orb.dataset.paused==='false'||(!reduced.matches&&orb.dataset.paused!=='true');
       active ||= go;
-      if(s.dirty || (go&&now-s.last>=32)){
+      if(s.dirty || go){
         sphere(orb,s,go?Math.min(.06,(now-s.last)*.001):0);
         s.last=now;s.dirty=false;
       }

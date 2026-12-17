@@ -1,0 +1,329 @@
+"use client";
+import { useState } from "react";
+import { ArrowDown, ArrowRight, Check, Plus } from "lucide-react";
+import {
+  cad,
+  monthlyCents,
+  moduleRates,
+  subscription,
+} from "@/lib/lya-pricing";
+import { useBooking } from "../booking/booking-context";
+import { EnterpriseRow } from "./enterprise";
+import Link from "next/link";
+import { Perpetual } from "./perpetual";
+import products from "./products.json";
+import styles from "./product-comparison.module.css";
+
+const french = {
+  descriptions: [
+    "Répondez aux locataires et créez les demandes de service.",
+    "Coordonnez les visites et vérifiez le résultat auprès des locataires.",
+    "Gérez tout l’immeuble dans un espace commun.",
+  ],
+  core: [
+    "Accueil téléphonique 24 h/24, 7 j/7",
+    "Service multilingue",
+    "SMS et courriel",
+    "Triage des demandes d’entretien",
+    "Création automatique de billets",
+    "Intégration au logiciel de gestion (PMS)",
+  ],
+  pro: [
+    "Application complète des locataires",
+    "Appels aux fournisseurs",
+    "Prise de rendez-vous autonome",
+    "Suivi automatique",
+    "Surveillance proactive",
+    "Gestion des fournisseurs",
+  ],
+};
+export function ProductComparison({ fr = false }: { fr?: boolean }) {
+  const { openBooking } = useBooking();
+  const [units, setUnits] = useState("100");
+  const count = /^[1-9]\d{0,3}$|^10000$/.test(units) ? Number(units) : 0;
+  const [selected, setSelected] = useState<string[]>([]);
+  const t = (en: string, f: string) => (fr ? f : en);
+  const fmt = (n: number) => cad(n, fr);
+  const month = t(" / month", " / mois");
+  const term = t("per unit per month", "par logement par mois");
+  const pro = subscription(1, selected);
+  const delta = pro.rate - monthlyCents[2];
+  const text = fr ? french : products;
+  const titles = fr
+    ? ["Services inclus", "Tout Lya, plus", "Tout Lya Pro, plus"]
+    : [
+        "Included services",
+        "Everything in Lya, plus",
+        "Everything in Lya Pro, plus",
+      ];
+  const os = fr
+    ? [
+        "Les quatre modules ci-dessous",
+        "Centre de décision",
+        "Suivi des loyers et paiements",
+        "Gestion du portefeuille",
+        "Rapports du siège social",
+      ]
+    : [
+        "All four add-ons below",
+        "Decision centre",
+        "Rent and payment tracking",
+        "Portfolio management",
+        "Head office reporting",
+      ];
+  const total = (rate: number) => (count ? fmt(count * rate) + month : "—");
+  function request(plan: number) {
+    if (!count) return;
+    window.dispatchEvent(
+      new CustomEvent("vilarQuote", {
+        detail: {
+          units: count,
+          notes: [
+            products.names[plan],
+            ...(plan === 1 ? pro.extras.map(m => fr ? m.fr : m.en) : []),
+          ].join(" + "),
+        },
+      }),
+    );
+    openBooking("quote");
+  }
+  function toggle(slug: string) {
+    setSelected((prev) =>
+      prev.includes(slug) ? prev.filter((s) => s !== slug) : [...prev, slug],
+    );
+  }
+  return (
+    <>
+      <section id="plans" className={styles.wrap} lang={fr ? "fr-CA" : "en-CA"}>
+        <div className={styles.inner}>
+          <div className={styles.intro} id="configure">
+            <div>
+              <small>{t("SUBSCRIPTIONS", "ABONNEMENTS")}</small>
+              <h1>
+                {t("How much should Lya handle?", "Quel rôle confier à Lya?")}
+              </h1>
+              <p>
+                {t(
+                  "Compare plans for your building, then choose any Lya Pro add-ons below.",
+                  "Comparez les forfaits pour votre immeuble et choisissez les modules de Lya Pro ci-dessous.",
+                )}
+              </p>
+            </div>
+            <div>
+              <label className={styles.counter}>
+                {t("Number of units", "Nombre de logements")}
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  maxLength={5}
+                  value={units}
+                  aria-invalid={!count}
+                  onChange={(e) => setUnits(e.target.value)}
+                />
+              </label>
+              {!count && (
+                <p role="alert">
+                  {t(
+                    "Enter 1 to 10,000 whole units.",
+                    "Entrez un nombre entier de 1 à 10 000.",
+                  )}
+                </p>
+              )}
+            </div>
+          </div>
+          <div className={styles.grid}>
+            {products.names.map((name, i) => {
+              const rate = i === 1 ? pro.rate : monthlyCents[i];
+              return (
+                <article key={name}>
+                  <div className={styles.name}>
+                    <h2>{name}</h2>
+                    {i === 1 && (
+                      <em>{t("Most Popular", "Le plus populaire")}</em>
+                    )}
+                  </div>
+                  <div className={styles.role}>
+                    {(fr ? products.rolesFr : products.roles)[i]}
+                  </div>
+                  <div className={styles.rate}>{fmt(rate)}</div>
+                  <span>
+                    {term}
+                    {i === 1 && selected.length > 0
+                      ? t(" with add-ons", ", options comprises")
+                      : ""}
+                  </span>
+                  <div className={styles.subtotal} aria-live="polite">
+                    {total(rate)}
+                  </div>
+                  <p>{text.descriptions[i]}</p>
+                  <strong>{titles[i]}</strong>
+                  <ul>
+                    {[text.core, text.pro, os][i].map((x) => (
+                      <li key={x}>
+                        <Check size={17} aria-hidden />
+                        {x}
+                      </li>
+                    ))}
+                  </ul>
+                  {i === 1 ? (
+                    <a className={styles.quote} href="#modules">
+                      {t("Configure Lya Pro", "Configurer Lya Pro")}{" "}
+                      <ArrowDown size={16} />
+                    </a>
+                  ) : (
+                    <button
+                      disabled={!count}
+                      type="button"
+                      className={styles.quote}
+                      onClick={() => request(i)}
+                    >
+                      {t("Request a quote", "Demander un devis")} · {name}
+                    </button>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+          <div className={styles.builder} id="modules">
+            <div>
+              <h2>{t("Lya Pro add-ons", "Modules de Lya Pro")}</h2>
+              <p>
+                {t(
+                  "The Resident App is included. Choose any of these four options for all units, or get them all with Vilar OS.",
+                  "L’application des locataires est incluse. Chaque option s’applique à tous les logements. Vilar OS comprend les quatre modules.",
+                )}
+              </p>
+              <div className={styles.extras}>
+                {moduleRates.map((m) => {
+                  const on = selected.includes(m.slug),
+                    Icon = on ? Check : Plus;
+                  return (
+                    <button
+                      key={m.slug}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => toggle(m.slug)}
+                    >
+                      <Icon size={18} aria-hidden />
+                      <span>{fr ? m.fr : m.en}</span>
+                      <b>+ {fmt(m.cents)}</b>
+                    </button>
+                  );
+                })}
+              </div>
+              <small>
+                {t(
+                  "Additional cost per unit per month, before tax.",
+                  "Frais supplémentaires par logement par mois, avant taxes.",
+                )}
+              </small>
+            </div>
+            <div className={styles.summary}>
+              <div className={styles.topline}>
+                <strong>Lya Pro</strong>
+                <button
+                  className={styles.reset}
+                  disabled={!selected.length}
+                  onClick={() => setSelected([])}
+                  type="button"
+                >
+                  {t("Reset", "Réinitialiser")}
+                </button>
+              </div>
+              <div aria-live="polite" aria-atomic="true">
+                <div className={styles.line}>
+                  <span>{t("Base price", "Tarif de base")}</span>
+                  <span>{fmt(monthlyCents[1])}</span>
+                </div>
+                <div className={styles.line}>
+                  <span>
+                    {t("Add-ons", "Options")} ({selected.length})
+                  </span>
+                  <span>+ {fmt(pro.extraCents)}</span>
+                </div>
+                <div className={styles.line}>
+                  <b>{t("Per unit", "Par logement")}</b>
+                  <b>{fmt(pro.rate)}</b>
+                </div>
+                <div className={styles.total}>{total(pro.rate)}</div>
+                <div>
+                  {count
+                    ? count +
+                      (count === 1
+                        ? t(" unit", " logement")
+                        : t(" units", " logements"))
+                    : t(
+                        "Check your unit count.",
+                        "Vérifiez le nombre de logements.",
+                      )}
+                </div>
+                {count > 0 && delta >= 0 && (
+                  <div className={styles.saving}>
+                    {delta > 0
+                      ? t(
+                          "Save " +
+                            fmt(delta * count) +
+                            " each month with Vilar OS.",
+                          "Économisez " +
+                            fmt(delta * count) +
+                            " par mois avec Vilar OS.",
+                        )
+                      : t(
+                          "Vilar OS includes all four modules for the same price.",
+                          "Vilar OS inclut les quatre modules au même prix.",
+                        )}
+                  </div>
+                )}
+              </div>
+              <div className={styles.actions}>
+                {delta >= 0 && (
+                  <button
+                    type="button"
+                    disabled={!count}
+                    onClick={() => request(2)}
+                  >
+                    {t("Request Vilar OS", "Demander Vilar OS")}{" "}
+                    <ArrowRight size={16} />
+                  </button>
+                )}
+                <button
+                  type="button"
+                  disabled={!count}
+                  onClick={() => request(1)}
+                >
+                  {t("Request a Lya Pro quote", "Demander un devis Lya Pro")}{" "}
+                  <ArrowRight size={16} />
+                </button>
+              </div>
+            </div>
+          </div>
+          <div className="tier-grid">
+            <EnterpriseRow units={count || 100} />
+          </div>
+          <p className={styles.note}>
+            {t(
+              "Estimates in Canadian dollars before tax. Your quote confirms PMS compatibility, call and message allowances, overages, and any equipment or installation charges for Vilar Access.",
+              "Estimations en dollars canadiens avant taxes. Le devis confirme la compatibilité du PMS, les volumes d’appels et de messages, les dépassements et les éventuels frais de matériel et d’installation de Vilar Access.",
+            )}
+          </p>
+          <div className={styles.bottom}>
+            <button
+              type="button"
+              onClick={() => openBooking(fr ? "fr" : "pilot")}
+            >
+              {t("Start a free 30-day pilot", "Essai gratuit de 30 jours")}
+            </button>
+            <Link href={fr ? "/fr/faq" : "/faq"}>{t("Pricing FAQ", "Questions sur les tarifs")}</Link>
+            <a href="#licence">
+              {t(
+                "Compare perpetual licences",
+                "Comparer les licences perpétuelles",
+              )}
+            </a>
+          </div>
+        </div>
+      </section>
+      <Perpetual units={count || 100} change={(n) => setUnits(String(n))} />
+    </>
+  );
+}

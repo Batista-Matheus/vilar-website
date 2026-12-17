@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
-import { PricingPage } from "@/components/pricing/pricing-page";
-
-export const metadata: Metadata = {
-  alternates: {canonical:"/pricing"},
-  title: "Subscriptions & Perpetual Licence",
+import { ProductComparison } from "@/components/pricing/product-comparison";
+export const metadata = {
+  title: "Pricing & licences · Lya, Lya Pro & Vilar OS",
   description:
-    "Compare Lya, Lya Pro and Vilar OS from CAD $1.49 per unit per month. Estimate Permanent, Permanent Pro and Self-Hosting costs for one building. Try a 30-day pilot.",
+    "Compare Lya, Lya Pro and Vilar OS from CAD $1.49 per unit per month. Calculate monthly costs and explore perpetual licensing.",
+  alternates: {
+    canonical: "/pricing",
+    languages: { "fr-CA": "/fr/pricing", "en-CA": "/pricing" },
+  },
 };
-
 export default function Page() {
-  return <PricingPage />;
+  return <ProductComparison />;
 }

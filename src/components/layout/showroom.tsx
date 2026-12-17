@@ -15,7 +15,13 @@ import {
 import { usePromo } from "@/components/promo/promo-context";
 
 import { LyaOrb } from "@/components/brand/lya-orb";
-import { useReducedMotion } from "framer-motion";
+import { useSyncExternalStore } from "react";
+const reducedQuery = "(prefers-reduced-motion: reduce)";
+function listenForMotion(callback: () => void) {
+  const media = window.matchMedia(reducedQuery);
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change",callback);
+}
 
 type Point = [number, number, string, string, string?];
 const locations: Record<string, [string, Point[]]> = {
@@ -88,7 +94,7 @@ function IndexSearch() {
 }
 function LyaPortrait() {
   const [paused, stop] = useState<boolean | undefined>(undefined);
-  const reduce = useReducedMotion();
+  const reduce = useSyncExternalStore(listenForMotion, () => window.matchMedia(reducedQuery).matches, () => false);
   const still = paused ?? !!reduce;
   return (
     <div className="portrait">

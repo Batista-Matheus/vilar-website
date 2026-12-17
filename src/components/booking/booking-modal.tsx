@@ -8,11 +8,11 @@ import {Button} from "@/components/ui/button";
 import {CheckCircle2} from "lucide-react";
 
 const labels = {
- pilot:["Request your 30-day pilot","Try Vilar OS free in one building. We’ll contact you to plan activation.","Request pilot access"],
+ pilot:["Request your 30-day pilot","Try Lya with Vilar OS free in one building. We’ll contact you to plan activation.","Request pilot access"],
  walkthrough:["Schedule a walkthrough","Choose a preferred time for a 30-minute call. Our team will confirm availability by email.","Request this time"],
- quote:["Enterprise quote","Select the modules and services you need. You can also describe your priorities below.","Request a custom quote"],
+ quote:["Request a quote","Select the modules and services you need. You can also describe your priorities below.","Request a custom quote"],
  licence:["Request a licence review","We’ll review hosting, optional services and the payment schedule with you.","Request a review"],
- fr:["Demander un essai de 30 jours","Essayez Vilar OS gratuitement dans un immeuble. Nous vous contacterons pour organiser le démarrage.","Demander un essai"]
+ fr:["Demander un essai de 30 jours","Essayez Lya avec Vilar OS gratuitement dans un immeuble. Nous vous contacterons pour organiser le démarrage.","Demander un essai"]
 };
 const showcase=process.env.NEXT_PUBLIC_SHOWCASE==="1";
 function dateOptions(fr:boolean){
@@ -31,7 +31,7 @@ export function BookingModal(){
  const [day,time]=useState(""),[slot,pick]=useState(""),[days,setDays]=useState<ReturnType<typeof dateOptions>>([]);
  const key=useRef(""),previous=useRef(""),session=useRef(0);
  const fr=useFrench()||intent==="fr",meet=intent==="walkthrough";
- const [title,desc,submit]=!fr?labels[intent]:meet?["Planifier une visite guidée","Choisissez un créneau de 30 minutes. Nous confirmerons la disponibilité par courriel.","Demander ce créneau"]:intent==="licence"?["Demander une proposition","Nous vérifierons l’hébergement, les services et le calendrier de paiement avec vous.","Envoyer la demande"]:intent==="quote"?["Devis Enterprise","Choisissez les modules et services souhaités. Vous pouvez aussi décrire vos priorités ci-dessous.","Demander un devis sur mesure"]:labels.fr;
+ const [title,desc,submit]=!fr?labels[intent]:meet?["Planifier une visite guidée","Choisissez un créneau de 30 minutes. Nous confirmerons la disponibilité par courriel.","Demander ce créneau"]:intent==="licence"?["Demander une proposition","Nous vérifierons l’hébergement, les services et le calendrier de paiement avec vous.","Envoyer la demande"]:intent==="quote"?["Demander un devis","Choisissez les modules et services souhaités. Vous pouvez aussi décrire vos priorités ci-dessous.","Demander un devis sur mesure"]:labels.fr;
  useEffect(()=>{const fill=(e:Event)=>save((e as CustomEvent).detail);window.addEventListener("vilarQuote",fill);return ()=>window.removeEventListener("vilarQuote",fill)},[]);
  useEffect(()=>{if(open&&meet)setDays(dateOptions(fr))},[open,meet,fr]);
  function toggle(value:boolean){

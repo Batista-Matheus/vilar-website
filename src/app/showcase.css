@@ -521,6 +521,65 @@ main .v15-copy h2 {
   font-size: 1.43rem;
   display: block;
 }
+.v-hero .v-arch {
+  background-image:
+    linear-gradient(90deg, #071214 2%, #09191bf0 35%, #07171952),
+    linear-gradient(0deg, #0a3d37a6, transparent),
+    url(/experience/residence.webp);
+}
+.v-hero .tech-label.mb-3 :is(span, a) {
+  font: 500 0.93rem/1.55 var(--font-inter);
+  letter-spacing: normal;
+  text-transform: none;
+  margin-top: 13px;
+  color: #daebe7;
+}
+.v-hero h1 {
+  font-weight: 585;
+}
+.v-hero p:not(.tech-label).max-w-xl {
+  color: #dce5e3;
+  max-width: 48ch;
+}
+main :is(.lab, .g-piece, .v-block) h2 {
+  line-height: 1.09;
+  font-weight: 590;
+}
+main :is(.v-block, .lab) .eyeline {
+  margin-bottom: 15px;
+}
+.growth .g-hero {
+  background:
+    radial-gradient(ellipse 68% 109% at 86% 22%, #14544e, transparent),
+    linear-gradient(112deg, #061113, #0b1d22);
+}
+.growth .g-hero .g-tag + h1 {
+  margin: 22px 0 20px;
+}
+.growth .g-hero a.g-tag {
+  font-size: 0.94rem;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.growth .g-hero .g-model {
+  transition: transform 0.65s ease;
+}
+@keyframes v15-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 7px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (min-width: 980px) and (hover: hover) {
+  .growth .g-hero .g-model:hover {
+    transform: perspective(1000px) rotateY(-6deg) rotateX(3deg) scale(1.035);
+  }
+}
 @media (max-width: 900px) {
   .v15-wrap,
   .bm-monitor .v15-wrap {
@@ -632,6 +691,131 @@ main .v15-copy h2 {
   .ly-tiers a:hover {
     transform: none;
   }
+}
+.tool-explorer {
+  background: #f1f5f4;
+  color: #102627;
+  padding: clamp(55px, 6vw, 92px) 0 0;
+  scroll-margin-top: var(--nav);
+}
+.te-wrap {
+  width: min(87%, 1192px);
+  margin: auto;
+}
+.te-wrap > h2 {
+  font-size: clamp(2.1rem, 3.6vw, 3.45rem);
+  font-weight: 580;
+  margin: 12px 0 28px;
+}
+.te-wrap .v15-tag {
+  color: #125247;
+}
+.te-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.te-switch :is(button, a) {
+  font-size: 0.93rem;
+  font-weight: 540;
+  letter-spacing: -0.014em;
+  padding: 11px 17px;
+  line-height: 1.3;
+  color: #234944;
+  background: white;
+  border: 1px solid #c5d3cd;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.te-switch :is(button, a):hover {
+  border-color: #124a44;
+}
+.te-switch button[aria-pressed="true"] {
+  background: #10453f;
+  color: #fff;
+  border-color: transparent;
+}
+#tool-sample > div[hidden] {
+  display: none !important;
+}
+#tool-sample > div:not([hidden]) {
+  scroll-margin-top: calc(var(--nav) + 100px);
+  animation: v15-enter 0.36s ease-out;
+}
+#tool-sample :is(.v-block, .rs-feature) {
+  padding-block: clamp(36px, 4vw, 65px);
+  background: transparent;
+  border-bottom: none;
+}
+#tool-sample .rs-feature > div {
+  width: min(87%, 1192px);
+  padding: 0;
+  margin: auto;
+  max-width: none;
+}
+#tool-sample .rs-feature h2 {
+  font-weight: 590;
+}
+#tool-sample .v-block h2 {
+  font-size: clamp(1.8rem, 2.9vw, 2.64rem);
+}
+@media (prefers-reduced-motion: reduce) {
+  #tool-sample > div:not([hidden]) {
+    animation: none;
+  }
+}
+@media (max-width: 620px) {
+  .te-switch {
+    gap: 7px;
+  }
+  .te-switch :is(button, a) {
+    padding: 10px 13px;
+    font-size: 0.875rem;
+  }
+  .te-wrap {
+    width: 88%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rs-studio {
+      animation: v15-focus linear both;
+      animation-timeline: view();
+      animation-range: entry 4% entry 69%;
+    }
+  }
+}
+@keyframes v15-focus {
+  from {
+    transform: perspective(1450px) translateZ(-110px) rotateY(14deg);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.v15-floor {
+  position: relative;
+  align-self: center;
+  justify-self: center;
+  width: min(100%, 550px);
+  touch-action: pan-y;
+}
+.v15-floor > img.g-model {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  pointer-events: none;
+  height: 1px;
+  width: 1px;
+}
+.v15-floor canvas {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 28px 31px #00151166);
 }
 .rs-story,
 .bm-monitor,

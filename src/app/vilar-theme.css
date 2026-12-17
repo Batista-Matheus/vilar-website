@@ -1,0 +1,176 @@
+/* Marketing site palette and final contrast and spacing adjustments. */
+:root {
+  --vilar-lime: #b1f33d;
+  --vilar-ink: #0b1718;
+  --brand-green: var(--vilar-lime);
+  --brand-green-hover: var(--vilar-lime);
+  --lime: var(--vilar-lime);
+}
+.ly-site, .growth { --lime: var(--vilar-lime); }
+
+/* Keep one fill on primary actions. Elevation and outlines show interaction. */
+:is(button,a,[data-slot="button"]).bg-brand,
+:is(button,a).bg-\[\#84CC16\],
+.v-btn, .v-hero .v-actions a.v-btn:hover,
+.growth .g-fill, .g-hero .g-acts .g-fill,
+.ly-site .ly-btn, .ly-site .ly-btn:hover,
+.rs-reply button:first-child, .btn:not(.outline), .btn:not(.outline):hover,
+#modules [class*="_actions_"] button:first-child,
+#modules [class*="_actions_"] button:hover {
+  background-color: var(--vilar-lime);
+  color: var(--vilar-ink);
+}
+:is(.g-fill,.bg-brand,.v-btn,.ly-btn,.btn:not(.outline),.rs-reply button:first-child):hover,
+#modules [class*="_actions_"] button:hover {
+  box-shadow: 0 4px 18px #071f1824, inset 0 0 0 2px #081f1829;
+}
+:is(.g-fill,.bg-brand,.v-btn,.ly-btn,.btn:not(.outline),.rs-reply button:first-child):focus-visible {
+  outline: 3px solid var(--vilar-ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px #fff;
+}
+
+/* Sales guide always has a dark surface, independent of the alternating page bands. */
+main > section#sales-guide.g-sales {
+  color: #f8fcfb;
+  background: linear-gradient(116deg, #080f13 4%, #0a2124 58%, #0e403d);
+  --line: #476665;
+  scroll-margin-top: 12px;
+}
+#sales-guide .g-tag { color: var(--vilar-lime); font-weight: 640; }
+#sales-guide h2, #sales-guide .g-ask strong { color: #fff; }
+#sales-guide p { color: #dae8e6; }
+#sales-guide .g-switch { gap: 10px; margin-bottom: 0; }
+#sales-guide .g-switch button {
+  color: #f8fcfb;
+  background: #143336;
+  border: 1px solid #6b9290;
+  min-height: 44px;
+  line-height: 1.4;
+  text-align: left;
+}
+#sales-guide .g-switch button:hover,
+#sales-guide .g-switch button:focus-visible {
+  color: #fff;
+  background: #1b4542;
+  border-color: var(--vilar-lime);
+  box-shadow: none;
+}
+#sales-guide .g-panel {
+  color: #f8fcfb;
+  background: linear-gradient(140deg, #143335, #0a1c20 90%);
+  border-color: var(--line);
+}
+#sales-guide .g-ask strong { overflow-wrap: anywhere; }
+#sales-guide .g-panel p { color: #eff7f6; line-height: 1.6; }
+#sales-guide .g-links .g-text { color: var(--vilar-lime); }
+#sales-guide .g-links button:not(.g-text) { color: #f8fcfb; min-height: 40px; }
+#sales-guide .g-links :is(button,a):hover { color: #fff; text-decoration: underline; text-underline-offset: 5px; }
+#sales-guide .g-switch button:focus-visible, #sales-guide .g-links :focus-visible {
+  outline: 2px solid var(--vilar-lime);
+  outline-offset: 4px;
+}
+#sales-guide form { background: #fff; color: var(--vilar-ink); }
+#sales-guide form:focus-within { outline: 3px solid var(--vilar-lime); outline-offset: 3px; }
+#sales-guide input {
+  color: var(--vilar-ink);
+  background: #fff;
+  font-size: 1rem;
+  caret-color: #10483e;
+  border-radius: 8px;
+  outline: none;
+}
+#sales-guide input::placeholder { opacity: 1; color: #485d61; }
+#sales-guide small[role="status"] { color: #cadcd9; opacity: 1; line-height: 1.55; margin-top: 10px; }
+@media(max-width: 480px) {
+  #sales-guide .g-switch button { width: 100%; justify-content: flex-start; padding-inline: 16px; }
+  #sales-guide .g-panel form { padding-left: 14px; }
+  #sales-guide .g-fill { padding-inline: 15px; }
+  #sales-guide .g-links { gap: 6px 18px; }
+  #sales-guide .g-links .g-text { margin-top: 6px; }
+}
+@media(forced-colors:active) {
+  #sales-guide input:focus-visible { outline: 2px solid Highlight; }
+}
+
+/* Shared spacing for the result, the example controls and adjacent actions. */
+.labgrid .result > .v-btn, .labgrid .result > div + :is(a,button) {
+  margin-top: 24px;
+}
+.labgrid .result > .v-btn { display: inline-flex; line-height: 1.4; }
+.labgrid .result > div > b { margin-block: 14px 12px; line-height: 1.15; }
+.labgrid .result > div > b + p { line-height: 1.55; }
+.labgrid :is(p,h2) + .chips { margin-top: 22px; }
+.labgrid .chips { row-gap: 12px; }
+.ly-bottom .ly-width > p + .ly-btn, .v-end p + :is(button,a,.v-actions),
+.g-piece p + :is(.g-acts,.g-switch), .growth p + .g-acts { margin-top: 26px; }
+.g-piece .g-panel p + .g-text, .g-piece .g-panel p + button { margin-top: 20px; }
+.g-piece .g-panel p + .g-links { margin-top: 10px; }
+.growth .g-panel .g-links { row-gap: 12px; }
+.growth .g-panel .g-ask { margin-bottom: 14px; }
+.growth .g-panel .g-ask + p { margin-top: 0; }
+.ly-paths a, .v15-text { line-height: 1.55; }
+.ly-overview .ly-tiers + .ly-btn { margin-top: 4px; }
+.perp-panel .v-btn { margin-top: 20px; }
+.perp-panel details { margin-bottom: 12px; }
+
+/* The tools list is odd in both languages. Let its last link use the full row. */
+#product-menu {
+  position: fixed;
+  top: var(--nav);
+  left: 50%;
+  margin-top: 0;
+  max-height: calc(100dvh - var(--nav) - 12px);
+  overflow-y: auto;
+  width: min(37rem, calc(100vw - 48px));
+}
+#product-menu > ul { gap: 6px 12px; }
+#product-menu > ul > li > a { height: 100%; padding: 13px 14px; }
+#product-menu > ul > li > a > span:last-child { margin-top: 6px; font-size: .83rem; line-height: 1.5; }
+#product-menu > ul > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+#product-menu > ul > li:last-child:nth-child(odd) > a { text-align: center; }
+#product-menu > ul > li:last-child:nth-child(odd) > a > span:first-child { justify-content: center; }
+#product-menu .company-bar { margin-top: 7px; padding-block: 17px 9px; }
+/* Secondary copy in the light and dark product examples. */
+main .text-zinc-500, main .bg-zinc-surface.text-zinc-400,
+main .bg-white > .grid-cols-4.text-zinc-400 { color: #526164; }
+main :is(.bg-elevated,.bg-obsidian,.model-ui) .text-zinc-500,
+footer .tech-label.text-zinc-600 { color: #bdcdcf; }
+main .bg-white > .text-zinc-500 { color: #526164; }
+main .bg-white > .grid-cols-4.text-zinc-400 { font-size: 11px; }
+main .v-end { background-color: #0b1013; }
+main .v-end p:not(.tech-label) { color: #dce5e3; }
+main .v-end :is(a,button):not(.bg-brand,.v-btn,[class*="bg-[#84CC16]"]) { border-color: #819492; }
+.rs-steps span span { color: #314f4a; margin-top: 9px; }
+.rs-steps button[aria-pressed=true] { color: #075246; }
+.phone-notice { margin-block: 16px 18px; }
+.unit-lane .unit-title { margin-block: 2px 12px; }
+.toc > div { row-gap: 16px; }
+.toc a:hover { color:#215a4d; }
+main label.mb-2.block + input { margin-top: 4px; }
+main p.text-xs.uppercase + p:has(> a[href^="mailto:"]) { margin-top: 14px; }
+@media (max-width: 540px) {
+  main p.truncate, main .bg-white span.truncate, main .bg-zinc-surface span.truncate {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Keep the product flyout centered even while its parent menu animates. */
+#product-menu { translate: -50% 0; }
+#configure, #modules, #licence, #sales-guide, #decisions, #turnover-board { scroll-margin-top: 16px; }
+#plans .tier-grid { margin-top: 26px; }
+#plans #enterprise { color: #102622; background: white; gap: 20px; }
+#plans #enterprise p { margin-top: 8px; color: #435953; }
+#plans #enterprise small { display: block; margin-top: 6px; color: #435953; }
+#plans #enterprise button { white-space: normal; }
+.growth.fr-legal { padding-block: clamp(42px, 6vw, 84px); }
+.fr-legal .g-wrap { max-width: 840px; }
+.fr-legal .g-wrap h1 { text-wrap: balance; overflow-wrap: anywhere; }
+.growth .g-hero h1 { text-wrap: balance; }
+.growth .g-hero .g-tag + p { margin-top: 18px; }
+.growth .g-hero :is(h1, .g-tag) { overflow-wrap: anywhere; }
+@media(max-width: 520px){
+  .g-acts > :is(a,button) { max-width: 100%; white-space: normal; }
+  #plans #enterprise { padding: 22px; }
+}

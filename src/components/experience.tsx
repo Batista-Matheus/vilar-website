@@ -78,6 +78,7 @@ export function Scene({ mode, dark = false, fr = false, skipIntro = false, onTou
   );
 }
 export function NavigationEffects() {
+  const progress = useRef<HTMLDivElement>(null);
   const path = usePathname();
   useEffect(() => {
     const page = path.split("/")[1]==="fr"?path.split("/")[2]:path.split("/")[1];
@@ -98,7 +99,7 @@ export function NavigationEffects() {
     const root = document.documentElement;
     const update = () => {
       root.classList.toggle("past", scrollY > 32);
-      root.style.setProperty(
+      progress.current?.style.setProperty(
         "--read",
         String(scrollY / Math.max(1, root.scrollHeight - innerHeight)),
       );
@@ -109,8 +110,10 @@ export function NavigationEffects() {
         matchMedia("(prefers-reduced-motion: reduce)").matches
       )
         return;
-      root.style.setProperty("--x", (100 * e.clientX) / innerWidth + "%");
-      root.style.setProperty("--y", e.clientY + "px");
+      const highlight=document.querySelector<HTMLElement>(".v-hero");
+      if(!highlight)return;
+      highlight.style.setProperty("--x", (100 * e.clientX) / innerWidth + "%");
+      highlight.style.setProperty("--y", e.clientY + "px");
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
@@ -120,7 +123,7 @@ export function NavigationEffects() {
       window.removeEventListener("pointermove", move);
     };
   }, [path]);
-  return <div className="readline" aria-hidden />;
+  return <div ref={progress} className="readline" aria-hidden />;
 }
 const samples: Record<string, string[][]> = {
   "ai-triage": [
@@ -128,24 +131,24 @@ const samples: Record<string, string[][]> = {
     ["Broken hinge","A kitchen cabinet door is hanging loose.","Maintenance","Send a repair request to the building team for review."],
     ["Visitor parking","Where can my parents park this weekend?","Resident services","Look up the visitor parking policy for this building."],
   ],
-  openlobby: [
+  "vilar-access": [
     [
       "8 AM",
       "Courier enters the PIN before the 9–11 AM delivery window.",
       "Access denied",
-      "The delivery window hasn’t started.",
+      "The courier’s PIN becomes valid at 9 AM.",
     ],
     [
       "10 AM",
       "Courier enters the PIN during the delivery window.",
       "Access granted",
-      "Lobby entry recorded at 10 AM.",
+      "The lobby entry appears in the manager’s access log.",
     ],
     [
       "Noon",
       "Courier tries the same PIN after the delivery window.",
       "Access denied",
-      "The PIN has expired.",
+      "The PIN expired at 11 AM.",
     ],
   ],
   residents: [
@@ -252,10 +255,10 @@ function TryIt({ page }: { page: string }) {
       </div>
     </section>
   );
-  if(page==="openlobby")return (
+  if(page==="vilar-access")return (
     <section className="lab window-example" id="example">
       <div className="labgrid">
-        <div><span className="eyeline">Delivery window · 9–11 AM</span>
+        <div><span className="eyeline">Courier access</span>
           <h2>When will the door open?</h2>
           <div className="window-line">
             <i style={{left:(10+40*i)+"%"}}/>
@@ -263,7 +266,7 @@ function TryIt({ page }: { page: string }) {
           </div>
         </div>
         <div className="window-result" key={i} data-granted={i===1} aria-live="polite">
-          <span>{items[i][0]}</span><div><strong>{result}</strong><p>{question} {detail}</p></div>
+          <span>{items[i][0]}</span><div><strong>{result}</strong><p>{detail}</p></div>
         </div>
       </div>
     </section>
@@ -383,7 +386,9 @@ function Occupancy(){
 export function Desk() {
   const [view, choose] = useState(0);
   useEffect(() => {
-    if (new URLSearchParams(location.search).get("role") === "resident") choose(2);
+    if (new URLSearchParams(location.search).get("role") !== "resident") return;
+    const id = requestAnimationFrame(() => choose(2));
+    return () => cancelAnimationFrame(id);
   }, []);
   const views = [
     ["Manager", "dash", "Assign a work order and check today’s requests."],
@@ -474,7 +479,7 @@ export function HeroLinks() {
   if (["privacy", "terms", "security"].includes(page)) return null;
   const link =
     page === "turnovers"
-      ? "/demo"
+      ? "#turnover-board"
       : page === "demo"
         ? "#workspace"
         : page === "pricing"
@@ -482,14 +487,13 @@ export function HeroLinks() {
           : page === "ask-lya"
             ? "#voice"
             : page === "platform"
-              ? "/demo/"
+              ? "/demo"
               : "#example";
   return (
     <div className="v-actions">
       <a
         className="v-btn"
         href={link}
-        target={page === "turnovers" ? "_blank" : undefined}
         rel="noopener"
       >
         {page === "pricing"
@@ -500,7 +504,7 @@ export function HeroLinks() {
               ? "Try the board"
               : page === "demo" || page === "platform"
                 ? "Explore demo"
-                : ({"ai-triage":"Route a call",openlobby:"Test entry times",residents:"Try a request",vendors:"Check documents",finance:"Record a payment",automations:"Review drafts",compliance:"See the steps","parking-lockers":"Try the floor plan"} as Record<string,string>)[page] || "Try an example"}
+                : ({"ai-triage":"Route a call","vilar-access":"Test entry times",residents:"Try a request",vendors:"Check documents",finance:"Record a payment",automations:"Set autonomy",compliance:"See the steps","parking-lockers":"Try the floor plan"} as Record<string,string>)[page] || "Try an example"}
         <ArrowRight size={18} />
       </a>
       {page === "pricing" ? <a href="#licence" className="lic-jump">Perpetual licence <ArrowRight size={16}/></a> : <button onClick={()=>openBooking("walkthrough")}>

@@ -7,9 +7,9 @@ import { FeatureBlock, MockFrame } from "@/components/shared/feature-block";
 
 export const metadata: Metadata = {
   alternates: {canonical:"/ask-lya"},
-  title: "Ask Lya",
+  title: "Meet Lya, your AI employee",
   description:
-    "Lya is Vilar's AI assistant. She answers the building phone line 24/7, opens each shift with a briefing from live building data, and answers residents from the building's own rules.",
+    "Lya is Vilar’s AI employee for property management. She answers the building phone line 24/7, opens each shift with a briefing from live building data, and answers residents from the building's own rules.",
 };
 
 const principles = [
@@ -40,15 +40,15 @@ export default function AskLyaPage() {
     <>
       <PageHero
         eyebrow="[ Vilar AI // Ask Lya ]"
-        title="Meet Lya. Ask about your building."
-        description="Lya answers the building phone line, briefs the team at the start of every shift and answers residents from the building’s own rules. People make the final call."
+        title="An AI employee for every shift."
+        description="Lya answers calls 24/7, handles multilingual requests by SMS and email, and opens maintenance tickets. Connect a compatible PMS during setup. With Lya Pro, she can also book visits and follow up with residents."
         visual={<LyaHeroVisual />}
       />
 
       <FeatureBlock
         eyebrow="Ask Lya · Phone line"
-        title="The building phone line, answered 24/7."
-        description="Residents call the building line and Lya picks up. Routine issues get troubleshooting help and a work order; emergencies get a warm transfer to a person — and every call is logged."
+        title="What happens after the call?"
+        description="Each call leaves a record of the issue, its priority and the person responsible for the next step."
         bullets={[
           "Emergency 24/7, routine and Zero-Touch queues",
           "Warm transfer to on-call staff for emergencies",
@@ -56,7 +56,7 @@ export default function AskLyaPage() {
           "Resident messages translated into English with the original kept",
         ]}
       >
-        <MockFrame title="Ask Lya · Building phone line">
+        <MockFrame title="After-hours queue">
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
@@ -92,9 +92,9 @@ export default function AskLyaPage() {
 
       <FeatureBlock
         reverse
-        eyebrow="Ask Lya · Shift briefing"
-        title="A shift briefing written from live building data."
-        description="Lya knows the building she is looking at. She opens the shift with what needs attention first and answers follow-up questions about the same data."
+        eyebrow="Manager view · Shift briefing"
+        title="Start the shift with decisions."
+        description="In Vilar OS, Needs you shows urgent issues and quotes above your limit. Track work in progress, review the last seven days of resolved repairs and open the history to see who made each decision."
         bullets={[
           "Emergencies and open priority work",
           "Vendor arrivals and COI status",
@@ -102,7 +102,7 @@ export default function AskLyaPage() {
           "Turnovers and Fire Code items due",
         ]}
       >
-        <MockFrame title="Ask Lya · Shift briefing">
+        <MockFrame title="Today’s priorities">
           <div className="space-y-2 text-sm">
             {[
               ["1", "Unit 604 · kitchen leak — priority work order open"],
@@ -123,7 +123,7 @@ export default function AskLyaPage() {
       </FeatureBlock>
 
       <FeatureBlock
-        eyebrow="Ask Lya · Building Rules"
+        eyebrow="Resident view · Balcony rules"
         title="Answers from this building’s rules, not the internet."
         description="Head Office publishes each building’s rules once. Managers see them read-only, and Lya answers residents from that same text."
         bullets={[
@@ -133,7 +133,7 @@ export default function AskLyaPage() {
           "Ambiguous questions escalate to the manager",
         ]}
       >
-        <MockFrame title="Ask Lya · Building Rules">
+        <MockFrame title="Sample conversation">
           <div className="space-y-3">
             <div className="rounded-2xl border border-zinc-200/70 bg-zinc-surface px-4 py-3">
               <p className="text-xs text-zinc-500">Resident</p>
@@ -177,7 +177,7 @@ export default function AskLyaPage() {
 
       <SalesGuide/>
       <ConversionBanner
-        title="Hear Lya on a live building."
+        title="Hear how Lya handles a call."
         subtitle="See Lya answer the phone line, brief the shift and reply to residents in a short walkthrough."
       />
     </>

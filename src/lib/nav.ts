@@ -7,16 +7,15 @@ export type NavItem = {
   badge?: string;
 };
 
-/** Product tools, grouped under the "Product" menu, listed A→Z. Keep an even count so both columns line up. */
+/** Product tools, grouped under the "Product" menu, listed A→Z.  */
 export const productNav: NavItem[] = ([
   {
     href: "/ai-triage",
     label: "AI Triage",
     description: "Calls and requests sorted into emergencies and next-day work.",
-    badge: "New",
   },
   {
-    href: "/openlobby",
+    href: "/vilar-access",
     label: "Vilar Access",
     description: "Courier PINs, guest passes and tour access at the front door.",
   },
@@ -29,12 +28,6 @@ export const productNav: NavItem[] = ([
     href: "/parking-lockers",
     label: "Parking & Lockers",
     description: "Every stall and locker on the floor plan, plus plate lookup.",
-    badge: "New",
-  },
-  {
-    href: "/finance",
-    label: "Rent & Ledger",
-    description: "Rent roll, payments and arrears — with or without an ERP.",
   },
   {
     href: "/residents",
@@ -45,13 +38,11 @@ export const productNav: NavItem[] = ([
     href: "/turnovers",
     label: "Turnovers",
     description: "From notice to ready for move-in, with the rent at risk in view.",
-    badge: "New",
   },
   {
     href: "/vendors",
     label: "Vendors & Contractors",
     description: "Insurance and WSIB checks, job links, check-in and invoice audit.",
-    badge: "New",
   },
 ] satisfies NavItem[]).sort((a, b) =>
   a.label.localeCompare(b.label, "en", { sensitivity: "base" }),
@@ -59,32 +50,29 @@ export const productNav: NavItem[] = ([
 
 /** Top-level link shown before the Product menu. */
 export const leadingNav: { href: string; label: string }[] = [
-  { href: "/platform", label: "Platform" },
+  { href: "/ask-lya", label: "Meet Lya" },
+  { href: "/automations", label: "Lya Pro" },
+  { href: "/platform", label: "Vilar OS" },
 ];
-
-/** Top-level links shown after the Product menu. */
 export const primaryNav: { href: string; label: string }[] = [
-  { href: "/automations", label: "Automations" },
-  { href: "/ask-lya", label: "Ask Lya" },
   { href: "/pricing", label: "Pricing" },
-  { href: "/compare", label: "Compare" },
 ];
 
 export const isProductPath = (pathname: string) =>
   productNav.some((item) => item.href === pathname);
 
 const frenchLabels:Record<string,string>={
- "/platform":"Plateforme", "/automations":"Automatisation", "/ask-lya":"Parler à Lya",
- "/pricing":"Tarifs", "/compare":"Comparer", "/ai-triage":"Triage par IA", "/openlobby":"Vilar Access",
+ "/platform":"Vilar OS", "/automations":"Lya Pro", "/ask-lya":"Découvrir Lya",
+ "/pricing":"Tarifs", "/compare":"Comparer", "/ai-triage":"Triage par IA", "/vilar-access":"Vilar Access",
  "/compliance":"Conformité en Ontario", "/parking-lockers":"Stationnement et casiers",
  "/finance":"Loyers et registre", "/residents":"Appli des résidents", "/turnovers":"Remise en état",
  "/vendors":"Fournisseurs et entrepreneurs", "/about":"À propos", "/pilot":"Essai de 30 jours",
- "/pricing/#licence":"Licence perpétuelle", "/demo":"Démo interactive", "/privacy":"Confidentialité",
+ "/pricing#licence":"Licence perpétuelle", "/demo":"Démo interactive", "/privacy":"Confidentialité",
  "/terms":"Conditions", "/security":"Sécurité", "mailto:support@vilar.ca":"Nous joindre"
 };
 const frenchDescriptions:Record<string,string>={
  "/ai-triage":"Repérez les urgences et répartissez les demandes.",
- "/openlobby":"Créez des accès temporaires pour les livraisons et les visites.",
+ "/vilar-access":"Créez des accès temporaires pour les livraisons et les visites.",
  "/compliance":"Suivez les avis, les inspections et les attestations.",
  "/parking-lockers":"Trouvez une place, un casier ou une plaque.",
  "/finance":"Suivez les paiements et les arriérés, avec ou sans ERP.",
