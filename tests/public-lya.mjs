@@ -48,3 +48,9 @@ assert.match(publicFacts("E com Vilar Access?", "200 unidades"),/760\.00 monthly
 assert.match(publicFacts("Lya Pro for 1,000 units",""),/2950\.00 for 1000/);
 assert.match(publicFacts("When does the pool open?", ""),/No other data including pool hours/);
 console.log("Public questions, limits, pricing, language, context, privacy and signature passed.");
+
+assert.match(publicFacts("What about 200 units?","How much for Lya Pro with Vilar Access?"),/760\.00 monthly/);
+assert.match(publicFacts("Permanent Pro for 100 units",""),/subject to written quote/);
+assert.match(publicFacts("How does the pilot work?",""),/starts at activation/);
+assert.match(publicFacts("Can you check my bill?",""),/No rent collection/);
+assert.ok(publicFacts("100000 units with compliance, parking, access, intercom and turnover","").length<10000);
