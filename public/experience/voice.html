@@ -114,7 +114,7 @@ function display(question,answer,src,index=-1,topic=''){
  $('#voice-topic').textContent=topic==='sample'||index>=0?'Maple House · Sample briefing':'Lya · Vilar AI';
  $('#question').lang=$('#answer').lang=index>=0?'en-CA':lang.value;
  source=src;listen.hidden=!src||!window.Audio;
- $('.prompts button').forEach((b,k)=>b.setAttribute('aria-pressed',k===index));
+ $$('.prompts button').forEach((b,k)=>b.setAttribute('aria-pressed',k===index));
  if(!reduce.matches)$('#answer').animate([{opacity:.35},{opacity:1}],{duration:210})
 }
 function sample(i){
@@ -148,7 +148,7 @@ async function ask(text){
    if(request===job){request=null;field.disabled=false;field.required=true;send.textContent='Ask';if(!clip)signal('idle')}
  }
 }
-$('.prompts button').forEach((b,k)=>b.onclick=()=>sample(k));sample(0);
+$$('.prompts button').forEach((b,k)=>b.onclick=()=>sample(k));sample(0);
 form.onsubmit=e=>{e.preventDefault();if(request)stop();else ask(field.value)};
 lang.onchange=()=>{stop();previous='';field.placeholder=lang.value==='fr-CA'?'Posez une question à Lya…':lang.value==='pt-BR'?'Pergunte à Lya…':'Ask Lya a question…'};
 listen.onclick=()=>{stopMic();note.textContent='';clip?stopVoice():play()};
