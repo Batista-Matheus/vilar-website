@@ -29,7 +29,7 @@ function FeatureReport({d}:{d:Demo}){
  if(!viewed.length)return null;
  return <details className="va-tour-lead">
    <summary>Feature tours · {viewed.length}</summary>
-   {viewed.map(t=><p key={t.id}><b>{t.name}</b><br/>{t.started} starts · {t.finished} completions</p>)}
+   {viewed.map(t=><p key={t.id}><b>{t.name}</b><br/>{t.started} {t.started===1?"start":"starts"} · {t.finished} {t.finished===1?"completion":"completions"}</p>)}
  </details>;
 }
 const topics = ["Decision centre","Resident App","AI triage","Quote approval","Repair follow-up","Repeat repairs","Vilar Access"];
