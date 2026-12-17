@@ -527,12 +527,28 @@ main .v15-copy h2 {
     linear-gradient(0deg, #0a3d37a6, transparent),
     url(/experience/residence.webp);
 }
-.v-hero .tech-label.mb-3 :is(span, a) {
-  font: 500 0.93rem/1.55 var(--font-inter);
-  letter-spacing: normal;
-  text-transform: none;
-  margin-top: 13px;
+.v-hero .hero-context {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0 0 clamp(18px, 2vw, 25px);
+}
+.v-hero .hero-context > .tech-label {
+  margin: 0;
+  line-height: 1.5;
+  color: #b1f33d;
+}
+.v-hero .hero-context > :is(span, a) {
+  font: 500 .91rem/1.5 var(--font-inter);
   color: #daebe7;
+  text-wrap: pretty;
+  text-decoration: none;
+}
+.v-hero .hero-context > a:is(:hover,:focus-visible) {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }
 .v-hero h1 {
   font-weight: 585;
@@ -711,32 +727,50 @@ main :is(.v-block, .lab) .eyeline {
   color: #125247;
 }
 .te-switch {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.te-switch[data-compact="true"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .te-switch :is(button, a) {
-  font-size: 0.93rem;
-  font-weight: 540;
-  letter-spacing: -0.014em;
-  padding: 11px 17px;
-  line-height: 1.3;
-  color: #234944;
-  background: white;
-  border: 1px solid #c5d3cd;
-  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  min-height: 54px;
+  gap: 11px;
+  font-size: .94rem;
+  font-weight: 550;
+  letter-spacing: -.016em;
+  text-align: left;
+  text-decoration: none;
+  padding: 12px 16px;
+  line-height: 1.35;
+  color: #183e3a;
+  background: #fff;
+  border: 1px solid #cfdbd7;
+  border-radius: 14px;
   cursor: pointer;
-  transition:
-    background 0.2s,
-    color 0.2s;
+  transition: background .2s, border-color .2s, color .2s;
 }
-.te-switch :is(button, a):hover {
-  border-color: #124a44;
+.te-switch svg { color: #23635c; flex: none; }
+.te-switch .te-link { margin-left: auto; }
+.te-switch :is(button, a):hover { border-color: #23635c; background: #f9fcfa; }
+.te-switch :is(button, a):focus-visible {
+  outline: 3px solid #23635c;
+  outline-offset: 2px;
 }
 .te-switch button[aria-pressed="true"] {
-  background: #10453f;
+  background: #103f3c;
   color: #fff;
   border-color: transparent;
+}
+.te-switch button[aria-pressed="true"] svg { color: #b1f33d; }
+@media (max-width: 1140px) {
+  .te-switch { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 870px) {
+  .te-switch { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 #tool-sample > div[hidden] {
   display: none !important;
@@ -772,12 +806,19 @@ main :is(.v-block, .lab) .eyeline {
     gap: 7px;
   }
   .te-switch :is(button, a) {
-    padding: 10px 13px;
-    font-size: 0.875rem;
+    gap: 6px;
+    min-height: 50px;
+    padding: 9px 10px;
+    font-size: .84rem;
   }
+  .te-switch[data-compact="true"] button { flex-direction: column; justify-content: center; text-align: center; }
   .te-wrap {
     width: 88%;
   }
+}
+@media (max-width: 515px) {
+  .te-switch[data-compact="false"] svg:first-child { display: none; }
+  .te-switch .te-link { width: 13px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {

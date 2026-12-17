@@ -144,11 +144,19 @@
   color: #146052;
 }
 .grid li {
+  display: grid;
+  grid-template-columns: 17px minmax(0, 1fr);
   align-items: start;
+  line-height: 1.5;
 }
-.grid li svg {
-  margin-top: 2px;
+.grid li svg { margin-top: calc(.75em - 8.5px); }
+.grid li .followUp {
+  color: #124b43;
+  text-decoration: underline;
+  text-decoration-color: #8eb3ab;
+  text-underline-offset: .18em;
 }
+.followUp:hover { text-decoration-color: currentColor; }
 .quote,
 .actions button,
 .bottom button {

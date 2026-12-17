@@ -24,8 +24,8 @@ export function PageHero({
   const availability = extra
     ? moduleLabel(extra.cents)
     : topic === "Residents" ? "Included in Lya Pro and Vilar OS" : topic === "Vendors & Contractors"
-      ? "Lya Pro · Vilar OS"
-      : topic === "Rent & Ledger"
+      ? "Included in Lya Pro and Vilar OS"
+      : topic === "Rent follow-up"
         ? "Vilar OS"
         : topic === "AI Triage"
           ? "All three plans"
@@ -53,23 +53,14 @@ export function PageHero({
           >
             <HeroStagger className="lg:col-span-6">
               <HeroItem>
-                <p className="tech-label mb-3 text-[#84CC16]">
-                  {topic}
+                <div className="hero-context">
+                  <p className="tech-label text-[#84CC16]">{topic}</p>
                   {extra ? (
-                    <a
-                      className="block mt-2 text-zinc-300 hover:underline"
-                      href="/pricing#modules"
-                    >
-                      {availability}
-                    </a>
-                  ) : (
-                    availability && (
-                      <span className="block mt-2 text-zinc-300">
-                        {availability}
-                      </span>
-                    )
-                  )}
-                </p>
+                    <a href="/pricing#modules">{availability}</a>
+                  ) : availability ? (
+                    <span>{availability}</span>
+                  ) : null}
+                </div>
               </HeroItem>
               <HeroItem>
                 <h1 className="font-display text-3xl font-semibold tracking-display leading-monument sm:text-4xl md:text-[2.75rem]">
