@@ -86,7 +86,7 @@ export function sample():Data {
     return {id:l.id,inquiry:l.id,job_title:"Property Manager",phone:null,plan,verified:l.created,expires:plus(l.created,7),
       analytics:i!==4,sessions:[3,1,2,1,0][i],seconds:[660,53,179,320,0][i],last_seen:i===4?null:l.created,
       tools:i===4?{}:{"Work orders":2,"Ask Lya":3},roles:i===4?{}:{"Building Manager":2,Resident:1},
-      pricing_at:i===0?today:null,follow_state:i<2?"waiting":"off",consent_at:i<2?today:null,sent:null,unsubscribed_at:null};
+      pricing_at:i===0?now:null,follow_state:i<2?"waiting":"off",consent_at:i<2?now:null,sent:null,unsubscribed_at:null};
   });
   return {leads,costs,traffic,email:"Preview",demos,followupEnabled:false};
 }
