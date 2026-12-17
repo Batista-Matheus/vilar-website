@@ -19,8 +19,8 @@ export const promoScenes = [
   },
   {
     id: "openlobby",
-    label: "OpenLobby",
-    title: "OpenLobby & Expedibox",
+    label: "Vilar Access",
+    title: "Vilar Access & Expedibox",
     durationMs: PROMO_SCENE_DURATION_MS,
   },
   {

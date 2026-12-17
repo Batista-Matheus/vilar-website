@@ -1,4 +1,4 @@
-.vd-entry{background:#eef2ef;box-sizing:border-box;display:grid;align-items:center;min-height:calc(100svh - var(--nav,80px) - 1px);padding:clamp(28px,5svh,64px) 5vw;color:#0d2524}
+.vd-entry{background:#eef2ef;box-sizing:border-box;display:grid;align-items:center;min-height:calc(100svh - var(--nav,80px) - 1px);padding:22px 5vw;color:#0d2524}
 .vd-frame{width:100%;min-width:0;max-width:1160px;margin:auto;display:grid;grid-template-columns:1fr 1.1fr;background:#fff;border-radius:26px;box-shadow:0 24px 70px #0a2d2712;overflow:hidden}
 .vd-story,.vd-form{display:flex;flex-direction:column;align-items:stretch;justify-content:center;padding:clamp(28px,4.2vw,65px);gap:21px}
 .vd-story{isolation:isolate;position:relative;background:linear-gradient(145deg,#050f10,#06403e);color:#fff;min-height:570px;justify-content:flex-start}
@@ -32,7 +32,16 @@
 @media(max-width:890px){.vd-frame{grid-template-columns:1fr;max-width:620px}.vd-story{min-height:0}.vd-story h1{max-width:16ch}.vd-sample{padding:10px}.vd-entry{padding-block:30px}}
 @media(max-width:530px){.vd-fields{grid-template-columns:1fr}.vd-entry{padding:18px 13px}.vd-story,.vd-form{padding:28px 21px}.vd-fields input,.vd-fields select{font-size:16px}.vd-entry h1{font-size:39px}}
 
-@media(min-width:891px) and (max-height:860px){.vd-entry{padding-block:22px}.vd-story,.vd-form{padding-block:clamp(24px,4.2svh,44px);gap:17px}.vd-story{min-height:0}}
+@media(min-width:891px) and (max-height:950px){.vd-story,.vd-form{padding-block:clamp(24px,4.2svh,44px);gap:17px}.vd-story{min-height:0}}
+@media(min-width:891px) and (max-height:770px){
+ .vd-entry{padding-block:16px}
+ .vd-story,.vd-form{padding-block:23px;gap:14px}
+ .vd-fields{row-gap:12px}
+ .vd-form small{line-height:1.4}
+ .vd-story p,.vd-form p{font-size:15px;line-height:1.45}
+ .vd-form summary{padding-block:2px}
+ .vd-form .vd-go{min-height:48px}
+}
 @media(min-width:891px) and (max-width:1070px){.vd-frame{grid-template-columns: .9fr 1.1fr}.vd-story,.vd-form{padding-inline:28px}}
 .vd-entry{grid-template-columns:minmax(0,1fr)}
 .vd-fields label,.vd-form,.vd-story{min-width:0}

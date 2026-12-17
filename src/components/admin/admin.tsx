@@ -172,7 +172,7 @@ export function Admin({preview}:{preview:boolean}){
 }
 
 function Dashboard({data,preview,refresh,busy,error,exit,save}:{data:Data;preview:boolean;refresh:()=>void;busy:boolean;error:string;exit:()=>void;save:(d:RecordItem)=>Promise<string>}){
-  const [page,select]=useState<Page>(()=>typeof window!=="undefined"&&location.hash==="#demos"?"Demo Analytics":"Overview"),[menu,toggle]=useState(false),[collapsed,collapse]=useState(false);
+  const [page,select]=useState<Page>(()=>typeof window==="undefined"?"Overview":location.hash==="#demos"?"Demo Analytics":location.hash==="#pilots"?"Pilots":location.hash==="#leads"?"Leads":"Overview"),[menu,toggle]=useState(false),[collapsed,collapse]=useState(false);
   const [editing,edit]=useState<RecordItem|null>(null),[search,find]=useState(""),[filter,choose]=useState("All stages");
   const [notice,notify]=useState("");
   const [offset,setOffset]=useState(0);
@@ -195,7 +195,10 @@ function Dashboard({data,preview,refresh,busy,error,exit,save}:{data:Data;previe
   const active=pilots.filter(l=>daysLeft(l,today)>0);
   const overview=page==="Overview", finance=page==="Finance",analytics=page==="Analytics",demos=page==="Demo Analytics";
   function go(p:Page,f="All stages"){
-    select(p);toggle(false);choose(f);find("");setOffset(0);window.scrollTo(0,0);
+    select(p);toggle(false);choose(f);find("");setOffset(0);
+    const hash=p==="Pilots"?"#pilots":p==="Demo Analytics"?"#demos":p==="Leads"?"#leads":"";
+    history.replaceState(history.state,"",location.pathname+location.search+hash);
+    window.scrollTo(0,0);
   }
   useEffect(()=>{
     const desktop=matchMedia("(min-width:981px)");
@@ -320,7 +323,7 @@ function Dashboard({data,preview,refresh,busy,error,exit,save}:{data:Data;previe
             <div className="va-row va-labels"><span>Company</span><span>{page==="Pilots"?"Start date":"Stage"}</span><span>{page==="Pilots"?"Pilot progress":finance||page==="Customers"?"Plan":"Next action"}</span><span>{page==="Walkthroughs"?"Walkthrough":page==="Pilots"?"Access ends":finance||page==="Customers"?"CAD / month":"Follow-up"}</span><span>Units</span></div>
             {visible.map(l=><button key={l.id} className="va-row" onClick={()=>edit(l)}>
               <span className="va-company"><i>{initials(l.company)}</i><span><b>{l.company}</b><small>{l.name}</small><small className="va-mobile-units">{l.units.toLocaleString("en-CA")} {l.units===1?"unit":"units"}</small></span></span>
-              <span>{page==="Pilots"?<><span className="va-mobile-hint">Started</span>{dateLabel(l.start,true)}</>:<b className={"va-stage va-s"+stages.indexOf(l.stage)}>{l.stage}</b>}</span>
+              <span>{page==="Pilots"?<><span className="va-mobile-hint">Started</span>{dateLabel(l.start,true)}{l.follow&&<small className="va-check-date">Review {dateLabel(l.follow)}</small>}</>:<b className={"va-stage va-s"+stages.indexOf(l.stage)}>{l.stage}</b>}</span>
               {page==="Pilots"?<span className={"va-progress"+(daysLeft(l,today)<=7?" va-soon":"")}>{daysLeft(l,today)>0?daysLeft(l,today)+(daysLeft(l,today)===1?" day left":" days left"):daysLeft(l,today)===0?"Ends today":"Ended"}<progress aria-label="Days elapsed in pilot" max={duration(l)} value={Math.min(duration(l),Math.max(0,duration(l)-daysLeft(l,today)))}/></span>:
                 <span>{finance||page==="Customers"?l.plan:l.next||"—"}</span>}
               <span className={l.follow&&l.follow<today&&["Overview","Leads"].includes(page)?"va-due":""}>

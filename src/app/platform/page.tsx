@@ -235,10 +235,10 @@ export default function PlatformPage() {
       <FeatureBlock
         eyebrow="Leasing & Tours"
         title="Show a vacant unit at 9 PM without staff on site."
-        description="Book an agent-led tour or a 24/7 AI self-guided tour. The prospect gets an OpenLobby pass for the model unit once their ID is verified."
+        description="Book an agent-led tour or a 24/7 AI self-guided tour. The prospect gets a Vilar Access pass for the model unit once their ID is verified."
         bullets={[
           "Agent-led or AI self-guided tours",
-          "OpenLobby pass issued for the tour window",
+          "Vilar Access pass issued for the tour window",
           "ID check and vacancy confirmation before access",
           "Leasing follow-up sent by email",
         ]}

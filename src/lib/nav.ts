@@ -17,7 +17,7 @@ export const productNav: NavItem[] = ([
   },
   {
     href: "/openlobby",
-    label: "OpenLobby Access",
+    label: "Vilar Access",
     description: "Courier PINs, guest passes and tour access at the front door.",
   },
   {
@@ -75,7 +75,7 @@ export const isProductPath = (pathname: string) =>
 
 const frenchLabels:Record<string,string>={
  "/platform":"Plateforme", "/automations":"Automatisation", "/ask-lya":"Parler à Lya",
- "/pricing":"Tarifs", "/compare":"Comparer", "/ai-triage":"Triage par IA", "/openlobby":"Accès OpenLobby",
+ "/pricing":"Tarifs", "/compare":"Comparer", "/ai-triage":"Triage par IA", "/openlobby":"Vilar Access",
  "/compliance":"Conformité en Ontario", "/parking-lockers":"Stationnement et casiers",
  "/finance":"Loyers et registre", "/residents":"Appli des résidents", "/turnovers":"Remise en état",
  "/vendors":"Fournisseurs et entrepreneurs", "/about":"À propos", "/pilot":"Essai de 30 jours",

@@ -103,6 +103,7 @@
 .va-list .va-company,.va-list .va-company>span{min-width:0}
 .va-company>i{flex-shrink:0}
 .va-list .va-mobile-hint,.va .va-list .va-mobile-units{display:none}
+.va .va-list .va-check-date{display:block;margin-top:4px;font-size:.78rem;color:#546768}
 .va .va-pilots .va-progress{font-weight:550;color:#146054}
 .va .va-pilots .va-soon{color:#924608}
 .va-pilots .va-soon progress::-webkit-progress-value{background:#c5791b}
