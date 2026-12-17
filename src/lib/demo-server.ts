@@ -11,7 +11,7 @@ export function matches(a:string,b:string){
 }
 export function config(){
   const address=setting("VILAR_MAILING_ADDRESS");
-  return {address,enabled:!!address&&!!setting("CRON_SECRET")&&setting("VILAR_DEMO_FOLLOWUP")==="1"};
+  return {address,enabled:process.env.VERCEL_ENV!=="preview"&&!!address&&!!setting("CRON_SECRET")&&setting("VILAR_DEMO_FOLLOWUP")==="1"};
 }
 export function preference(id:string){
   const key=setting("CRON_SECRET");

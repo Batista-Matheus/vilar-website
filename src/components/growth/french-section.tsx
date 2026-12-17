@@ -10,7 +10,7 @@ const docs=["https://www.condocontrol.com/mobile-app/","https://www.yardi.com/pr
 export function FrenchSection({slug,page}:{slug:string;page:typeof frenchPages[string]}){
  const [index,pick]=useState(0);
  const {openBooking,openWalkthrough}=useBooking();
- if(slug==="demo")return <DemoPage fr/>;
+ if(slug==="demo")return <DemoPage fr preview={process.env.NEXT_PUBLIC_VERCEL_ENV==="preview"}/>;
  const [title,detail,link]=page.examples[index];
  return <div className="growth" lang="fr-CA">
  <section className="g-hero"><div className="g-wrap g-grid">

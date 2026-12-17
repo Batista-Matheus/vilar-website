@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { LayoutDashboard, UsersRound, CalendarDays, Building2, ChartNoAxesCombined, Wallet, Search, Plus, X, Menu, Bell, ChevronRight, ChevronDown, BadgeCheck, RefreshCw, LogOut, RotateCcw, Download, Pencil, CircleDollarSign, Percent, LockKeyhole, CalendarCheck, MousePointerClick, Layers3, PanelLeft } from "lucide-react";
-import { asDay, blank, cad, dateLabel, daysLeft, fromAPI, plus, sample, stages, type Data, type Lead, type RecordItem } from "./model";
+import { asDay, blank, cad, dateLabel, daysLeft, fromAPI, plus, sample, stages, type Data, price, type Lead, type RecordItem } from "./model";
 import { DemoAnalytics } from "./demo-analytics";
 import { People } from "./people";
 import { Drawer, Editor } from "./editor";
@@ -46,6 +46,19 @@ export function Admin({preview}:{preview:boolean}){
         let saved="";
         try{saved=localStorage.getItem(demoKey)||""}catch{}
         const initial:Data=saved?JSON.parse(saved):sample();
+        // This fixture is used only by the existing sample dashboard, never by the authenticated API.
+        if(typeof initial.demos==="undefined")initial.demos=sample().demos;
+        try{
+          const review=JSON.parse(sessionStorage.getItem("vilar-review-verified")||"null");
+          if(review?.verified&&Number.isSafeInteger(review.units)&&review.units>0&&review.units<=1000000){
+            const id="sample-registration",plan=["Lya","Lya Pro","Vilar OS"].includes(review.plan)?review.plan:"Custom";
+            const contact={...blank(),id,company:String(review.company||"Demo").slice(0,160),name:"Alex Smith",email:"alex@example.invalid",units:review.units,plan,amount:price(plan,review.units),request:"Preview registration"};
+            const prev=initial.leads.find(l=>l.id===id);
+            initial.leads=[prev?.revision?prev:contact,...initial.leads.filter(l=>l.id!==id)];
+            initial.demos=[{id,inquiry:id,job_title:null,phone:null,plan:plan==="Custom"?null:plan,verified:review.verified,
+              expires:new Date(Date.parse(review.verified)+604800000).toISOString(),analytics:!!review.analytics,sessions:0,seconds:0,last_seen:null,tools:{},roles:{},pricing_at:null,follow_state:review.mail?"waiting":"off",consent_at:review.mail?review.verified:null,sent:null,unsubscribed_at:null},...(initial.demos||[]).filter(d=>d.id!==id)];
+          }
+        }catch{/* Sample testing also works when session storage is blocked. */}
         if(!initial.leads.some(l=>l.pilot)&&saved){
           const example=initial.leads.find(l=>l.id==="sample-15"&&l.stage==="Pilot");
           if(example)example.pilot=sample().leads.find(l=>l.id==="sample-15")?.pilot;
@@ -103,7 +116,7 @@ export function Admin({preview}:{preview:boolean}){
     if(preview){
 
       for(const key of Object.keys(localStorage))if(key.startsWith("va-people-v1-"))localStorage.removeItem(key);
-      localStorage.removeItem(demoKey);set(sample());reset(n=>n+1);
+      sessionStorage.removeItem("vilar-review-verified");localStorage.removeItem(demoKey);set(sample());reset(n=>n+1);
     }else{
       try{await api({action:"logout"});sequence.current++;set(null);wait(false)}
       catch{warn("Could not sign out. Please retry.")}
@@ -158,7 +171,7 @@ export function Admin({preview}:{preview:boolean}){
 }
 
 function Dashboard({data,preview,refresh,busy,error,exit,save}:{data:Data;preview:boolean;refresh:()=>void;busy:boolean;error:string;exit:()=>void;save:(d:RecordItem)=>Promise<string>}){
-  const [page,select]=useState<Page>("Overview"),[menu,toggle]=useState(false),[collapsed,collapse]=useState(false);
+  const [page,select]=useState<Page>(()=>typeof window!=="undefined"&&location.hash==="#demos"?"Demo Analytics":"Overview"),[menu,toggle]=useState(false),[collapsed,collapse]=useState(false);
   const [editing,edit]=useState<RecordItem|null>(null),[search,find]=useState(""),[filter,choose]=useState("All stages");
   const [notice,notify]=useState("");
   const [directory,openPeople]=useState(false);

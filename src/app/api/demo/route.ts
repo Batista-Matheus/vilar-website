@@ -10,6 +10,7 @@ function readCookie(r:Request){
 }
 async function access(req:Request,data:Record<string,unknown>){
   if(data.fax)return json({queued:true});
+  if(process.env.VERCEL_ENV==="preview")return unavailable();
   const name=clean(data.name),company=clean(data.company),units=Number(data.units);
   const email=clean(data.email).toLowerCase(),phone=clean(data.phone),title=clean(data.title);
   const fr=data.lang==="fr",plan=clean(data.plan);

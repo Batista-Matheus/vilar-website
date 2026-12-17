@@ -42,7 +42,19 @@ export function DemoPage({fr=false,preview=false}:{fr?:boolean;preview?:boolean}
     wait(true);fail("");changed.current=true;
     const form=new FormData(e.currentTarget),lang=fr?"fr":"en";
     try{
-      if(preview){set("sent");return}
+      if(preview){
+        if(step==="request"){
+          try{sessionStorage.setItem("vilar-review-request",JSON.stringify({units:Number(form.get("units")),plan:String(form.get("plan")||""),company:String(form.get("company"))}))}catch{}
+          set("confirm");
+        }else{
+          try{
+            const draft=JSON.parse(sessionStorage.getItem("vilar-review-request")||"{}");
+            sessionStorage.setItem("vilar-review-verified",JSON.stringify({...draft,verified:new Date().toISOString(),analytics:form.has("stats"),mail:form.has("mail")}));
+          }catch{}
+          set("sent");
+        }
+        return;
+      }
       if(step==="request"){
         await post({...Object.fromEntries(form),op:"request",lang});set("sent");
       }else if(step==="confirm"){
@@ -55,7 +67,7 @@ export function DemoPage({fr=false,preview=false}:{fr?:boolean;preview?:boolean}
       }else fail(status==="400"?t("Check your contact details and unit count.","Vérifiez vos coordonnées et le nombre de logements."):t("Demo access is temporarily unavailable. Please try again or contact support@vilar.ca.","Accès temporairement indisponible. Réessayez ou écrivez à support@vilar.ca."));
     }finally{wait(false)}
   }
-  const field=(name:string,label:string,auto:string,max:number,type="text",required=true)=><label>{label}<input name={name} type={type} required={required} autoComplete={auto} maxLength={max} pattern={type==="tel"?"[0-9 ()+.#xX\\-]{6,40}":undefined}/></label>;
+  const field=(name:string,label:string,auto:string,max:number,type="text",required=true)=><label>{label}<input name={name} type={type} defaultValue={preview?({name:"Alex Smith",company:"Alder House Demo",email:"alex@example.invalid"} as Record<string,string>)[name]:undefined} required={required} autoComplete={auto} maxLength={max} pattern={type==="tel"?"[0-9 ()+.#xX\\-]{6,40}":undefined}/></label>;
   return <section className="vd-entry" lang={fr?"fr-CA":"en-CA"}>
     <div className="vd-frame">
       <div className="vd-story">
@@ -66,14 +78,14 @@ export function DemoPage({fr=false,preview=false}:{fr?:boolean;preview?:boolean}
       </div>
       <form className="vd-form" key={step} onSubmit={submit} onChange={()=>{changed.current=true}}>
         {step==="request"&&<>
-          {preview&&<small>Preview · Use sample details. Nothing will be saved or emailed.</small>}
+          {preview&&<small>{t("Preview · Use fictional details. Only the company, unit count, plan and choices stay in this tab. No email is sent.","Aperçu · Utilisez des données fictives. Seuls l’entreprise, le nombre de logements, le forfait et les préférences restent dans cet onglet. Aucun envoi.")}</small>}
           <h2>{t("Get your demo link","Recevez votre lien")}</h2>
           <p>{t("Use your work email. No password or credit card required.","Utilisez votre courriel professionnel. Aucun mot de passe ni carte de crédit requis.")}</p>
           <div className="vd-fields">
             {field("name",t("Full name","Nom complet"),"name",120)}
             {field("email",t("Work email","Courriel professionnel"),"email",254,"email")}
             {field("company",t("Company","Entreprise"),"organization",160)}
-            <label>{t("Units managed","Logements gérés")}<input required name="units" min={1} max={1000000} step={1} type="number" inputMode="numeric" placeholder="150"/></label>
+            <label>{t("Units managed","Logements gérés")}<input required name="units" min={1} max={1000000} step={1} type="number" inputMode="numeric" placeholder="150" defaultValue={preview?200:undefined}/></label>
             <input hidden tabIndex={-1} name="fax" autoComplete="off"/>
           </div>
           <details><summary>{t("Role, phone and plan (optional)","Poste, téléphone et forfait (facultatifs)")}</summary>
@@ -83,17 +95,23 @@ export function DemoPage({fr=false,preview=false}:{fr?:boolean;preview?:boolean}
           </details>
           <small>{t("We send a one-time access link and register your confirmed details in Vilar’s CRM. Optional preferences come next.","Nous envoyons un lien à usage unique et enregistrons vos coordonnées confirmées dans le CRM de Vilar. Vos préférences suivront.")}</small>
         </>}
-        {step==="sent"&&preview&&<><h2>Access request preview</h2><p>In production the visitor receives a one-time link. This preview uses sample leads in the admin panel.</p><a href="/admin">View sample leads →</a></>}
+        {step==="sent"&&preview&&<>
+          <h2>{t("Demo ready","Démo prête")}</h2>
+          <p>{t("This preview uses sample data and simulates email verification. Open the demo, then use the Demo menu to review the lead.","Cette simulation utilise des données fictives. Ouvrez la démo, puis le menu Demo pour voir la fiche.")}</p>
+          <a className="vd-go" style={{width:"100%",textDecoration:"none"}} href="https://vilar-os-git-feat-verified-demo-crm-batista-matheus.vercel.app/?design=1">{t("Open Vilar OS","Ouvrir Vilar OS")} <ArrowUpRight size={19}/></a>
+          <a href="/admin#demos">{t("View demo leads","Voir les fiches de démo")} →</a>
+        </>}
         {step==="sent"&&!preview&&<><MailCheck size={38}/><h2>{t("Check your inbox","Vérifiez vos courriels")}</h2><p>{t("Open the link within 30 minutes. Your seven days start when you confirm. If you don’t see it, check spam or request another link after 90 seconds.","Ouvrez le lien dans les 30 minutes. Les sept jours commencent à la confirmation. Vérifiez vos indésirables ou réessayez après 90 secondes.")}</p></>}
         {step==="confirm"&&<>
           <h2>{t("Confirm your access","Confirmez votre accès")}</h2>
           <p>{t("Explore Vilar OS in English using sample data only. All preferences are optional.","Explorez Vilar OS en anglais avec des données fictives uniquement. Toutes les préférences sont facultatives.")}</p>
           {!privateMode&&<label className="vd-choice"><input type="checkbox" name="stats"/>{t("Link my demo sessions, active time, roles, tools and pricing visits to my contact record. I can turn this off in the demo.","Associer mes sessions, mon temps actif, mes rôles, mes outils et mes visites des tarifs à ma fiche. Je peux arrêter ce suivi dans la démo.")}</label>}
-          {address&&<><label className="vd-choice"><input type="checkbox" name="mail"/>{consent(fr)}</label><small>Vilar Technologies Inc. · {address} · support@vilar.ca</small></>}
+          {preview&&<label className="vd-choice"><input type="checkbox" name="mail"/>{t("Simulate permission for a single follow-up after seven days. No email will be sent.","Simuler le consentement à un suivi après sept jours. Aucun courriel ne sera envoyé.")}</label>}
+          {address&&!preview&&<><label className="vd-choice"><input type="checkbox" name="mail"/>{consent(fr)}</label><small>Vilar Technologies Inc. · {address} · support@vilar.ca</small></>}
         </>}
         {step==="resume"&&<><h2>{t("Welcome back","Bon retour")}</h2><p>{t("Access ends on ","Accès jusqu’au ")}{new Date(until).toLocaleString(fr?"fr-CA":"en-CA")}.</p></>}
         {error&&<p role="alert">{error}</p>}
-        {step!=="sent"&&<button className="vd-go" disabled={busy} type="submit">{busy?t("Please wait…","Un instant…"):step==="request"?t("Email my access link","Envoyer mon lien"):step==="confirm"?t("Confirm & open demo","Confirmer et ouvrir"):t("Resume demo","Reprendre la démo")}<ArrowUpRight size={19}/></button>}
+        {step!=="sent"&&<button className="vd-go" disabled={busy} type="submit">{busy?t("Please wait…","Un instant…"):preview?(step==="request"?t("Simulate email link","Simuler le lien"):t("Confirm test access","Confirmer le test")):step==="request"?t("Email my access link","Envoyer mon lien"):step==="confirm"?t("Confirm & open demo","Confirmer et ouvrir"):t("Resume demo","Reprendre la démo")}<ArrowUpRight size={19}/></button>}
         {step!=="request"&&<button type="button" className="vd-back" disabled={busy} onClick={async()=>{if(step==="resume"){try{await post({op:"logout"})}catch{fail(t("Could not sign out.","Déconnexion impossible."));return}}code.current="";fail("");set("request")}}>{step==="resume"?t("Sign out everywhere","Déconnexion de tous les appareils"):t("Request another link","Demander un autre lien")}</button>}
         <a href={fr?"/fr/privacy":"/privacy"}>{t("Privacy policy","Politique de confidentialité")}</a>
       </form>

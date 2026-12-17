@@ -32,7 +32,7 @@ export function DemoAnalytics({data,edit,stop,preview,search}:{data:Data;edit:(l
  });
  const visible=all.filter(({d,lead,label,eligible})=>(filter==="All"||label===filter||(filter==="Pending email"&&eligible))&&
    [lead.name,lead.email,lead.company,d.plan,d.job_title,...Object.keys(d.tools)].join(" ").toLowerCase().includes(search.toLowerCase().trim()));
- visible.sort((a,b)=>order==="Monthly estimate"?b.amount-a.amount:order==="Last active"?(b.d.last_seen||"").localeCompare(a.d.last_seen||""):
+ visible.sort((a,b)=>a.d.id==="sample-registration"?-1:b.d.id==="sample-registration"?1:order==="Monthly estimate"?b.amount-a.amount:order==="Last active"?(b.d.last_seen||"").localeCompare(a.d.last_seen||""):
   (order==="Interest"?b.score-a.score:0)||b.d.verified.localeCompare(a.d.verified));
  const potential=all.filter(({lead})=>!["Lost","Customer"].includes(lead.stage)).reduce((n,r)=>n+r.amount,0);
  async function cancel(id:string){

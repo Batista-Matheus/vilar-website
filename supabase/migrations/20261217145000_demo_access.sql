@@ -72,6 +72,9 @@ begin
       consent_text=case when p_consent is not null and follow_state in ('waiting','off') and unsubscribed_at is null then p_consent else consent_text end
       where id=d.id returning * into d;
   end if;
+  if not p_stats then
+    update public.vilar_demo_leads set tools='{}',roles='{}',seconds=0,sessions=0,last_seen=null,pricing_at=null where id=d.id;
+  end if;
   delete from public.vilar_demo_links where email=r.email and digest<>p_hash and issued<=r.issued;
   delete from public.vilar_demo_sessions where expires<=now();
   insert into public.vilar_demo_sessions(digest,lead,scope,expires)
@@ -95,7 +98,7 @@ begin
     update public.vilar_demo_leads set follow_state='stopped',unsubscribed_at=now() where id=s.lead;
     d.follow_state:='stopped';
   elsif p_action='stop_stats' then
-    update public.vilar_demo_leads set analytics=false where id=s.lead;
+    update public.vilar_demo_leads set analytics=false, tools='{}',roles='{}',seconds=0,sessions=0,last_seen=null,pricing_at=null where id=s.lead;
     d.analytics:=false;
   elsif p_action='logout' then
     delete from public.vilar_demo_sessions where lead=s.lead;
@@ -127,8 +130,9 @@ begin
   update public.vilar_demo_leads set analytics=false,tools='{}',roles='{}',seconds=0,sessions=0,last_seen=null,pricing_at=null
     where expires<now()-interval '90 days' and (analytics or last_seen is not null or pricing_at is not null);
   update public.vilar_demo_leads set follow_state='failed' where follow_state='sending' and claimed<now()-interval '20 hours';
+  -- Outbound retries occur in the same run under the same provider idempotency key.
   for d in select * from public.vilar_demo_leads where
-    (follow_state='waiting' or (follow_state='sending' and claimed<now()-interval '10 minutes' and attempts<3))
+    follow_state='waiting'
     and expires<=now() order by expires limit 15 for update skip locked
   loop
     if d.consent_at is null or d.unsubscribed_at is not null or d.expires<now()-interval '48 hours' or exists(

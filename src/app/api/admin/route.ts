@@ -80,7 +80,7 @@ export async function GET(req:Request){
       rows("vilar_admin_pilots?select=lead_id,building,manager_email,modules,starts,ends,mail_state,mailed_at,units_loaded,valid_until,activated_at&order=lead_id.asc"),
       rows("vilar_demo_leads?select=id,inquiry,job_title,phone,plan,verified,expires,analytics,sessions,last_seen,seconds,tools,roles,pricing_at,follow_state,consent_at,sent,unsubscribed_at&order=verified.desc,id.asc").catch(()=>null)
     ]);
-    return reply({email:user.email,inbox,records,traffic,pilots,demos,followupEnabled:!!env("CRON_SECRET")&&!!env("VILAR_MAILING_ADDRESS")&&env("VILAR_DEMO_FOLLOWUP")==="1"});
+    return reply({email:user.email,inbox,records,traffic,pilots,demos,followupEnabled:env("VERCEL_ENV")!=="preview"&&!!env("CRON_SECRET")&&!!env("VILAR_MAILING_ADDRESS")&&env("VILAR_DEMO_FOLLOWUP")==="1"});
   }catch{return unavailable()}
 }
 

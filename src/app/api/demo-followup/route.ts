@@ -29,7 +29,24 @@ export async function GET(req:Request){
       return json({enabled:false});
     }
     const rows:Due[]=await database("rpc/vilar_demo_claim",{});
-    const results=await Promise.allSettled(rows.map(r=>send(r,address)));
-    return json({processed:rows.length,accepted:results.filter(r=>r.status==="fulfilled"&&r.value).length,errors:results.filter(r=>r.status==="rejected").length});
+    const pause=(ms:number)=>new Promise(resolve=>setTimeout(resolve,ms));
+    const started=Date.now();
+    let accepted=0,errors=0;
+    // Pace the batch and keep retries inside the same idempotency window.
+    for(const row of rows){
+      if(Date.now()-started>39000)break;
+      if(row!==rows[0])await pause(650);
+      try{if(await send(row,address))accepted++}
+      catch{
+        if(Date.now()-started>34000){errors++;continue}
+        await pause(1400);
+        try{if(await send(row,address))accepted++}
+        catch{
+          errors++;
+          await database("vilar_demo_leads?id=eq."+row.demo_id+"&follow_state=eq.sending",{attempts:row.try_number+1,follow_state:"failed"},"PATCH").catch(()=>{});
+        }
+      }
+    }
+    return json({claimed:rows.length,accepted,errors});
   }catch{return json({error:"unavailable"},503)}
 }
