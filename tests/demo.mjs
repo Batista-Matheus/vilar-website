@@ -52,6 +52,12 @@ const {desk}=await session.json();
 assert.equal((await send({op:"launch"},{authorization:"Bearer "+desk})).status,401);
 assert.equal((await send({op:"active",role:"Resident",tool:"free text"},{authorization:"Bearer "+desk})).status,200);
 assert.equal(requests.at(-1).body.p_role,"Resident");assert.equal(requests.at(-1).body.p_tool,null);
+for (const tool of ["guide:access:start","guide:rent:finish","guide:invalid:start","guide:access:free text"]){
+ const result=await send({op:"active",tool},{authorization:"Bearer "+desk});
+ assert.equal(result.status,200);
+ assert.equal(requests.at(-1).body.p_tool,tool.includes("invalid")||tool.includes("free text")?null:tool);
+ assert.equal(requests.at(-1).body.p_role,null);
+}
 const marker={op:"tour",step:4,lang:"fr",event:"requote",extra:"untrusted"};
 const auth={authorization:"Bearer "+desk};
 assert.equal((await send(marker)).status,401);

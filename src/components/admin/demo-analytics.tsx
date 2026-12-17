@@ -1,4 +1,5 @@
 "use client";
+import {featureTours} from "@/lib/demo-copy";
 import {useState} from "react";
 import {CalendarCheck,MousePointerClick,UsersRound,CircleDollarSign} from "lucide-react";
 import {Metric} from "./charts";
@@ -17,9 +18,24 @@ function signals(d:Demo){
 function counts(items:Record<string,number>){
   return Object.entries(items).sort((a,b)=>b[1]-a[1]).map(([key,n])=>key+" × "+n).join(" · ")||"—";
 }
+function watched(d:Demo){
+ if(!d.analytics)return [];
+ return Object.entries(featureTours).map(([id,name])=>({
+   id,name,started:d.tools["guide:"+id+":start"]||0,finished:d.tools["guide:"+id+":finish"]||0
+ })).filter(t=>t.started||t.finished);
+}
+function FeatureReport({d}:{d:Demo}){
+ const viewed=watched(d);
+ if(!viewed.length)return null;
+ return <details className="va-tour-lead">
+   <summary>Feature tours · {viewed.length}</summary>
+   {viewed.map(t=><p key={t.id}><b>{t.name}</b><br/>{t.started} starts · {t.finished} completions</p>)}
+ </details>;
+}
 const topics = ["Decision centre","Resident App","AI triage","Quote approval","Repair follow-up","Repeat repairs","Vilar Access"];
 const tourFilters = ["Started tour","Completed tour","Exited early","Saved topics","Pilot link opened","Pilot form submitted"];
 function matches(d:Demo, filter:string) {
+ if(filter==="Feature tours")return watched(d).length>0;
  const t=d.tour;
  if(!d.analytics||!t?.started)return false;
  return !![true,t.completed,t.state==="skipped",Object.keys(t.interests||{}).length,t.pilot_click,d.pilotFormAt][tourFilters.indexOf(filter)];
@@ -61,8 +77,12 @@ export function DemoAnalytics({data,edit,stop,preview,search}:{data:Data;edit:(l
  });
  const metrics=tourFilters.map(f=>all.filter(({d})=>matches(d,f)).length);
  const topicCounts=topics.map(name=>({name,count:all.filter(({d})=>interests(d).includes(name)).length})).filter(v=>v.count).sort((a,b)=>b.count-a.count);
+ const byTopic=Object.entries(featureTours).map(([id,name])=>({
+   id,name,started:all.filter(({d})=>d.analytics&&d.tools["guide:"+id+":start"]).length,
+   completed:all.filter(({d})=>d.analytics&&d.tools["guide:"+id+":finish"]).length,
+ })).filter(t=>t.started||t.completed).sort((a,b)=>b.started-a.started);
  const visible=all.filter(({d,lead,label,eligible})=>(filter==="All"||label===filter||matches(d,filter)||(filter==="Pending email"&&eligible))&&
-   [lead.name,lead.email,lead.company,d.plan,d.job_title,...interests(d),...Object.keys(d.tools)].join(" ").toLowerCase().includes(search.toLowerCase().trim()));
+   [lead.name,lead.email,lead.company,d.plan,d.job_title,...interests(d),...watched(d).map(x=>x.name),...Object.keys(d.tools)].join(" ").toLowerCase().includes(search.toLowerCase().trim()));
  visible.sort((a,b)=>a.d.id==="sample-registration"?-1:b.d.id==="sample-registration"?1:order==="Monthly estimate"?b.amount-a.amount:order==="Last active"?(b.d.last_seen||"").localeCompare(a.d.last_seen||""):
   (order==="Interest"?b.score-a.score:0)||b.d.verified.localeCompare(a.d.verified));
  const potential=all.filter(({lead})=>!["Lost","Customer"].includes(lead.stage)).reduce((n,r)=>n+r.amount,0);
@@ -87,11 +107,15 @@ export function DemoAnalytics({data,edit,stop,preview,search}:{data:Data;edit:(l
        </button>)}
      </div>
      <div className="va-tour-topics"><b>Saved topics</b>{topicCounts.length?topicCounts.map(v=><span key={v.name}>{v.name} · {v.count}</span>):"No topics saved yet"}</div>
+     {byTopic.length>0&&<div className="va-tour-topics">
+       <b>Feature tours · contacts</b>
+       {byTopic.map(v=><span key={v.id}>{v.name} · {v.started} started · {v.completed} finished</span>)}
+     </div>}
      <p>Counts can overlap on repeat visits. Forms match the same email after a tour starts. A click alone is counted only as a link opened.</p>
    </section>
    <section className="va-panel va-demos">
     <div className="va-flex"><h2>Demo activity · {visible.length}</h2>
-      <select value={filter} onChange={e=>choose(e.target.value)} aria-label="Filter demo activity">{["All","High interest","Returning","Exploring","Verified","Private",...tourFilters,"Pending email"].map(k=><option key={k}>{k}</option>)}</select>
+      <select value={filter} onChange={e=>choose(e.target.value)} aria-label="Filter demo activity">{["All","High interest","Returning","Exploring","Verified","Private",...tourFilters,"Feature tours","Pending email"].map(k=><option key={k}>{k}</option>)}</select>
       <select value={order} onChange={e=>sort(e.target.value)} aria-label="Sort demos">{["Interest","Most recent","Last active","Monthly estimate"].map(k=><option key={k}>{k}</option>)}</select>
     </div>
     <p className="va-note">Toronto time · Activity requires opt-in. Estimates use the selected plan and unit count. They exclude add-ons and are not booked revenue.</p>
@@ -110,7 +134,8 @@ export function DemoAnalytics({data,edit,stop,preview,search}:{data:Data;edit:(l
        {d.analytics?<><span>{d.sessions} sessions · {Math.floor(d.seconds/60)}m {d.seconds%60}s active</span>
          <span>Last active {stamp(d.last_seen)}</span><span>Pricing {stamp(d.pricing_at)}</span>
          <TourReport d={d}/>
-         <details><summary>Roles and tools</summary><p>{counts(d.roles)}</p><p>{counts(d.tools)}</p></details>
+         <FeatureReport d={d}/>
+         <details><summary>Roles and tools</summary><p>{counts(d.roles)}</p><p>{counts(Object.fromEntries(Object.entries(d.tools).filter(([k])=>!k.startsWith("guide:"))))}</p></details>
        </>:<span>Usage tracking off</span>}
       </div>
       <div>
