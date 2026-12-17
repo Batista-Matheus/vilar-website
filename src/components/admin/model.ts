@@ -120,7 +120,7 @@ export function sample():Data {
         completed:i===1?undefined:l.created,decision:i===1?undefined:"approve",pilot_click:i===0?l.created:undefined}:undefined,
       pilotFormAt:i===0?l.created:undefined,
       analytics:i!==4,sessions:[3,1,2,1,0][i],seconds:[660,53,179,320,0][i],last_seen:i===4?null:l.created,
-      tools:i===4?{}:{"Work orders":2,"Ask Lya":3},roles:i===4?{}:{"Building Manager":2,Resident:1},
+      tools:i===4?{}:{"Work orders":2,"Ask Lya":3,...(i<2?{"guide:access:start":1}:{}),...(i===0?{"guide:access:finish":1,"guide:rent:start":1}:{})},roles:i===4?{}:{"Building Manager":2,Resident:1},
       pricing_at:i===0?now:null,follow_state:i<2?"waiting":"off",consent_at:i<2?now:null,sent:null,unsubscribed_at:null};
   });
   return {leads,costs,traffic,email:"Preview",demos,followupEnabled:false};
