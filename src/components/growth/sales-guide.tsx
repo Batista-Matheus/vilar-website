@@ -192,6 +192,10 @@ export function SalesGuide() {
   );
   const { openWalkthrough } = useBooking(),
     mic = useRef<Recognition | null>(null);
+  const pending=useRef<AbortController|null>(null);
+  const previous=useRef("");
+  const [busy,wait]=useState(false);
+  const [custom,record]=useState<string|null|undefined>(undefined);
   const player = useRef<HTMLAudioElement|null>(null);
   useEffect(() => {
     const stopHidden = () => { if (document.hidden) stop(); };
@@ -202,20 +206,22 @@ export function SalesGuide() {
       mic.current = null;
       player.current?.pause();
       player.current = null;
+      pending.current?.abort();pending.current=null;
     };
   }, []);
   function stop() {
+    pending.current?.abort();pending.current=null;wait(false);
     mic.current?.abort();
     mic.current = null;
     player.current?.pause();
     player.current = null;
     mode("idle");
   }
-  function speak(response: string[]) {
+  function speak(response: string[],src?:string) {
     if (!window.Audio) return;
     warn("");
     player.current?.pause();
-    const clip = new Audio("/lya-audio/"+recording(response)+".mp3");
+    const clip = new Audio(src||"/lya-audio/"+recording(response)+".mp3");
     player.current = clip;
     const failed = () => {
       if(player.current !== clip)return;
@@ -227,7 +233,7 @@ export function SalesGuide() {
     mode("speaking");
     clip.play().catch(failed);
   }
-  function send(q: string, audio = false) {
+  function send(q: string) {
     if (!q.trim()) return;
     stop();
     warn("");
@@ -235,7 +241,41 @@ export function SalesGuide() {
     set("");
     const r = reply(q);
     show(r);
-    if (audio) speak(r);
+    previous.current=q;record(undefined);
+  }
+  async function askLive(input:string,autoPlay=false) {
+    const q=input.trim();
+    if(!q)return;
+    stop();warn("");set("");
+    const ctl=pending.current=new AbortController();
+    wait(true);
+    try{
+      const r=await fetch("/api/ask-lya",{
+        method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({question:q,previous:previous.current,lang:"en-CA",sound:true}),
+        signal:AbortSignal.any([ctl.signal,AbortSignal.timeout(48000)])
+      });
+      if(!r.ok){
+        if(pending.current===ctl)warn(r.status===429?"Live Q&A limit reached. Try a sample.":r.status===422?"Remove contact details or access codes and try again.":"Live answers unavailable. Choose an example or try again later.");
+        return;
+      }
+      const data=await r.json();
+      if(pending.current!==ctl)return;
+      const targets:Record<string,string[]>={
+        plans:["/pricing","Compare plans"],licence:["/pricing#licence","Compare licences"],
+        access:["/vilar-access","Explore Vilar Access"],residents:["/residents","Resident App"],
+        pilot:["/pilot","See the pilot"],demo:["/demo","Try the demo"]
+      };
+      const response=[data.answer,...(targets[data.topic]||["/platform","Explore Vilar"])];
+      const src=data.audio?"data:audio/mpeg;base64,"+data.audio:null;
+      record(src);show(response);ask(q);previous.current=q;
+      if(!src)warn("Audio unavailable. The full answer is above.");
+      else if(autoPlay&&!document.hidden)speak(response,src);
+    }catch{
+      if(pending.current===ctl)warn("Connection interrupted. Try again or choose an example.");
+    }finally{
+      if(pending.current===ctl){pending.current=null;wait(false)}
+    }
   }
   function listen() {
     if (state !== "idle") {
@@ -251,7 +291,7 @@ export function SalesGuide() {
     warn("");
     mode("listening");
     r.onresult = (e) => {
-      if (mic.current === r) send(e.results[0][0].transcript, true);
+      if (mic.current === r) void askLive(e.results[0][0].transcript, true);
     };
     r.onend = () => {
       if (mic.current === r) {
@@ -280,8 +320,7 @@ export function SalesGuide() {
           <span className="g-tag">Ask Lya · Sales guide</span>
           <h2>What would it cost for your building?</h2>
           <p>
-            Try a question about plans, pilot access or licensing. This
-            interactive guide uses preset answers and the Vilar calculator.
+            Ask about plans, the pilot or licensing. Include your unit count for a monthly estimate, or try an example.
           </p>
           <div className="g-switch">
             {[
@@ -299,9 +338,9 @@ export function SalesGuide() {
         <div className="g-panel">
           <div className="g-ask">
             <LyaOrb size={56} state={state} />
-            <strong>{state === "listening" ? "Listening…" : asked}</strong>
+            <strong>{busy?"Lya is checking…":state === "listening" ? "Listening…" : asked}</strong>
           </div>
-          <p aria-live="polite">{answer[0]}</p>
+          <p aria-live="polite">{busy?"Preparing your answer…":answer[0]}</p>
           <div className="g-links">
             <Link className="g-text" href={answer[1]}>
               {answer[2]}
@@ -313,7 +352,7 @@ export function SalesGuide() {
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              send(question);
+              if(busy)stop();else void askLive(question);
             }}
           >
             <input
@@ -323,19 +362,19 @@ export function SalesGuide() {
               value={question}
               onChange={(e) => set(e.target.value)}
             />
-            <button className="g-fill">Ask</button>
+            <button className="g-fill">{busy?"Cancel":"Ask"}</button>
           </form>
           <div className="g-links">
-            {voice && state !== "speaking" && (
+            {!busy && voice && state !== "speaking" && (
               <button onClick={listen}>
                 <Mic size={16} />
                 {state === "listening" ? "Stop" : "Ask by voice"}
               </button>
             )}
-            {read && state !== "listening" && (
+            {!busy && read && custom!==null && state !== "listening" && (
               <button
                 onClick={() =>
-                  state === "speaking" ? stop() : speak(answer)
+                  state === "speaking" ? stop() : speak(answer,custom||undefined)
                 }
               >
                 {state === "speaking" ? (
@@ -343,12 +382,12 @@ export function SalesGuide() {
                 ) : (
                   <Volume2 size={17} />
                 )}
-                {state === "speaking" ? "Stop" : "Hear summary"}
+                {state === "speaking" ? "Stop" : custom?"Hear answer":"Hear summary"}
               </button>
             )}
           </div>
           <small role="status">
-            AI-generated voice. See the full answer above.{" "}
+            AI-generated voice. Custom questions and one previous question go to OpenAI. Use fictional details only.{" "}
             {error ||
               (voice
                 ? "Your browser may send speech to its recognition service. Keep personal details out of questions."

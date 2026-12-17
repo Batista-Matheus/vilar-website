@@ -99,7 +99,7 @@ export function DemoPage({fr=false,preview=false}:{fr?:boolean;preview?:boolean}
         {step==="sent"&&preview&&<>
           <h2>{t("Demo ready","Démo prête")}</h2>
           <p>{t("This preview uses sample data and simulates email verification. Open the demo, then use the Demo menu to review the lead.","Cette simulation utilise des données fictives. Ouvrez la démo, puis le menu Demo pour voir la fiche.")}</p>
-          <a className="vd-go" style={{width:"100%",textDecoration:"none"}} href="https://vilar-os-git-feat-verified-demo-crm-batista-matheus.vercel.app/?design=1">{t("Open Vilar OS","Ouvrir Vilar OS")} <ArrowUpRight size={19}/></a>
+          <a className="vd-go" style={{width:"100%",textDecoration:"none"}} href={"https://vilar-os-git-feat-lya-guided-demo-batista-matheus.vercel.app/?design=1"+(fr?"&lang=fr":"")}>{t("Open Vilar OS","Ouvrir Vilar OS")} <ArrowUpRight size={19}/></a>
           <a href="/admin#demos">{t("View demo leads","Voir les fiches de démo")} →</a>
         </>}
         {step==="sent"&&!preview&&<><MailCheck size={38}/><h2>{t("Check your inbox","Vérifiez vos courriels")}</h2><p>{t("Open the link within 30 minutes. Your seven days start when you confirm. If you don’t see it, check spam or request another link after 90 seconds.","Ouvrez le lien dans les 30 minutes. Les sept jours commencent à la confirmation. Vérifiez vos indésirables ou réessayez après 90 secondes.")}</p></>}

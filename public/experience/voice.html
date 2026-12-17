@@ -21,6 +21,25 @@ html.dark #lya .reveal:first-child p,html.dark #lya #voice-note{color:#c0c9ce}
 html.dark #lya .reveal:first-child .eyebrow,html.dark #lya .eyebrow svg{color:#b1f33d}
 html.dark #lya .btn.outline{border-color:#ffffff54}
 html.dark #lya .btn.outline:hover{background:#253938}
+#lya #question,#lya #answer{overflow-wrap:anywhere}
+#lya .voice-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#lya .voice-actions [hidden],#lya [hidden]{display:none!important}
+#lya .language{display:flex;align-items:center;gap:10px;margin:20px 0 14px;font-size:14px;font-weight:600}
+#lya .language select{font:inherit;min-height:39px;cursor:pointer;padding:5px 10px;border:1px solid #899a98;border-radius:10px;background:white;color:#122624}
+#lya .question-form{display:flex;gap:8px;align-items:stretch;margin-top:20px}
+#lya .question-form input{flex:1;min-width:0;margin:0;padding:12px 14px;font:inherit;font-size:16px;border:1px solid #809997;border-radius:13px;background:white;color:#122624}
+#lya .question-form button{border:0;cursor:pointer;font:inherit;font-weight:650;padding:0 18px;border-radius:13px;background:#b1f33d;color:#10211c;min-height:46px}
+#lya .question-form button:hover{background:#c9ff72}
+#lya :is(input,select,button):focus-visible{outline:3px solid #448710;outline-offset:3px}
+#lya #voice-note,#lya .privacy-line{display:block;margin-top:12px;line-height:1.5;font-size:13px;max-width:54ch}
+#lya .privacy-line a{text-decoration:underline;color:inherit}
+#lya #voice-note{font-size:14px;font-weight:600}
+#lya #voice-note:empty{display:none}
+#lya .brief-head .eyebrow{line-height:1.4}
+#lya .prompts{margin-top:17px}
+#lya .prompts button{min-height:40px}
+#lya .assistant #answer{line-height:1.55}
+@media(max-width:450px){#lya .voice-actions .btn{font-size:14px;padding:11px 15px}#lya .question-form button{padding:0 12px}}
 </style><script>if(new URLSearchParams(location.search).get('theme')==='dark')document.documentElement.classList.add('dark')</script><body><svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
 <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 <symbol id="login" viewBox="0 0 24 24"><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5M8 7l5 5-5 5m5-5H2"/></symbol>
@@ -38,16 +57,18 @@ html.dark #lya .btn.outline:hover{background:#253938}
 <section id="lya" class="pad"><div class="wrap split">
 <div class="reveal">
 <div class="eyebrow"><svg><use href="#stars"/></svg>Ask Lya</div>
-<h2>Ask out loud.<br>Start your shift.</h2>
-<p>Which repairs are still open? Is the next suite ready? Ask Lya for a briefing before you start your rounds.</p>
+<h2>What would you<br>like to know?</h2>
+<p>Ask me about Vilar, compare plans or explore how a building runs. Try “How would you handle a late-night repair?”</p>
+<label class="language">Speak with Lya in <select id="voice-lang"><option value="en-CA">English</option><option value="fr-CA">Français</option><option value="pt-BR">Português</option></select></label>
 <div class="voice-actions"><button id="talk" class="btn"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-3 0h6"/></svg><span>Try voice</span></button><button id="listen" class="btn outline"><svg><use href="#play"/></svg><span>Hear answer</span></button></div>
-<small style="display:block;margin-top:16px">Lya’s voice is AI-generated.</small>
-<small id="voice-note" role="status">Ask about repairs, vendors or Unit 604 in English. Your browser may process speech online. Use sample details only.</small>
+<small class="privacy-line">AI-generated voice. Your browser may process speech online. Your question and one previous question are sent to OpenAI. Use fictional details only. <a href="/privacy" target="_top">Privacy</a></small>
+<small id="voice-note" role="status"></small>
 </div>
 <div class="assistant reveal">
 <div class="brief-head"><canvas id="voice" width="200" height="200" class="lya-aura" aria-hidden="true"></canvas>
-<div class="eyebrow">Maple House · Sample briefing</div></div>
+<div id="voice-topic" class="eyebrow">Maple House · Sample briefing</div></div>
 <h3 id="question" lang="en"></h3><p id="answer" aria-live="polite"></p>
+<form class="question-form"><input aria-label="Your question for Lya" type="text" required maxlength="320" autocomplete="off" placeholder="Ask Lya a question…" id="voice-input"><button type="submit">Ask</button></form>
 <div class="prompts" aria-label="Select an example question"><button>Priorities</button><button>Vendors</button><button>Move-ins</button></div>
 </div></div></section>
 <script>'use strict';
@@ -62,64 +83,88 @@ const prompts=[
  ['Is Unit 604 ready?','Painting and cleaning are complete. The photo inspection is still in review. Check the results before handing over the keys.']
 ];
 const orb=$('#voice');
-let glowTimer,selected=0;
-function signal(state) { clearTimeout(glowTimer); orb.dataset.state=state; }
-function ask(i){
- selected=i;
- $('#question').textContent=prompts[i][0];$('#answer').textContent=prompts[i][1];
- $$('.prompts button').forEach((b,k)=>b.setAttribute('aria-pressed',i===k));
- signal('speaking');glowTimer=setTimeout(()=>signal('idle'),950);if(!reduce.matches)$('#answer').animate([{opacity:.2,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:430})
+const talk=$('#talk'),listen=$('#listen'),note=$('#voice-note'),lang=$('#voice-lang'),field=$('#voice-input');
+const form=$('.question-form'),send=form.querySelector('button');
+const Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
+let clip,recording,timeout,request,source='',previous='';
+function signal(state){orb.dataset.state=state}
+function stopVoice(){
+ if(clip){clip.onended=clip.onerror=null;clip.pause();clip=null}
+ listen.querySelector('span').textContent='Hear answer';signal('idle')
 }
-$$('.prompts button').forEach((b,k)=>b.onclick=()=>ask(k));ask(0);
-;(()=>{
- const talk=$('#talk'),listen=$('#listen'),note=$('#voice-note'),initial=note.textContent;
- const Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
- let recording,voice,timeout;
- function stopVoice(){
-  if(voice){voice.onended=voice.onerror=null;voice.pause();voice=null}
-  signal('idle');listen.querySelector('span').textContent='Hear answer'
+function stopMic(){
+ const rec=recording;recording=null;clearTimeout(timeout);
+ if(rec)rec.abort();
+ talk.classList.remove('listening');talk.querySelector('span').textContent='Try voice'
+}
+function stop(){
+ stopMic();stopVoice();
+ if(request){request.abort();request=null;$('#answer').textContent='Question cancelled. Ask again when you’re ready.'}
+ send.textContent='Ask';field.disabled=false;field.required=true;signal('idle');note.textContent=''
+}
+function play(){
+ stopVoice();if(!source||!window.Audio)return;
+ const audio=clip=new Audio(source);
+ const fail=()=>{if(audio===clip){stopVoice();note.textContent='Select Hear answer to retry, or read the reply.'}};
+ audio.onended=stopVoice;audio.onerror=fail;
+ listen.querySelector('span').textContent='Stop audio';signal('speaking');audio.play().catch(fail)
+}
+function display(question,answer,src,index=-1,topic=''){
+ $('#question').textContent=question;$('#answer').textContent=answer;
+ $('#voice-topic').textContent=topic==='sample'||index>=0?'Maple House · Sample briefing':'Lya · Vilar AI';
+ $('#question').lang=$('#answer').lang=index>=0?'en-CA':lang.value;
+ source=src;listen.hidden=!src||!window.Audio;
+ $$('.prompts button').forEach((b,k)=>b.setAttribute('aria-pressed',k===index));
+ if(!reduce.matches)$('#answer').animate([{opacity:.35},{opacity:1}],{duration:210})
+}
+function sample(i){
+ stop();previous='';
+ display(prompts[i][0],prompts[i][1],'/lya-audio/'+['repairs','vendors','moves'][i]+'.mp3',i)
+}
+async function ask(text){
+ stop();const question=text.trim();if(!question)return;
+ if(question.length>320){note.textContent='Please use a shorter question.';return}
+ const job=request=new AbortController();
+ display(question,'Lya is preparing your answer…','');
+ field.value='';field.required=false;field.disabled=true;send.textContent='Cancel';signal('thinking');
+ try{
+   const r=await fetch('/api/ask-lya',{method:'POST',headers:{'Content-Type':'application/json'},
+     body:JSON.stringify({question,previous,lang:lang.value,sound:true}),signal:AbortSignal.any([job.signal,AbortSignal.timeout(48000)])});
+   if(request!==job)return;
+   if(!r.ok){
+     $('#answer').textContent=r.status===429?'The live Q&A limit has been reached. Try a sample below or come back later.':
+       r.status===422?'Please leave out contact details and access codes. Ask a general question instead.':
+       'Live answers are unavailable right now. Choose a sample below or try again later.';
+     return;
+   }
+   const result=await r.json();if(request!==job)return;
+   previous=question;
+   display(question,result.answer,result.audio?'data:audio/mpeg;base64,'+result.audio:'',-1,result.topic);
+   if(source&&!document.hidden)play();
+   else if(!source)note.textContent='Audio unavailable. Read the reply on screen.';
+ }catch{
+   if(request===job)$('#answer').textContent='Connection interrupted. Ask again or choose a sample below.';
+ }finally{
+   if(request===job){request=null;field.disabled=false;field.required=true;send.textContent='Ask';if(!clip)signal('idle')}
  }
- function play(){
-  if(!window.Audio)return;
-  stopVoice();
-  const clip=new Audio('/lya-audio/'+['repairs','vendors','moves'][selected]+'.mp3');
-  voice=clip;
-  const fail=()=>{if(voice===clip){stopVoice();note.textContent='Audio unavailable. Read the reply beside the question.'}};
-  clip.onended=stopVoice;clip.onerror=fail;
-  listen.querySelector('span').textContent='Stop audio';signal('speaking');clip.play().catch(fail)
- }
- function stop(){
-  clearTimeout(timeout);const session=recording;recording=null;
-  if(session){session.abort();signal('idle')}
-  talk.querySelector('span').textContent='Try voice';talk.classList.remove('listening');if(Rec)note.textContent=initial
- }
- function reset(){stop();stopVoice()}
- if(!window.Audio) listen.hidden=true;
- listen.onclick=()=>{stop();voice?stopVoice():play()};
- $$('.prompts button').forEach(b=>b.addEventListener('click',reset,true));
- if(!Rec){talk.hidden=true;note.textContent='Select a sample question to try Lya. Voice input is unavailable in this browser.'}
- talk.onclick=()=>{
-  if(recording)return stop();
-  stopVoice();
-  const fail=()=>{stop();note.textContent='Couldn’t hear you. Check microphone access or choose a sample question.'};
-  try{
-   const rec=recording=new Rec();rec.lang='en-CA';rec.continuous=false;
-   rec.onresult=e=>{
-    if(recording!==rec)return;
-    const q=e.results[0][0].transcript;
-    const index=/604|six (oh|zero) four|ready|move|inspection/i.test(q)?2:/vendor|arriv|visit|coming|contractor|electrician/i.test(q)?1:/repair|priority|priorit|urgent|work order|open|attention|fix/i.test(q)?0:-1;
-    stop();
-    if(index===-1){note.textContent='Try asking about open repairs, vendor visits or move-in readiness for Unit 604.';return}
-    ask(index);play()
-   };
+}
+$$('.prompts button').forEach((b,k)=>b.onclick=()=>sample(k));sample(0);
+form.onsubmit=e=>{e.preventDefault();if(request)stop();else ask(field.value)};
+lang.onchange=()=>{stop();previous='';field.placeholder=lang.value==='fr-CA'?'Posez une question à Lya…':lang.value==='pt-BR'?'Pergunte à Lya…':'Ask Lya a question…'};
+listen.onclick=()=>{stopMic();note.textContent='';clip?stopVoice():play()};
+if(!Rec){talk.hidden=true;note.textContent='Voice input unavailable. Type your question or choose a sample.'}
+talk.onclick=()=>{
+ if(recording)return stop();
+ stop();
+ const fail=()=>{stop();note.textContent='Couldn’t hear you. Check microphone access or type your question.'};
+ try{
+   const rec=recording=new Rec();rec.lang=lang.value;rec.continuous=false;
+   rec.onresult=e=>{if(recording===rec)ask(e.results[0][0].transcript)};
    rec.onerror=rec.onend=()=>{if(recording===rec)fail()};
    talk.querySelector('span').textContent='Stop listening';talk.classList.add('listening');
-   note.textContent='Listening… Try “Which repairs are still open?”';signal('listening');timeout=setTimeout(fail,15000);rec.start()
-  }catch{fail()}
- };
- document.addEventListener('visibilitychange',()=>{if(document.hidden)reset()});
- document.addEventListener('click',e=>{if(!e.target.closest('#lya'))reset()});
- new IntersectionObserver(([e])=>{if(!e.isIntersecting&&(recording||voice))reset()}).observe($('#lya'));
-})();
-
+   note.textContent='Listening…';signal('listening');timeout=setTimeout(fail,18000);rec.start()
+ }catch{fail()}
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+new IntersectionObserver(([e])=>{if(!e.isIntersecting&&(recording||clip||request))stop()}).observe($('#lya'));
 </script></body></html>
