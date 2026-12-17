@@ -42,7 +42,7 @@ export async function POST(req:Request){
     if(!data||typeof data!=="object"||Array.isArray(data))return invalid();
     const backend=req.headers.get("authorization")?.match(/^Bearer ([0-9a-f]{64})$/)?.[1];
     if(!backend&&req.headers.get("origin")!==new URL(req.url).origin)return json({error:"origin"},403);
-    if(backend&&!["active","check","stop_stats","stop_mail","logout"].includes(data.op))return denied();
+    if(backend&&!["tour","active","check","stop_stats","stop_mail","logout"].includes(data.op))return denied();
     if(!backend&&data.op==="request")return access(req,data).catch(unavailable);
     if(!backend&&data.op==="unsubscribe")return await unsubscribe(clean(data.code))?json({ok:true}):invalid();
     if(!backend&&data.op==="verify"){
@@ -55,6 +55,15 @@ export async function POST(req:Request){
     }
     const secret=backend||readCookie(req);
     if(!valid(secret))return denied();
+    if(backend && data.op==="tour"){
+      const {event,step,lang}=data;
+      if(!["start","step","save","unsave","approve","requote","skip","finish","pilot"].includes(event)
+        || !Number.isInteger(step) || step<1 || step>7 || !["en","fr"].includes(lang)
+        || (event==="start" && step!==1) || (["approve","requote"].includes(event) && step!==4)
+        || (["finish","pilot"].includes(event) && step!==7))return invalid();
+      const result=await database("rpc/vilar_demo_tour",{p_hash:digest(secret),p_event:event,p_step:step,p_lang:lang});
+      return result?json(result):denied();
+    }
     if(data.op==="pricing"&&(req.headers.get("dnt")==="1"||req.headers.get("sec-gpc")==="1"))return json({ok:true});
     if(!backend&&!["check","pricing","launch","stop_stats","stop_mail","logout"].includes(data.op))return invalid();
     const desk=!backend&&data.op==="launch"?token():undefined;

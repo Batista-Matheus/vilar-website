@@ -10,14 +10,15 @@ async function post(body:object){
   if(!res.ok)throw new Error(String(res.status));
   return res.json();
 }
-function enter(data:{desk:string;analytics:boolean}){
+function enter(data:{desk:string;analytics:boolean},lang:string){
   if(!/^[a-f0-9]{64}$/.test(data.desk))throw new Error();
   try{localStorage.setItem("vilar-demo-stats",data.analytics?"1":"0")}catch{}
   // Submit the isolated demo credential in the body so it never appears in URLs or referrers.
   const form=document.createElement("form"),ticket=document.createElement("input");
   form.method="post";form.action="https://demo.vilar.ca/_demo/open";
   ticket.type="hidden";ticket.name="ticket";ticket.value=data.desk;
-  form.append(ticket);document.body.append(form);form.submit();form.remove();
+  const locale=document.createElement("input");locale.type="hidden";locale.name="lang";locale.value=lang;
+  form.append(ticket,locale);document.body.append(form);form.submit();form.remove();
 }
 type Step="request"|"confirm"|"sent"|"resume";
 export function DemoPage({fr=false,preview=false}:{fr?:boolean;preview?:boolean}){
@@ -58,8 +59,8 @@ export function DemoPage({fr=false,preview=false}:{fr?:boolean;preview?:boolean}
       if(step==="request"){
         await post({...Object.fromEntries(form),op:"request",lang});set("sent");
       }else if(step==="confirm"){
-        enter(await post({op:"verify",code:code.current,mail:!!address&&form.has("mail"),stats:!privateMode&&form.has("stats"),lang}));
-      }else if(step==="resume")enter(await post({op:"launch"}));
+        enter(await post({op:"verify",code:code.current,mail:!!address&&form.has("mail"),stats:!privateMode&&form.has("stats"),lang}),lang);
+      }else if(step==="resume")enter(await post({op:"launch"}),lang);
     }catch(err){
       const status=err instanceof Error?err.message:"";
       if(status==="401"||(step==="confirm"&&status==="400")){
@@ -73,7 +74,7 @@ export function DemoPage({fr=false,preview=false}:{fr?:boolean;preview?:boolean}
       <div className="vd-story">
         <div className="vd-eyebrow"><i/>Vilar OS · {t("Interactive demo","Démo interactive")}</div>
         <h1>{t("Run a building with ","Gérez un immeuble avec ")}<em>Lya.</em></h1>
-        <p>{t("Follow one repair from the resident’s first message to the building manager’s decision and the vendor’s visit.","Suivez une réparation, du premier message du résident à la décision du gestionnaire et à la visite du fournisseur.")}</p>
+        <p>{t("Take a guided tour with Lya in English or French. Follow a repair from the resident’s first message to your decision and the final check.","Suivez la visite guidée de Lya en français ou en anglais. Découvrez une réparation, du premier message à la vérification finale.")}</p>
         <div className="vd-sample"><LyaOrb size={48} decorative/><div><b>{t("Alderwynn Place · Sample data","Alderwynn Place · Données fictives")}</b><span>{t("4 perspectives · 7 days of access","4 points de vue · 7 jours d’accès")}</span></div></div>
       </div>
       <form className="vd-form" key={step} onSubmit={submit} onChange={()=>{changed.current=true}}>
@@ -105,7 +106,7 @@ export function DemoPage({fr=false,preview=false}:{fr?:boolean;preview?:boolean}
         {step==="confirm"&&<>
           <h2>{t("Confirm your access","Confirmez votre accès")}</h2>
           <p>{t("Explore Vilar OS in English using sample data only. All preferences are optional.","Explorez Vilar OS en anglais avec des données fictives uniquement. Toutes les préférences sont facultatives.")}</p>
-          {!privateMode&&<label className="vd-choice"><input type="checkbox" name="stats"/>{t("Link my demo sessions, active time, roles, tools and pricing visits to my contact record. I can turn this off in the demo.","Associer mes sessions, mon temps actif, mes rôles, mes outils et mes visites des tarifs à ma fiche. Je peux arrêter ce suivi dans la démo.")}</label>}
+          {!privateMode&&<label className="vd-choice"><input type="checkbox" name="stats"/>{t("Link my demo sessions, active time, roles, tools, pricing visits, guided tour progress, choices, saved topics and pilot clicks to my contact record. I can turn this off in the demo.","Associer mes sessions, mon temps actif, mes rôles, mes outils, mes visites des tarifs, ma progression dans la visite guidée, mes choix, mes sujets enregistrés et mes clics vers le projet pilote à ma fiche. Je peux arrêter ce suivi dans la démo.")}</label>}
           {preview&&<label className="vd-choice"><input type="checkbox" name="mail"/>{t("Simulate permission for a single follow-up after seven days. No email will be sent.","Simuler le consentement à un suivi après sept jours. Aucun courriel ne sera envoyé.")}</label>}
           {address&&!preview&&<><label className="vd-choice"><input type="checkbox" name="mail"/>{consent(fr)}</label><small>Vilar Technologies Inc. · {address} · support@vilar.ca</small></>}
         </>}
