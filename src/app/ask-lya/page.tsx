@@ -1,3 +1,4 @@
+import { PhoneStudio } from "@/components/growth/phone-studio";
 import { SalesGuide } from "@/components/growth/sales-guide";
 import type { Metadata } from "next";
 import { LyaOrb } from "@/components/brand/lya-orb";
@@ -15,8 +16,8 @@ export const metadata: Metadata = {
 const principles = [
   ["Says she's AI", "Lya introduces herself as an AI assistant at the start of every conversation."],
   ["Knows one building", "She answers from that building's live data and rules, not from the internet."],
-  ["Hands off emergencies", "Flooding, fire or safety issues go to on-call staff with a warm transfer."],
-  ["Logs everything", "Every call, answer and escalation is recorded for the manager to review."],
+  ["Prioritizes urgent calls", "Urgent building issues go to on-call staff first when routing is enabled."],
+  ["Tracks follow-up", "Managers see the reason for a call and which requests still need a return call."],
   ["Escalates when unsure", "Ambiguous questions go to the manager instead of a guess."],
   ["Has an off switch", "The AI Switch turns Lya off for a building at any time."],
 ];
@@ -42,54 +43,11 @@ export default function AskLyaPage() {
       <PageHero
         eyebrow="[ Vilar AI // Ask Lya ]"
         title="An AI employee for every shift."
-        description="Lya answers calls 24/7, handles multilingual requests by SMS and email, and opens maintenance tickets. Connect a compatible PMS during setup. With Lya Pro, she can also book visits and follow up with residents."
+        description="Connect a verified line for 24/7 coverage. Lya also handles multilingual requests by SMS and email and opens maintenance tickets. Connect a compatible PMS during setup. With Lya Pro, she can also book visits and follow up with residents."
         visual={<LyaHeroVisual />}
       />
 
-      <FeatureBlock
-        eyebrow="Ask Lya · Phone line"
-        title="What happens after the call?"
-        description="Each call leaves a record of the issue, its priority and the person responsible for the next step."
-        bullets={[
-          "Emergency 24/7, routine and Zero-Touch queues",
-          "Warm transfer to on-call staff for emergencies",
-          "Critical alert audit for every escalation",
-          "Resident messages translated into English with the original kept",
-        ]}
-      >
-        <MockFrame title="After-hours queue">
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <LyaOrb state="listening" size={36} />
-                <div>
-                  <p className="text-xs text-zinc-500">Live call</p>
-                  <p className="font-semibold tracking-tight">Flooding · Unit 112</p>
-                </div>
-              </div>
-              <span className="rounded-full bg-rose-50 px-2.5 py-1 text-[10px] font-medium text-rose-700 ring-1 ring-inset ring-rose-200">
-                Emergency
-              </span>
-            </div>
-            <div className="rounded-2xl border border-zinc-200/70 bg-zinc-surface p-4">
-              <p className="text-xs text-zinc-500">Warm transfer</p>
-              <div className="mt-3 h-2 overflow-hidden rounded-full bg-zinc-200">
-                <div className="h-full w-2/3 rounded-full bg-brand" />
-              </div>
-              <p className="metric mt-2 text-xs text-zinc-500">Connecting on-call manager…</p>
-            </div>
-            <div className="flex items-center justify-between rounded-2xl border border-zinc-200/70 bg-zinc-surface px-4 py-3">
-              <span className="text-sm">AI Switch</span>
-              <span
-                aria-label="AI Switch on"
-                className="relative h-8 w-14 shrink-0 rounded-full border border-black/[0.06] bg-brand"
-              >
-                <span className="absolute right-1 top-1 size-5 rounded-full bg-[#FAFAFA] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.35)]" />
-              </span>
-            </div>
-          </div>
-        </MockFrame>
-      </FeatureBlock>
+      <PhoneStudio />
 
       <FeatureBlock
         reverse

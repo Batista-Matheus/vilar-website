@@ -3,10 +3,11 @@ import { Children, useState, useEffect, useRef, type ReactNode } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight, Boxes, Building2, CalendarDays, ClipboardCheck, DoorOpen, FileCheck2,
-  HardHat, KeyRound, Package, Smartphone, Truck, Users, Wrench,
+  HardHat, PhoneIncoming, KeyRound, Package, Smartphone, Truck, Users, Wrench,
 } from "lucide-react";
 
 const icons: Record<string, typeof Wrench> = {
+  "/ask-lya#phone-routing": PhoneIncoming,
   "#work-orders": ClipboardCheck, "#preventive": Wrench, "#vendors": HardHat,
   "#head-office": Building2, "#leasing": Users, "#turnovers": KeyRound,
   "#moves": Truck, "/compliance": FileCheck2, "/residents": Smartphone,

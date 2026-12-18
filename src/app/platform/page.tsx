@@ -24,6 +24,7 @@ const modules = [
   { name: "Compliance & Notices", href: "/compliance" },
   { name: "Resident App", href: "/residents" },
   { name: "Vilar Access", href: "/vilar-access" },
+  { name: "Phone & routing", href: "/ask-lya#phone-routing" },
   { name: "Amenities", href: "#amenities" },
   { name: "Parking & Stock", href: "#parking" },
 ] as const;
