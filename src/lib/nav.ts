@@ -69,7 +69,7 @@ export const isProductPath = (pathname: string) =>
 const frenchLabels:Record<string,string>={
  "/ask-lya#phone-routing":"Acheminement des appels",
  "/platform":"Vilar OS", "/automations":"Lya Pro", "/ask-lya":"Découvrir Lya",
- "/pricing":"Tarifs", "/compare":"Comparer", "/ai-triage":"Triage par IA", "/vilar-access":"Vilar Access",
+ "/pricing":"Tarifs", "/ai-triage":"Triage par IA", "/vilar-access":"Vilar Access",
  "/compliance":"Conformité en Ontario", "/parking-lockers":"Stationnement et casiers",
  "/finance":"Rappels de loyer", "/residents":"Appli des résidents", "/turnovers":"Remise en état",
  "/vendors":"Fournisseurs et entrepreneurs", "/about":"À propos", "/pilot":"Essai de 30 jours",

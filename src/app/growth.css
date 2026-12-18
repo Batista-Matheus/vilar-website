@@ -38,14 +38,6 @@
 .g-pop{animation:g-show .45s ease both}
 @keyframes g-show{from{opacity:.15;transform:translateY(9px)}}
 @keyframes g-pan{to{transform:scale(1.095)}}
-.g-versus{align-items:start;gap:0;margin:38px 0 26px;border-block:1px solid var(--line);padding:24px 0}
-.g-versus>div{padding:0 6% 16px 0}
-.g-versus>div+div{padding-left:6%;border-left:1px solid var(--line)}
-.g-check{display:flex;gap:16px;position:relative;padding:19px 0;border-bottom:1px solid var(--line);cursor:pointer}
-.g-check input{position:absolute;opacity:0}
-.g-check span{width:23px;height:23px;display:grid;place-items:center;border:1px solid #a1acb0;border-radius:7px;color:transparent;flex:none}
-.g-check input:checked+span{background:var(--ink);color:var(--lime)}
-.g-check input:focus-visible+span{outline:2px solid #527221;outline-offset:3px}
 .g-track{display:flex;justify-content:space-between;position:relative;margin:28px 0 34px;isolation:isolate}
 .g-track:before{content:"";position:absolute;top:10px;left:5%;right:5%;border-top:1px solid #ffffff48;z-index:-1}
 .g-track button{display:grid;justify-items:center;gap:10px;font-size:.9rem;color:#d3dcde}
@@ -75,10 +67,9 @@
 .g-form [role=alert]{color:#922611}
 .g-form small{font-size:.85rem;color:#435258}
 @media(max-width:1140px){body>header .header-demo{display:none}}
-@media(max-width:900px){.g-grid{grid-template-columns:1fr;gap:32px}.g-wrap{width:min(88%,650px)}.g-hero .g-facade{aspect-ratio:1.6}.g-versus{gap:10px}.g-versus>div+div{padding:8px 0 12px;border-left:0;border-top:1px solid var(--line)}.g-panel{padding:24px}.g-hero{padding-block:48px}}
+@media(max-width:900px){.g-grid{grid-template-columns:1fr;gap:32px}.g-wrap{width:min(88%,650px)}.g-hero .g-facade{aspect-ratio:1.6}.g-panel{padding:24px}.g-hero{padding-block:48px}}
 @media(max-width:550px){.growth h1{font-size:clamp(2.5rem,10.5vw,3.2rem)}.g-acts>*:not(.g-acts){padding:14px 17px}.g-panel{padding:22px 17px;border-radius:21px}.g-track button{font-size:.8rem}.g-switch button{padding:11px}.g-switch{margin:19px 0}.g-form,.g-fields{gap:10px}.v-booking[data-slot=dialog-content]{padding:19px}.g-days{grid-template-columns:repeat(5,minmax(0,1fr))}.g-form fieldset button{font-size:.8rem}.g-acts>.g-acts{width:100%}.g-acts>.g-acts button{width:100%}}
 @media(prefers-reduced-motion:reduce){.g-pop,.g-facade img{animation:none}}
-@media print{body:has(.g-compare) :is(header,footer,.readline,.site-grain,.g-acts,.g-switch,.g-hero,.g-versus a){display:none!important}.g-compare :is(.g-wrap,.g-grid){width:100%;display:block}.g-compare .g-piece{background:#fff;padding:0}.g-compare h2{font-size:22pt}.g-check{break-inside:avoid}.g-check input:checked+span{color:black}}
 
 
 .language-switch{display:inline-flex;justify-content:center;gap:6px;align-items:center;min-height:44px;font-size:14px;color:#e2e9eb;white-space:nowrap}

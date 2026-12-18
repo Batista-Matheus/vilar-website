@@ -18,7 +18,12 @@ import { localPath, LanguageLink, useFrench } from "./language";
 
 function useCompanyLinks() {
   const fr = useFrench();
-  return [{href:"/compare",label:fr?"Comparer":"Compare"},{href:"/about",label:fr?"À propos":"About Vilar"},{href:"/pilot",label:fr?"Essai de 30 jours":"30-day pilot"},{href:fr?"/fr/faq":"/faq",label:"FAQ"}];
+  return [
+    { href: "/security", label: navLabel("/security", "Security", fr) },
+    { href: "/about", label: fr ? "À propos" : "About Vilar" },
+    { href: "/pilot", label: fr ? "Essai de 30 jours" : "30-day pilot" },
+    { href: "/faq", label: "FAQ" },
+  ];
 }
 const EASE = [0.2, 0.8, 0.2, 1] as const;
 
@@ -48,10 +53,6 @@ function ProductMenu({ pathname, reduce }: { pathname: string; reduce: boolean |
   const [open, setOpen] = useState(false);
   const wrapper = useRef<HTMLDivElement>(null);
   const active = isProductPath(pathname) && !primaryNav.some((l) => l.href === pathname);
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname,fr]);
 
   useEffect(() => {
     if (!open) return;
@@ -131,7 +132,12 @@ function ProductMenu({ pathname, reduce }: { pathname: string; reduce: boolean |
                 </li>
               ))}
             </ul>
-            <div className="company-bar">{company.map(l=><Link key={l.href} href={localPath(l.href,fr)} onClick={()=>setOpen(false)}>{l.label}</Link>)}</div>
+            <div className="company-bar">
+              {company.map(({href, label}) => (
+                <Link key={href} href={localPath(href,fr)} aria-current={pathname === href ? "page" : undefined}
+                  onClick={() => setOpen(false)}>{label}</Link>
+              ))}
+            </div>
           </motion.div>
         ) : null}
       </AnimatePresence>
@@ -168,21 +174,17 @@ function TopLink({
 
 export function SiteHeader() {
   const route = usePathname();
+  // A new page or language always starts with both menus closed.
+  return <PageHeader key={route} route={route} />;
+}
+
+function PageHeader({route}: {route: string}) {
   const pathname = route.replace(/^\/fr(?=\/|$)/,"").replace(/\/$/,"") || "/";
   const { openWalkthrough } = useBooking();
   const company = useCompanyLinks();
   const fr = useFrench();
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
   const reduce = useReducedMotion();
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname,fr]);
 
   useEffect(() => {
     if (!open) return;
@@ -200,6 +202,7 @@ export function SiteHeader() {
     <Link
       key={href}
       href={localPath(href,fr)}
+      aria-current={pathname === href ? "page" : undefined}
       className={cn(
         "flex items-center gap-2 rounded-lg px-3 py-3 text-sm transition-colors duration-150",
         pathname === href ? "text-[#FAFAFA]" : "text-[#A1A1AA] hover:text-[#FAFAFA]",
@@ -212,7 +215,7 @@ export function SiteHeader() {
     </Link>
   );
 
-  const drawer = mounted
+  const drawer = typeof document !== "undefined"
     ? createPortal(
         <AnimatePresence>
           {open ? (

@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
     : {
         async redirects() {
           return [
+            { source: "/compare", destination: "/security", permanent: true },
+            { source: "/fr/compare", destination: "/fr/security", permanent: true },
             { source: "/openlobby", destination: "/vilar-access", permanent: true },
             { source: "/fr/openlobby", destination: "/fr/vilar-access", permanent: true },
             { source: "/pricing/products", destination: "/pricing", permanent: true },

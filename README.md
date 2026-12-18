@@ -15,7 +15,7 @@ The commercial preview includes a sample workspace at /demo/. See README-design.
 | `/residents` | Resident App mobile experience |
 | `/pricing` | Unit calculator, tiers, 60-day pilot, FAQ |
 | `/about` | Company and interactive work request journey |
-| `/compare` | Provider sources and printable evaluation |
+| `/security` | Security controls, data hosting and access policies |
 | `/pilot` | Timeline and Lya sales guide |
 | `/fr` | French commercial overview and pricing |
 

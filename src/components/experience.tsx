@@ -82,7 +82,7 @@ export function NavigationEffects() {
   const path = usePathname();
   useEffect(() => {
     const page = path.split("/")[1]==="fr"?path.split("/")[2]:path.split("/")[1];
-    if(["demo","pricing","compare","pilot"].includes(page))interest(page);
+    if(["demo","pricing","pilot"].includes(page))interest(page);
     const date = new Intl.DateTimeFormat("sv-SE", {timeZone:"America/Toronto"}).format(new Date());
     try {
       if(page==="pricing"&&navigator.doNotTrack!=="1"&&!(navigator as Navigator&{globalPrivacyControl?:boolean}).globalPrivacyControl&&localStorage.getItem("vilar-demo-stats")==="1"){
