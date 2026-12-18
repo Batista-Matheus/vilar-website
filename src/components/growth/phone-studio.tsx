@@ -2,7 +2,7 @@
 import {useEffect,useState} from "react";
 import {Check,Clock3,Headphones,Moon,PhoneCall,PhoneForwarded,PhoneIncoming,RotateCcw,Sun} from "lucide-react";
 import {LyaOrb} from "@/components/brand/lya-orb";
-import { ModelDiorama, towerPins } from "@/components/shared/model-diorama";
+import { ModelDiorama, towerPins, towerRoles } from "@/components/shared/model-diorama";
 import s from "./phone-studio.module.css";
 
 const choices=[
@@ -11,12 +11,6 @@ const choices=[
  {icon:Clock3,en:"After Hours",fr:"Hors des heures",body:"The office handles calls during your schedule. Lya covers evenings, weekends and the closures you set.",bodyFr:"Le bureau répond pendant les heures d’ouverture. Lya prend le relais le soir, la fin de semaine et les jours de fermeture."},
  {icon:PhoneIncoming,en:"Dedicated Line",fr:"Ligne dédiée",body:"Give residents a direct number for Lya. The office keeps its existing line and calls.",bodyFr:"Donnez aux locataires un numéro direct pour joindre Lya. Le bureau conserve sa ligne et ses appels."}
 ];
-
-// The tower marks fixed locations. The person answering can change during a handoff.
-const towerRoles = {
-  en: ["Resident", "Head office", "Building manager"],
-  fr: ["Locataire", "Siège social", "Gestionnaire"],
-} as const;
 
 function RoutingTower({ fr, desk, connected, callback, direct, inspect, setInspect }: {
   fr: boolean;
