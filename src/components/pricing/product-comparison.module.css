@@ -438,3 +438,12 @@
   font-weight: 660;
   color: #124a42;
 }
+
+.frequency{display:flex;gap:12px 18px;flex-wrap:wrap;align-items:center;font-size:14px;margin:22px 0;font-weight:530}
+.frequency>div{background:#11262a;display:inline-flex;padding:4px;border:1px solid #406062;border-radius:50px}
+.frequency button{cursor:pointer;border-radius:40px;color:#fff;padding:9px 20px;min-height:40px;font-weight:650}
+.frequency button[aria-pressed=true]{background:#b1f33d;color:#0d1919}
+.frequency button:focus-visible{outline:3px solid #448dc4}
+.minimum{font-size:13px;line-height:1.5;margin:4px 0 6px;color:#43595b}
+.minimum b{color:#006457}
+.equivalent{font-size:14px;color:#155848;font-weight:570;margin-top:4px}

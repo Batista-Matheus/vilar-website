@@ -1,4 +1,4 @@
-import { tiers, extras } from "./rates";
+import { tiers, extras, bill } from "./rates";
 
 // The sales guide, product pages and quotes use the same CAD cents as billing estimates.
 export const monthlyCents = tiers.map(({rate}) => rate);
@@ -15,7 +15,7 @@ export function cad(cents: number, fr = false) {
   return fr ? value + " $ CA" : "CAD $" + value;
 }
 export function estimate(product: number, units = 1, fr = false) {
-  return cad(monthlyCents[product] * units, fr);
+  return cad(bill(units,product), fr);
 }
 export function subscription(plan: number, selected: string[]) {
   const extras = moduleRates.filter(

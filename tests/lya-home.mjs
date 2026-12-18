@@ -25,3 +25,14 @@ const hash = createHash("sha256");
 for (let i=0;i<4;i++) hash.update(readFileSync(new URL(`../assets/ride/ride.part${i}`,import.meta.url)));
 assert.equal(hash.digest("hex"),"3498b1455a1842cd9774833859d76eb57dd1d01a8fb4d2cc95c916405500983e");
 console.log("PASS bilingual home, opening, tour assets and pilot copy");
+for (const lang of ["en","fr"]) {
+ const relative="../public/film/how-it-works-"+lang;
+ const data=readFileSync(new URL(relative+".mp4",import.meta.url));
+ assert.equal(data.toString("ascii",4,8),"ftyp");
+ assert.ok(data.indexOf("moov")<data.indexOf("mdat"));
+ const track=read("public/film/how-it-works-"+lang+".vtt");
+ assert.equal(track.split("-->").length,11);
+ assert.ok(track.includes("604") && track.includes("480"));
+ assert.ok(readFileSync(new URL("../public/film/cover-"+lang+".webp",import.meta.url)).length>1000);
+}
+assert.doesNotMatch(ride,/entrance\.mp4|ride\.mp4/);

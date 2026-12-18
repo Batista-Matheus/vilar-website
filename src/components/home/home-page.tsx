@@ -164,7 +164,7 @@ export function HomePage({ fr = false }: Local) {
                 {fr ? "Choisissez le rôle de Lya." : "Choose Lya’s role."}
               </h2>
               <div className="ly-tiers">
-                {tiers.map(({name,rate}, i) => (
+                {tiers.map(({name,rate,min}, i) => (
                   <Link key={name} href={pricing + "#configure"}>
                     <h3>
                       {name}
@@ -190,6 +190,7 @@ export function HomePage({ fr = false }: Local) {
                       <b>{(rate / 100).toLocaleString(fr ? "fr-CA" : "en-CA", {style:"currency",currency:"CAD",currencyDisplay:"code"})}</b>{" "}
                       {fr ? "par logement par mois" : "per unit per month"}
                     </span>
+                    <small>{fr ? "Minimum mensuel par immeuble de "+min/100+" $" : "$"+min/100+" monthly minimum per building"}</small>
                   </Link>
                 ))}
               </div>

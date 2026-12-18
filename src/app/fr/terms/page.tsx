@@ -1,5 +1,5 @@
-import {managedPricing} from "@/lib/permanent";
-import {tiers} from "@/lib/rates";
+import {managedPricing,selfPricing,optionalServices} from "@/lib/permanent";
+import {tiers,billingTerms} from "@/lib/rates";
 import Link from "next/link";
 export const metadata={title:"Conditions d’utilisation",alternates:{canonical:"/fr/terms"}};
 export default function Page(){return <article lang="fr-CA" className="growth fr-legal"><div className="g-wrap">
@@ -7,10 +7,10 @@ export default function Page(){return <article lang="fr-CA" className="growth fr
 <h2>Abonnements et licences</h2>
 <p>Vilar fournit des licences aux entreprises en fonction du nombre de logements prévu au contrat. Les prix sont en dollars canadiens avant les taxes applicables. La durée, le nombre de logements et les montants exacts figurent au bon de commande ou au contrat.</p>
 <p>Tarifs mensuels par logement avant taxes et options.</p>
-<ul>{tiers.map(t=><li key={t.name}>{t.name} · {(t.rate/100).toFixed(2).replace(".",",")} $ CA</li>)}<li>Enterprise · Sur devis</li></ul>
-<p>Le bon de commande précise les services, le renouvellement, les minutes incluses et les frais de dépassement.</p>
+<ul>{tiers.map(t=><li key={t.name}>{t.name} · {(t.rate/100).toFixed(2).replace(".",",")} $ CA · minimum de {t.min/100} $ par mois</li>)}<li>Enterprise · Sur devis</li></ul>
+<p>{billingTerms(true)} Le bon de commande précise les services, le renouvellement, les minutes incluses et les frais de dépassement.</p>
 <p>{managedPricing(true)} Le tarif Founding Partner de 44,95 $ par logement est réservé aux trois premières entreprises approuvées, avec le même minimum.</p>
-<p>La licence distincte d’autohébergement coûte 74,95 $ CA par logement au lancement (tarif courant de 89,95 $) ou 69,95 $ pour les trois premières entreprises approuvées au programme Founding Partner. Le minimum de 7 495 $ par immeuble s’applique à tous les tarifs. La première année est incluse. Dès le 13ᵉ mois, vous exploitez la version acquise sur votre serveur compatible sans mensualité obligatoire à Vilar. Vous assumez les frais d’infrastructure, de sauvegarde, de sécurité et de restauration. Les options comprennent les mises à jour annuelles à 10 % du prix payé pour la licence, le soutien technique dès 299 $ par mois, Lya AI à 0,50 $ par logement par mois et le triage téléphonique par IA avec Vilar Access à 0,30 $ par logement par mois avec un quota de minutes. La formation supplémentaire coûte 150 $ l’heure. Installation, migration, équipement et travaux sur mesure sur devis. Les ententes existantes conservent leurs conditions. Tout changement de licence doit être confirmé par devis écrit.</p>
+<p>{selfPricing(true)} {optionalServices(true)} Les ententes existantes conservent leurs conditions. Tout changement de licence doit être confirmé par devis écrit.</p>
 <p>Les <Link href="/fr/pricing#licence">estimations</Link> sont indicatives et soumises à une vérification technique. Une entente signée précise la version, les versements, l’hébergement, la migration et les services facultatifs. Le devis précise les quotas et dépassements, les ajustements annuels, les logements supplémentaires, le matériel, l’installation et les travaux sur mesure.</p>
 <h2>Essai de 30 jours</h2>
 <p>Les essais déjà en cours conservent leur date de fin convenue. L’essai offert pour un immeuble convenu permet un usage limité en production et l’importation des logements, comptes du personnel et dossiers nécessaires. Sans bon de commande signé avant la fin de l’essai, l’accès peut être suspendu ou résilié. Les données restent accessibles lors du passage à un abonnement. Sinon, Vilar les restitue ou les supprime conformément à sa politique de confidentialité, sauf obligation légale de conservation.</p>
