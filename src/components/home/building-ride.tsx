@@ -6,27 +6,33 @@ import { ArrowDown, ArrowLeft, Play, RotateCcw, Volume2 } from "lucide-react";
 export type Choice = "approve" | "replace" | null;
 
 const chapters = [
-  [0, "The call", "L’appel"],
-  [8, "The quote", "Le devis"],
-  [15.5, "Scheduling", "La visite"],
-  [20, "Confirmation", "La confirmation"],
-  [29, "Your decision", "Votre décision"],
+  [0, "No heat", "Urgence"],
+  [11.42, "Briefing", "En privé"],
+  [18.8, "Transfer", "Transfert"],
+  [25.48, "Dishwasher", "Lave-vaisselle"],
+  [38.7, "Approval", "Approbation"],
 ] as const;
 
-const transcript={
+const transcript = {
   en: [
-    "It’s 9 at night. The ceiling light goes out in Unit 604. One call to Lya, and the resident has a work order.",
-    "With Lya Pro, an approved electrician quotes $85. That’s under your $150 limit.",
-    "The resident picks Tuesday at 10. Lya books the visit.",
-    "After the repair, Lya checks back with the resident. “It’s working again. Thanks!” Only then does Lya close the work order.",
-    "But a $480 dishwasher repair? That needs your approval. With Vilar, you decide when to step in.",
+    "Resident · Hi, I’m in Unit 604. We have no heat. It’s down to 14 degrees in here.",
+    "Lya · I’m treating this as an emergency. I’ll connect you to the building manager on call.",
+    "Lya, privately to the building manager · No heat in Unit 604. The resident is on hold. Press 1 to take the call, or 2 to pass.",
+    "Sam, building manager · Hi, this is Sam, your building manager. I’ll get maintenance on this right away.",
+    "The next morning, the dishwasher in Unit 804 won’t drain. A technician quotes $480 for the repair. That’s over your $150 limit, so Lya waits for your approval.",
+    "You approve $480 for this job only. Your usual limit stays the same.",
+    "Lya offers two times. The resident picks Tuesday at 10. Lya confirms the visit.",
+    "With Vilar, you decide when to step in.",
   ],
   fr: [
-    "Il est 21 heures. Au 604, le plafonnier s’éteint. Le locataire appelle Lya, qui ouvre un bon de travail.",
-    "Avec Lya Pro, un électricien agréé propose 85 $. C’est sous votre limite de 150 $.",
-    "Le locataire choisit mardi à 10 h. Lya confirme la visite.",
-    "Après la réparation, Lya contacte le locataire. « Ça fonctionne. Merci ! » Lya peut maintenant fermer le dossier.",
-    "Mais pour le lave-vaisselle, à 480 $, il faut votre accord. Avec Vilar, vous décidez quand intervenir.",
+    "Locataire · Bonsoir, je suis au 604. On n’a plus de chauffage. Il fait 14 degrés chez nous.",
+    "Lya · Je signale une urgence. Je vous passe le gestionnaire de garde.",
+    "Lya, en privé au gestionnaire · Panne de chauffage au 604. La personne est en attente. Faites le 1 pour répondre, ou le 2 pour transférer.",
+    "Sam, gestionnaire · Bonsoir, ici Sam, le gestionnaire de l’immeuble. J’appelle le service d’entretien tout de suite.",
+    "Le lendemain matin, le lave-vaisselle du 804 ne se vide plus. Un technicien propose de le réparer pour 480 $. C’est plus que votre limite de 150 $. Lya attend votre accord.",
+    "Vous autorisez les 480 $ pour cette réparation seulement. Votre limite reste la même.",
+    "Lya propose deux créneaux. Le locataire choisit mardi à 10 h. Lya confirme le rendez-vous.",
+    "Avec Vilar, vous décidez quand intervenir.",
   ],
 };
 
@@ -43,7 +49,7 @@ export function BuildingRide({fr, choice, onExit}:{
   const [error,setError]=useState(false);
   const [blocked,setBlocked]=useState(false);
   const src="/film/how-it-works-"+lang;
-  const title=t("A repair in Unit 604","Une réparation au 604");
+  const title=t("No heat and a $480 quote","Une urgence et un devis de 480 $");
 
   useEffect(()=>{
     // The player only mounts after the visitor chooses to watch.
@@ -106,7 +112,7 @@ export function BuildingRide({fr, choice, onExit}:{
       <div className="how-wrap">
         <div className="how-top">
           <button type="button" onClick={onExit}><ArrowLeft size={18}/>{t("Back to home","Retour à l’accueil")}</button>
-          <span>{t("How it works","Fonctionnement")} · 0:40</span>
+          <span>{t("How it works","Fonctionnement")} · 0:58</span>
         </div>
         <div className="how-main">
           <div className="how-picture">
@@ -136,7 +142,7 @@ export function BuildingRide({fr, choice, onExit}:{
             <nav aria-label={t("Video chapters","Chapitres de la vidéo")}>
             {chapters.map(([at,en,frTitle],i)=>(
               <button key={at} type="button" disabled={error}
-                aria-current={position>=at && position<(chapters[i+1]?.[0]??41)?"step":undefined}
+                aria-current={position>=at && position<(chapters[i+1]?.[0]??Infinity)?"step":undefined}
                 onClick={()=>playAt(at)}>
                 <span>0:{String(Math.floor(at)).padStart(2,"0")}</span>
                 {t(en,frTitle)}<Play size={14} fill="currentColor"/>

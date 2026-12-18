@@ -31,8 +31,16 @@ for (const lang of ["en","fr"]) {
  assert.equal(data.toString("ascii",4,8),"ftyp");
  assert.ok(data.indexOf("moov")<data.indexOf("mdat"));
  const track=read("public/film/how-it-works-"+lang+".vtt");
- assert.equal(track.split("-->").length,11);
- assert.ok(track.includes("604") && track.includes("480"));
+ assert.equal(track.split("-->").length,17);
+ for (const key of ["604","804","480","150","Sam"]) assert.ok(track.includes(key));
+ assert.match(track, lang==="en" ? /building manager on call/ : /gestionnaire de garde/);
+ assert.match(track, lang==="en" ? /job only/ : /réparation seulement/);
+ assert.match(track, lang==="en" ? /dishwasher/ : /lave-vaisselle/);
+ for (const line of track.split("\n")) {
+   if (line && line!=="WEBVTT" && !line.includes("-->")) {
+     assert.ok(ride.includes(line.split(" · ").pop()), "Transcript matches spoken line "+line);
+   }
+ }
  assert.ok(readFileSync(new URL("../public/film/cover-"+lang+".webp",import.meta.url)).length>1000);
 }
 assert.doesNotMatch(ride,/entrance\.mp4|ride\.mp4/);
