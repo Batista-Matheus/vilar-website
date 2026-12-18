@@ -1,4 +1,4 @@
-.studio{--lime:#b1f33d;--ink:#0b2122;scroll-margin-top:78px;background:#f4f6f7;border-block:1px solid #dae2e1;padding:clamp(46px,6vw,94px) 0;color:var(--ink);font-family:Inter,system-ui,sans-serif}
+.studio{--lime:#b1f33d;--ink:#0b2122;scroll-margin-top:0;background:#f4f6f7;border-block:1px solid #dae2e1;padding:clamp(46px,6vw,94px) 0;color:var(--ink);font-family:Inter,system-ui,sans-serif}
 .wrap{width:min(1180px,90%);margin:auto;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:clamp(30px,6vw,88px)}
 .setup,.stage{min-width:0}
 .studio .kicker,.studio .top>span{display:flex;gap:9px;align-items:center;text-transform:uppercase;font-size:12px;font-weight:720;letter-spacing:.1em;color:#11584f}
@@ -55,3 +55,6 @@
 @media(max-width:560px){.stage{padding:13px;border-radius:22px}.studio .top button{font-size:12px;padding:4px 8px}.pin{left:4%;top:23%;font-size:11px}.studio .choices button{font-size:13px;padding:11px;gap:8px}.choices{gap:8px}.actor{padding:16px}.studio .actions button{padding:10px 12px;font-size:13px}.scene{height:248px}.pivot{scale:.85}.studio .top>span{font-size:10px;letter-spacing:.05em}.studio .setup p{font-size:16px}}
 @media(max-width:365px){.studio .top button svg{display:none}.studio .choices button{padding:9px;font-size:12px}.studio .actions button{padding:9px;font-size:12px}.actor{padding:12px}}
 @media(prefers-reduced-motion:reduce){.studio *{animation:none!important;transition:none!important}}
+
+@media(min-width:961px) and (max-height:870px){.studio{padding-block:clamp(28px,calc((100svh - 670px) / 2),76px)}}
+@media(min-width:961px) and (max-height:740px){.scene{height:238px}.pivot{scale:.82}.stage{padding:16px}.actor{padding:14px 18px}.studio .setup h2{font-size:46px}.studio .choices{margin-top:20px}.studio .setup .explain{min-height:0;margin:16px 0}}
