@@ -1,7 +1,8 @@
 "use client";
-import {useEffect,useState,type CSSProperties} from "react";
+import {useEffect,useState} from "react";
 import {Check,Clock3,Headphones,Moon,PhoneCall,PhoneForwarded,PhoneIncoming,RotateCcw,Sun} from "lucide-react";
 import {LyaOrb} from "@/components/brand/lya-orb";
+import { ModelDiorama, towerPins } from "@/components/shared/model-diorama";
 import s from "./phone-studio.module.css";
 
 const choices=[
@@ -11,26 +12,46 @@ const choices=[
  {icon:PhoneIncoming,en:"Dedicated Line",fr:"Ligne dédiée",body:"Give residents a direct number for Lya. The office keeps its existing line and calls.",bodyFr:"Donnez aux locataires un numéro direct pour joindre Lya. Le bureau conserve sa ligne et ses appels."}
 ];
 
-function Tower({focus,night}:{focus:number;night:boolean}){
- return <div aria-hidden className={s.scene} data-night={night}>
-  <div className={s.grid}/>
-  <div className={s.pivot} style={{"--turn":(-46+focus*3.8)+"deg"} as CSSProperties}>
-    <div className={s.building}>
-     <div className={s.ground}/>
-     {Array.from({length:7},(_,i)=><div className={s.storey} key={i} data-level={i} data-lit={i===focus}
-       style={{"--level":i} as CSSProperties}>
-       <div className={s.slab}/>
-       <div className={s.front}>{Array.from({length:6},(_,j)=><i key={j}/>)}</div>
-       <div className={s.side}>{Array.from({length:4},(_,j)=><i key={j}/>)}</div>
-      </div>)}
-      <div className={s.roof}><i/><i/><i/></div>
+function RoutingTower({ fr, desk, connected, callback, direct, recipient, inspect, setInspect }: {
+  fr: boolean;
+  desk: boolean;
+  connected: boolean;
+  callback: boolean;
+  direct: boolean;
+  recipient: string;
+  inspect: number | null;
+  setInspect: (index: number | null) => void;
+}) {
+  const office = fr ? "Bureau" : "Office desk";
+  const unit = fr ? "Logement 604" : "Unit 604";
+  const labels = [unit, desk || callback ? (fr ? "Gestionnaire" : "Building manager") : recipient, office];
+  const target = desk ? 2 : 1;
+  const active = inspect ?? (connected ? 0 : target);
+  const [x1, y1] = towerPins[0], [x2, y2] = towerPins[target];
+  const route = desk
+    ? `M${x1} ${y1} C 24 43, 19 63, ${x2} ${y2}`
+    : `M${x1} ${y1} C 81 52, 82 23, ${x2} ${y2}`;
+  const line = direct ? (fr ? "Ligne dédiée" : "Direct line") : (fr ? "Ligne du bureau" : "Office line");
+  return (
+    <div className={s.scene} role="group" aria-label={fr ? "Trajet de l’appel" : "Call route"}>
+      <ModelDiorama model="tower" labels={labels} active={active}
+        onSelect={i => setInspect(i === inspect ? null : i)}>
+        <svg className={s.signal} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d={route} />
+          {!callback && !connected && <path d={route} pathLength="1" className={s.pulse} />}
+        </svg>
+      </ModelDiorama>
+      <div className={s.pin} aria-live="polite">
+        <span/>{inspect === null ? line : labels[inspect]}
+      </div>
     </div>
-  </div>
- </div>
+  );
 }
 
 export function PhoneStudio({fr=false}:{fr?:boolean}){
- const [mode,select]=useState(0),[night,after]=useState(false),[step,go]=useState(0);
+ const [mode,select]=useState(0),[night,after]=useState(false),[step,setStep]=useState(0);
+ const [inspect,setInspect]=useState<number|null>(null);
+ function go(next:number){setInspect(null);setStep(next)}
  const t=(en:string,french:string)=>fr?french:en;
  const choice=choices[mode]!;
  // The voice demo above this section measures itself after the first render.
@@ -83,8 +104,8 @@ export function PhoneStudio({fr=false}:{fr?:boolean}){
       {[false,true].map(n=><button type="button" key={String(n)} aria-pressed={night===n} onClick={()=>{after(n);go(0)}}>{n?<Moon size={15}/>:<Sun size={15}/>}{n?t("9 pm","21 h"):t("10 am","10 h")}</button>)}
      </div>
     </div>
-    <Tower night={night} focus={ended?6:atDesk?0:night?4:Math.max(1,5-index)}/>
-    <div className={s.pin} key={mode+"-"+step+"-"+night}><span/>{mode===3?t("Direct line","Ligne dédiée"):t("Office line","Bureau")}</div>
+    <RoutingTower fr={fr} desk={atDesk} connected={accepted} inspect={inspect} setInspect={setInspect}
+      callback={ended && !accepted} direct={mode===3} recipient={person} />
     <div className={s.actor}>
      <div className={s.id}>{ended?<Check size={22}/>:atDesk?<PhoneIncoming size={19}/>:<LyaOrb size={39} state="speaking"/>}
       <div><b>{accepted?t("Connected","En ligne"):ended?t("Callback requested","Rappel demandé"):person}</b>

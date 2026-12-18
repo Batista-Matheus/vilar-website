@@ -1,0 +1,310 @@
+.story {
+  --lime: #b1f33d;
+  --night: #0b171b;
+  position: relative;
+  container-type: inline-size;
+  isolation: isolate;
+  max-width: 590px;
+  width: 100%;
+  margin: auto;
+  color: #f7fbfc;
+  text-align: left;
+  line-height: 1.35;
+}
+.story button, .story a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font: inherit;
+  font-weight: 560;
+  font-size: 13px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color .25s, background .25s, border-color .25s;
+}
+.story :is(button,a):focus-visible {
+  outline: 3px solid #cbff85;
+  outline-offset: 3px;
+}
+.controls, .channels, .result, .details, .speech > span {
+  display: flex;
+  align-items: center;
+}
+.controls {justify-content: space-between; gap: 8px}
+.channels {
+  padding: 4px;
+  border-radius: 24px;
+  border: 1px solid #dcfffa33;
+  background: #03131699;
+}
+.channels button {
+  border-radius: 22px;
+  padding: 0 15px;
+  min-height: 36px;
+  color: #deebed;
+}
+.channels button:hover, .story .play:hover { background: #ffffff15 }
+.channels button[aria-pressed=true] {background: var(--lime); color: #102211}
+.story .play {
+  flex: none;
+  border: 1px solid #ffffff42;
+  border-radius: 50%;
+  height: 42px;
+  width: 42px;
+  background: #06161963;
+}
+.stage {
+  position: relative;
+  aspect-ratio: 100/60;
+  margin: 5px 0;
+  isolation: isolate;
+  overflow-x: clip;
+}
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: -4% -10%;
+  background: linear-gradient(#c1ebe511 1px, transparent 1px),linear-gradient(90deg,#c1ebe511 1px,transparent 1px);
+  background-size: 34px 34px;
+  mask-image: radial-gradient(ellipse at center, black, transparent 72%);
+}
+.room {
+  position: absolute;
+  width: 68%;
+  bottom: -3%;
+  left: 3%;
+  filter: drop-shadow(0 16px 17px #020c1280);
+}
+.room img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: brightness(.81) saturate(.91);
+  transition: filter .85s;
+}
+.stage[data-lit=true] .room img {filter: brightness(1.08) saturate(1.17)}
+/* A suspended fixture over the island lights up on resident confirmation. */
+.light {
+  position: absolute;
+  left: 53%;
+  top: 21%;
+  width: 22%;
+  height: 9%;
+  border-radius: 50%;
+  background: linear-gradient(90deg,#504d46,#a29580 32%,#615951 80%,#3f3931);
+  box-shadow: 0 3px 0 #433f3a,0 4px 6px #161c1d66;
+}
+.light::before, .light::after {
+  content: "";
+  position: absolute;
+  bottom: 61%;
+  left: 12%;
+  height: 165%;
+  width: 1px;
+  background: #aeb8b4;
+  transform-origin: bottom;
+  transform: rotate(28deg);
+}
+.light::after {left: 88%; transform: rotate(-28deg)}
+.light span {
+  position: absolute;
+  width: 35%;
+  height: 35%;
+  top: -122%;
+  left: 32.5%;
+  border-radius: 50%;
+  background: linear-gradient(90deg,#675f56,#b8ab96 48%,#514a40);
+  border-bottom: 2px solid #2b302e;
+  box-shadow: 0 2px 3px #15201d33;
+}
+.light i {
+  position: absolute;
+  inset: 14% 5%;
+  border-radius: inherit;
+  background: #233030;
+  box-shadow: inset 0 2px 2px #101619;
+  transition: background .5s, box-shadow .55s;
+}
+.stage[data-lit=true] .light i {
+  background: #fff9c6;
+  box-shadow: 0 0 6px 1px #fffecd,0 6px 28px 10px #ffbe5785,0 36px 40px 18px #ffac3d6b;
+}
+.speech {
+  position: absolute;
+  top: 5%;
+  left: 0;
+  max-width: 47%;
+  background: #f4f9f5;
+  color: #11272a;
+  padding: 11px 15px 12px;
+  font-weight: 590;
+  font-size: clamp(13px, 2.8cqw, 16px);
+  letter-spacing: -.022em;
+  border-radius: 15px 15px 4px 15px;
+  box-shadow: 0 8px 25px #04171d38;
+  animation: messageIn .45s cubic-bezier(.2,.82,.22,1) both;
+}
+.speech > span {
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #226058;
+  letter-spacing: 0;
+  margin-bottom: 4px;
+}
+.wire {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  fill: none;
+  filter: drop-shadow(0 1px 2px #0a1819a6);
+}
+.wire path {
+  stroke: #c2fd7fa3;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 4 5;
+}
+.wire path + path {
+  stroke: #eaffc7;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: .11 .89;
+  animation: send 2.4s cubic-bezier(.56,.12,.39,.94) infinite;
+}
+.wire circle { fill: var(--lime); stroke: white; stroke-width: .25 }
+.core {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  left: 83%;
+  top: 50%;
+  width: 18%;
+  aspect-ratio: 1;
+  transform: translate(-50%,-50%);
+}
+.core canvas {width: 100%}
+.core::before, .core::after {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  border: 1px solid #a8fce152;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.core::after {
+  inset: -32%;
+  border-color: #d1ffec1f;
+  border-top-color: #a6fa75ad;
+  animation: orbit 8s linear infinite;
+}
+.core b {
+  position: absolute;
+  top: 141%;
+  font-size: 15px;
+  letter-spacing: -.02em;
+  font-weight: 600;
+}
+.result {
+  position: relative;
+  gap: 10px;
+  justify-content: space-between;
+  min-height: 92px;
+  padding: 14px 18px;
+  border: 1px solid #b3eaec38;
+  border-radius: 19px;
+  background: linear-gradient(110deg,#152c2ff5,#0c1b20f7);
+  box-shadow: 0 14px 38px #06101330;
+}
+.details {gap: 13px; animation: update .35s ease-out both}
+.details strong {
+  display: block;
+  font-size: clamp(16px,3.35cqw,20px);
+  font-weight: 610;
+  letter-spacing: -.033em;
+  line-height: 1.18;
+  margin-bottom: 4px;
+}
+.details div > span {display: block; font-size: 13px; color: #c4d5d7; text-wrap: pretty}
+.badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  color: var(--lime);
+  background: #b1f33d10;
+  border: 1px solid #b1f33d34;
+  border-radius: 12px;
+}
+.result :is(a,button) {color: var(--lime); white-space: nowrap; gap: 5px; min-height: 40px}
+.result :is(a,button):hover {color: white}
+.steps {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:10px}
+.steps button {
+  min-height: 50px;
+  position: relative;
+  justify-content: flex-start;
+  padding-top: 13px;
+  color: #acbec2;
+  gap: 5px;
+}
+.track {
+  position: absolute;
+  height: 3px;
+  inset: 9px 0 auto;
+  background: #415759;
+  overflow: hidden;
+  border-radius: 3px;
+}
+.track i {display: block; height: 100%; transform-origin: left}
+.steps [data-past=true] .track i {background: #7da854}
+.steps [data-past=true] svg,.steps [aria-pressed=true] {color: var(--lime)}
+.steps [aria-pressed=true] .track i {background: var(--lime)}
+.story[data-running=true] .steps [aria-pressed=true] i {animation: progress var(--duration) linear both}
+.steps button:hover { color: white }
+.story[data-running=false] :is(.wire path,.core::after) { animation-play-state: paused }
+@keyframes messageIn { from {opacity: 0; transform: translateY(10px) scale(.97)} }
+@keyframes update { from {opacity: 0; transform: translateY(5px)} }
+@keyframes orbit {to {transform: rotate(360deg)}}
+@keyframes send {from {stroke-dashoffset: .11} to {stroke-dashoffset: -1}}
+@keyframes progress {from {transform:scaleX(0)} to {transform:scaleX(1)}}
+@container (max-width: 455px) {
+  .channels button {padding-inline: 10px; font-size: 12px; gap:5px}
+  .story .play { width: 38px; height: 38px }
+  .stage {margin: 12px 0 5px; aspect-ratio: 100/69}
+  .room {width: 70%; left: -1%}
+  .speech {top: 0; max-width: 54%; padding: 8px 11px; font-size: 12px}
+  .speech > span {font-size: 11px; margin-bottom: 2px}
+  .wire {top: 7%}
+  .core {top: 57%}
+  .core b {font-size: 13px}
+  .result {padding: 13px; gap: 8px; min-height: 96px}
+  .details {gap: 9px}
+  .details div > span {font-size: 12px}
+  .badge {width: 32px; height: 34px; border-radius: 10px}
+  .badge svg {width: 17px}
+  .result :is(a,button) {font-size: 12px}
+  .steps button {font-size: 12px; gap: 3px}
+}
+@container (max-width: 390px) {
+  .channels {flex: 1; justify-content: space-between}
+  .channels button {padding-inline: 8px; min-height: 40px; font-size: 12px; flex: 1 0 auto}
+  .channels button svg, .badge {display: none}
+  .steps [data-past=true] svg {display: none}
+  .result {flex-direction: column; align-items: flex-start;justify-content: center;gap: 2px;min-height: 119px}
+  .result :is(a,button) {margin: 0; min-height: 30px}
+}
+@container (max-width: 315px) {
+  .channels button {padding-inline: 5px; font-size: 11px}
+  .speech {max-width: 64%}
+  .stage {margin-top: 12px; aspect-ratio: 100/74}
+  .wire {top: 10%}
+  .core {top: 60%}
+  .steps {gap:5px}
+  .steps button {font-size:11px}
+}
+@media (prefers-reduced-motion: reduce) {
+  .story *, .story *::after {animation:none!important;transition:none!important}
+}

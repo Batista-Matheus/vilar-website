@@ -19,9 +19,12 @@ export function Perpetual({units,change}:{units:number;change:(n:number)=>void})
    window.addEventListener("hashchange",sync);
    return ()=>window.removeEventListener("hashchange",sync);
  },[]);
- const [draft,edit]=useState(String(units)),[hosting,host]=useState("200"),[migration,move]=useState("0");
- useEffect(()=>edit(String(units)),[units]);
- const invalid=draft!==String(units);
+ const [typed,setTyped]=useState<string|null>(null),[hosting,host]=useState("200"),[migration,move]=useState("0");
+ // Keep only incomplete input locally. Valid counts come from the shared calculator.
+ const draft=typed??String(units);
+ const edit=(value:string)=>setTyped(value===String(units)?null:value);
+ const setUnits=(value:number)=>{setTyped(null);change(value)};
+ const invalid=typed!==null;
  const self=plan===2;
  const {upfront,rate,floor,payment,last,monthly,fiveYears}=estimate(units,founding,plan,count);
  const name=self?t("Self-Hosting","Autohébergement"):servicePlans[plan].name;
@@ -99,8 +102,8 @@ export function Perpetual({units,change}:{units:number;change:(n:number)=>void})
  </div>
  </div>
  <div className="perp-panel" id="self-hosting">
- <div className="perp-row"><label htmlFor="lic-count">{t("Units in one building","Logements dans un immeuble")}</label><UnitsInput id="lic-count" units={units} draft={draft} edit={edit} change={change}/></div>
- <input type="range" min={1} max={Math.max(2000,units)} value={units} aria-label={t("Licence units","Logements à inclure")} onChange={e=>{edit(e.target.value);change(+e.target.value)}}/>
+ <div className="perp-row"><label htmlFor="lic-count">{t("Units in one building","Logements dans un immeuble")}</label><UnitsInput id="lic-count" units={units} draft={draft} edit={edit} change={setUnits}/></div>
+ <input type="range" min={1} max={Math.max(2000,units)} value={units} aria-label={t("Licence units","Logements à inclure")} onChange={e=>setUnits(+e.target.value)}/>
  {invalid&&<small role="alert">{t("Enter 1 to 10,000 whole units. Showing ","Entrez de 1 à 10 000 logements. Calcul pour ")}{units}.</small>}
  <div className="perp-options">
  <strong>{t("Choose a licence","Choisissez une licence")}</strong>
@@ -112,7 +115,14 @@ export function Perpetual({units,change}:{units:number;change:(n:number)=>void})
  </button></div>
  <label className="perp-service"><input type="checkbox" checked={founding} onChange={e=>apply(e.target.checked)}/><span>Founding Partner<small>{t("First three approved companies. The building minimum still applies.","Trois premières entreprises approuvées. Le minimum par immeuble reste en vigueur.")}</small></span><span>{cash(self?selfHosted.founding:licence.founding)}<small>/{unit}</small></span></label>
  <div className="perp-methods">{([1,3,6] as const).map(n=><button key={n} aria-pressed={n===count} onClick={()=>pay(n)}>{n===1?t("Pay in full","En entier"):n+t(" months"," mois")}</button>)}</div>
- <div className="perp-bill" aria-live="polite"><small>{name} · {founding?"Founding Partner":self?t("Launch","Lancement"):t("Standard","Tarif courant")}</small><small>{t("Licence total","Total de la licence")} · {units} × {cash(rate)} {upfront===floor&&t("· Building minimum","· Minimum par immeuble")}</small><b data-testid="licence">{cash(upfront)}</b>{schedule}</div>
+ <div className="perp-bill" aria-live="polite">
+   <small>{name} · {founding?"Founding Partner":self?t("Launch","Lancement"):t("Standard","Tarif courant")}</small>
+   <small>
+     {t("Licence total","Total de la licence")} · {units} × {cash(rate)}
+     {upfront===floor && <> <span className="inline-block">· {t("Building minimum","Minimum par immeuble")} {cash(floor)}</span></>}
+   </small>
+   <b data-testid="licence">{cash(upfront)}</b>{schedule}
+ </div>
  {self&&<>
  <div className="perp-self">
  <strong>{t("Your costs from month 13","Vos frais dès le 13ᵉ mois")}</strong>

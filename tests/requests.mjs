@@ -41,6 +41,7 @@ db=false;assert.equal((await POST(request({...data,intent:"fr"}))).status,200);
 mail=false;assert.equal((await POST(request({...data,intent:"licence"}))).status,503);
 db=true;assert.equal((await POST(request({...data,intent:"quote"}))).status,200);
 for(const [event,code] of [["demo",204],["personal@example.invalid",400]])assert.equal((await measure(new Request(origin+"/api/interest",{method:"POST",headers:{origin},body:event}))).status,code);
-assert.deepEqual([total(200,3),total(200,4),total(80,4),total(200,4,true)],[850,990,649,1090]);
+// Lya, Lya Pro and Vilar OS are the three published subscription tiers.
+assert.deepEqual([total(200,0),total(200,1),total(200,2),total(80,2)],[298,590,990,396]);
 console.log("PASS · lead handling, failure paths, duplicate submissions, interest events and CAD pricing");
 
