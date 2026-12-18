@@ -12,25 +12,29 @@ const choices=[
  {icon:PhoneIncoming,en:"Dedicated Line",fr:"Ligne dédiée",body:"Give residents a direct number for Lya. The office keeps its existing line and calls.",bodyFr:"Donnez aux locataires un numéro direct pour joindre Lya. Le bureau conserve sa ligne et ses appels."}
 ];
 
-function RoutingTower({ fr, desk, connected, callback, direct, recipient, inspect, setInspect }: {
+// The tower marks fixed locations. The person answering can change during a handoff.
+const towerRoles = {
+  en: ["Resident", "Head office", "Building manager"],
+  fr: ["Locataire", "Siège social", "Gestionnaire"],
+} as const;
+
+function RoutingTower({ fr, desk, connected, callback, direct, inspect, setInspect }: {
   fr: boolean;
   desk: boolean;
   connected: boolean;
   callback: boolean;
   direct: boolean;
-  recipient: string;
   inspect: number | null;
   setInspect: (index: number | null) => void;
 }) {
-  const office = fr ? "Bureau" : "Office desk";
-  const unit = fr ? "Logement 604" : "Unit 604";
-  const labels = [unit, desk || callback ? (fr ? "Gestionnaire" : "Building manager") : recipient, office];
-  const target = desk ? 2 : 1;
+  const labels = towerRoles[fr ? "fr" : "en"];
+  const target = desk ? 1 : 2;
   const active = inspect ?? (connected ? 0 : target);
-  const [x1, y1] = towerPins[0], [x2, y2] = towerPins[target];
-  const route = desk
-    ? `M${x1} ${y1} C 24 43, 19 63, ${x2} ${y2}`
-    : `M${x1} ${y1} C 81 52, 82 23, ${x2} ${y2}`;
+  const destination = active === 0 ? target : active;
+  const [x1, y1] = towerPins[0], [x2, y2] = towerPins[destination];
+  const route = destination === 1
+    ? `M${x1} ${y1} C 81 52, 82 23, ${x2} ${y2}`
+    : `M${x1} ${y1} C 24 43, 19 63, ${x2} ${y2}`;
   const line = direct ? (fr ? "Ligne dédiée" : "Direct line") : (fr ? "Ligne du bureau" : "Office line");
   return (
     <div className={s.scene} role="group" aria-label={fr ? "Trajet de l’appel" : "Call route"}>
@@ -38,7 +42,7 @@ function RoutingTower({ fr, desk, connected, callback, direct, recipient, inspec
         onSelect={i => setInspect(i === inspect ? null : i)}>
         <svg className={s.signal} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <path d={route} />
-          {!callback && !connected && <path d={route} pathLength="1" className={s.pulse} />}
+          {!callback && !connected && destination === target && <path d={route} pathLength="1" className={s.pulse} />}
         </svg>
       </ModelDiorama>
       <div className={s.pin} aria-live="polite">
@@ -75,15 +79,16 @@ export function PhoneStudio({fr=false}:{fr?:boolean}){
  },[]);
  const desk=mode===1||mode===2&&!night;
  const deskOnly=mode===2&&!night;
- const roles=night?[t("On-call staff","Équipe de garde"),t("Building manager","Gestionnaire"),t("Backup manager","Gestionnaire de relève")]:
- [t("Building manager","Gestionnaire"),t("Backup manager","Gestionnaire de relève"),t("On-call staff","Équipe de garde")];
- const people=desk?[t("Office desk","Bureau"),...(deskOnly?[]:roles)]:roles;
+ const [,headOffice,manager]=towerRoles[fr?"fr":"en"];
+ const onCall=t("On-call staff","Équipe de garde"),backup=t("Backup manager","Gestionnaire de relève");
+ const roles=night?[onCall,manager,backup]:[manager,backup,onCall];
+ const people=desk?[headOffice,...(deskOnly?[]:roles)]:roles;
  const accepted=step<0,index=accepted?-step-1:step,ended=accepted||index===people.length,atDesk=desk&&index===0;
  const person=people[index];
  const intro=t("A resident in Unit 604 needs a repair.","Un locataire du 604 demande une réparation.");
  const info=accepted?t("The resident is now speaking with the person who accepted the call.","Le locataire parle maintenant à la personne qui a accepté l’appel."):
    ended?t("No one accepted. The manager sees a request to call back.","Personne n’a accepté. Le gestionnaire voit une demande de rappel."):
-   atDesk?t("The office rings first. Take the call or let it ring out.","Le téléphone du bureau sonne. Répondez ou laissez sonner."):
+   atDesk?t("Head office rings first. Take the call or let it ring out.","Le téléphone du siège social sonne. Répondez ou laissez sonner."):
    t("“Unit 604 needs a repair. Press 1 to take the call or 2 to pass it on.”","« Le logement 604 a besoin d’une réparation. Faites le 1 pour accepter ou le 2 pour passer au suivant. »");
  return <section className={s.studio} id="phone-routing" aria-label={t("Phone routing","Acheminement des appels")}>
   <div className={s.wrap}>
@@ -105,7 +110,7 @@ export function PhoneStudio({fr=false}:{fr?:boolean}){
      </div>
     </div>
     <RoutingTower fr={fr} desk={atDesk} connected={accepted} inspect={inspect} setInspect={setInspect}
-      callback={ended && !accepted} direct={mode===3} recipient={person} />
+      callback={ended && !accepted} direct={mode===3} />
     <div className={s.actor}>
      <div className={s.id}>{ended?<Check size={22}/>:atDesk?<PhoneIncoming size={19}/>:<LyaOrb size={39} state="speaking"/>}
       <div><b>{accepted?t("Connected","En ligne"):ended?t("Callback requested","Rappel demandé"):person}</b>
