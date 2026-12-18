@@ -14,7 +14,7 @@ const productLinks: FooterLink[] = [
 ];
 
 const companyLinks: FooterLink[] = [
-  { href: "/compare", label:"Compare" },
+  { href: "/security", label: "Security" },
   { href: "/about", label: "About Vilar" },
   { href: "/pilot", label: "30-Day Pilot" },
   { href: "/pricing#licence", label: "Perpetual licence" },
@@ -26,7 +26,6 @@ const companyLinks: FooterLink[] = [
 const legalLinks: FooterLink[] = [
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },
-  { href: "/security", label: "Security" },
 ];
 
 const linkClass = "inline-block py-1.5 transition-colors hover:text-[#FAFAFA]";

@@ -137,13 +137,7 @@ function reply(q: string) {
       "Compare plans",
     ];
   }
-  if (/compare|condo control|rentcafe|building stack/.test(t))
-    return [
-      "Bring one work request to both demos. Follow who receives it, who can see its status and how the resident hears back.",
-      "/compare",
-      "Open comparison",
-    ];
-  if (/demo|booking|meeting|walkthrough/.test(t))
+  if (/demo|booking|meeting|walkthrough|compare|condo control|rentcafe|building stack/.test(t))
     return [
       "Use your work email to get seven days of demo access. I’ll walk you through a sample repair, and then you can explore on your own.",
       "/demo",
@@ -167,7 +161,7 @@ export function recording([copy,href]: string[]) {
     if (copy.startsWith("Lya Pro ") && copy.includes("590.00") && copy.includes("for 200 units")) return "pro200";
     return "pricing";
   }
-  return ({"/residents":"resident","/pricing#licence":"licence","/pilot":"pilot","/#decisions":"approval","/compare":"compare","/demo":"demo"} as Record<string,string>)[href] || "help";
+  return ({"/residents":"resident","/pricing#licence":"licence","/pilot":"pilot","/#decisions":"approval","/demo":"demo"} as Record<string,string>)[href] || "help";
 }
 const subscribe = () => () => {};
 const server = () => false;

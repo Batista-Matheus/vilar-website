@@ -99,7 +99,6 @@
 
 @media(min-width:1024px){.v-hero[data-topic*="Ledger"] > .relative>.grid>div:last-child{order:-1}}
 /* Contractor check-in */
-.v-hero[data-topic*="Vendors"] .v-arch{background:repeating-linear-gradient(115deg,transparent 0 14px,#fff1 15px,transparent 16px 36px) right/24% 100% no-repeat,radial-gradient(circle at 79% 35%,#475338,#121b1a 44%,#0a0f12)}
 .pass-hanger{max-width:330px;margin:auto;padding-top:34px;transform-origin:50% 0;animation:passSwing 1.8s ease-out}
 @keyframes passSwing{0%{transform:rotate(8deg)}38%{transform:rotate(-4deg)}70%{transform:rotate(1.6deg)}}
 .pass-card{background:linear-gradient(140deg,#fff,#e5ebe5);color:#162120;padding:0 23px 22px;border-radius:21px;box-shadow:0 21px 45px #02090388,inset 0 -3px #c4cec5;position:relative}

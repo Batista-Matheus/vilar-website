@@ -1,4 +1,3 @@
-import {Compare} from "@/components/growth/compare";
 import {DemoPage} from "@/components/demo/demo-page";
 import {notFound} from "next/navigation";
 import {FrenchSection} from "@/components/growth/french-section";
@@ -15,7 +14,6 @@ export async function generateMetadata({params}:Props){
 export default async function Page({params}:Props){
  const {section}=await params;
  if(!Object.hasOwn(frenchPages,section))notFound();
- if(section==="compare")return <Compare fr/>;
  if(section==="demo")return <DemoPage fr preview={process.env.VERCEL_ENV==="preview"&&!process.env.SUPABASE_SERVICE_ROLE_KEY}/>;
  return <FrenchSection key={section} slug={section} page={frenchPages[section]}/>;
 }
