@@ -6,6 +6,12 @@ const positions = {
   garage: [[46, 61], [69, 32], [79, 66]],
 } as const;
 
+// Both Vilar OS and the call simulator use these labels in tower pin order.
+export const towerRoles = {
+  en: ["Resident", "Head office", "Building manager"],
+  fr: ["Locataire", "Siège social", "Gestionnaire"],
+} as const;
+
 type DioramaProps = {
   model: keyof typeof positions;
   labels: readonly string[];
