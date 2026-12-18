@@ -26,18 +26,18 @@ const products=[
 ];
 export function publicFacts(question:string,previous:string){
  const n=count(question)||count(previous);
- const prices=tiers.map((t,i)=>[t.name,dollars(t.rate/100)+" / unit / month",t.features,n?dollars(total(n,i))+" for "+n+" units monthly":""]);
+ const prices=tiers.map((t,i)=>[t.name,dollars(t.rate/100)+" / unit / month",t.features,"Monthly minimum per building "+dollars(t.min/100),n?dollars(total(n,i))+" for "+n+" units monthly or "+dollars(total(n,i,true))+" prepaid annually":""]);
  const modules=extras.map(([name,rate])=>[name,dollars(rate/100),n?dollars(rate*n/100)+" monthly":""]);
  const named=[/turnover|remise en état/i,/compliance|conform/i,/vilar access|intercom|interfone|door access|contrôle d.accès/i,/parking|locker|stationnement|estacionamento|casier/i];
  const selected=(q:string)=>named.flatMap((re,i)=>re.test(q)?[i]:[]);
  const now=selected(question);
  const picks=!now.length&&count(question)?selected(previous):now;
- const service=servicePlans.map((v,i)=>[v.name,dollars(v.rate/100)+" per unit monthly, minimum "+dollars(v.min/100)+"/mo",n?dollars(estimate(n,false,i===0?0:1,1).monthly/100)+" per month for "+n+" units":""]);
+ const service=servicePlans.map((v,i)=>[v.name,dollars(v.rate/100)+" per unit monthly, minimum "+dollars(v.min/100)+"/mo",n?dollars(estimate(n,false,i===0?0:1,1).monthly/100)+" per month for "+n+" units or "+dollars(estimate(n,false,i===0?0:1,1).yearly/100)+" prepaid annually":""]);
  return [...products,
- "Subscription catalogue, Canadian dollars before tax, hardware and usage. Use exact totals below, do not invent discounts. "+JSON.stringify(prices),
+ "Subscription catalogue, Canadian dollars before tax, hardware and usage. Subscriptions include two free months when prepaid annually (10x monthly including add-ons). Apply the minimum per building before add-ons. Use exact totals below, do not invent discounts. "+JSON.stringify(prices),
  "Only Lya Pro offers optional modules at these additional monthly rates per unit. All four are included in Vilar OS. "+JSON.stringify(modules),
- n?"For "+n+" units, Lya Pro with all four add-ons costs "+dollars(modular(n,[0,1,2,3]))+" monthly. "+(picks.length?"Lya Pro including "+picks.map(i=>extras[i][0]).join(" + ")+" costs "+dollars(modular(n,picks))+" monthly.":""):"",
- "Perpetual options are separate. Permanent and Permanent Pro each cost "+dollars(licence.standard/100)+" per unit once with "+dollars(licence.floor/100)+" building minimum. Includes first 12 months of service. Pay in full or 3 or 6 instalments. "+(n?"Standard licence for "+n+" units costs "+dollars(estimate(n,false,0,1).upfront/100)+". ":"")+"Services from month 13: "+JSON.stringify(service),
- "Self-Hosting launch licence "+dollars(selfHosted.launch/100)+" per unit, minimum "+dollars(selfHosted.floor/100)+". Own compatible server and migration required to run independently from month 13. Check the licence calculator for options."
+ n?"For "+n+" units, Lya Pro with all four add-ons costs "+dollars(modular(n,[0,1,2,3]))+" monthly. "+(picks.length?"Lya Pro including "+picks.map(i=>extras[i][0]).join(" + ")+" costs "+dollars(modular(n,picks))+" monthly or "+dollars(modular(n,picks,true))+" prepaid annually.":""):"",
+ "Perpetual options are separate. Permanent and Permanent Pro each cost "+dollars(licence.standard/100)+" per unit once with "+dollars(licence.floor/100)+" building minimum. Includes first 12 months of service. Pay in full or 3 or 6 instalments. Annual managed prepayment covers 12 months for the cost of 9 from month 13. Founding Partner applies only to these two managed licences, CAD $44.95 per unit for first 3 approved companies, same building minimum. "+(n?"Standard licence for "+n+" units costs "+dollars(estimate(n,false,0,1).upfront/100)+". ":"")+"Services from month 13: "+JSON.stringify(service),
+ "Self-Hosting (no founding discount) licence "+dollars(selfHosted.standard/100)+" per unit, minimum "+dollars(selfHosted.floor/100)+". Own compatible server and migration required to run independently from month 13. Customer covers migration, server, backups, security and external phone and AI fees. No obligatory monthly Vilar charge after year 1. Check the calculator for optional services."
  ].join("\n");
 }

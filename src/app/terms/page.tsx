@@ -1,5 +1,5 @@
-import {managedPricing} from "@/lib/permanent";
-import {tiers} from "@/lib/rates";
+import {managedPricing,selfPricing,optionalServices} from "@/lib/permanent";
+import {tiers,billingTerms} from "@/lib/rates";
 import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/page-hero";
 
@@ -22,14 +22,14 @@ const sections = [
           exclusive of applicable taxes) includes:
         </p>
         <ul className="mt-3 list-disc space-y-2 pl-5">
-          {tiers.map(t=><li key={t.name}>{t.name} at CAD ${(t.rate/100).toFixed(2)} per unit per month.</li>)}
+          {tiers.map(t=><li key={t.name}>{t.name} at CAD ${(t.rate/100).toFixed(2)} per unit per month, CAD {t.min/100} monthly minimum.</li>)}
           <li>Optional Lya Pro modules are billed per unit. Enterprise pricing is set by quote.</li>
         </ul>
         <p>
-          All subscriptions are subject to applicable provincial and federal taxes (HST/GST). Exact
+          {billingTerms()} All subscriptions are subject to applicable provincial and federal taxes (HST/GST). Exact
           fees, unit counts, and term length are set in the Order Form or
           Customer Agreement.
-        </p><p>The perpetual licence calculator is an indicative proposal for one property. {managedPricing()} The Founding Partner rate of $44.95 per unit is for the first three approved companies, with the same building minimum.</p><p>Self-Hosting is a separate licence at CAD $74.95 per unit at launch (regularly $89.95) or $69.95 for the first three approved Founding Partner companies. A $7,495 minimum applies per building at every rate. Year one is included. From month 13, you run the paid-up version on your compatible server with no mandatory monthly Vilar fee. You cover infrastructure, backups, security and recovery. Optional services include annual updates at 10% of the licence paid, technical support from $299 per month, Lya AI at $0.50 per unit per month and AI Phone Triage with Vilar Access at $0.30 per unit per month with a voice allowance. Additional training costs $150 per hour. Installation, migration, equipment and custom work require a separate quote. Existing agreements retain their terms. Confirm any change of licence by written quote.</p><p>Service allowances, overages, annual adjustments, extra units and any equipment, installation or custom work are confirmed by quote. Availability depends on technical validation. A separate signed agreement defines the licensed version, payment schedule, hosting, migration and any optional services.
+        </p><p>The perpetual licence calculator is an indicative proposal for one property. {managedPricing()} The Founding Partner rate of $44.95 per unit is for the first three approved companies, with the same building minimum.</p><p>{selfPricing()} {optionalServices()} Existing agreements retain their terms. Confirm any change of licence by written quote.</p><p>Service allowances, overages, annual adjustments, extra units and any equipment, installation or custom work are confirmed by quote. Availability depends on technical validation. A separate signed agreement defines the licensed version, payment schedule, hosting, migration and any optional services.
         </p>
       </>
     ),

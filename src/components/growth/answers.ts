@@ -1,6 +1,6 @@
-import { tiers, total } from "@/lib/rates";
+import { tiers, total, billingTerms } from "@/lib/rates";
 
-import { managedPricing } from "@/lib/permanent";
+import { managedPricing, selfPricing, optionalServices } from "@/lib/permanent";
 
 type Text = [string, string];
 type Topic = { label: Text; items: { q: Text; a: Text }[] };
@@ -43,8 +43,8 @@ export const topics: Topic[] = [
       },
       {
         q: ["How is the monthly subscription calculated?", "Comment calcule-t-on l’abonnement mensuel?"],
-        a: ["Multiply the unit count by the plan rate and selected add-ons. For 100 units, Lya costs CAD $"+total(100,0)+", Lya Pro $"+total(100,1)+" and Vilar OS $"+total(100,2)+" per month before tax.",
-            "Multipliez le nombre de logements par le tarif et les options. Pour 100 logements, Lya coûte "+total(100,0)+" $, Lya Pro "+total(100,1)+" $ et Vilar OS "+total(100,2)+" $ CA par mois avant taxes."],
+        a: [billingTerms()+" For 100 units, Lya costs CAD $"+total(100,0)+", Lya Pro $"+total(100,1)+" and Vilar OS $"+total(100,2)+" per month before tax.",
+            billingTerms(true)+" Pour 100 logements, Lya coûte "+total(100,0)+" $, Lya Pro "+total(100,1)+" $ et Vilar OS "+total(100,2)+" $ CA par mois avant taxes."],
       },
       {
         q: ["How do the plans compare?", "Quel forfait choisir?"],
@@ -53,11 +53,11 @@ export const topics: Topic[] = [
       },
       {
         q: ["What does Self-Hosting cost?", "Combien coûte l’autohébergement?"],
-        a: ["Self-Hosting is a separate licence at CAD $74.95 per unit at launch (regularly $89.95) or $69.95 for the first three approved Founding Partner companies. A $7,495 minimum applies per building at every rate. Year one is included. From month 13, you run the paid-up version on your compatible server with no mandatory monthly Vilar fee. You cover your own hosting and migration.", "La licence distincte d’autohébergement coûte 74,95 $ CA par logement au lancement (tarif courant de 89,95 $) ou 69,95 $ pour les trois premières entreprises approuvées au programme Founding Partner. Le minimum de 7 495 $ par immeuble s’applique à tous les tarifs. La première année est incluse. Dès le 13ᵉ mois, vous exploitez la version acquise sur votre serveur compatible sans mensualité obligatoire à Vilar. Vous assumez les frais d’hébergement et de migration."],
+        a: [selfPricing(),selfPricing(true)],
       },
       {
         q: ["Which Self-Hosting services are optional?", "Quels services sont facultatifs en autohébergement?"],
-        a: ["Optional services include annual updates at 10% of the licence paid, technical support from $299 per month, Lya AI at $0.50 per unit per month and AI Phone Triage with Vilar Access at $0.30 per unit per month with a voice allowance. Additional training costs $150 per hour. Installation, migration, equipment and custom work require a separate quote.", "Les options comprennent les mises à jour annuelles à 10 % du prix payé pour la licence, le soutien technique dès 299 $ par mois, Lya AI à 0,50 $ par logement par mois et le triage téléphonique par IA avec Vilar Access à 0,30 $ par logement par mois avec un quota de minutes. La formation supplémentaire coûte 150 $ l’heure. Installation, migration, équipement et travaux sur mesure sur devis."],
+        a: [optionalServices(),optionalServices(true)],
       },
       {
         q: ["Is there a perpetual licence?", "Offrez-vous une licence perpétuelle?"],

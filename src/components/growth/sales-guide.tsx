@@ -7,8 +7,8 @@ import {
   cad,
   moduleRates,
   subscription,
-  monthlyCents,
 } from "@/lib/lya-pricing";
+import { bill } from "@/lib/rates";
 import { names } from "../pricing/products.json";
 import { useBooking } from "@/components/booking/booking-context";
 import Link from "next/link";
@@ -49,7 +49,7 @@ function reply(q: string) {
   const picks = moduleRates.filter((m) => all || patterns[m.slug].test(t));
   const app = /resident(?:s[’']?)? app|tenant app|resident portal/.test(t);
   if (app && !picks.length && !/all |other |list /.test(t)) {
-    const n = Number(match?.[1]) || 1;
+    const n = Number(match?.[1]) || 100;
     return ["The full Resident App is included at no extra charge with Lya Pro ("+estimate(1,n)+") and Vilar OS ("+estimate(2,n)+") per month for "+n+(n===1?" unit":" units")+", before tax. The entry-level Lya plan covers phone, SMS and email.", "/residents","Explore the Resident App"];
   }
   if (
@@ -58,14 +58,14 @@ function reply(q: string) {
       t,
     )
   ) {
-    const units = Number(match?.[1]) || 1;
+    const units = Number(match?.[1]) || 100;
     const modules = picks.length ? picks : moduleRates;
     const lines = modules.map((m) => m.en + " " + cad(m.cents)).join(", ");
     const pro = subscription(
       1,
       picks.map((m) => m.slug),
     );
-    const saving = (pro.rate - monthlyCents[2]) * units;
+    const saving = bill(units,1,pro.extraCents) - bill(units,2);
     const comparison =
       saving > 0
         ? " Vilar OS saves " + cad(saving) + " per month."
@@ -85,7 +85,7 @@ function reply(q: string) {
       ];
     const cost = picks.length
       ? " Lya Pro with this selection costs " +
-        cad(pro.rate * units) +
+        cad(bill(units,1,pro.extraCents)) +
         " per month for " +
         units +
         (units === 1 ? " unit." : " units.") +
@@ -117,8 +117,8 @@ function reply(q: string) {
       "/#decisions",
       "Try a decision",
     ];
-  if (match || /pric|cost|how much|plan|monthly|lya|vilar os/.test(t)) {
-    const units = Number(match?.[1]) || 1;
+  if (match || /annual|yearly|pric|cost|how much|plan|monthly|lya|vilar os/.test(t)) {
+    const units = Number(match?.[1]) || 100;
     const index = /vilar os/.test(t)
       ? 2
       : /lya pro/.test(t)
@@ -126,13 +126,14 @@ function reply(q: string) {
         : /lya/.test(t)
           ? 0
           : -1;
-    const prices = names.map((name, i) => name + " " + estimate(i, units));
+    const annual = /annual|yearly|per year/.test(t);
+    const prices = names.map((name, i) => name + " " + cad(bill(units,i,0,annual)));
     return [
       (index < 0 ? prices.join(", ") : prices[index]) +
-        " per month for " +
+        (annual ? " per prepaid year for " : " per month for ") +
         units +
         (units === 1 ? " unit" : " units") +
-        ", before tax, optional modules and usage charges.",
+        ", before tax, optional modules and usage charges. Building minimums apply. Prepay 10 months for a full year.",
       "/pricing",
       "Compare plans",
     ];
@@ -149,19 +150,9 @@ function reply(q: string) {
     "Explore pricing",
   ];
 }
-// Select a fixed recording from the answer, never send questions to a voice service.
-export function recording([copy,href]: string[]) {
-  if (href === "/pricing#modules") {
-    if (copy.includes("for 100 units") && copy.includes("545.00") && copy.includes("50.00")) return "all100";
-    if (copy.includes("intercom hardware") && !/compliance|turnovers|parking/i.test(copy)) return "access";
-    return "modules";
-  }
-  if (href === "/pricing") {
-    if (copy.startsWith("I can answer")) return "help";
-    if (copy.startsWith("Lya Pro ") && copy.includes("590.00") && copy.includes("for 200 units")) return "pro200";
-    return "pricing";
-  }
-  return ({"/residents":"resident","/pricing#licence":"licence","/pilot":"pilot","/#decisions":"approval","/demo":"demo"} as Record<string,string>)[href] || "help";
+export function recording([,href]: string[]) {
+  if (href.startsWith("/pricing") || href==="/residents") return null;
+  return ({"/pilot":"pilot","/#decisions":"approval","/demo":"demo"} as Record<string,string>)[href] || "help";
 }
 const subscribe = () => () => {};
 const server = () => false;
@@ -190,6 +181,7 @@ export function SalesGuide() {
   const previous=useRef("");
   const [busy,wait]=useState(false);
   const [custom,record]=useState<string|null|undefined>(undefined);
+  const speech=useRef<SpeechSynthesisUtterance|null>(null);
   const player = useRef<HTMLAudioElement|null>(null);
   useEffect(() => {
     const stopHidden = () => { if (document.hidden) stop(); };
@@ -198,6 +190,7 @@ export function SalesGuide() {
       document.removeEventListener("visibilitychange",stopHidden);
       mic.current?.abort();
       mic.current = null;
+      if (speech.current) { speech.current=null; window.speechSynthesis.cancel(); }
       player.current?.pause();
       player.current = null;
       pending.current?.abort();pending.current=null;
@@ -207,6 +200,7 @@ export function SalesGuide() {
     pending.current?.abort();pending.current=null;wait(false);
     mic.current?.abort();
     mic.current = null;
+    if (speech.current) { speech.current=null; window.speechSynthesis.cancel(); }
     player.current?.pause();
     player.current = null;
     mode("idle");
@@ -215,7 +209,23 @@ export function SalesGuide() {
     if (!window.Audio) return;
     warn("");
     player.current?.pause();
-    const clip = new Audio(src||"/lya-audio/"+recording(response)+".mp3");
+    // Read the current calculator output instead of quoting outdated recordings.
+    // Only fixed catalogue text and counts are used here, never the visitor’s question.
+    const guide=recording(response);
+    if(!src && !guide){
+      if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){
+        warn("Audio unavailable. Read Lya’s answer above.");
+        return;
+      }
+      const line=new SpeechSynthesisUtterance(response[0].replace(/Lya/g,"Lia"));
+      line.lang="en-CA";
+      speech.current=line;
+      line.onend=line.onerror=()=>{if(speech.current===line){speech.current=null;mode("idle")}};
+      mode("speaking");
+      window.speechSynthesis.speak(line);
+      return;
+    }
+    const clip = new Audio(src||"/lya-audio/"+guide+".mp3");
     player.current = clip;
     const failed = () => {
       if(player.current !== clip)return;

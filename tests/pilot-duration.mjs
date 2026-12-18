@@ -20,6 +20,6 @@ assert.equal(daysLeft(existing,"2027-01-16"),30);
 const data=fromAPI({inbox:[],records:[{id:"lead-old",kind:"lead",created_at:fresh.start,body:fresh,revision:1}],traffic:[],email:"qa@example.invalid"});
 assert.equal(duration(data.leads[0]),60);
 assert.equal(price("Complete",100),649);
-assert.equal(price("Lya Pro",100),295);
-assert.equal(price("Vilar OS",100),495);
+assert.equal(price("Lya Pro",100),349);
+assert.equal(price("Vilar OS",100),595);
 console.log("PASS new pilot, checkpoint, Toronto calendar, existing access, tracking-only pilot and legacy quotes");
