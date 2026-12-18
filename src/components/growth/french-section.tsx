@@ -1,4 +1,5 @@
 "use client";
+import { PhoneStudio } from "./phone-studio";
 import { LyaOrb } from "../brand/lya-orb";
 import { ResidentStory } from "@/components/home/resident-story";
 import { BuildingMonitor } from "@/components/home/building-monitor";
@@ -54,7 +55,8 @@ export function FrenchSection({
               <button className="g-fill" onClick={() => openBooking("fr")}>
                 Demander un essai
               </button>
-              <a href="#example">
+              {slug==="platform"&&<Link href="/fr/ask-lya#phone-routing">Acheminement des appels</Link>}
+              <a href={slug==="ask-lya"?"#phone-routing":"#example"}>
                 {slug === "pilot" ? "Voir les étapes" : "Explorer"}
               </a>
             </div>
@@ -66,6 +68,7 @@ export function FrenchSection({
           )}
         </div>
       </section>
+      {slug === "ask-lya" && <PhoneStudio fr />}
       {slug === "residents" && <ResidentStory fr detail />}
       {slug === "platform" && <BuildingMonitor fr detail />}
       <section id="example" className="g-piece g-paper scroll-mt-16">
