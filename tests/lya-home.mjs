@@ -32,7 +32,7 @@ for (const lang of ["en","fr"]) {
  assert.ok(data.indexOf("moov")<data.indexOf("mdat"));
  const track=read("public/film/how-it-works-"+lang+".vtt");
  assert.equal(track.split("-->").length,17);
- for (const key of ["604","804","480","150","Sam"]) assert.ok(track.includes(key));
+ for (const key of ["604","804","480","150","Alex"]) assert.ok(track.includes(key));
  assert.match(track, lang==="en" ? /building manager on call/ : /gestionnaire de garde/);
  assert.match(track, lang==="en" ? /job only/ : /réparation seulement/);
  assert.match(track, lang==="en" ? /dishwasher/ : /lave-vaisselle/);
