@@ -10,7 +10,7 @@
 .motion-scene :is(button,a):focus-visible,.resident-phone :focus-visible,.demo-bar :focus-visible{outline:3px solid #5aacff;outline-offset:3px}
 @keyframes sceneIn{from{opacity:0;transform:translateY(12px)}}
 @keyframes riseInk{from{opacity:0;transform:scale(1.2) rotate(4deg)}}
-.in-pop,.flow-ticket,.call-copy q,.call-copy strong,.call-outcome,.pass-time,.trust-hub,.phone-notice,.demo-stage iframe{animation:sceneIn .45s both}
+.in-pop,.call-copy q,.call-copy strong,.call-outcome,.pass-time,.trust-hub,.phone-notice,.demo-stage iframe{animation:sceneIn .45s both}
 /* Lobby */
 .v-hero[data-topic*="Vilar Access"] .v-arch{background:linear-gradient(90deg,#080e10ef,#0b1013bd 42%,#0b101325 76%),url(/experience/lobby.webp) center/cover}
 .entry-dock{width:min(306px,100%);margin:auto;padding:16px 19px 19px;border:1px solid #899192;border-radius:32px;background:linear-gradient(128deg,#414749,#171e20 30%,#1c2223 65%,#343839);box-shadow:inset 0 0 0 4px #181b1daf,0 0 0 3px #101213,0 24px 54px #0008}
@@ -50,30 +50,6 @@
 .call-outcome i,.paper-unit i{background:#b1f33d;width:7px;height:7px;border-radius:50%}
 .call-outcome i.urgent{background:#ff956e;box-shadow:0 0 12px #ff8166}
 .call-outcome b{color:#beff68}
-/* Automation routing */
-.v-hero[data-topic*="Automations"] .v-arch{background:radial-gradient(ellipse at 50% 74%,#203f43,transparent 52%),radial-gradient(#d5ebe514 1px,transparent 1px) 50% 50%/20px 20px,#0d1519}
-.v-hero[data-topic*="Automations"] > .relative > .grid{display:flex;flex-direction:column;text-align:center;gap:48px}
-.v-hero[data-topic*="Automations"] > .relative > .grid>div{width:100%}
-.v-hero[data-topic*="Automations"] p.max-w-xl{margin-inline:auto;max-width:710px}
-.v-hero[data-topic*="Automations"] .v-actions{justify-content:center}
-.flow-map{display:grid;grid-template-columns:185px 1fr 104px 1fr 255px;max-width:940px;align-items:center;margin:auto}
-.flow-source{display:grid;gap:15px}
-.flow-source button{height:54px;display:flex;align-items:center;gap:12px;text-align:left;padding:0 18px;background:#121d21;border:1px solid #ffffff36;border-radius:14px;font-size:15px;transition:.25s}
-.flow-source button:hover{border-color:#b1f33d}
-.flow-source button[aria-pressed=true]{background:#b1f33d;color:#0e1c13;border-color:transparent;font-weight:600}
-.flow-wire svg{width:100%;height:200px;fill:none;stroke:#456260;stroke-width:1.5px}
-.flow-wire path{vector-effect:non-scaling-stroke}
-.flow-wire .chosen{stroke:#affb58;stroke-width:2.5px;stroke-dasharray:7 8;animation:routeTrace 1.15s linear 4}
-@keyframes routeTrace{to{stroke-dashoffset:-90}}
-.flow-core{position:relative;display:grid;place-items:center;border:1px solid #b2ffe051;border-radius:50%;aspect-ratio:1;background:#0d191f;box-shadow:0 0 40px #85e6c627}
-.flow-core strong{position:absolute;top:105%;font-size:14px}
-.flow-ticket{background:#f3f6ef;padding:20px 22px;border-radius:17px;text-align:left;color:#132220;box-shadow:0 16px 34px #0002}
-.flow-ticket div,.flow-ticket small,.flow-ticket a{display:flex;align-items:center;gap:8px;font-weight:550;font-size:14px}
-.flow-ticket div{color:#476927}
-.flow-ticket strong{display:block;margin:20px 0 4px;font-size:20px;letter-spacing:-.035em}
-.flow-ticket small{color:#53605d;font-weight:400}
-.flow-ticket a{margin-top:18px;border-top:1px dashed #b9c5be;padding-top:14px;justify-content:space-between}
-.flow-ticket a:hover{color:#426416}
 /* Compliance */
 .v-hero[data-topic*="Compliance"] .v-arch{background:radial-gradient(ellipse at 72% 32%,#36526a,transparent 54%),linear-gradient(120deg,#0c131b,#172630)}
 .paper-desk{max-width:422px;margin:auto;padding:14px;isolation:isolate}
@@ -202,19 +178,6 @@
  .demo-bar>div{margin-inline:auto}
 }
 @media(max-width:740px){
- .v-hero[data-topic*="Automations"] > .relative > .grid{gap:30px}
- .flow-map{grid-template-columns:1fr;justify-items:center}
- .flow-source{display:flex;gap:6px;width:100%;max-width:420px}
- .flow-source button{flex:1;flex-direction:column;justify-content:center;text-align:center;gap:5px;line-height:1.15;font-size:12px;height:68px;padding:4px}
- .flow-core{width:88px}
- .flow-core strong{left:112%;top:38%}
- .flow-wire{height:34px;justify-self:stretch;position:relative;margin:0 16.66%}
- .flow-wire svg{height:100%;transform:rotate(90deg);display:none}
- .flow-wire:before{content:"";position:absolute;inset:0 auto 0 50%;border-left:2px dashed #a5dc75}
- .flow-map:has(.flow-source button:nth-child(1)[aria-pressed=true]) .flow-wire:not(.flow-wire-last):before,.flow-map:has(.flow-source button:nth-child(3)[aria-pressed=true]) .flow-wire:not(.flow-wire-last):before{left:0;right:50%;border-bottom:2px dashed #a5dc75;bottom:48%;border-bottom-left-radius:8px}
- .flow-map:has(.flow-source button:nth-child(3)[aria-pressed=true]) .flow-wire:not(.flow-wire-last):before{transform:scaleX(-1);left:50%;right:0}
- .flow-wire:not(.flow-wire-last):after{content:"";position:absolute;top:50%;left:50%;bottom:0;border-left:2px dashed #a5dc75}
- .flow-ticket{width:min(100%,300px)}
  .paper{padding:20px 16px}
  .paper-desk{padding-inline:8px}
  .paper-tasks button{font-size:13px;gap:6px}
@@ -374,10 +337,10 @@ main>.toc{background:white}
 .call-outcome[data-priority] i{background:var(--signal-light);box-shadow:0 0 12px var(--signal-light)}
 .call-outcome[data-priority] b{color:var(--signal-light)}
 
-/* Keep the workflow map in layout so both views and the toggle stay aligned. */
-.automation-views{position:relative;width:min(940px,100%);margin-inline:auto}
+/* Keep the repair scene in layout so both views and the toggle stay aligned. */
+.automation-views{position:relative;width:min(590px,100%);margin-inline:auto}
 .automation-views>[aria-hidden=true]{visibility:hidden}
-.scene-automations .scene-change{justify-content:center;min-width:190px}
+.scene-automations .scene-change{justify-content:center;min-width:190px;margin-top:12px}
 .route-timeline{position:absolute;inset:0;display:grid;grid-template-rows:auto 1fr;gap:12px;padding:13px 17px 17px;background:#102025;border:1px solid #ffffff2b;border-radius:22px;text-align:left;animation:sceneIn .28s both}
 .route-heading,.route-heading button,.route-heading span,.route-steps button span{display:flex;align-items:center;gap:8px}
 .route-heading strong{font-size:16px;letter-spacing:-.03em;font-weight:600}
@@ -395,8 +358,8 @@ main>.toc{background:white}
 .route-steps strong,.route-steps small{display:block}
 .route-steps strong{font-size:clamp(14px,1.3vw,18px);letter-spacing:-.035em;font-weight:580;line-height:1.24;margin:10px 0 5px}
 .route-steps small{font-size:13px;color:#c7d3d6;line-height:1.3}
-@media(max-width:740px){
- .route-timeline{max-width:420px;margin:auto;padding:14px;gap:10px}
+@media(max-width:740px),(min-width:1024px){
+ .route-timeline{margin:auto;padding:14px;gap:10px;max-height:440px}
  .route-steps{grid-template-columns:1fr;grid-template-rows:repeat(3,1fr);gap:14px}
  .route-steps button+button:before{height:14px;width:2px;top:-15px;left:28px}
  .route-heading strong{font-size:14px}

@@ -2,11 +2,12 @@
 import { useState, type ReactNode } from "react";
 
 import {
-  ArrowRight, ArrowUpRight, BadgeCheck,  Building2, CalendarDays, Check, 
+  ArrowRight, ArrowUpRight, BadgeCheck,  Building2, Check,
   ClipboardCheck,  Database, Delete, DoorOpen, FileCheck2, Fingerprint, HardHat,
-    Layers, LockKeyhole, Mail, MessageCircle, Package,  Phone,
-  PhoneCall,  RefreshCcw, ShieldCheck, Wrench, X
+    Layers, LockKeyhole, Package,
+  PhoneCall,  RefreshCcw, ShieldCheck, X
 } from "lucide-react";
+import { RepairStory } from "./repair-story";
 import { LyaOrb } from "@/components/brand/lya-orb";
 
 function EntryPanel(){
@@ -60,32 +61,6 @@ function CallTrace(){
       <div className="call-outcome" data-priority={["urgent","routine","info"][i]}><i className={i===0?"urgent":""}/>{result}<ArrowRight size={16}/><b>{destination}</b></div>
     </div>
   </div>
-}
-
-const workflow=[
-  ["Email",Mail,"Ceiling light","Maintenance","Ticket opened",Wrench],
-  ["Phone",Phone,"Repair visit","Within limit","Visit booked",CalendarDays],
-  ["Resident app",MessageCircle,"Issue persists","Follow-up","Ticket reopened",MessageCircle]
-] as const;
-function FlowMap(){
- const [i,pick]=useState(0);
- const [,Icon,input,type,output,End]=workflow[i];
- return <div className="flow-map">
-    <div className="flow-source" role="group" aria-label="Request channel">
-      {workflow.map(([label,Mark],k)=><button key={label} aria-pressed={i===k} onClick={()=>pick(k)}><Mark size={20}/>{label}</button>)}
-    </div>
-    <div className="flow-wire" aria-hidden="true">
-      <svg viewBox="0 0 100 200" preserveAspectRatio="none">{[31,100,169].map((y,k)=><path key={k} className={i===k?"chosen":""} d={'M0 '+y+' C55 '+y+' 45 100 100 100'}/>)}</svg>
-    </div>
-    <div className="flow-core"><LyaOrb size={82} decorative/><strong>Lya</strong></div>
-    <div className="flow-wire flow-wire-last" aria-hidden="true"><svg viewBox="0 0 100 200" preserveAspectRatio="none"><path d="M0 100 H100" className="chosen"/></svg></div>
-    <div className="flow-ticket" key={i} aria-live="polite">
-      <div><End size={22}/><span>{output}</span></div>
-      <strong>{input}</strong>
-      <small><Icon size={14}/> {type}</small>
-      <a href="#example">Set autonomy <ArrowUpRight size={16}/></a>
-    </div>
- </div>
 }
 
 function Report(){
@@ -190,7 +165,7 @@ const scenes = {
   finance:[RentConversation,"Resident reply","Reminder timeline"],
   vendors:[VendorPass,"Contractor pass","Vendor list"],
   security:[TrustOrbit,"Security controls","Hosting details"],
-  automations:[FlowMap,"Workflow map","Work order timeline"]
+  automations:[RepairStory,"Repair demo","Work order timeline"]
 } as const;
 export function hasScene(page:string){return Object.hasOwn(scenes,page)}
 export function MotionScene({page,children}:{page:string;children?:ReactNode}){
@@ -199,7 +174,7 @@ export function MotionScene({page,children}:{page:string;children?:ReactNode}){
  return <div className={"motion-scene scene-"+page}>
    {page==="automations" ? (
      <div className="automation-views">
-       <div aria-hidden={other} inert={other}><Visual/></div>
+       <div aria-hidden={other} inert={other}><RepairStory hidden={other}/></div>
        {other && children}
      </div>
    ) : other?<div className="model-ui">{children}</div>:<Visual/>}

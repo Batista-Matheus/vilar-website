@@ -1,4 +1,5 @@
 "use client";
+import { ModelDiorama } from "@/components/shared/model-diorama";
 import {hasScene, MotionScene} from "@/components/heroes/motion-scenes";
 import { usePathname } from "next/navigation";
 import { useState, useEffect, type ReactNode } from "react";
@@ -23,30 +24,26 @@ function listenForMotion(callback: () => void) {
   return () => media.removeEventListener("change",callback);
 }
 
-type Point = [number, number, string, string, string?];
-const locations: Record<string, [string, Point[]]> = {
+type Point = [string, string, string?];
+const locations: Record<string, ["tower" | "garage", Point[]]> = {
   platform: [
     "tower",
     [
       [
-        49,
-        47,
         "Unit 604",
         "A resident reports a burnt-out ceiling bulb.",
         "#work-orders",
       ],
-      [57, 19, "Head office", "Compare budgets and approvals.", "#head-office"],
-      [34, 73, "Lobby", "Coordinate arrivals and departures.", "#moves"],
+      ["Head office", "Compare budgets and approvals.", "#head-office"],
+      ["Lobby", "Coordinate arrivals and departures.", "#moves"],
     ],
   ],
   "parking-lockers": [
     "garage",
     [
-      [46, 61, "P04 · Available", "Select a vacant stall on the garage plan."],
-      [69, 32, "Locker row", "Link storage to the right suite."],
+      ["P04 · Available", "Select a vacant stall on the garage plan."],
+      ["Locker row", "Link storage to the right suite."],
       [
-        79,
-        66,
         "Resident vehicle",
         "Check a licence plate against an assignment.",
       ],
@@ -57,13 +54,15 @@ function IndexSearch() {
   const [q, query] = useState(""),
     [list, save] = useState<{ id: string; title: string; body: string }[]>([]);
   useEffect(() => {
-    save(
-      Array.from(document.querySelectorAll("main article[id]")).map((el) => ({
+    // Index the document after its articles have mounted.
+    const frame = requestAnimationFrame(() => {
+      save(Array.from(document.querySelectorAll("main article[id]"), (el) => ({
         id: el.id,
         title: el.querySelector("h2")?.textContent || "",
         body: el.textContent || "",
-      })),
-    );
+      })));
+    });
+    return () => cancelAnimationFrame(frame);
   }, []);
   const hits = list.filter((l) =>
     l.body.toLowerCase().includes(q.trim().toLowerCase()),
@@ -116,35 +115,21 @@ export function Showroom({ children }: { children?: ReactNode }) {
   if (page === "pricing") return <>{children}</>;
   if (hasScene(page)) return <MotionScene key={page} page={page}>{children}</MotionScene>;
   if (!data && page !== "ask-lya") return <>{children}</>;
-  const [model, points]: [string, Point[]] = data || ["", []];
+  const [model, points] = data ?? ["tower", []];
   const point = points[index] || points[0];
-  const destination = point?.[4] || "#example";
+  const destination = point?.[2] || "#example";
   return (
     <div className="showroom">
       {screen ? (
         <div className="model-ui">{children}</div>
       ) : point ? (
         <>
-          <div className="diorama">
-            <img
-              alt=""
-              src={"/models/" + model + ".webp"}
-              width="1200"
-              height="960"
-              fetchPriority="high"
-            />
-            {points.map(([x, y, title], i) => (
-              <button
-                aria-label={title}
-                key={title}
-                aria-pressed={index === i}
-                style={{ left: x + "%", top: y + "%" }}
-                onClick={() => set(i)}
-              >
-                <span>{i + 1}</span>
-              </button>
-            ))}
-          </div>
+          <ModelDiorama
+            model={model}
+            labels={points.map(([title]) => title)}
+            active={index}
+            onSelect={set}
+          />
           <div className="model-note">
             <button
               aria-label="Previous scene detail"
@@ -152,11 +137,11 @@ export function Showroom({ children }: { children?: ReactNode }) {
             >
               <ChevronLeft size={19} />
             </button>
-            <div key={point[2]} aria-live="polite">
-              <strong>{point[2]}</strong>
-              <p>{point[3]}</p>
+            <div key={point[0]} aria-live="polite">
+              <strong>{point[0]}</strong>
+              <p>{point[1]}</p>
             </div>
-            <a aria-label={"Open " + point[2]} href={destination}>
+            <a aria-label={"Open " + point[0]} href={destination}>
               <ArrowUpRight size={18} />
             </a>
             <button

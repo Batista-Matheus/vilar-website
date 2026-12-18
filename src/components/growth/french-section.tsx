@@ -1,4 +1,5 @@
 "use client";
+import { RepairStory } from "../heroes/repair-story";
 import { PhoneStudio } from "./phone-studio";
 import { LyaOrb } from "../brand/lya-orb";
 import { ResidentStory } from "@/components/home/resident-story";
@@ -61,7 +62,7 @@ export function FrenchSection({
               </a>
             </div>
           </div>
-          {page.model.startsWith("floor-") ? (
+          {slug === "automations" ? <RepairStory fr /> : page.model.startsWith("floor-") ? (
             <FloorView>{model}</FloorView>
           ) : (
             model
