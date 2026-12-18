@@ -1,5 +1,5 @@
 "use client";
-import {useState,type CSSProperties} from "react";
+import {useEffect,useState,type CSSProperties} from "react";
 import {Check,Clock3,Headphones,Moon,PhoneCall,PhoneForwarded,PhoneIncoming,RotateCcw,Sun} from "lucide-react";
 import {LyaOrb} from "@/components/brand/lya-orb";
 import s from "./phone-studio.module.css";
@@ -14,7 +14,7 @@ const choices=[
 function Tower({focus,night}:{focus:number;night:boolean}){
  return <div aria-hidden className={s.scene} data-night={night}>
   <div className={s.grid}/>
-  <div className={s.pivot} style={{"--turn":(-32+focus*7)+"deg"} as CSSProperties}>
+  <div className={s.pivot} style={{"--turn":(-46+focus*3.8)+"deg"} as CSSProperties}>
     <div className={s.building}>
      <div className={s.ground}/>
      {Array.from({length:7},(_,i)=><div className={s.storey} key={i} data-level={i} data-lit={i===focus}
@@ -33,6 +33,25 @@ export function PhoneStudio({fr=false}:{fr?:boolean}){
  const [mode,select]=useState(0),[night,after]=useState(false),[step,go]=useState(0);
  const t=(en:string,french:string)=>fr?french:en;
  const choice=choices[mode]!;
+ // The voice demo above this section measures itself after the first render.
+ // Keep deep links aligned until that measurement settles or the visitor moves.
+ useEffect(()=>{
+   const el=document.getElementById("phone-routing");
+   if(!el||location.hash!=="#phone-routing")return;
+   const align=()=>{if(location.hash==="#phone-routing")el.scrollIntoView({block:"start",behavior:"instant"})};
+   const observer=new ResizeObserver(align);
+   const voice=document.getElementById("voice");
+   if(voice)observer.observe(voice);
+   const frame=requestAnimationFrame(align);
+   const stop=()=>{
+     cancelAnimationFrame(frame);observer.disconnect();
+     for(const type of events)window.removeEventListener(type,stop);
+   };
+   const events=["wheel","pointerdown","touchstart","keydown"];
+   for(const type of events)window.addEventListener(type,stop,{passive:true});
+   const timer=window.setTimeout(stop,3800);
+   return ()=>{stop();window.clearTimeout(timer)};
+ },[]);
  const desk=mode===1||mode===2&&!night;
  const deskOnly=mode===2&&!night;
  const roles=night?[t("On-call staff","Équipe de garde"),t("Building manager","Gestionnaire"),t("Backup manager","Gestionnaire de relève")]:

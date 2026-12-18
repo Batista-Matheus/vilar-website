@@ -15,6 +15,11 @@ export const productNav: NavItem[] = ([
     description: "Calls and requests sorted into emergencies and next-day work.",
   },
   {
+    href: "/ask-lya#phone-routing",
+    label: "Phone & routing",
+    description: "Choose who answers and try a private transfer with Lya.",
+  },
+  {
     href: "/vilar-access",
     label: "Vilar Access",
     description: "Courier PINs, guest passes and tour access at the front door.",
@@ -62,6 +67,7 @@ export const isProductPath = (pathname: string) =>
   productNav.some((item) => item.href === pathname);
 
 const frenchLabels:Record<string,string>={
+ "/ask-lya#phone-routing":"Acheminement des appels",
  "/platform":"Vilar OS", "/automations":"Lya Pro", "/ask-lya":"Découvrir Lya",
  "/pricing":"Tarifs", "/compare":"Comparer", "/ai-triage":"Triage par IA", "/vilar-access":"Vilar Access",
  "/compliance":"Conformité en Ontario", "/parking-lockers":"Stationnement et casiers",
@@ -71,6 +77,7 @@ const frenchLabels:Record<string,string>={
  "/terms":"Conditions", "/security":"Sécurité", "mailto:support@vilar.ca":"Nous joindre"
 };
 const frenchDescriptions:Record<string,string>={
+ "/ask-lya#phone-routing":"Choisissez qui répond et testez un transfert en privé avec Lya.",
  "/ai-triage":"Repérez les urgences et répartissez les demandes.",
  "/vilar-access":"Créez des accès temporaires pour les livraisons et les visites.",
  "/compliance":"Suivez les avis, les inspections et les attestations.",

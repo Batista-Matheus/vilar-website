@@ -1,4 +1,4 @@
-.studio{--lime:#b1f33d;--ink:#0b2122;scroll-margin-top:68px;background:#f4f6f7;border-block:1px solid #dae2e1;padding:clamp(46px,6vw,94px) 0;color:var(--ink);font-family:var(--font-inter),Inter,system-ui,sans-serif}
+.studio{--lime:#b1f33d;--ink:#0b2122;scroll-margin-top:78px;background:#f4f6f7;border-block:1px solid #dae2e1;padding:clamp(46px,6vw,94px) 0;color:var(--ink);font-family:Inter,system-ui,sans-serif}
 .wrap{width:min(1180px,90%);margin:auto;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:clamp(30px,6vw,88px)}
 .setup,.stage{min-width:0}
 .studio .kicker,.studio .top>span{display:flex;gap:9px;align-items:center;text-transform:uppercase;font-size:12px;font-weight:720;letter-spacing:.1em;color:#11584f}
