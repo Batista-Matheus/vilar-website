@@ -52,7 +52,7 @@ export function Admin({preview}:{preview:boolean}){
         try{
           const review=JSON.parse(sessionStorage.getItem("vilar-review-verified")||"null");
           if(review?.verified&&Number.isSafeInteger(review.units)&&review.units>0&&review.units<=1000000){
-            const id="sample-registration",plan=["Lya","Lya Pro","Vilar OS"].includes(review.plan)?review.plan:"Custom";
+            const id="sample-registration",plan=["Lya","Lya Voice","Lya Assist","Lya Pro","Vilar OS"].includes(review.plan)?review.plan:"Custom";
             const contact={...blank(),id,company:String(review.company||"Demo").slice(0,160),name:"Alex Smith",email:"alex@example.invalid",units:review.units,plan,amount:price(plan,review.units),request:"Preview registration"};
             const prev=initial.leads.find(l=>l.id===id);
             initial.leads=[prev?.revision?prev:contact,...initial.leads.filter(l=>l.id!==id)];

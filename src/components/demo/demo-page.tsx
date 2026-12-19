@@ -42,6 +42,9 @@ export function DemoPage({fr=false,preview=false}:{fr?:boolean;preview?:boolean}
     e.preventDefault();if(busy)return;
     wait(true);fail("");changed.current=true;
     const form=new FormData(e.currentTarget),lang=fr?"fr":"en";
+    if(form.get("plan")==="Lya Voice" && Number(form.get("units"))>80){
+      wait(false);fail(t("Voice covers up to 80 units per building. Choose Assist or select Undecided.","Voice couvre jusqu’à 80 logements par immeuble. Choisissez Assist ou À déterminer."));return;
+    }
     try{
       if(preview){
         if(step==="request"){
@@ -86,13 +89,13 @@ export function DemoPage({fr=false,preview=false}:{fr?:boolean;preview?:boolean}
             {field("name",t("Full name","Nom complet"),"name",120)}
             {field("email",t("Work email","Courriel professionnel"),"email",254,"email")}
             {field("company",t("Company","Entreprise"),"organization",160)}
-            <label>{t("Units managed","Logements gérés")}<input required name="units" min={1} max={1000000} step={1} type="number" inputMode="numeric" placeholder="150" defaultValue={preview?200:undefined}/></label>
+            <label>{t("Units in one building","Logements par immeuble")}<input required name="units" min={1} max={1000000} step={1} type="number" inputMode="numeric" placeholder="150" defaultValue={preview?200:undefined}/></label>
             <input hidden tabIndex={-1} name="fax" autoComplete="off"/>
           </div>
           <details><summary>{t("Role, phone and plan (optional)","Poste, téléphone et forfait (facultatifs)")}</summary>
             <div className="vd-fields">{field("title",t("Job title","Poste"),"organization-title",90,"text",false)}
             {field("phone",t("Phone","Téléphone"),"tel",40,"tel",false)}
-            <label>{t("Plan of interest","Forfait envisagé")}<select name="plan"><option value="">{t("Undecided","À déterminer")}</option><option>Lya</option><option>Lya Pro</option><option>Vilar OS</option></select></label></div>
+            <label>{t("Plan of interest","Forfait envisagé")}<select name="plan"><option value="">{t("Undecided","À déterminer")}</option><option>Lya Voice</option><option>Lya Assist</option><option>Lya Pro</option><option>Vilar OS</option></select></label></div>
           </details>
           <small>{t("We send a one-time access link and register your confirmed details in Vilar’s CRM. Optional preferences come next.","Nous envoyons un lien à usage unique et enregistrons vos coordonnées confirmées dans le CRM de Vilar. Vos préférences suivront.")}</small>
         </>}

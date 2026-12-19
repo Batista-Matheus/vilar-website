@@ -1,12 +1,9 @@
-import { tiers, total, billingTerms } from "@/lib/rates";
+import { lyaStartingPrice, total, billingTerms } from "@/lib/rates";
 
 import { managedPricing, selfPricing, optionalServices } from "@/lib/permanent";
 
 type Text = [string, string];
 type Topic = { label: Text; items: { q: Text; a: Text }[] };
-const [lya,pro,os] = tiers;
-const rate = (cents: number, fr = false) => (cents / 100).toFixed(2).replace(".", fr ? "," : ".");
-
 export const topics: Topic[] = [
   {
     label: ["Getting started", "Premiers pas"],
@@ -43,13 +40,13 @@ export const topics: Topic[] = [
       },
       {
         q: ["How is the monthly subscription calculated?", "Comment calcule-t-on l’abonnement mensuel?"],
-        a: [billingTerms()+" For 100 units, Lya costs CAD $"+total(100,0)+", Lya Pro $"+total(100,1)+" and Vilar OS $"+total(100,2)+" per month before tax.",
-            billingTerms(true)+" Pour 100 logements, Lya coûte "+total(100,0)+" $, Lya Pro "+total(100,1)+" $ et Vilar OS "+total(100,2)+" $ CA par mois avant taxes."],
+        a: [billingTerms()+" For 100 units, Lya Assist costs CAD $"+total(100,0)+", Lya Pro $"+total(100,1)+" and Vilar OS $"+total(100,2)+" per month before tax.",
+            billingTerms(true)+" Pour 100 logements, Lya Assist coûte "+total(100,0)+" $, Lya Pro "+total(100,1)+" $ et Vilar OS "+total(100,2)+" $ CA par mois avant taxes."],
       },
       {
         q: ["How do the plans compare?", "Quel forfait choisir?"],
-        a: ["Lya handles calls and opens tickets for CAD $"+rate(lya.rate)+" per unit per month. Lya Pro adds scheduling, vendor coordination and the Resident App for $"+rate(pro.rate)+". Vilar OS includes the full operating platform for $"+rate(os.rate)+".",
-            "Lya prend les appels et ouvre les billets pour "+rate(lya.rate,true)+" $ CA par logement par mois. Lya Pro ajoute la planification, les fournisseurs et l’appli des résidents pour "+rate(pro.rate,true)+" $. Vilar OS offre la plateforme complète pour "+rate(os.rate,true)+" $."],
+        a: [lyaStartingPrice()+" Voice handles calls and escalation. Assist adds two-way messages and compatible PMS ticketing. Pro coordinates repairs and includes the Resident App. Vilar OS adds portfolio reporting and all four modules.",
+            lyaStartingPrice(true)+" Voice gère les appels et les urgences. Assist ajoute les échanges écrits et les billets dans un PMS compatible. Pro coordonne les travaux et inclut l’appli des résidents. Vilar OS ajoute les rapports du parc et les quatre modules."],
       },
       {
         q: ["What does Self-Hosting cost?", "Combien coûte l’autohébergement?"],

@@ -12,11 +12,11 @@ import {
 } from "lucide-react";
 import { useBooking } from "@/components/booking/booking-context";
 import { BuildingRide, type Choice } from "./building-ride";
-import { tiers } from "@/lib/rates";
+import { tiers, planOrder, allowance } from "@/lib/rates";
 import { ResidentStory } from "./resident-story";
 import { BuildingMonitor } from "./building-monitor";
-const roles = ["AI Receptionist", "AI Property Coordinator", "Property management platform"];
-const rolesFr = ["Réceptionniste IA", "Coordonnatrice immobilière IA", "Plateforme de gestion immobilière"];
+const roles = ["Multichannel support", "AI Property Coordinator", "Property management platform","24/7 phone support"];
+const rolesFr = ["Service multicanal", "Coordonnatrice immobilière IA", "Plateforme de gestion immobilière","Accueil téléphonique 24 h/24"];
 
 type Local = { fr?: boolean };
 function Decision({
@@ -164,35 +164,16 @@ export function HomePage({ fr = false }: Local) {
                 {fr ? "Choisissez le rôle de Lya." : "Choose Lya’s role."}
               </h2>
               <div className="ly-tiers">
-                {tiers.map(({name,rate,min}, i) => (
-                  <Link key={name} href={pricing + "#configure"}>
-                    <h3>
-                      {name}
-                      {i===1 && <em>{fr ? "Le plus populaire" : "Most Popular"}</em>}
-                    </h3>
+                {planOrder.map(i => {
+                  const plan=tiers[i];
+                  return <Link key={plan.name} href={pricing + "#configure"}>
+                    <h3>{plan.name}{i===1 && <em>{fr?"En vedette":"Featured"}</em>}</h3>
                     <strong>{(fr ? rolesFr : roles)[i]}</strong>
-                    <p>
-                      {
-                        (fr
-                          ? [
-                              "Accueillir les appels et créer les demandes.",
-                              "Planifier les visites et suivre les travaux avec l’application des locataires incluse.",
-                              "Gérer le portefeuille avec les quatre modules inclus.",
-                            ]
-                          : [
-                              "Answer calls and open tickets.",
-                              "Book repairs and follow up in the included Resident App.",
-                              "Manage your portfolio with all four add-ons included.",
-                            ])[i]
-                      }
-                    </p>
-                    <span>
-                      <b>{(rate / 100).toLocaleString(fr ? "fr-CA" : "en-CA", {style:"currency",currency:"CAD",currencyDisplay:"code"})}</b>{" "}
-                      {fr ? "par logement par mois" : "per unit per month"}
-                    </span>
-                    <small>{fr ? "Minimum mensuel par immeuble de "+min/100+" $" : "$"+min/100+" monthly minimum per building"}</small>
-                  </Link>
-                ))}
+                    <p>{fr?plan.fr:plan.features}</p>
+                    <span><b>{fr?plan.min/100+" $ CA":"CAD $"+plan.min/100}</b> {fr?"par immeuble par mois":"per building per month"}</span>
+                    <small>{allowance(i,!!fr)}</small>
+                  </Link>;
+                })}
               </div>
               <div className="ly-actions">
               <Link className="ly-btn" href={pricing}>

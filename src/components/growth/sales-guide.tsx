@@ -8,8 +8,8 @@ import {
   moduleRates,
   subscription,
 } from "@/lib/lya-pricing";
-import { bill } from "@/lib/rates";
-import { names } from "../pricing/products.json";
+import { bill, eligible,planOrder,tiers } from "@/lib/rates";
+
 import { useBooking } from "@/components/booking/booking-context";
 import Link from "next/link";
 
@@ -50,7 +50,7 @@ function reply(q: string) {
   const app = /resident(?:s[’']?)? app|tenant app|resident portal/.test(t);
   if (app && !picks.length && !/all |other |list /.test(t)) {
     const n = Number(match?.[1]) || 100;
-    return ["The full Resident App is included at no extra charge with Lya Pro ("+estimate(1,n)+") and Vilar OS ("+estimate(2,n)+") per month for "+n+(n===1?" unit":" units")+", before tax. The entry-level Lya plan covers phone, SMS and email.", "/residents","Explore the Resident App"];
+    return ["The full Resident App is included at no extra charge with Lya Pro ("+estimate(1,n)+") and Vilar OS ("+estimate(2,n)+") per month for "+n+(n===1?" unit":" units")+", before tax. Lya Voice covers phone intake. Lya Assist adds two-way texts and email.", "/residents","Explore the Resident App"];
   }
   if (
     picks.length ||
@@ -113,27 +113,22 @@ function reply(q: string) {
     ];
   if (/autonom|approval|booking a repair/.test(t))
     return [
-      "Lya Pro books eligible visits within your spending limit. Quotes over the limit need your approval.",
-      "/#decisions",
+      "Lya Pro books eligible visits within your spending limit. Head Office approves over-limit quotes for that job only.",
+      "/pricing#workflows",
       "Try a decision",
     ];
   if (match || /annual|yearly|pric|cost|how much|plan|monthly|lya|vilar os/.test(t)) {
-    const units = Number(match?.[1]) || 100;
-    const index = /vilar os/.test(t)
-      ? 2
-      : /lya pro/.test(t)
-        ? 1
-        : /lya/.test(t)
-          ? 0
-          : -1;
+    const units = Number(match?.[1]) || (/lya voice/.test(t)?20:100);
+    const index = /vilar os/.test(t)?2:/lya pro/.test(t)?1:/lya voice/.test(t)?3:/lya assist/.test(t)?0:-1;
     const annual = /annual|yearly|per year/.test(t);
-    const prices = names.map((name, i) => name + " " + cad(bill(units,i,0,annual)));
+    const price=(i:number)=>tiers[i].name+" "+cad(bill(units,i,0,annual));
+    const prices = planOrder.filter(i=>eligible(units,i)).map(price);
     return [
-      (index < 0 ? prices.join(", ") : prices[index]) +
+      (index < 0 ? prices.join(", ") : eligible(units,index)?price(index):"Lya Voice covers up to 80 units. "+price(0)) +
         (annual ? " per prepaid year for " : " per month for ") +
         units +
         (units === 1 ? " unit" : " units") +
-        ", before tax, optional modules and usage charges. Building minimums apply. Prepay 10 months for a full year.",
+        ", before tax, optional modules and usage charges. Allowances apply per building. Prepay 10 months for a full year.",
       "/pricing",
       "Compare plans",
     ];

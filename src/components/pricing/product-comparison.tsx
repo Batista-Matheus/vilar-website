@@ -3,36 +3,25 @@ import { useState } from "react";
 import { ArrowDown, ArrowRight, Check, Plus } from "lucide-react";
 import {
   cad,
-  monthlyCents,
   moduleRates,
   subscription,
 } from "@/lib/lya-pricing";
 import { useBooking } from "../booking/booking-context";
 import { EnterpriseRow } from "./enterprise";
+import { WorkflowPreview } from "./workflow-preview";
 import Link from "next/link";
-import { bill, tiers, subscriptionMonths, billingTerms, unitRateStartsAt } from "@/lib/rates";
+import { bill, tiers, subscriptionMonths, billingTerms, planOrder, eligible, allowance } from "@/lib/rates";
 import { BillingSwitch } from "./billing-switch";
 import { Perpetual } from "./perpetual";
 import products from "./products.json";
 import styles from "./product-comparison.module.css";
 
 const french = {
-  descriptions: [
-    "Répondez aux locataires et créez les demandes de service.",
-    "Coordonnez les visites et vérifiez le résultat auprès des locataires.",
-    "Gérez tout l’immeuble dans un espace commun.",
-  ],
-  core: [
-    "Accueil téléphonique 24 h/24, 7 j/7",
-    "Service multilingue",
-    "SMS et courriel",
-    "Triage des demandes d’entretien",
-    "Création automatique de billets",
-    "Intégration au logiciel de gestion (PMS)",
-  ],
+  core: ["Textos et courriels bidirectionnels","Demandes reliées au PMS compatible","Suivi des demandes par l’équipe"],
   pro: [
     "Application complète des locataires",
     "Appels aux fournisseurs",
+    "Approbation du siège social par visite",
     "Prise de rendez-vous autonome",
     "Suivi automatique",
     "Surveillance proactive",
@@ -46,22 +35,19 @@ export function ProductComparison({ fr = false }: { fr?: boolean }) {
   const [selected, setSelected] = useState<string[]>([]);
   const t = (en: string, f: string) => (fr ? f : en);
   const fmt = (n: number) => cad(n, fr);
-  const [annual, setAnnual] = useState(true);
+  const [annual, setAnnual] = useState(false);
   const month = t(" / month", " / mois");
   const term = t("per unit per month", "par logement par mois");
   const pro = subscription(1, selected);
-  const invoice = (i:number) => bill(count, i, i===1 ? pro.extraCents : 0, annual);
+  const invoice = (i:number) => eligible(count,i) ? bill(count, i, i===1 ? pro.extraCents : 0, annual) : 0;
   const delta = invoice(1)-invoice(2);
   const period = annual ? t(" / year", " / an") : month;
   const multiplier = annual ? subscriptionMonths : 1;
   const text = fr ? french : products;
   const titles = fr
-    ? ["Services inclus", "Tout Lya, plus", "Tout Lya Pro, plus"]
-    : [
-        "Included services",
-        "Everything in Lya, plus",
-        "Everything in Lya Pro, plus",
-      ];
+    ? ["Tout Voice, plus", "Tout Assist, plus", "Tout Pro, plus","Services inclus"]
+    : ["Everything in Voice, plus","Everything in Assist, plus","Everything in Pro, plus","Included services"];
+  const voice=fr?["Appels multilingues 24 h/24","Triage des urgences","Transfert au gestionnaire de garde","Relais au siège social en cas de besoin"]:["24/7 multilingual calls","Maintenance triage","On-call building manager first","Head Office if no one answers"];
   const os = fr
     ? [
         "Les quatre modules ci-dessous",
@@ -79,13 +65,13 @@ export function ProductComparison({ fr = false }: { fr?: boolean }) {
       ];
   const total = (i: number) => (count ? fmt(invoice(i)) + period : "—");
   function request(plan: number) {
-    if (!count) return;
+    if (!eligible(count,plan)) return;
     window.dispatchEvent(
       new CustomEvent("vilarQuote", {
         detail: {
           units: count,
           notes: [
-            products.names[plan],
+            tiers[plan].name,
             ...(plan === 1 ? pro.extras.map(m => fr ? m.fr : m.en) : []),
           ].join(" + ") + " · " + total(plan) + (annual ? t(" prepaid"," payé à l’avance") : ""),
         },
@@ -110,14 +96,14 @@ export function ProductComparison({ fr = false }: { fr?: boolean }) {
               </h1>
               <p>
                 {t(
-                  "Compare plans for your building, then choose any Lya Pro add-ons below.",
-                  "Comparez les forfaits pour votre immeuble et choisissez les modules de Lya Pro ci-dessous.",
+                  "See your building’s total, then try a call, a repair approval or an amenity booking below.",
+                  "Calculez le prix par immeuble, puis essayez un appel, une approbation ou une réservation ci-dessous.",
                 )}
               </p>
             </div>
             <div>
               <label className={styles.counter}>
-                {t("Number of units", "Nombre de logements")}
+                {t("Units per building", "Logements par immeuble")}
                 <input
                   type="text"
                   inputMode="numeric"
@@ -139,45 +125,38 @@ export function ProductComparison({ fr = false }: { fr?: boolean }) {
           </div>
           <BillingSwitch annual={annual} setAnnual={setAnnual} fr={fr} />
           <div className={styles.grid}>
-            {products.names.map((name, i) => {
-              const rate = i === 1 ? pro.rate : monthlyCents[i];
-              const threshold = unitRateStartsAt(i);
-              const atMinimum = count > 0 && count < threshold;
+            {planOrder.map(i => {
+              const {name,min}=tiers[i];
+              const available=eligible(count,i);
+              const capped=!!count && !available;
               return (
                 <article key={name}>
                   <div className={styles.name}>
                     <h2>{name}</h2>
                     {i === 1 && (
-                      <em>{t("Most Popular", "Le plus populaire")}</em>
+                      <em>{t("Featured", "En vedette")}</em>
                     )}
                   </div>
                   <div className={styles.role}>
                     {(fr ? products.rolesFr : products.roles)[i]}
                   </div>
-                  <div className={styles.rate}>{fmt(rate*multiplier)}</div>
-                  <span>
-                    {annual ? t("per unit per year","par logement par an") : term}
-                    {i === 1 && selected.length > 0
-                      ? t(" with add-ons", ", options comprises")
-                      : ""}
-                    {t(` for ${threshold}+ units`, ` dès ${threshold} logements`)}
+                  <div className={styles.rate} aria-live="polite">
+                    {available?fmt(invoice(i)):capped?t("Up to 80 units","80 logements max."):"—"}
+                  </div>
+                  <span>{available?(annual?t("per building per year", "par immeuble par an"):t("per building per month","par immeuble par mois")):capped?t("For this building, start with Assist.","Pour cet immeuble, choisissez Assist."):""}
+                    {i === 1 && selected.length > 0 ? t(" with add-ons", ", options comprises") : ""}
                   </span>
-                  <div className={styles.subtotal} aria-live="polite">
-                    {total(i)}
+                  <div className={styles.subtotal}>
+                    {t("Base ", "Base ")}{fmt(min*multiplier)}{period}
                   </div>
-                  {count > 0 && (annual || atMinimum) && (
-                    <div className={styles.equivalent}>
-                      ≈ {fmt(invoice(i) / (count * (annual ? 12 : 1)))} {term}
-                    </div>
-                  )}
-                  <div className={styles.minimum}>
-                    {t("Minimum per building","Minimum par immeuble")} · {fmt(tiers[i].min*multiplier)}{period}
-                    {atMinimum && <b> {t("(applied)","(appliqué)")}</b>}
+                  <div className={styles.minimum}>{allowance(i,fr,annual)}</div>
+                  <div className={styles.equivalent}>
+                    {available && <>≈ {fmt(invoice(i) / (count * (annual ? 12 : 1)))} {term}</>}
                   </div>
-                  <p>{text.descriptions[i]}</p>
+                  <p>{fr?tiers[i].fr:tiers[i].features}</p>
                   <strong>{titles[i]}</strong>
                   <ul>
-                    {[text.core, text.pro, os][i].map((x) => (
+                    {[text.core, text.pro, os, voice][i].map((x) => (
                       <li key={x}>
                         <Check size={17} aria-hidden />
                         {i === 2 && x === os[2] ? (
@@ -193,7 +172,7 @@ export function ProductComparison({ fr = false }: { fr?: boolean }) {
                     </a>
                   ) : (
                     <button
-                      disabled={!count}
+                      disabled={!available}
                       type="button"
                       className={styles.quote}
                       onClick={() => request(i)}
@@ -252,17 +231,17 @@ export function ProductComparison({ fr = false }: { fr?: boolean }) {
               <div aria-live="polite" aria-atomic="true">
                 <div className={styles.line}>
                   <span>{t("Base price", "Tarif de base")}</span>
-                  <span>{fmt(monthlyCents[1]*multiplier)}</span>
+                  <span>{count?fmt(bill(count,1,0,annual)):"—"}</span>
                 </div>
                 <div className={styles.line}>
                   <span>
                     {t("Add-ons", "Options")} ({selected.length})
                   </span>
-                  <span>+ {fmt(pro.extraCents*multiplier)}</span>
+                  <span>+ {count?fmt(count*pro.extraCents*multiplier):"—"}</span>
                 </div>
                 <div className={styles.line}>
-                  <b>{t("Per unit", "Par logement")}</b>
-                  <b>{fmt(pro.rate*multiplier)}</b>
+                  <b>{annual?t("Per unit per year","Par logement par an"):t("Per unit per month","Par logement par mois")}</b>
+                  <b>{count?fmt(invoice(1)/count):"—"}</b>
                 </div>
                 <div className={styles.total}>{total(1)}</div>
                 <div>
@@ -276,9 +255,6 @@ export function ProductComparison({ fr = false }: { fr?: boolean }) {
                         "Vérifiez le nombre de logements.",
                       )}
                 </div>
-                {count > 0 && count < unitRateStartsAt(1) && (
-                  <div>{t("Base minimum applied","Minimum de base appliqué")} · {fmt(tiers[1].min*multiplier)}{period}</div>
-                )}
                 {count > 0 && delta >= 0 && (
                   <div className={styles.saving}>
                     {delta > 0
@@ -319,6 +295,7 @@ export function ProductComparison({ fr = false }: { fr?: boolean }) {
               </div>
             </div>
           </div>
+          <WorkflowPreview fr={fr} />
           <div className="tier-grid">
             <EnterpriseRow units={count || 100} />
           </div>

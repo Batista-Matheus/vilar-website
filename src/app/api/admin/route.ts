@@ -114,7 +114,7 @@ async function save(input:Record<string,unknown>,user:string){
     const contact={company:clean(input.company,160),name,email:clean(input.email,254),units:Number(input.units)};
     const follow=date(input.follow), meeting=date(input.meeting,true), start=date(input.start), won=date(input.won);
     if(!["New","Contacted","Walkthrough","Pilot","Customer","Lost"].includes(stage)||
-       !["Core","Essential","Professional","Professional Plus","Complete","Enterprise","Lya","Lya Pro","Vilar OS","Custom"].includes(plan)||
+       (plan==="Lya Voice"&&contact.units>80)||!["Core","Essential","Professional","Professional Plus","Complete","Enterprise","Lya","Lya Voice","Lya Assist","Lya Pro","Vilar OS","Custom"].includes(plan)||
        [follow,meeting,start,won].includes(null) || (stage==="Pilot"&&(!start || start>today())) ||
        (stage==="Customer"&&(!won || won>today())) || (stage==="Walkthrough"&&!meeting))return invalid();
     if(!imported && (!name||!contact.company||!/^\S+@\S+\.\S+$/.test(contact.email)||
