@@ -1,23 +1,19 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import {
-  CalendarCheck,
-  Headset,
   MessageCircle,
   Pause,
   PhoneCall,
   Play,
-  Wrench,
 } from "lucide-react";
 import { LyaOrb } from "@/components/brand/lya-orb";
 import s from "./building-scene.module.css";
 
-type View = "pricing" | "connect" | "assist";
 type Point = [number, number];
 
 // A small orthographic model. Transform all geometry before painting the two
 // visible facades, the floor plates and the roof, from bottom to top.
-function render(ctx: CanvasRenderingContext2D, time: number, turn: number, view: View) {
+function render(ctx: CanvasRenderingContext2D, time: number, turn: number) {
   const { width, height } = ctx.canvas;
   const scale = Math.min(width / 430, height / 246);
   ctx.setTransform(scale, 0, 0, scale, width / 2, height / 2);
@@ -64,7 +60,7 @@ function render(ctx: CanvasRenderingContext2D, time: number, turn: number, view:
   slab(79, 54, 5, 7, "#296365");
   slab(67, 44, 8, 3, "#123b41");
   const lift = (1 - Math.cos(time * 0.93)) * 0.5;
-  const active = view === "assist" ? 5 : view === "connect" ? 1 : 3;
+  const active = 3;
   for (let level = 0; level < 8; level++) {
     const z = 8 + level * 18 + (level > active ? lift * 10 : 0);
     const lit = level === active;
@@ -145,7 +141,7 @@ function render(ctx: CanvasRenderingContext2D, time: number, turn: number, view:
   }
 }
 
-export function BuildingScene({ view = "pricing", fr = false }: { view?: View; fr?: boolean }) {
+export function BuildingScene({ fr = false }: { fr?: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [paused, setPaused] = useState(false);
   const elapsed = useRef(0);
@@ -159,7 +155,7 @@ export function BuildingScene({ view = "pricing", fr = false }: { view?: View; f
       visible = false,
       target = 0,
       angle = 0;
-    const draw = () => render(ctx, elapsed.current, angle, view);
+    const draw = () => render(ctx, elapsed.current, angle);
     function tick(now: number) {
       if (now - last >= 1000 / 30) {
         elapsed.current += Math.min((now - last) / 1000, 0.055);
@@ -207,9 +203,7 @@ export function BuildingScene({ view = "pricing", fr = false }: { view?: View; f
       document.removeEventListener("visibilitychange", sync);
       reduce.removeEventListener("change", sync);
     };
-  }, [view, paused]);
-  const Left = view === "assist" ? Wrench : MessageCircle;
-  const Right = view === "connect" ? CalendarCheck : view === "assist" ? Headset : PhoneCall;
+  }, [paused]);
   const label = paused
     ? fr
       ? "Reprendre l’animation"
@@ -221,13 +215,13 @@ export function BuildingScene({ view = "pricing", fr = false }: { view?: View; f
     <div className={s.stage}>
       <canvas ref={canvas} className={s.model} aria-hidden="true" />
       <div className={s.left} aria-hidden="true">
-        <Left size={23} />
+        <MessageCircle size={23} />
       </div>
       <div className={s.orb}>
         <LyaOrb state="speaking" size={56} decorative paused={paused || undefined} />
       </div>
       <div className={s.right} aria-hidden="true">
-        <Right size={22} />
+        <PhoneCall size={22} />
       </div>
       <button
         className={s.control}
