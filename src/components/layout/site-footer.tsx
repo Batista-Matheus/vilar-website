@@ -3,12 +3,13 @@ import Link from "next/link";
 import { localPath, LanguageLink, useFrench } from "./language";
 import { Logo } from "@/components/brand/logo";
 import { APP_URL, DEMO_URL } from "@/lib/links";
-import { navLabel, leadingNav, primaryNav, productNav } from "@/lib/nav";
+import { navLabel, solutionNav, leadingNav, primaryNav, productNav } from "@/lib/nav";
 
 type FooterLink = { href: string; label: string; external?: boolean };
 
 const productLinks: FooterLink[] = [
-  ...leadingNav,
+  leadingNav[0],
+  ...solutionNav,
   ...productNav.map(({ href, label }) => ({ href, label })),
   ...primaryNav,
 ];

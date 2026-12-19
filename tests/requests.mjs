@@ -41,7 +41,7 @@ db=false;assert.equal((await POST(request({...data,intent:"fr"}))).status,200);
 mail=false;assert.equal((await POST(request({...data,intent:"licence"}))).status,503);
 db=true;assert.equal((await POST(request({...data,intent:"quote"}))).status,200);
 for(const [event,code] of [["demo",204],["personal@example.invalid",400]])assert.equal((await measure(new Request(origin+"/api/interest",{method:"POST",headers:{origin},body:event}))).status,code);
-// Quotes above the Voice cap and at its boundary.
-assert.deepEqual([total(200,0),total(200,1),total(200,2),total(80,2)],[419,639,899,399]);
+// Per-building estimates around the unit allowance.
+assert.deepEqual([total(200,0),total(200,1),total(200,2),total(80,2)],[447,677,947,447]);
 console.log("PASS · lead handling, failure paths, duplicate submissions, interest events and CAD pricing");
 

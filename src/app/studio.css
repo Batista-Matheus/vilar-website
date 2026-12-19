@@ -418,13 +418,13 @@ main > section:has(article[id]) :is(span, a)[class*="84CC16"] {
 .demo-tour .result a {
   margin-top: 24px;
 }
-#product-menu {
+:is(#product-menu,#solutions-menu) {
   border-radius: 22px;
   background: #111d21eb;
   backdrop-filter: blur(30px);
   padding: 12px;
 }
-#product-menu li a:hover,
+:is(#product-menu,#solutions-menu) li a:hover,
 #mobile-nav nav a:hover {
   background: #b1f33d13;
 }
@@ -669,11 +669,11 @@ body > footer ul a:hover {
 }
 .product-shade {position:fixed; inset:0; z-index:39; animation:shade-in .18s ease-out}
 @keyframes shade-in {from{opacity:0}}
-body > header:has(#product-menu) {background:#0b1317fa!important}
-#product-menu {background:#101c20; border-color:#ffffff26;max-height:calc(100dvh - var(--nav) - 8px);overflow-y:auto;box-shadow:0 24px 56px #0009,0 1px 0 #ffffff08 inset}
-#product-menu li a > span:last-child{color:#becace}
-#product-menu li a:is(:hover,:focus-visible) {background:#b1f33d18}
-#product-menu li a:is(:hover,:focus-visible) > span:first-child {color:#bdff4b}
+body > header:has(:is(#product-menu,#solutions-menu)) {background:#0b1317fa!important}
+:is(#product-menu,#solutions-menu) {background:#101c20; border-color:#ffffff26;max-height:calc(100dvh - var(--nav) - 8px);overflow-y:auto;box-shadow:0 24px 56px #0009,0 1px 0 #ffffff08 inset}
+:is(#product-menu,#solutions-menu) li a > span:last-child{color:#becace}
+:is(#product-menu,#solutions-menu) li a:is(:hover,:focus-visible) {background:#b1f33d18}
+:is(#product-menu,#solutions-menu) li a:is(:hover,:focus-visible) > span:first-child {color:#bdff4b}
 
 .desk-model.resident-room {min-height:380px;background-position:18% 96%;background-size: auto 78%;overflow:hidden;background-color:#102127}
 .phone-chat{display:grid;position:absolute;right:4%;top:6%;width:min(51%,235px);gap:7px;font-size:13px;letter-spacing:-.015em;line-height:1.32;font-weight:500}

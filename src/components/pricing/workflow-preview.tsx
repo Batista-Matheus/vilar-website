@@ -1,15 +1,25 @@
 "use client";
 import {useState} from "react";
-import {PhoneCall, MessagesSquare, ReceiptText, CalendarDays, ListChecks, RotateCcw} from "lucide-react";
+import {KeyRound, MessageCircle, PhoneCall, MessagesSquare, ReceiptText, CalendarDays, ListChecks, RotateCcw} from "lucide-react";
 import s from "./workflow-preview.module.css";
 
 type Step=[string,string,...[string,number][]];
-export function WorkflowPreview({fr}:{fr:boolean}) {
+export function WorkflowPreview({fr,plan}:{fr:boolean;plan?:"Lya Connect"|"Lya Assist"}) {
  const [choice,choose]=useState(0);
  const [step,go]=useState(0);
  const t=(a:string,b:string)=>fr?b:a;
- const flows:{title:string;plan:string;icon:typeof PhoneCall;steps:Step[]}[]=[
-  {title:t("Urgent call","Appel urgent"),plan:"Lya Voice",icon:PhoneCall,steps:[
+ const examples:{title:string;plan:string;icon:typeof PhoneCall;steps:Step[]}[]=[
+  {title:t("Tour request","Visite"),plan:"Lya Connect",icon:KeyRound,steps:[
+    [t("Website chat · A two-bedroom","Clavardage · Un 4 ½"),t("“Does the two-bedroom include parking? Can I see it Saturday?” Lya explains that parking is extra and offers a tour. How would you like to continue?","« Le stationnement est-il inclus? Puis-je visiter samedi? » Lya précise que le stationnement est en supplément et propose une visite. Comment voulez-vous poursuivre?"),[t("Call me at 6 pm","Rappelez-moi à 18 h"),1],[t("Stay in chat","Continuer en ligne"),2]],
+    [t("6 pm · Requested callback","18 h · Rappel demandé"),t("With Chat + Voice, Lya calls at the requested time. “I have the parking details from our chat. Would Saturday at 11 work for the tour?”","Avec les deux canaux, Lya appelle à l’heure convenue. « J’ai les détails du stationnement. Samedi à 11 h vous conviendrait pour la visite? »"),[t("Book Saturday","Réserver samedi"),3],[t("Decline","Décliner"),4]],
+    [t("Continue on the website","Poursuivre sur le site"),t("Lya keeps the conversation in chat and offers Saturday at 11 am from the leasing calendar.","Lya poursuit le clavardage et propose le créneau du samedi à 11 h dans le calendrier de location."),[t("Book in chat","Réserver en ligne"),3],[t("Maybe later","Plus tard"),4]],
+    [t("Tour booked · Saturday at 11 am","Visite réservée · Samedi à 11 h"),t("The leasing team sees the tour and the parking question together. The visitor receives the meeting point.","L’équipe voit la réservation et la question sur le stationnement ensemble. Le visiteur reçoit le lieu du rendez-vous.")],
+    [t("No visit booked","Aucune visite réservée"),t("The visitor can return when ready. No further call is scheduled.","La personne peut revenir quand elle le souhaite. Aucun autre appel n’est prévu.")]]},
+  {title:t("Resident FAQ","Vie dans l’immeuble"),plan:"Lya Connect",icon:MessageCircle,steps:[
+    [t("“Where can my guests park?”","« Où mes invités peuvent-ils se garer? »"),t("Lya checks the building’s approved guide. In this example, visitor parking is behind the lobby.","Lya consulte le guide approuvé de l’immeuble. Dans cet exemple, les places pour visiteurs se trouvent derrière le hall."),[t("Ask about overnight parking","Vérifier les règles de nuit"),1],[t("Ask about my account","Question sur mon dossier"),2]],
+    [t("Share the parking rules","Règles de stationnement"),t("Overnight guests need a pass from the front desk. Lya explains where to go and what to bring.","Il faut obtenir un laissez-passer à l’accueil pour la nuit. Lya explique où aller et quoi apporter.")],
+    [t("Keep personal records private","Protéger les données personnelles"),t("Lya directs the resident to the secure channel for account questions. Public chat never shows a resident’s balance.","Lya oriente le résident vers le canal sécurisé. Le clavardage public n’affiche jamais le solde d’un résident.")]]},
+  {title:t("Urgent call","Appel urgent"),plan:"Lya Assist",icon:PhoneCall,steps:[
    [t("Unit 604 · No heat at 9 pm","Logement 604 · Panne de chauffage à 21 h"),t("It’s 14 °C inside. Lya keeps the resident on hold and briefs Alex, the on-call building manager, in private.","Il fait 14 °C. Lya met le résident en attente et informe Alex, le gestionnaire de garde, en privé."),[t("Alex accepts","Alex accepte"),1],[t("No answer","Sans réponse"),2]],
    [t("Alex takes the call","Alex prend l’appel"),t("The resident is connected. The call log identifies Alex as the person handling the emergency.","Le résident est en ligne avec Alex. Le journal indique qui prend en charge l’urgence.")],
    [t("Head Office is next","Relais au siège social"),t("The resident stays on hold. The emergency stays open until someone accepts.","Le résident reste en attente. L’urgence reste ouverte jusqu’à sa prise en charge."),[t("Accept at Head Office","Accepter au siège social"),3]],
@@ -33,6 +43,7 @@ export function WorkflowPreview({fr}:{fr:boolean}) {
    [t("Friday · Open repairs","Vendredi · Travaux en cours"),t("Review priority work before following up with vendors. Two urgent jobs are open and one is closed.","Vérifiez les priorités avant de relancer les fournisseurs. Deux urgences sont ouvertes et une est réglée."),[t("Preview follow-up","Voir le suivi"),1]],
    [t("Two jobs need an update","Deux travaux à suivre"),t("The closed job is excluded. Staff review the list before contacting anyone.","Le dossier fermé est exclu. L’équipe vérifie la liste avant de contacter les fournisseurs.")]]}
  ];
+ const flows=plan?examples.filter(e=>e.plan===plan):examples;
  const flow=flows[choice], [heading,copy,...options]=flow.steps[step];
  return <section className={s.panel} id="workflows" aria-label={t("Interactive examples","Exemples interactifs")}>
   <div><small>{t("INTERACTIVE EXAMPLES","EXEMPLES INTERACTIFS")}</small>

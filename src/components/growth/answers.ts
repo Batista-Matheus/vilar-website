@@ -45,8 +45,13 @@ export const topics: Topic[] = [
       },
       {
         q: ["How do the plans compare?", "Quel forfait choisir?"],
-        a: [lyaStartingPrice()+" Voice handles calls and escalation. Assist adds two-way messages and compatible PMS ticketing. Pro coordinates repairs and includes the Resident App. Vilar OS adds portfolio reporting and all four modules.",
-            lyaStartingPrice(true)+" Voice gère les appels et les urgences. Assist ajoute les échanges écrits et les billets dans un PMS compatible. Pro coordonne les travaux et inclut l’appli des résidents. Vilar OS ajoute les rapports du parc et les quatre modules."],
+        a: [lyaStartingPrice()+" Connect answers leasing and general building questions. Assist includes both channels and adds maintenance requests, urgent handoffs, two-way messages and tickets in a compatible PMS. Pro coordinates repairs and includes the Resident App. Vilar OS adds portfolio reporting and all four modules.",
+            lyaStartingPrice(true)+" Connect répond aux questions sur la location et l’immeuble. Assist comprend les deux canaux et ajoute les demandes d’entretien, le transfert des urgences, les échanges écrits et les billets dans un PMS compatible. Pro coordonne les travaux et inclut l’appli des résidents. Vilar OS ajoute les rapports du parc et les quatre modules."],
+      },
+      {
+        q: ["Can Lya call someone back after a chat?", "Lya peut-elle rappeler une personne après un clavardage?"],
+        a: ["With Chat + Voice, visitors can request a call now or pick a time. Lya can continue the conversation, explain the unit and suggest a tour using your approved availability. Chat alone keeps the exchange on your website. Your quote confirms usage limits and calendar integration.",
+            "Avec le forfait combiné, les visiteurs peuvent demander un rappel immédiat ou choisir une heure. Lya reprend la conversation, décrit le logement et propose une visite selon vos disponibilités. Le clavardage seul reste sur votre site. Le devis confirme les volumes et la connexion au calendrier."],
       },
       {
         q: ["What does Self-Hosting cost?", "Combien coûte l’autohébergement?"],

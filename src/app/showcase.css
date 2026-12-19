@@ -499,18 +499,18 @@ main .v15-copy h2 {
   margin-top: 12px;
   font-weight: 590;
 }
-.ly-tiers a:nth-child(2) {
+.ly-tiers a.is-featured {
   background: linear-gradient(134deg, #0b1b20, #0c4c47);
   color: white;
   border-color: transparent;
 }
-.ly-tiers a:nth-child(2) :is(p, span) {
+.ly-tiers a.is-featured :is(p, span) {
   color: #d2e5de;
 }
-.ly-tiers a:nth-child(2) :is(strong, b) {
+.ly-tiers a.is-featured :is(strong, b) {
   color: white;
 }
-.ly-tiers a:nth-child(2) span {
+.ly-tiers a.is-featured span {
   border-color: #fff3;
 }
 .ly-tiers span {

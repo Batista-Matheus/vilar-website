@@ -14,7 +14,7 @@ for (const units of [1,30,50,99,100,101,133,134,150,169,290,2000,2500,10000]){
   assert.equal(annual.fiveYears,expected+4*annual.yearly);
   if(plan!==2&&!promo&&units>=100){
    const saving=1-annual.fiveYears/(500*total(units,2,true));
-   assert.equal(saving,1-(5995+36*[250,325][plan])*units/(5000*(399+5*(units-100))));
+   assert.equal(saving,1-(5995+36*[250,325][plan])*units/(5000*(447+5*(units-100))));
    assert.ok(saving>0);
   }
  }

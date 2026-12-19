@@ -56,8 +56,13 @@ export const productNav: NavItem[] = ([
 /** Top-level link shown before the Product menu. */
 export const leadingNav: { href: string; label: string }[] = [
   { href: "/ask-lya", label: "Meet Lya" },
-  { href: "/automations", label: "Lya Pro" },
   { href: "/platform", label: "Vilar OS" },
+];
+export const solutionNav:NavItem[]=[
+  {href:"/lya-connect",label:"Lya Connect",description:"Answer leasing and building questions by chat or phone."},
+  {href:"/lya-assist",label:"Lya Assist",description:"Open maintenance tickets and route urgent calls."},
+  {href:"/automations",label:"Lya Pro",badge:"Featured",description:"Schedule repairs, get approvals and follow up."},
+  {href:"/platform",label:"Vilar OS",description:"Manage buildings, modules and portfolio reporting."},
 ];
 export const primaryNav: { href: string; label: string }[] = [
   { href: "/pricing", label: "Pricing" },
@@ -77,6 +82,10 @@ const frenchLabels:Record<string,string>={
  "/terms":"Conditions", "/security":"Sécurité", "mailto:support@vilar.ca":"Nous joindre"
 };
 const frenchDescriptions:Record<string,string>={
+ "/lya-connect":"Répondez aux questions en ligne ou par téléphone.",
+ "/lya-assist":"Créez des demandes d’entretien et transférez les urgences.",
+ "/automations":"Planifiez les travaux, les approbations et le suivi.",
+ "/platform":"Gérez les immeubles, les modules et les rapports du parc.",
  "/ask-lya#phone-routing":"Choisissez qui répond et testez un transfert en privé avec Lya.",
  "/ai-triage":"Repérez les urgences et répartissez les demandes.",
  "/vilar-access":"Créez des accès temporaires pour les livraisons et les visites.",

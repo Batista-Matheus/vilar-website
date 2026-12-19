@@ -42,9 +42,6 @@ export function DemoPage({fr=false,preview=false}:{fr?:boolean;preview?:boolean}
     e.preventDefault();if(busy)return;
     wait(true);fail("");changed.current=true;
     const form=new FormData(e.currentTarget),lang=fr?"fr":"en";
-    if(form.get("plan")==="Lya Voice" && Number(form.get("units"))>80){
-      wait(false);fail(t("Voice covers up to 80 units per building. Choose Assist or select Undecided.","Voice couvre jusqu’à 80 logements par immeuble. Choisissez Assist ou À déterminer."));return;
-    }
     try{
       if(preview){
         if(step==="request"){
@@ -95,7 +92,7 @@ export function DemoPage({fr=false,preview=false}:{fr?:boolean;preview?:boolean}
           <details><summary>{t("Role, phone and plan (optional)","Poste, téléphone et forfait (facultatifs)")}</summary>
             <div className="vd-fields">{field("title",t("Job title","Poste"),"organization-title",90,"text",false)}
             {field("phone",t("Phone","Téléphone"),"tel",40,"tel",false)}
-            <label>{t("Plan of interest","Forfait envisagé")}<select name="plan"><option value="">{t("Undecided","À déterminer")}</option><option>Lya Voice</option><option>Lya Assist</option><option>Lya Pro</option><option>Vilar OS</option></select></label></div>
+            <label>{t("Plan of interest","Forfait envisagé")}<select name="plan"><option value="">{t("Undecided","À déterminer")}</option><option value="Lya">Lya Connect</option><option>Lya Assist</option><option>Lya Pro</option><option>Vilar OS</option></select></label></div>
           </details>
           <small>{t("We send a one-time access link and register your confirmed details in Vilar’s CRM. Optional preferences come next.","Nous envoyons un lien à usage unique et enregistrons vos coordonnées confirmées dans le CRM de Vilar. Vos préférences suivront.")}</small>
         </>}

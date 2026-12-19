@@ -11,7 +11,7 @@ import { Logo } from "@/components/brand/logo";
 import { useBooking } from "@/components/booking/booking-context";
 import { Button } from "@/components/ui/button";
 import { APP_URL, DEMO_URL } from "@/lib/links";
-import { navLabel, navDescription, isProductPath, leadingNav, primaryNav, productNav } from "@/lib/nav";
+import { navLabel, navDescription, isProductPath, solutionNav, leadingNav, primaryNav, productNav } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
 import { localPath, LanguageLink, useFrench } from "./language";
@@ -47,12 +47,16 @@ function Underline({ reduce }: { reduce: boolean | null }) {
   );
 }
 
-function ProductMenu({ pathname, reduce }: { pathname: string; reduce: boolean | null }) {
+function ProductMenu({ pathname, reduce, solutions=false }: { pathname: string; reduce: boolean | null; solutions?: boolean }) {
+  const links=solutions?solutionNav:productNav;
+  const id=solutions?"solutions-menu":"product-menu";
   const company = useCompanyLinks();
   const fr = useFrench();
   const [open, setOpen] = useState(false);
   const wrapper = useRef<HTMLDivElement>(null);
-  const active = isProductPath(pathname) && !primaryNav.some((l) => l.href === pathname);
+  const active = solutions
+    ? links.some(l=>l.href===pathname) && !leadingNav.some(l=>l.href===pathname)
+    : isProductPath(pathname);
 
   useEffect(() => {
     if (!open) return;
@@ -85,14 +89,14 @@ function ProductMenu({ pathname, reduce }: { pathname: string; reduce: boolean |
       <button
         type="button"
         aria-expanded={open}
-        aria-controls="product-menu"
+        aria-controls={id}
         onClick={() => setOpen((value) => !value)}
         className={cn(
           "relative flex items-center gap-1 whitespace-nowrap pb-1 text-sm transition-colors duration-150",
           active || open ? "text-[#FAFAFA]" : "text-[#A1A1AA] hover:text-[#FAFAFA]",
         )}
       >
-        {fr?"Outils":"Tools"}
+        {solutions?"Solutions":fr?"Outils":"Tools"}
         <ChevronDown
           className={cn("size-3.5 transition-transform duration-150", open && "rotate-180")}
           strokeWidth={1.75}
@@ -102,7 +106,7 @@ function ProductMenu({ pathname, reduce }: { pathname: string; reduce: boolean |
       <AnimatePresence>
         {open ? (
           <motion.div
-            id="product-menu"
+            id={id}
             className="absolute left-1/2 top-full z-50 mt-4 w-[34rem] -translate-x-1/2 rounded-2xl border border-white/[0.08] bg-[#111114] p-2 shadow-[0_24px_48px_rgba(0,0,0,0.45)]"
             initial={reduce ? { opacity: 0 } : { opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
@@ -110,7 +114,7 @@ function ProductMenu({ pathname, reduce }: { pathname: string; reduce: boolean |
             transition={{ duration: 0.16, ease: EASE }}
           >
             <ul className="grid grid-cols-2 gap-1">
-              {productNav.map((item) => (
+              {links.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={localPath(item.href,fr)}
@@ -123,7 +127,7 @@ function ProductMenu({ pathname, reduce }: { pathname: string; reduce: boolean |
                   >
                     <span className="flex items-center gap-2 text-sm font-medium text-[#FAFAFA]">
                       {navLabel(item.href,item.label,fr)}
-                      {item.badge ? <NavBadge label={fr?"Nouveau":item.badge} /> : null}
+                      {item.badge ? <NavBadge label={fr?"En vedette":item.badge} /> : null}
                     </span>
                     <span className="mt-1 block text-xs leading-relaxed text-[#A1A1AA]">
                       {navDescription(item,fr)}
@@ -132,12 +136,12 @@ function ProductMenu({ pathname, reduce }: { pathname: string; reduce: boolean |
                 </li>
               ))}
             </ul>
-            <div className="company-bar">
+            {solutions?<div className="company-bar"><Link href={localPath("/pricing",fr)} onClick={()=>setOpen(false)}>{fr?"Comparer les forfaits":"Compare all plans"} →</Link></div>:<div className="company-bar">
               {company.map(({href, label}) => (
                 <Link key={href} href={localPath(href,fr)} aria-current={pathname === href ? "page" : undefined}
                   onClick={() => setOpen(false)}>{label}</Link>
               ))}
-            </div>
+            </div>}
           </motion.div>
         ) : null}
       </AnimatePresence>
@@ -211,7 +215,7 @@ function PageHeader({route}: {route: string}) {
     >
       {href.startsWith("/ask-lya") && <LyaOrb decorative size={19} />}
       {navLabel(href,label,fr)}
-      {badge ? <NavBadge label={fr?"Nouveau":badge} /> : null}
+      {badge ? <NavBadge label={fr?"En vedette":badge} /> : null}
     </Link>
   );
 
@@ -255,11 +259,14 @@ function PageHeader({route}: {route: string}) {
                   </Button>
                 </div>
                 <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-3 py-4">
-                  {leadingNav.map((link) => mobileLink(link.href, link.label))}
+                  {mobileLink(leadingNav[0].href,leadingNav[0].label)}
+                  <p className="tech-label px-3 pb-1 pt-2 text-zinc-500">Solutions</p>
+                  {solutionNav.map(item=>mobileLink(item.href,item.label,item.badge))}
+                  {primaryNav.map(item=>mobileLink(item.href,item.label))}
                   <p className="tech-label px-3 pb-1 pt-2 text-zinc-500">{fr?"Outils":"Tools"}</p>
                   {productNav.map((item) => mobileLink(item.href, item.label, item.badge))}
                   <div className="my-2 border-t border-white/[0.08]" />
-                  {[...primaryNav,...company]
+                  {company
                     .filter((link) => !isProductPath(link.href))
                     .map((link) => mobileLink(link.href, link.label))}
                 </nav>
@@ -311,9 +318,9 @@ function PageHeader({route}: {route: string}) {
 
           <LayoutGroup id="site-nav">
             <nav className="hidden min-w-0 items-center justify-center gap-5 lg:flex">
-              {leadingNav.map((link) => (
-                <TopLink key={link.href} link={link} pathname={pathname} reduce={reduce} />
-              ))}
+              <TopLink link={leadingNav[0]} pathname={pathname} reduce={reduce} />
+              <ProductMenu solutions pathname={pathname} reduce={reduce} />
+              <TopLink link={leadingNav[1]} pathname={pathname} reduce={reduce} />
               <ProductMenu pathname={pathname} reduce={reduce} />
               {primaryNav.map((link) => (
                 <TopLink key={link.href} link={link} pathname={pathname} reduce={reduce} />

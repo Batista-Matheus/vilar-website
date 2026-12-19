@@ -1,6 +1,7 @@
 "use client";
 import { RepairStory } from "../heroes/repair-story";
 import { ModelDiorama, towerRoles } from "@/components/shared/model-diorama";
+import { SolutionLinks } from "../solutions/solution";
 import { PhoneStudio } from "./phone-studio";
 import { LyaOrb } from "../brand/lya-orb";
 import { ResidentStory } from "@/components/home/resident-story";
@@ -77,7 +78,7 @@ export function FrenchSection({
           )}
         </div>
       </section>
-      {slug === "ask-lya" && <PhoneStudio fr />}
+      {slug === "ask-lya" && <><SolutionLinks fr/><PhoneStudio fr /></>}
       {slug === "residents" && <ResidentStory fr detail />}
       {slug === "platform" && <BuildingMonitor fr detail />}
       <section id="example" className="g-piece g-paper scroll-mt-16">
