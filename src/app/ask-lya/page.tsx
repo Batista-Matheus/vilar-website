@@ -1,3 +1,4 @@
+import { SolutionLinks } from "@/components/solutions/solution";
 import { PhoneStudio } from "@/components/growth/phone-studio";
 import { SalesGuide } from "@/components/growth/sales-guide";
 import type { Metadata } from "next";
@@ -43,10 +44,11 @@ export default function AskLyaPage() {
       <PageHero
         eyebrow="[ Vilar AI // Ask Lya ]"
         title="An AI employee for every shift."
-        description="Connect a verified line for 24/7 coverage. Lya also handles multilingual requests by SMS and email and opens maintenance tickets. Connect a compatible PMS during setup. With Lya Pro, she can also book visits and follow up with residents."
+        description="Lya Connect answers leasing and resident questions by chat and phone. Assist opens maintenance tickets and routes urgent calls. Pro schedules repairs and follows up with residents."
         visual={<LyaHeroVisual />}
       />
 
+      <SolutionLinks />
       <PhoneStudio />
 
       <FeatureBlock

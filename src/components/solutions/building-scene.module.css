@@ -1,0 +1,94 @@
+.stage {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 1.95;
+  justify-self: center;
+  background: radial-gradient(ellipse, #21837469, transparent 70%);
+}
+.model {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(90deg, transparent, black 20%, black 80%, transparent);
+}
+.left,
+.right,
+.orb,
+.control {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.left,
+.right {
+  width: clamp(38px, 4vw, 50px);
+  aspect-ratio: 1;
+  border: 1px solid #bbffe880;
+  color: #d4ff95;
+  background: linear-gradient(155deg, #32776c, #10262c);
+  box-shadow:
+    0 10px 24px #03181dc4,
+    inset 0 2px 3px #ffffff27;
+  border-radius: 32%;
+}
+.left {
+  left: 19%;
+  top: 37%;
+  rotate: -8deg;
+}
+.right {
+  left: 81%;
+  top: 66%;
+  rotate: 8deg;
+}
+.orb {
+  left: 75%;
+  top: 23%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 30%, #eaffca, #70d5b9 36%, #17576b 66%, #0f243b);
+  box-shadow: 0 0 28px #63ffbb57;
+}
+.control {
+  pointer-events: auto;
+  bottom: 1%;
+  right: 2%;
+  cursor: pointer;
+  translate: 0 0;
+  width: 34px;
+  height: 34px;
+  color: #ecfff5;
+  background: #0e272a99;
+  border: 1px solid #ffffff52;
+  border-radius: 50%;
+}
+.control:hover,
+.control:focus-visible {
+  color: #b1f33d;
+  border-color: currentColor;
+}
+@media (max-width: 550px) {
+  .orb {
+    scale: 0.72;
+  }
+  .control {
+    right: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .control {
+    display: none;
+  }
+  .orb canvas {
+    visibility: hidden;
+  }
+  .orb {
+    width: 48px;
+    height: 48px;
+  }
+}

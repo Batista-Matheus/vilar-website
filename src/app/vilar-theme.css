@@ -115,7 +115,7 @@ main > section#sales-guide.g-sales {
 .perp-panel details { margin-bottom: 12px; }
 
 /* The tools list is odd in both languages. Let its last link use the full row. */
-#product-menu {
+:is(#product-menu,#solutions-menu) {
   position: fixed;
   top: var(--nav);
   left: 50%;
@@ -124,13 +124,13 @@ main > section#sales-guide.g-sales {
   overflow-y: auto;
   width: min(37rem, calc(100vw - 48px));
 }
-#product-menu > ul { gap: 6px 12px; }
-#product-menu > ul > li > a { height: 100%; padding: 13px 14px; }
-#product-menu > ul > li > a > span:last-child { margin-top: 6px; font-size: .83rem; line-height: 1.5; }
-#product-menu > ul > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-#product-menu > ul > li:last-child:nth-child(odd) > a { text-align: center; }
-#product-menu > ul > li:last-child:nth-child(odd) > a > span:first-child { justify-content: center; }
-#product-menu .company-bar { margin-top: 7px; padding-block: 17px 9px; }
+:is(#product-menu,#solutions-menu) > ul { gap: 6px 12px; }
+:is(#product-menu,#solutions-menu) > ul > li > a { height: 100%; padding: 13px 14px; }
+:is(#product-menu,#solutions-menu) > ul > li > a > span:last-child { margin-top: 6px; font-size: .83rem; line-height: 1.5; }
+:is(#product-menu,#solutions-menu) > ul > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+:is(#product-menu,#solutions-menu) > ul > li:last-child:nth-child(odd) > a { text-align: center; }
+:is(#product-menu,#solutions-menu) > ul > li:last-child:nth-child(odd) > a > span:first-child { justify-content: center; }
+:is(#product-menu,#solutions-menu) .company-bar { margin-top: 7px; padding-block: 17px 9px; }
 /* Secondary copy in the light and dark product examples. */
 main .text-zinc-500, main .bg-zinc-surface.text-zinc-400,
 main .bg-white > .grid-cols-4.text-zinc-400 { color: #526164; }
@@ -157,7 +157,7 @@ main p.text-xs.uppercase + p:has(> a[href^="mailto:"]) { margin-top: 14px; }
 }
 
 /* Keep the product flyout centered even while its parent menu animates. */
-#product-menu { translate: -50% 0; }
+:is(#product-menu,#solutions-menu) { translate: -50% 0; }
 #configure, #modules, #licence, #sales-guide, #decisions, #turnover-board { scroll-margin-top: 16px; }
 #plans .tier-grid { margin-top: 26px; }
 #plans #enterprise { color: #102622; background: white; gap: 20px; }
@@ -173,4 +173,13 @@ main p.text-xs.uppercase + p:has(> a[href^="mailto:"]) { margin-top: 14px; }
 @media(max-width: 520px){
   .g-acts > :is(a,button) { max-width: 100%; white-space: normal; }
   #plans #enterprise { padding: 22px; }
+}
+
+.ly-overview .ly-tiers a.is-featured small{color:#d2e5de}
+.ly-overview .ly-tiers h3{flex-wrap:wrap;gap:6px}
+#solutions-menu .company-bar{justify-content:center}
+#solutions-menu .company-bar a{color:#b1f33d}
+@media(min-width:1024px) and (max-width:1100px){
+ body>header nav{gap:12px}
+ body>header .header-tools{gap:8px}
 }

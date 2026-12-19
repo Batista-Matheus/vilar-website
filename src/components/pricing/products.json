@@ -1,28 +1,56 @@
 {
+  "roles": [
+    "Maintenance requests",
+    "Repair coordination",
+    "Building operations",
+    "Leasing & resident FAQs"
+  ],
+  "rolesFr": [
+    "Demandes d’entretien",
+    "Suivi des travaux",
+    "Gestion immobilière",
+    "Location et questions courantes"
+  ],
   "core": [
+    "24/7 maintenance intake",
+    "Urgent calls routed to on-call staff",
     "Two-way SMS and email",
     "Tickets in a compatible PMS",
-    "Team follow-up on requests"
+    "Request updates for verified residents"
+  ],
+  "coreFr": [
+    "Demandes d’entretien 24 h/24",
+    "Transfert des urgences à l’équipe de garde",
+    "Textos et courriels bidirectionnels",
+    "Billets dans un PMS compatible",
+    "Suivi pour les résidents identifiés"
   ],
   "pro": [
     "Full Resident App",
-    "Vendor calls",
-    "One-job Head Office approvals",
-    "Autonomous scheduling",
-    "Automatic follow-up",
-    "Proactive monitoring",
-    "Vendor management"
+    "Vendor calls and scheduling",
+    "Spending limits and approvals",
+    "Repair follow-up with residents",
+    "Proactive monitoring"
   ],
-  "roles": [
-    "Multichannel support",
-    "AI Property Coordinator",
-    "AI-Powered Property Management Platform",
-    "24/7 phone support"
+  "proFr": [
+    "Appli complète des résidents",
+    "Appels et rendez-vous des fournisseurs",
+    "Plafonds de dépenses et approbations",
+    "Suivi des travaux auprès des résidents",
+    "Surveillance proactive"
   ],
-  "rolesFr": [
-    "Service multicanal",
-    "Coordonnatrice immobilière IA",
-    "Plateforme de gestion immobilière avec IA",
-    "Accueil téléphonique 24 h/24"
+  "os": [
+    "Turnovers and Compliance",
+    "Vilar Access",
+    "Parking & Lockers",
+    "Rent reminders and payment proposals",
+    "Portfolio and Head Office reports"
+  ],
+  "osFr": [
+    "Remise en état et conformité",
+    "Vilar Access",
+    "Stationnement et casiers",
+    "Rappels de loyer et ententes de paiement",
+    "Rapports du parc et du siège social"
   ]
 }

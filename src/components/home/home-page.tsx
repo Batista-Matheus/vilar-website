@@ -15,8 +15,8 @@ import { BuildingRide, type Choice } from "./building-ride";
 import { tiers, planOrder, allowance } from "@/lib/rates";
 import { ResidentStory } from "./resident-story";
 import { BuildingMonitor } from "./building-monitor";
-const roles = ["Multichannel support", "AI Property Coordinator", "Property management platform","24/7 phone support"];
-const rolesFr = ["Service multicanal", "Coordonnatrice immobilière IA", "Plateforme de gestion immobilière","Accueil téléphonique 24 h/24"];
+import { roles,rolesFr } from "../pricing/products.json";
+
 
 type Local = { fr?: boolean };
 function Decision({
@@ -166,11 +166,11 @@ export function HomePage({ fr = false }: Local) {
               <div className="ly-tiers">
                 {planOrder.map(i => {
                   const plan=tiers[i];
-                  return <Link key={plan.name} href={pricing + "#configure"}>
+                  return <Link key={plan.name} className={i===1?"is-featured":undefined} href={(fr?"/fr":"")+plan.path}>
                     <h3>{plan.name}{i===1 && <em>{fr?"En vedette":"Featured"}</em>}</h3>
                     <strong>{(fr ? rolesFr : roles)[i]}</strong>
                     <p>{fr?plan.fr:plan.features}</p>
-                    <span><b>{fr?plan.min/100+" $ CA":"CAD $"+plan.min/100}</b> {fr?"par immeuble par mois":"per building per month"}</span>
+                    <span><b>{fr?"Dès ":"From "}{fr?plan.min/100+" $ CA":"CAD $"+plan.min/100}</b> {fr?"par immeuble par mois":"per building per month"}</span>
                     <small>{allowance(i,!!fr)}</small>
                   </Link>;
                 })}
