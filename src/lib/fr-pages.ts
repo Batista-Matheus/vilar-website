@@ -1,7 +1,7 @@
 type Page = { title:string; intro:string; model:string; examples:[string,string,string?][] };
 export const frenchPages:Record<string,Page>={
  platform:{title:"Vilar OS, avec Lya au centre.",intro:"Vilar OS comprend Lya Pro, son application des locataires et les quatre modules complémentaires. Le centre de décision distingue les urgences et les devis à approuver des travaux en cours ou déjà confirmés.",model:"tower",
- examples:[["Locataire", "Le locataire signale un plafonnier défectueux. Lya ouvre la demande et propose deux créneaux.", "residents"], ["Gestionnaire", "Un devis de 480 $ dépasse le plafond de 150 $. Le gestionnaire peut accepter ou demander un autre devis.", "demo"], ["Siège social", "Le siège social suit les travaux et les échéances de chaque immeuble.", "finance"]]},
+ examples:[["Locataire", "Le locataire signale un plafonnier défectueux. Lya ouvre la demande et propose deux créneaux.", "residents"], ["Gestionnaire", "Le gestionnaire de garde reçoit le résumé de la panne de chauffage du 604. Il peut prendre l’appel ou le transférer au siège social.", "demo"], ["Siège social", "Le siège social autorise la visite de 280 $ au 804 sans modifier la limite de 150 $.", "finance"]]},
  "ai-triage":{title:"Qui doit recevoir cet appel?",intro:"Lya recueille les détails, classe la demande et la transmet à la bonne équipe selon vos consignes de garde. Essayez les exemples ci-dessous.",model:"tech",examples:[
  ["Panne de chauffage","« Tout l’immeuble est privé de chauffage. » Lya avertit l’équipe de garde et regroupe les appels qui concernent le même incident."],
  ["Charnière cassée","« Une porte d’armoire se détache. » Une demande d’entretien est transmise au gestionnaire pour vérification."],

@@ -1,5 +1,6 @@
 "use client";
 import { RepairStory } from "../heroes/repair-story";
+import { ModelDiorama, towerRoles } from "@/components/shared/model-diorama";
 import { PhoneStudio } from "./phone-studio";
 import { LyaOrb } from "../brand/lya-orb";
 import { ResidentStory } from "@/components/home/resident-story";
@@ -62,7 +63,14 @@ export function FrenchSection({
               </a>
             </div>
           </div>
-          {slug === "automations" ? <RepairStory fr /> : page.model.startsWith("floor-") ? (
+          {slug === "platform" ? (
+            <div>
+              <ModelDiorama model="tower" labels={towerRoles.fr} active={index} onSelect={pick} />
+              <div className="g-acts justify-center" aria-live="polite">
+                <a href="#example">{index + 1} · {towerRoles.fr[index]} <span aria-hidden>↓</span></a>
+              </div>
+            </div>
+          ) : slug === "automations" ? <RepairStory fr /> : page.model.startsWith("floor-") ? (
             <FloorView>{model}</FloorView>
           ) : (
             model

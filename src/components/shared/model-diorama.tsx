@@ -2,14 +2,15 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 
 const positions = {
-  tower: [[49, 47], [57, 19], [34, 73]],
+  tower: [[49, 47], [34, 73], [57, 19]],
   garage: [[46, 61], [69, 32], [79, 66]],
 } as const;
 
-// Both Vilar OS and the call simulator use these labels in tower pin order.
+// Shared by Vilar OS and Phone & Routing. The rendered number is index + 1.
+export const towerIndex = { resident: 0, manager: 1, headOffice: 2 } as const;
 export const towerRoles = {
-  en: ["Resident", "Head office", "Building manager"],
-  fr: ["Locataire", "Siège social", "Gestionnaire"],
+  en: ["Resident", "Building manager", "Head Office"],
+  fr: ["Locataire", "Gestionnaire", "Siège social"],
 } as const;
 
 type DioramaProps = {
