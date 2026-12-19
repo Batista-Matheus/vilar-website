@@ -2,7 +2,7 @@
 import {useEffect,useState} from "react";
 import {Check,Clock3,Headphones,Moon,PhoneCall,PhoneForwarded,PhoneIncoming,RotateCcw,Sun} from "lucide-react";
 import {LyaOrb} from "@/components/brand/lya-orb";
-import { ModelDiorama, towerPins, towerRoles } from "@/components/shared/model-diorama";
+import { ModelDiorama, towerIndex, towerPins, towerRoles } from "@/components/shared/model-diorama";
 import s from "./phone-studio.module.css";
 
 const choices=[
@@ -22,11 +22,11 @@ function RoutingTower({ fr, desk, connected, callback, direct, inspect, setInspe
   setInspect: (index: number | null) => void;
 }) {
   const labels = towerRoles[fr ? "fr" : "en"];
-  const target = desk ? 1 : 2;
-  const active = inspect ?? (connected ? 0 : target);
-  const destination = active === 0 ? target : active;
-  const [x1, y1] = towerPins[0], [x2, y2] = towerPins[destination];
-  const route = destination === 1
+  const target = desk ? towerIndex.headOffice : towerIndex.manager;
+  const active = inspect ?? (connected ? towerIndex.resident : target);
+  const destination = active === towerIndex.resident ? target : active;
+  const [x1, y1] = towerPins[towerIndex.resident], [x2, y2] = towerPins[destination];
+  const route = destination === towerIndex.headOffice
     ? `M${x1} ${y1} C 81 52, 82 23, ${x2} ${y2}`
     : `M${x1} ${y1} C 24 43, 19 63, ${x2} ${y2}`;
   const line = direct ? (fr ? "Ligne dédiée" : "Direct line") : (fr ? "Ligne du bureau" : "Office line");
@@ -73,7 +73,8 @@ export function PhoneStudio({fr=false}:{fr?:boolean}){
  },[]);
  const desk=mode===1||mode===2&&!night;
  const deskOnly=mode===2&&!night;
- const [,headOffice,manager]=towerRoles[fr?"fr":"en"];
+ const labels=towerRoles[fr?"fr":"en"];
+ const manager=labels[towerIndex.manager],headOffice=labels[towerIndex.headOffice];
  const onCall=t("On-call staff","Équipe de garde"),backup=t("Backup manager","Gestionnaire de relève");
  const roles=night?[onCall,manager,backup]:[manager,backup,onCall];
  const people=desk?[headOffice,...(deskOnly?[]:roles)]:roles;
@@ -82,7 +83,7 @@ export function PhoneStudio({fr=false}:{fr?:boolean}){
  const intro=t("A resident in Unit 604 needs a repair.","Un locataire du 604 demande une réparation.");
  const info=accepted?t("The resident is now speaking with the person who accepted the call.","Le locataire parle maintenant à la personne qui a accepté l’appel."):
    ended?t("No one accepted. The manager sees a request to call back.","Personne n’a accepté. Le gestionnaire voit une demande de rappel."):
-   atDesk?t("Head office rings first. Take the call or let it ring out.","Le téléphone du siège social sonne. Répondez ou laissez sonner."):
+   atDesk?t("Head Office rings first. Take the call or let it ring out.","Le téléphone du siège social sonne. Répondez ou laissez sonner."):
    t("“Unit 604 needs a repair. Press 1 to take the call or 2 to pass it on.”","« Le logement 604 a besoin d’une réparation. Faites le 1 pour accepter ou le 2 pour passer au suivant. »");
  return <section className={s.studio} id="phone-routing" aria-label={t("Phone routing","Acheminement des appels")}>
   <div className={s.wrap}>

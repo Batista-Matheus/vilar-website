@@ -1,5 +1,5 @@
 "use client";
-import { ModelDiorama, towerRoles } from "@/components/shared/model-diorama";
+import { ModelDiorama, towerIndex, towerRoles } from "@/components/shared/model-diorama";
 import {hasScene, MotionScene} from "@/components/heroes/motion-scenes";
 import { usePathname } from "next/navigation";
 import { useState, useEffect, type ReactNode } from "react";
@@ -30,12 +30,12 @@ const locations: Record<string, ["tower" | "garage", Point[]]> = {
     "tower",
     [
       [
-        towerRoles.en[0],
+        towerRoles.en[towerIndex.resident],
         "A resident in Unit 604 reports a burnt-out ceiling light.",
         "#work-orders",
       ],
-      [towerRoles.en[1], "Compare budgets and approvals.", "#head-office"],
-      [towerRoles.en[2], "Review repeat repairs and upcoming deadlines.", "#monitor"],
+      [towerRoles.en[towerIndex.manager], "Review repeat repairs and upcoming deadlines.", "#monitor"],
+      [towerRoles.en[towerIndex.headOffice], "Compare budgets and approvals.", "#head-office"],
     ],
   ],
   "parking-lockers": [
