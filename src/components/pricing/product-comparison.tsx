@@ -10,7 +10,7 @@ import {
 import { useBooking } from "../booking/booking-context";
 import { EnterpriseRow } from "./enterprise";
 import Link from "next/link";
-import { bill, tiers, subscriptionMonths, billingTerms } from "@/lib/rates";
+import { bill, tiers, subscriptionMonths, billingTerms, unitRateStartsAt } from "@/lib/rates";
 import { BillingSwitch } from "./billing-switch";
 import { Perpetual } from "./perpetual";
 import products from "./products.json";
@@ -141,6 +141,8 @@ export function ProductComparison({ fr = false }: { fr?: boolean }) {
           <div className={styles.grid}>
             {products.names.map((name, i) => {
               const rate = i === 1 ? pro.rate : monthlyCents[i];
+              const threshold = unitRateStartsAt(i);
+              const atMinimum = count > 0 && count < threshold;
               return (
                 <article key={name}>
                   <div className={styles.name}>
@@ -158,14 +160,19 @@ export function ProductComparison({ fr = false }: { fr?: boolean }) {
                     {i === 1 && selected.length > 0
                       ? t(" with add-ons", ", options comprises")
                       : ""}
+                    {t(` for ${threshold}+ units`, ` dès ${threshold} logements`)}
                   </span>
-                  {annual && count>0 && <div className={styles.equivalent}>≈ {fmt(invoice(i)/(12*count))} {term}</div>}
                   <div className={styles.subtotal} aria-live="polite">
                     {total(i)}
                   </div>
+                  {count > 0 && (annual || atMinimum) && (
+                    <div className={styles.equivalent}>
+                      ≈ {fmt(invoice(i) / (count * (annual ? 12 : 1)))} {term}
+                    </div>
+                  )}
                   <div className={styles.minimum}>
-                    {t("Base minimum","Minimum de base")} · {fmt(tiers[i].min*multiplier)}{period}
-                    {count>0 && count*monthlyCents[i]<tiers[i].min && <b> {t("(applied)","(appliqué)")}</b>}
+                    {t("Minimum per building","Minimum par immeuble")} · {fmt(tiers[i].min*multiplier)}{period}
+                    {atMinimum && <b> {t("(applied)","(appliqué)")}</b>}
                   </div>
                   <p>{text.descriptions[i]}</p>
                   <strong>{titles[i]}</strong>
@@ -269,7 +276,7 @@ export function ProductComparison({ fr = false }: { fr?: boolean }) {
                         "Vérifiez le nombre de logements.",
                       )}
                 </div>
-                {count > 0 && count*monthlyCents[1]<tiers[1].min && (
+                {count > 0 && count < unitRateStartsAt(1) && (
                   <div>{t("Base minimum applied","Minimum de base appliqué")} · {fmt(tiers[1].min*multiplier)}{period}</div>
                 )}
                 {count > 0 && delta >= 0 && (
