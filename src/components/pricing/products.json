@@ -1,38 +1,28 @@
 {
-  "names": [
-    "Lya",
-    "Lya Pro",
-    "Vilar OS"
-  ],
-  "descriptions": [
-    "Handle resident calls and turn issues into tickets.",
-    "Coordinate technicians and follow each repair through confirmation.",
-    "Run the entire property from one workspace."
-  ],
   "core": [
-    "24/7 phone answering",
-    "Multilingual support",
-    "SMS and email",
-    "Maintenance triage",
-    "Automatic tickets",
-    "PMS integration"
+    "Two-way SMS and email",
+    "Tickets in a compatible PMS",
+    "Team follow-up on requests"
   ],
   "pro": [
     "Full Resident App",
     "Vendor calls",
+    "One-job Head Office approvals",
     "Autonomous scheduling",
     "Automatic follow-up",
     "Proactive monitoring",
     "Vendor management"
   ],
   "roles": [
-    "AI Receptionist",
+    "Multichannel support",
     "AI Property Coordinator",
-    "AI-Powered Property Management Platform"
+    "AI-Powered Property Management Platform",
+    "24/7 phone support"
   ],
   "rolesFr": [
-    "Réceptionniste IA",
+    "Service multicanal",
     "Coordonnatrice immobilière IA",
-    "Plateforme de gestion immobilière avec IA"
+    "Plateforme de gestion immobilière avec IA",
+    "Accueil téléphonique 24 h/24"
   ]
 }

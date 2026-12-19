@@ -1,7 +1,7 @@
 import { ProductComparison } from "@/components/pricing/product-comparison";
 import { lyaStartingPrice } from "@/lib/rates";
 export const metadata = {
-  title: "Tarifs et licences · Lya, Lya Pro & Vilar OS",
+  title: "Tarifs et licences · Lya Voice, Lya Assist, Lya Pro & Vilar OS",
   description: lyaStartingPrice(true),
   alternates: {
     canonical: "/fr/pricing",

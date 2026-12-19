@@ -28,7 +28,7 @@ export function PageHero({
       : topic === "Rent follow-up"
         ? "Vilar OS"
         : topic === "AI Triage"
-          ? "All three plans"
+          ? "All four plans"
           : "";
   return (
     <>

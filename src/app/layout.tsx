@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     template: "%s | Vilar",
   },
   description:
-    "Lya answers resident calls 24/7. Lya Pro books repairs and follows up within your rules. Compare three plans for Canadian rental buildings and request a 30-day pilot.",
+    "Lya answers resident calls 24/7. Lya Pro books repairs and follows up within your rules. Compare four plans for Canadian rental buildings and request a 30-day pilot.",
   icons: {
     icon: [
       { url: "/vilar-icon.png", sizes: "240x240", type: "image/png" },

@@ -9,7 +9,7 @@ import {
   modular,
   money as dollars,
   total,
-  enterprise,
+  enterprise,eligible,
 } from "@/lib/rates";
 import {useFrench} from "../layout/language";
 export const featuresFr=tiers.map(t=>t.fr);
@@ -36,7 +36,7 @@ export function PricingHoursVisual({
   useEffect(() => edit(String(units)), [units]);
   const custom = plan === -1;
   const byQuote = plan === enterprise;
-  const price = byQuote ? null : custom ? modular(units, picks) : total(units, plan);
+  const price = byQuote || (!custom && !eligible(units,plan)) ? null : custom ? modular(units, picks) : total(units, plan);
   const title = custom
     ? "Lya Pro" +
       extras
@@ -84,9 +84,9 @@ export function PricingHoursVisual({
         <>
           <div className="flex justify-between gap-3 font-semibold">
             <span>{fr?"Lya Pro · Forfait de base":"Lya Pro · Base plan"}</span>
-            <span>{money(tiers[1].rate/100)}</span>
+            <span>{money(total(units,1))}</span>
           </div>
-          <small>{fr?"CAD par logement par mois · Appli des résidents incluse":"CAD per unit per month · Resident App included"}</small>
+          <small>{fr?"Total de l’immeuble · Options par logement":"Building total · Extras per unit below"}</small>
           <div className="modules">
             {extras.map(([label, c], i) => (
               <label key={fr?extrasFr[i]:label}>
@@ -116,11 +116,11 @@ export function PricingHoursVisual({
         </>
       ) : (
         <>
-          <small>{fr?"CAD par logement par mois · Choisissez un forfait":"CAD per unit per month · Select a plan"}</small>
+          <small>{fr?"CAD par immeuble par mois · Choisissez un forfait":"CAD per building per month · Select a plan"}</small>
           <div className="rate-list">
             {tiers.map((t, i) => (
               <button
-                key={t.name}
+                key={t.name} disabled={!eligible(units,i)}
                 aria-pressed={plan === i}
                 onClick={() => setPlan(i)}
               >
@@ -128,7 +128,7 @@ export function PricingHoursVisual({
                   {t.name}
                 </span>
                 <span>
-                  {money(t.rate / 100)}
+                  {eligible(units,i)?money(total(units,i)):(fr?"80 logements max.":"80 units max.")}
                 </span>
               </button>
             ))}

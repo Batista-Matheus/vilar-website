@@ -14,7 +14,8 @@ for (const units of [1,30,50,99,100,101,133,134,150,169,290,2000,2500,10000]){
   assert.equal(annual.fiveYears,expected+4*annual.yearly);
   if(plan!==2&&!promo&&units>=100){
    const saving=1-annual.fiveYears/(500*total(units,2,true));
-   assert.ok(saving>.4&&saving<.5);
+   assert.equal(saving,1-(5995+36*[250,325][plan])*units/(5000*(399+5*(units-100))));
+   assert.ok(saving>0);
   }
  }
 }
@@ -24,7 +25,7 @@ assert.equal(estimate(2000,false,0,1,true).fiveYears,29990000);
 assert.equal(estimate(2000,false,1,1,true).fiveYears,35390000);
 assert.equal(estimate(100,true,0,1,true).upfront,599500);
 assert.equal(estimate(100,true,2,1,true).upfront,1199500);
-assert.ok(estimate(50,false,1,1,true).fiveYears>500*total(50,2,true));
+assert.ok(estimate(50,false,1,1,true).fiveYears<500*total(50,2,true));
 assert.match(managedPricing(),/Permanent Pro is estimated at \$3\.25/);
 assert.match(managedPricing(true),/Permanent Pro est de 3,25/);
 const price=estimate(282,false,2,1).upfront;

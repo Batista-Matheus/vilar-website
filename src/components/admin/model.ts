@@ -1,10 +1,10 @@
 import { bundled } from "./directory";
-import { tiers,total } from "@/lib/rates";
+import { tiers,total,eligible } from "@/lib/rates";
 export const stages = ["New","Contacted","Walkthrough","Pilot","Customer","Lost"] as const;
 export type Stage = typeof stages[number];
 export const colors = ["#4c85ed","#8a70e5","#f6ae42","#0bb6a2","#83bd29","#86949f"];
 // Continue to recognize past agreements without offering them as new plans.
-const prior:Record<string,[number,number]>={Core:[195,299],Essential:[295,399],Professional:[395,499],"Professional Plus":[425,499],Complete:[495,649]};
+const prior:Record<string,[number,number]>={Lya:[179,219],Core:[195,299],Essential:[295,399],Professional:[395,499],"Professional Plus":[425,499],Complete:[495,649]};
 export const plans = [...tiers.map(t=>t.name),"Custom"];
 export type Tour={
   started?:string; completed?:string; updated?:string; state?:"started"|"completed"|"skipped";
@@ -40,7 +40,7 @@ export const duration=(l:Lead)=>l.pilot?Math.round((Date.parse(l.pilot.ends)-Dat
 export const daysLeft=(l:Lead,today:string)=>pilotEnd(l)?Math.round((Date.parse(pilotEnd(l))-Date.parse(today))/86400000):0;
 export function price(plan:string,units:number) {
   const index=tiers.findIndex(t=>t.name===plan);
-  if(index>=0)return total(units,index);
+  if(index>=0)return eligible(units,index)?total(units,index):0;
   if(!Object.prototype.hasOwnProperty.call(prior,plan))return 0;
   const [cents,min]=prior[plan];
   return Math.max(cents*units/100,min);

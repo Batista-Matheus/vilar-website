@@ -17,7 +17,7 @@ async function access(req:Request,data:Record<string,unknown>){
   if(!name||!company||name.length>120||company.length>160||title.length>90||phone.length>40||
     (phone&&!/^[0-9 ()+.#x-]{6,40}$/i.test(phone))||!Number.isInteger(units)||units<1||units>1000000||
     !/^[a-z0-9_.%+'-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(email)||email.length>254||
-    !["","Lya","Lya Pro","Vilar OS"].includes(plan))return invalid();
+    (plan==="Lya Voice"&&units>80)||!["","Lya","Lya Voice","Lya Assist","Lya Pro","Vilar OS"].includes(plan))return invalid();
   const key=token(),hash=digest(key);
   const ip=(req.headers.get("x-vercel-forwarded-for")||req.headers.get("x-real-ip")||"local").split(",")[0].trim();
   const allowed=await database("rpc/vilar_demo_request",{p_hash:hash,p_ip:digest(ip+"|"+new Date().toISOString().slice(0,10)),p_email:email,

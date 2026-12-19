@@ -12,7 +12,7 @@ const ride = read("src/components/home/building-ride.tsx");
 for (const route of ["ResidentStory","BuildingMonitor","Decision","BuildingRide"]) {
   assert.ok(home.includes("<" + route + " "));
 }
-assert.ok(home.includes("tiers.map("));
+assert.ok(home.includes("planOrder.map("));
 assert.match(home,/\/fr\/demo/);
 assert.match(scene,/drawing/);
 assert.match(scene,/opening\.js/);

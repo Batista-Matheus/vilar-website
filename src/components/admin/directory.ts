@@ -5,7 +5,8 @@ export const features=[
   ["triage","Call triage"],["access","Visitor log"],["finance","CAD ledger"]
 ];
 export const bundled=(plan:string)=>{
-  if(plan==="Lya")return ["work_orders","inbox","triage"];
+  if(plan==="Lya Voice")return ["work_orders","triage"];
+  if(plan==="Lya"||plan==="Lya Assist")return ["work_orders","inbox","triage"];
   if(plan==="Lya Pro")return ["work_orders","inbox","triage","amenities","vendors","insights"];
   if(plan==="Vilar OS")return features.map(([key])=>key);
   const n=["Core","Essential","Professional","Professional Plus","Complete","Enterprise"].indexOf(plan);

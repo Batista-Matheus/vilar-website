@@ -1,33 +1,24 @@
 import assert from "node:assert/strict";
 import {enterpriseNotes, enterpriseOptions} from "../src/lib/enterprise.ts";
-import {enterprise, tiers, total, modular, unitRateStartsAt, lyaStartingPrice} from "../src/lib/rates.ts";
-assert.deepEqual(tiers.map(t=>t.name), ["Lya","Lya Pro","Vilar OS"]);
+import {enterprise, tiers, total, modular, eligible, planOrder, lyaStartingPrice} from "../src/lib/rates.ts";
+assert.deepEqual(planOrder.map(i=>tiers[i].name), ["Lya Voice","Lya Assist","Lya Pro","Vilar OS"]);
 assert.equal(tiers[enterprise],undefined);
-assert.equal(total(2000,2),11900);
-assert.equal(total(2000,1),6980);
-assert.equal(total(100,0),219);
-assert.equal(modular(100,[0,1,2,3]),644);
-assert.equal(modular(100,[2]),454);
-assert.equal(modular(2000,[]),6980);
-assert.deepEqual([0,1,2].map(i=>total(20,i)),[219,269,349]);
-assert.deepEqual([0,1,2].map(i=>total(20,i,true)),[2190,2690,3490]);
-assert.match(lyaStartingPrice(), /\$219.*123\+ units.*\$1\.49/);
-assert.match(lyaStartingPrice(true), /219 \$.*123 logements.*1,49 \$/);
-// Compare both billing periods on either side of each per-building minimum.
-for (const [i,units,minimum,monthly,annual] of [
-  [0,123,219,220.17,2201.70],
-  [1,78,269,272.22,2722.20],
-  [2,59,349,351.05,3510.50],
-]) {
-  assert.equal(unitRateStartsAt(i),units);
-  assert.equal(total(units-1,i),minimum);
-  assert.equal(total(units-1,i,true),minimum*10);
-  assert.equal(total(units,i),monthly);
-  assert.equal(total(units,i,true),annual);
+for(const [i,limit,base,extra] of [[3,20,89,1.5],[0,100,219,2],[1,100,289,3.5],[2,100,399,5]]) {
+ for(const n of [1,limit-1,limit,limit+1,i===3?80:2000]) {
+  const expected=base+Math.max(0,n-limit)*extra;
+  assert.equal(total(n,i),expected);
+  assert.equal(total(n,i,true),expected*10);
+ }
 }
-assert.equal(modular(10,[2,2],true),2795);
-assert.equal(modular(100,[0,1,2,3],true),6440);
-assert.equal(total(2000,2,true),119000);
+for(const n of [81,100,0,-1,0.5,NaN]){
+ assert.equal(eligible(n,3),false);
+ assert.throws(()=>total(n,3),RangeError);
+}
+assert.equal(modular(10,[2,2],true),2995);
+assert.equal(modular(100,[0,1,2,3],true),5840);
+assert.equal(total(200,2),899);
+assert.ok(lyaStartingPrice().includes("$89"));
+assert.ok(lyaStartingPrice(true).includes("80"));
 const data=new FormData();
 assert.equal(enterpriseNotes(data,false),"");
 data.set("buildings","12");
