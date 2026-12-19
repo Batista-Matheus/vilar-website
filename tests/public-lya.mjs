@@ -46,7 +46,9 @@ assert.ok(!JSON.stringify(last).includes("192.0.2.1"));
 assert.match(publicFacts("et pour 100 logements ?",""),/644\.00 monthly/);
 assert.match(publicFacts("E com Vilar Access?", "200 unidades"),/908\.00 monthly/);
 assert.match(publicFacts("Lya Pro for 1,000 units",""),/3490\.00 for 1000/);
-assert.match(publicFacts("Vilar OS for 10 units",""),/169\.00 for 10 units monthly or (?:CAD )?\$?1690\.00 prepaid annually/);
+assert.match(publicFacts("Vilar OS for 10 units",""),/349\.00 for 10 units monthly or CAD \$3490\.00 prepaid annually/);
+assert.match(publicFacts("Lya pour 100 logements",""),/219\.00 for 100 units monthly or CAD \$2190\.00 prepaid annually/);
+assert.match(publicFacts("Lya Pro for 50 units",""),/269\.00 for 50 units monthly or CAD \$2690\.00 prepaid annually/);
 assert.match(publicFacts("When does the pool open?", ""),/No other data including pool hours/);
 console.log("Public questions, limits, pricing, language, context, privacy and signature passed.");
 

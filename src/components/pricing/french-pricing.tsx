@@ -3,7 +3,7 @@ import {useState} from "react";
 import Link from "next/link";
 import {PricingHoursVisual,featuresFr} from "../heroes/pricing-hours";
 import {EnterpriseRow} from "./enterprise";
-import {tiers,total} from "@/lib/rates";
+import {tiers,total,lyaStartingPrice} from "@/lib/rates";
 import {Perpetual} from "./perpetual";
 const money=(n:number)=>n.toLocaleString("fr-CA",{style:"currency",currency:"CAD"});
 export function FrenchPricing(){
@@ -11,7 +11,7 @@ export function FrenchPricing(){
  return <div lang="fr-CA">
  <div className="growth" lang="fr-CA"><section className="g-hero"><div className="g-wrap g-grid">
  <div><span className="g-tag">Tarifs · CAD avant taxes</span><h1>Quel forfait pour votre immeuble?</h1>
- <p>Lya commence à 1,79 $ CA par logement par mois, minimum de 49 $ par immeuble. Comparez les abonnements ou achetez une licence par immeuble. Essayez Vilar gratuitement pendant 30 jours.</p>
+ <p>{lyaStartingPrice(true)} Comparez les abonnements ou achetez une licence par immeuble. Essayez Vilar gratuitement pendant 30 jours.</p>
  <div className="g-acts"><a className="g-fill" href="#licence">Licence perpétuelle</a><a href="#plans">Abonnements</a></div></div>
  <PricingHoursVisual units={units} onUnitsChange={change} plan={plan} setPlan={setPlan} picks={picks} choose={choose}/>
  </div></section></div>

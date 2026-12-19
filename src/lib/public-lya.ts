@@ -1,4 +1,4 @@
-import { tiers,extras,modular,total } from "./rates";
+import { tiers,extras,modular,total,lyaStartingPrice } from "./rates";
 import { licence,servicePlans,selfHosted,estimate } from "./permanent";
 
 const dollars=(n:number)=>"CAD $"+n.toFixed(2);
@@ -26,7 +26,7 @@ const products=[
 ];
 export function publicFacts(question:string,previous:string){
  const n=count(question)||count(previous);
- const prices=tiers.map((t,i)=>[t.name,dollars(t.rate/100)+" / unit / month",t.features,"Monthly minimum per building "+dollars(t.min/100),n?dollars(total(n,i))+" for "+n+" units monthly or "+dollars(total(n,i,true))+" prepaid annually":""]);
+ const prices=tiers.map((t,i)=>[t.name,dollars(t.rate/100)+" / unit / month",t.features,"Minimum per building "+dollars(t.min/100)+" monthly or "+dollars(total(1,i,true))+" prepaid annually",n?dollars(total(n,i))+" for "+n+" units monthly or "+dollars(total(n,i,true))+" prepaid annually":""]);
  const modules=extras.map(([name,rate])=>[name,dollars(rate/100),n?dollars(rate*n/100)+" monthly":""]);
  const named=[/turnover|remise en état/i,/compliance|conform/i,/vilar access|intercom|interfone|door access|contrôle d.accès/i,/parking|locker|stationnement|estacionamento|casier/i];
  const selected=(q:string)=>named.flatMap((re,i)=>re.test(q)?[i]:[]);
@@ -34,6 +34,7 @@ export function publicFacts(question:string,previous:string){
  const picks=!now.length&&count(question)?selected(previous):now;
  const service=servicePlans.map((v,i)=>[v.name,dollars(v.rate/100)+" per unit monthly, minimum "+dollars(v.min/100)+"/mo",n?dollars(estimate(n,false,i===0?0:1,1).monthly/100)+" per month for "+n+" units or "+dollars(estimate(n,false,i===0?0:1,1).yearly/100)+" prepaid annually":""]);
  return [...products,
+ lyaStartingPrice(),
  "Subscription catalogue, Canadian dollars before tax, hardware and usage. Subscriptions include two free months when prepaid annually (10x monthly including add-ons). Apply the minimum per building before add-ons. Use exact totals below, do not invent discounts. "+JSON.stringify(prices),
  "Only Lya Pro offers optional modules at these additional monthly rates per unit. All four are included in Vilar OS. "+JSON.stringify(modules),
  n?"For "+n+" units, Lya Pro with all four add-ons costs "+dollars(modular(n,[0,1,2,3]))+" monthly. "+(picks.length?"Lya Pro including "+picks.map(i=>extras[i][0]).join(" + ")+" costs "+dollars(modular(n,picks))+" monthly or "+dollars(modular(n,picks,true))+" prepaid annually.":""):"",

@@ -4,7 +4,7 @@ import { EnterpriseRow } from "./enterprise";
 import { Perpetual } from "./perpetual";
 import { motion } from "framer-motion";
 import { useState } from "react";
-import {tiers,total,money} from "@/lib/rates";
+import {tiers,total,money,lyaStartingPrice} from "@/lib/rates";
 import {managedPricing, selfPricing, optionalServices } from "@/lib/permanent";
 import { PricingHoursVisual } from "@/components/heroes/pricing-hours";
 import { ConversionBanner } from "@/components/layout/conversion-banner";
@@ -77,7 +77,7 @@ export function PricingPage() {
       <PageHero
         eyebrow="[ Vilar AI // Pricing ]"
         title="Your building. Your plan."
-        description="Lya starts at CAD $1.79 per unit per month with a $49 building minimum. Compare monthly plans or buy a licence for one building. Try a 30-day pilot for free."
+        description={lyaStartingPrice()+" Compare plans or licences and try a free 30-day pilot."}
         visual={
           <PricingHoursVisual
             units={units}
