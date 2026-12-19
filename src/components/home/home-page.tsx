@@ -36,8 +36,8 @@ function Decision({
           </h2>
           <p>
             {fr
-              ? "Vous fixez les limites. Lya Pro relance les fournisseurs, planifie les visites autorisées et vérifie le résultat auprès du locataire. Si le devis dépasse le plafond, c’est vous qui décidez."
-              : "You set the rules. Lya Pro follows up with vendors, schedules approved work and checks the result with the resident. When a quote exceeds your limit, you decide."}
+              ? "Vous fixez les limites. Lya Pro relance les fournisseurs, planifie les visites autorisées et vérifie le résultat auprès du locataire. Si le devis dépasse le plafond, Lya le soumet au siège social pour approbation."
+              : "You set the rules. Lya Pro follows up with vendors, schedules approved work and checks the result with the resident. When a quote exceeds your limit, Lya sends it to Head Office for approval."}
           </p>
           <div className="ly-rule">
             <Clock3 />
@@ -51,8 +51,8 @@ function Decision({
             <ShieldCheck />
             <span>
               {fr
-                ? "Les urgences sont signalées à votre équipe. Vous pouvez prendre le relais ou suspendre Lya."
-                : "Urgent issues go to your team. Take over a case or pause Lya at any time."}
+                ? "En cas de panne de chauffage, Lya appelle le gestionnaire de garde. S’il refuse l’appel, elle contacte le siège social."
+                : "For a heating emergency, Lya calls the on-call building manager. If they decline, she calls Head Office."}
             </span>
           </div>
         </div>
@@ -64,16 +64,16 @@ function Decision({
                   ? "Suivi de Lya"
                   : "Lya’s follow-up"
                 : fr
-                  ? "À décider"
-                  : "Needs you"}
+                  ? "Siège social"
+                  : "Head Office"}
             </strong>
             <span>Simulation · 804</span>
           </div>
           <h3>
-            {fr ? "Réparation du lave-vaisselle" : "Dishwasher repair quote"}
+            {fr ? "Visite pour le lave-vaisselle" : "Dishwasher visit quote"}
           </h3>
           <div className="ly-cost">
-            {fr ? "480 $ CA" : "CAD $480"}{" "}
+            {fr ? "280 $ CA" : "CAD $280"}{" "}
             <span>{fr ? "Limite de 150 $" : "$150 limit"}</span>
           </div>
           <div aria-live="polite">
@@ -84,11 +84,11 @@ function Decision({
                   : "Lya gets an $85 quote from another approved vendor and offers the resident two visit times."
                 : action === "approve"
                   ? fr
-                    ? "Vous autorisez 480 $ pour ce travail. Lya propose deux créneaux au locataire. Votre limite reste à 150 $."
-                    : "You approved $480 for this job. Lya offers the resident two visit times. Your $150 limit stays in place."
+                    ? "Le siège social approuve 280 $ pour cette visite seulement. La limite reste à 150 $. Lya propose deux créneaux et le locataire choisit mardi à 10 h."
+                    : "Head Office approved $280 for this visit only. The $150 limit stays in place. Lya offers two times and the resident picks Tuesday at 10 am."
                   : fr
-                    ? "Lya attend votre accord avant de réserver. Autorisez cette dépense ou demandez un autre devis."
-                    : "Lya has put the booking on hold. Approve this expense or ask her to find another quote."}
+                    ? "Lya a transmis le devis au siège social. Autorisez la visite ou demandez un autre devis."
+                    : "Lya sent the quote to Head Office. Approve this visit or ask Lya for another quote."}
             </p>
           </div>
           <div className="ly-actions">
@@ -100,7 +100,7 @@ function Decision({
             ) : (
               <>
                 <button className="ly-btn" onClick={() => decide("approve")}>
-                  {fr ? "Autoriser 480 $" : "Approve $480"}
+                  {fr ? "Autoriser 280 $" : "Approve $280"}
                 </button>
                 <button
                   className="ly-btn ly-alt"
@@ -135,7 +135,7 @@ export function HomePage({ fr = false }: Local) {
   return (
     <div className="ly-site" lang={fr ? "fr-CA" : "en-CA"}>
       {view === "tour" ? (
-        <BuildingRide fr={fr} choice={action} onExit={leave} />
+        <BuildingRide fr={fr} choice={action} onExit={leave} onPilot={start} />
       ) : (
         <section className="vilar-front" id="top">
           <h1 className="sr-only" style={{ margin: 0 }}>

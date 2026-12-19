@@ -31,10 +31,14 @@ for (const lang of ["en","fr"]) {
  assert.equal(data.toString("ascii",4,8),"ftyp");
  assert.ok(data.indexOf("moov")<data.indexOf("mdat"));
  const track=read("public/film/how-it-works-"+lang+".vtt");
- assert.equal(track.split("-->").length,17);
- for (const key of ["604","804","480","150","Alex"]) assert.ok(track.includes(key));
- assert.match(track, lang==="en" ? /building manager on call/ : /gestionnaire de garde/);
- assert.match(track, lang==="en" ? /job only/ : /réparation seulement/);
+ assert.equal(track.split("-->").length,25);
+ for (const key of ["604","804","280","150","Alex"]) assert.ok(track.includes(key));
+ assert.match(track, lang==="en" ? /manager on call/ : /gestionnaire de garde/);
+ assert.match(track, lang==="en" ? /job only/ : /uniquement cette intervention/);
+ assert.match(track, lang==="en" ? /or 2 and I’ll call Head Office/ : /ou le 2 pour que j’appelle le siège social/);
+ assert.match(track, lang==="en" ? /Head Office approves/ : /Le siège social approuve/);
+ assert.doesNotMatch(track + ride + home, /\$480|480 \$/);
+ assert.match(home, lang==="en" ? /Approve \$280/ : /Autoriser 280 \$/);
  assert.match(track, lang==="en" ? /dishwasher/ : /lave-vaisselle/);
  for (const line of track.split("\n")) {
    if (line && line!=="WEBVTT" && !line.includes("-->")) {

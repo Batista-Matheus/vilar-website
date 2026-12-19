@@ -7,37 +7,49 @@ export type Choice = "approve" | "replace" | null;
 
 const chapters = [
   [0, "No heat", "Urgence"],
-  [11.42, "Briefing", "En privé"],
-  [18.8, "Transfer", "Transfert"],
-  [25.48, "Dishwasher", "Lave-vaisselle"],
-  [38.7, "Approval", "Approbation"],
+  [10.83, "Briefing", "En privé"],
+  [19.6, "Transfer", "Transfert"],
+  [24.92, "Dishwasher", "Lave-vaisselle"],
+  [37.83, "Approval", "Approbation"],
 ] as const;
 
 const transcript = {
   en: [
-    "Resident · Hi, I’m in Unit 604. We have no heat. It’s down to 14 degrees in here.",
-    "Lya · I’m treating this as an emergency. I’ll connect you to the building manager on call.",
-    "Lya, privately to the building manager · No heat in Unit 604. The resident is on hold. Press 1 to take the call, or 2 to pass.",
-    "Alex, building manager · Hi, this is Alex, your building manager. I’ll get maintenance on this right away.",
-    "The next morning, the dishwasher in Unit 804 won’t drain. A technician quotes $480 for the repair. That’s over your $150 limit, so Lya waits for your approval.",
-    "You approve $480 for this job only. Your usual limit stays the same.",
-    "Lya offers two times. The resident picks Tuesday at 10. Lya confirms the visit.",
+    "Toronto in January · Sunday, 9 pm",
+    "Resident · Hi, I’m in Unit 604. We have no heat. It’s 14 degrees in here.",
+    "Lya · That’s below the legal minimum, so I’m treating this as an emergency. I’m calling the manager on call now.",
+    "Lya, privately to the building manager · Emergency in 604. No heat, 14 degrees. The resident is on hold. Press 1 to take the call, or 2 and I’ll call Head Office.",
+    "Alex presses 1 and takes the call.",
+    "Alex, Building Manager · Hi, this is Alex, your building manager. Maintenance is on the way tonight.",
+    "Monday, 8 am",
+    "Narrator · Not every call is an emergency. In Unit 804, the dishwasher won’t drain.",
+    "A technician quotes $280 for the visit. That’s over the $150 limit, so Lya sends it to Head Office.",
+    "Head Office approves this job only. The limit doesn’t change.",
+    "Lya sends the resident two times. They pick Tuesday at 10, and the visit is confirmed.",
+    "Emergencies reach your team right away. Spending waits for Head Office. Everything else, Lya handles.",
     "With Vilar, you decide when to step in.",
+    "Start a 30-day pilot · vilar.ca",
   ],
   fr: [
-    "Locataire · Bonsoir, je suis au 604. On n’a plus de chauffage. Il fait 14 degrés chez nous.",
-    "Lya · Je signale une urgence. Je vous passe le gestionnaire de garde.",
-    "Lya, en privé au gestionnaire · Panne de chauffage au 604. La personne est en attente. Faites le 1 pour répondre, ou le 2 pour transférer.",
-    "Alex, gestionnaire · Bonsoir, ici Alex, le gestionnaire de l’immeuble. J’appelle le service d’entretien tout de suite.",
-    "Le lendemain matin, le lave-vaisselle du 804 ne se vide plus. Un technicien propose de le réparer pour 480 $. C’est plus que votre limite de 150 $. Lya attend votre accord.",
-    "Vous autorisez les 480 $ pour cette réparation seulement. Votre limite reste la même.",
-    "Lya propose deux créneaux. Le locataire choisit mardi à 10 h. Lya confirme le rendez-vous.",
+    "Toronto en janvier · Dimanche, 21 h",
+    "Locataire · Bonsoir, je suis au 604. On n’a plus de chauffage. Il fait 14 degrés ici.",
+    "Lya · C’est sous le minimum légal. Je signale une urgence. J’appelle le gestionnaire de garde.",
+    "Lya, en privé au gestionnaire · Urgence au 604. Plus de chauffage, 14 degrés. Le locataire est en attente. Faites le 1 pour répondre, ou le 2 pour que j’appelle le siège social.",
+    "Alex fait le 1 et prend l’appel.",
+    "Alex, gestionnaire · Bonsoir, ici Alex, le gestionnaire de l’immeuble. L’équipe d’entretien arrive ce soir.",
+    "Lundi, 8 h",
+    "Narration · Tout n’est pas urgent. Au 804, le lave-vaisselle ne se vide plus.",
+    "Un technicien demande 280 $ pour la visite. C’est plus que la limite de 150 $. Lya transmet le devis au siège social.",
+    "Le siège social approuve uniquement cette intervention. La limite ne change pas.",
+    "Lya propose deux créneaux au locataire. Il choisit mardi à 10 h. La visite est confirmée.",
+    "Votre équipe est aussitôt alertée en cas d’urgence. Le siège social valide les dépenses. Lya s’occupe du reste.",
     "Avec Vilar, vous décidez quand intervenir.",
+    "Essai de 30 jours · vilar.ca",
   ],
 };
 
-export function BuildingRide({fr, choice, onExit}:{
-  fr:boolean; choice:Choice; onExit:()=>void
+export function BuildingRide({fr, choice, onExit, onPilot}:{
+  fr:boolean; choice:Choice; onExit:()=>void; onPilot:()=>void
 }) {
   const t=(en:string, french:string)=>fr?french:en;
   const lang=fr?"fr":"en";
@@ -46,10 +58,11 @@ export function BuildingRide({fr, choice, onExit}:{
   const [muted,setMuted]=useState(false);
   const [subtitle,setSubtitle]=useState("");
   const [ended,setEnded]=useState(false);
+  const [compact,setCompact]=useState(false);
   const [error,setError]=useState(false);
   const [blocked,setBlocked]=useState(false);
   const src="/film/how-it-works-"+lang;
-  const title=t("No heat and a $480 quote","Une urgence et un devis de 480 $");
+  const title=t("No heat and a $280 quote","Une urgence et un devis de 280 $");
 
   useEffect(()=>{
     // The player only mounts after the visitor chooses to watch.
@@ -65,8 +78,10 @@ export function BuildingRide({fr, choice, onExit}:{
       setSubtitle(track?.mode==="hidden" ? cue?.text??"" : "");
     };
     const arrange=()=>{
+      const small=mobile.matches && !document.fullscreenElement;
+      setCompact(small);
       if(!track || track.mode==="disabled")return;
-      track.mode=mobile.matches && !document.fullscreenElement ? "hidden" : "showing";
+      track.mode=small ? "hidden" : "showing";
       caption();
     };
     if(track)track.mode="showing";
@@ -118,7 +133,7 @@ export function BuildingRide({fr, choice, onExit}:{
           <div className="how-picture">
           <div className="how-screen">
             <video key={lang} src={src+".mp4"} ref={player} aria-label={title}
-              controls playsInline preload="auto" poster={"/film/cover-"+lang+".webp"}
+              controls={!compact || !ended} playsInline preload="auto" poster={"/film/cover-"+lang+".webp"}
               onPlay={()=>{setBlocked(false);setEnded(false)}}
               onEnded={()=>setEnded(true)}
               onError={()=>setError(true)}
@@ -126,6 +141,14 @@ export function BuildingRide({fr, choice, onExit}:{
               onTimeUpdate={e=>setPosition(e.currentTarget.currentTime)}>
               <track kind="captions" src={src+".vtt"} srcLang={lang} label={t("English","Français")} default />
             </video>
+            {/* The last frame contains the pilot button at these coordinates. */}
+            {!error && (ended || (!compact && position>=55.1)) && (
+              <button type="button" className="how-pilot" style={compact?undefined:{width:fr?"44.875%":"42%"}}
+                aria-label={t("Start a 30-day pilot","Essai de 30 jours")}
+                onClick={()=>{player.current?.pause();onPilot()}}>
+                {compact && t("Start a 30-day pilot · vilar.ca","Essai de 30 jours · vilar.ca")}
+              </button>
+            )}
             {error?<a className="how-overlay" href={src+".mp4"}>{t("Open video","Ouvrir la vidéo")}</a>:
              (blocked||ended)?<button className="how-overlay" type="button" onClick={()=>playAt(0)}>
                {ended?<RotateCcw size={18}/>:<Play size={18}/>}
@@ -137,20 +160,20 @@ export function BuildingRide({fr, choice, onExit}:{
           <div className="how-caption">{subtitle}</div>
           </div>
           <div className="how-chapters">
-            <div className="ly-kicker">{t("Building Manager","Gestionnaire d’immeuble")}</div>
+            <div className="ly-kicker">Lya Pro</div>
             <h1 id="film-title">{title}</h1>
             <nav aria-label={t("Video chapters","Chapitres de la vidéo")}>
             {chapters.map(([at,en,frTitle],i)=>(
               <button key={at} type="button" disabled={error}
                 aria-current={position>=at && position<(chapters[i+1]?.[0]??Infinity)?"step":undefined}
                 onClick={()=>playAt(at)}>
-                <span>0:{String(Math.floor(at)).padStart(2,"0")}</span>
+                <span>0:{String(Math.round(at)).padStart(2,"0")}</span>
                 {t(en,frTitle)}<Play size={14} fill="currentColor"/>
               </button>
             ))}
             </nav>
             <a className="how-cta" href="#decisions" onClick={()=>player.current?.pause()}>
-              {choice?t("Review your decision","Revoir votre décision"):t("Try the $480 decision","Décider pour les 480 $")}<ArrowDown size={17}/>
+              {choice?t("Review your decision","Revoir votre décision"):t("Try the $280 decision","Décider pour les 280 $")}<ArrowDown size={17}/>
             </a>
           </div>
         </div>
