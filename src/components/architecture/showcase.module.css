@@ -1,0 +1,188 @@
+.plans,
+.monitor {
+  width: 100%;
+  min-width: 0;
+  position: relative;
+  isolation: isolate;
+  align-self: center;
+  justify-self: center;
+  color: #fff;
+}
+.monitor {
+  max-width: 620px;
+}
+.plans {
+  max-width: 590px;
+  padding-bottom: 13px;
+}
+.viewport {
+  position: relative;
+  aspect-ratio: 1;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.viewport:has(canvas[data-ready]) {
+  background-image: none !important;
+}
+.plans .viewport {
+  aspect-ratio: 1.62;
+}
+.viewport::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse, #56e4b92b, transparent 68%);
+  z-index: -1;
+}
+.viewport .view {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  touch-action: pan-y;
+  cursor: grab;
+  mask-image: radial-gradient(ellipse 63% 60%, black 74%, transparent 100%);
+}
+.viewport .view:active {
+  cursor: grabbing;
+}
+.viewport .view:focus-visible {
+  mask-image: none;
+  outline: 2px solid #aff542;
+  outline-offset: -4px;
+}
+.pin {
+  position: absolute;
+  pointer-events: none;
+  color: #0b2023;
+  font-size: 13px;
+  font-weight: 650;
+  transform: translate(-50%, -100%);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  transition: opacity 0.2s;
+}
+.pin span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  background: #baff52;
+  box-shadow: 0 4px 18px #021a20a6;
+  border-radius: 9px;
+  padding: 7px 11px;
+}
+.pin:after {
+  content: "";
+  height: clamp(17px, 2.1vw, 33px);
+  width: 2px;
+  background: #bcff51;
+  box-shadow: 0 0 6px #6dff43;
+}
+.pin:before {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 5px #abff5c62,
+    0 0 24px 7px #b1ff58;
+}
+.view:not([data-ready]) + .pin {
+  display: none;
+}
+.dial {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: -4% auto 0;
+  border-radius: 40px;
+  border: 1px solid #98d1d136;
+  background: #061419b5;
+  padding: 4px 5px 4px 15px;
+  backdrop-filter: blur(14px);
+}
+.plans .dial {
+  margin-top: -3%;
+  font-size: 13px;
+}
+.dial span {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  letter-spacing: -0.018em;
+  font-weight: 540;
+  margin-right: 8px;
+}
+.dial span:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #b1f33d;
+  box-shadow: 0 0 11px #b1f33dbf;
+}
+.dial button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid #bdeedd35;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #98cfc912;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.dial button:hover,
+.dial button:focus-visible {
+  color: #112426;
+  background: #b1f33d;
+}
+@media (max-width: 900px) {
+  .monitor {
+    grid-row: 2;
+    max-width: 505px;
+  }
+  .dial {
+    font-size: 13px;
+  }
+  .plans .viewport {
+    aspect-ratio: 1.4;
+  }
+  .dial button {
+    height: 40px;
+    width: 40px;
+  }
+  .pin {
+    font-size: 11px;
+  }
+  .pin span {
+    padding: 5px 8px;
+  }
+}
+@media (max-width: 370px) {
+  .dial {
+    gap: 3px;
+    padding-left: 9px;
+    font-size: 12px;
+  }
+  .dial span {
+    margin-right: 2px;
+  }
+  .dial button {
+    width: 36px;
+    height: 36px;
+  }
+}
