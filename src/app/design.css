@@ -978,8 +978,8 @@ button.rate-note {
 .perp-save:hover{text-decoration:underline;text-underline-offset:5px}
 .perp-print{display:none}
 @media print{
- body:has(.perp-print){background:white!important;color:#10211e!important;display:block!important}
- body:has(.perp-print)>:not(main),main:has(.perp-print)>:not(.perp):not(:has(.perp-print)),main:has(.perp-print) [lang="fr-CA"]>:not(.perp):not(:has(.perp-print)),.perp-panel,.perp-copy>:not(.perp-print){display:none!important}
+ body:has(details[open]:not([hidden]) .perp-print){background:white!important;color:#10211e!important;display:block!important}
+ body:has(details[open]:not([hidden]) .perp-print)>:not(main),main:has(details[open]:not([hidden]) .perp-print)>:not(.perp):not(:has(.perp-print)),main:has(details[open]:not([hidden]) .perp-print) [lang="fr-CA"]>:not(.perp):not(:has(.perp-print)),.perp-panel,.perp-copy>:not(.perp-print){display:none!important}
  .perp,.perp-grid,.perp-copy,.perp-print{display:block!important;position:static!important;background:white!important;margin:0;padding:0}
  .perp-print{padding:12mm}
  .perp-print h2{font-size:32pt}

@@ -31,7 +31,7 @@ export function Showcase({ fr = false, alert }: { fr?: boolean; alert?: number }
   const selected = alert ?? view;
   const t = (en: string, f: string) => (fr ? f : en);
   const names = price
-    ? ["Vilar OS", "Vilar Essentials", "Lya AI"]
+    ? ["Vilar OS", "Vilar Essentials"]
     : [
         t("Unit 703", "Logement 703"),
         t("Manager’s office", "Bureau de gestion"),
@@ -64,7 +64,7 @@ export function Showcase({ fr = false, alert }: { fr?: boolean; alert?: number }
         import("./stage")
           .then(({ mount }) => {
             if (!live) return;
-            engine.current = mount(canvas, price, tag.current, () => show((v) => (v + 1) % 3));
+            engine.current = mount(canvas, price, tag.current, () => show((v) => (v + 1) % 2));
             engine.current.set(state.current.selected, state.current.run);
           })
           .catch(lost);
@@ -87,7 +87,7 @@ export function Showcase({ fr = false, alert }: { fr?: boolean; alert?: number }
   }
   function step(n: number) {
     if (price) {
-      show((v) => (v + n + 3) % 3);
+      show((v) => (v + n + 2) % 2);
       setPlay(false);
     } else turn(0.49 * n);
   }
