@@ -11,7 +11,7 @@ import Script from "next/script";
 
 export function SiteFrame({children}:{children:React.ReactNode}) {
   const path = usePathname();
-  if(path.split("/")[1]==="admin") return <>{children}</>;
+  if(path.split("/")[1]==="admin" || path.startsWith("/essentials")) return <>{children}</>;
   return <BookingProvider><PromoProvider>
     <Script src="/lya.js" strategy="afterInteractive" />
     <div className="site-grain" aria-hidden="true" />
