@@ -36,7 +36,7 @@ import { Perpetual } from "./perpetual";
 import products from "./products.json";
 import styles from "./product-comparison.module.css";
 
-import { BuildingScene } from "../solutions/building-scene";
+import { Showcase } from "../architecture/showcase";
 import { Inclusions } from "./inclusions";
 import { MonthlyInclusions, UsageEstimator } from "./usage";
 
@@ -314,7 +314,7 @@ export function ProductComparison({ fr = false }: { fr?: boolean }) {
                 </a>
               </div>
             </div>
-            <BuildingScene fr={fr} />
+            <Showcase fr={fr} />
           </div>
           <nav
             className={styles.families}
