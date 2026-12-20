@@ -1,5 +1,5 @@
 import { tiers,channels,allowance,extras,modular,total,lyaStartingPrice,monthlyUsage,overageCents } from "./rates";
-import { licence,servicePlans,selfHosted,estimate } from "./permanent";
+import { managedPricing,selfHosted,estimate } from "./permanent";
 
 const dollars=(n:number)=>"CAD $"+n.toFixed(2);
 const onlyNumbers=/\b(\d{1,6})\s*(?:rental |residential )?(?:units?|suites?|apartments?|homes?|doors?|logements?|appartements?|unités?|unidades?|apartamentos?|moradias?)\b/iu;
@@ -21,7 +21,7 @@ const products=[
  "Compatible PMS integration is supported. Confirm the exact vendor, version, data mapping and setup with Vilar. No specific vendor partnership or integration is guaranteed. Building setup can also use a CSV import.",
  "A demo is seven days of sample data, with a one-time work email link, no credit card or password. Includes an optional guided tour by Lya in English or French. A separate 30-day free pilot is for one building with onboarding agreed before activation. Walkthroughs are available.",
  "For a pilot, choose a site lead, building, workflow and success target. Compare the 30 days before activation with the pilot. Work requests, turnovers or entry and calls can be evaluated. The free pilot starts at activation, not the demo registration. Visit the pilot page to request it or book a walkthrough.",
- "Permanent includes Vilar Cloud hosting and backups, Lya chat and translation, support and updates. Permanent Pro adds AI phone triage, Vilar Access and Vilar OS automations. Always label Permanent Pro recurring prices as estimates subject to written quote. There is one licence per building. Do not promise a promotion without confirmation.",
+ "Permanent replaces the previous Permanent and Permanent Pro choices for new quotes. It includes Vilar OS with automations and Vilar Access. Managed services include hosting, backups, Lya, phone triage, SMS, support and updates. All prices and allowances are subject to written quote. Existing contracts keep their terms.",
  "Website sample ONLY, fictional Maple House. Two repairs are open, balcony door in Unit 310 and sixth-floor hallway lights. Electrician 10 am for lights with insurance and WSIB on file. Elevator technician 2 pm. Unit 604 painting and cleaning complete, awaiting photo inspection before key handover. No other data including pool hours or amenities availability. The guided demo is a separate fictional repair in apartment 604 at Alderwynn Place.",
 ];
 export function publicFacts(question:string,previous:string){
@@ -37,14 +37,14 @@ export function publicFacts(question:string,previous:string){
  const selected=(q:string)=>named.flatMap((re,i)=>re.test(q)?[i]:[]);
  const now=selected(question);
  const picks=!now.length&&count(question)?selected(previous):now;
- const service=servicePlans.map((v,i)=>[v.name,dollars(v.rate/100)+" per unit monthly, minimum "+dollars(v.min/100)+"/mo",n?dollars(estimate(n,false,i===0?0:1,1).monthly/100)+" per month for "+n+" units or "+dollars(estimate(n,false,i===0?0:1,1).yearly/100)+" prepaid annually":""]);
+ const permanent=n?estimate(n,"permanent",1):null;
  return [...products,
  lyaStartingPrice(),
  "Subscriptions in CAD before tax, hardware and overages. Prepay 10 months for 12 including add-ons. Pro add-ons apply to every unit. Price each building separately. Use exact totals below. "+JSON.stringify(prices),
  "Monthly allowances per building at "+(n||100)+" units, also for annual plans. Null means unavailable. Unlimited chat subject to fair use. Above 100 units, each additional unit adds minutes/SMS for Assist, Pro and OS respectively "+JSON.stringify(tiers.slice(0,3).map(t=>t.perUnit))+". Monthly overages in CAD cents per Lya minute, SMS segment sent or received, or extra Connect website conversation "+JSON.stringify(overageCents)+". Include callbacks. No fee for emergency transfers, direct manager calls, human time after transfer or in-app messages.",
  "Only Lya Pro offers optional modules at these additional monthly rates per unit. All four are included in Vilar OS. "+JSON.stringify(modules),
  n?"For "+n+" units, Lya Pro with all four add-ons costs "+dollars(modular(n,[0,1,2,3]))+" monthly. "+(picks.length?"Lya Pro including "+picks.map(i=>extras[i][0]).join(" + ")+" costs "+dollars(modular(n,picks))+" monthly or "+dollars(modular(n,picks,true))+" prepaid annually.":""):"",
- "Perpetual options are separate. Permanent and Permanent Pro each cost "+dollars(licence.standard/100)+" per unit once with "+dollars(licence.floor/100)+" building minimum. Includes first 12 months of service. Pay in full or 3 or 6 instalments. Annual managed prepayment covers 12 months for the cost of 9 from month 13. Founding Partner applies only to these two managed licences, CAD $44.95 per unit for first 3 approved companies, same building minimum. "+(n?"Standard licence for "+n+" units costs "+dollars(estimate(n,false,0,1).upfront/100)+". ":"")+"Services from month 13: "+JSON.stringify(service),
+ managedPricing()+" Pay in full or 3 or 6 instalments. "+(permanent?"Permanent licence for "+n+" units costs "+dollars(permanent.upfront/100)+". Services from month 13 cost "+dollars(permanent.monthly/100)+" monthly or "+dollars(permanent.yearly/100)+" prepaid annually.":""),
  "Self-Hosting (no founding discount) licence "+dollars(selfHosted.standard/100)+" per unit, minimum "+dollars(selfHosted.floor/100)+". Own compatible server and migration required to run independently from month 13. Customer covers migration, server, backups, security and external phone and AI fees. No obligatory monthly Vilar charge after year 1. Check the calculator for optional services."
  ].join("\n");
 }

@@ -64,3 +64,5 @@ assert.match(publicFacts("Connect Voice for 80 units",""),/97\.00 for 80 units m
 assert.match(publicFacts("Connect Chat and Voice for 81 units",""),/117\.00 for 81 units monthly or CAD \$1170\.00 prepaid annually/);
 assert.doesNotMatch(publicFacts("Connect",""),/unavailable above 80|all plans support multilingual calls/i);
 assert.match(publicFacts("Lya Assist for 101 units",""),/249\.00 for 101 units/);
+
+assert.match(publicFacts("Permanent for 100 units",""),/5558\.00.*158\.80.*1588\.00/);
