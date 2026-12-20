@@ -15,8 +15,9 @@ import { BuildingRide, type Choice } from "./building-ride";
 import { tiers, planOrder, allowance } from "@/lib/rates";
 import { ResidentStory } from "./resident-story";
 import { BuildingMonitor } from "./building-monitor";
-import { roles,rolesFr } from "../pricing/products.json";
+import products from "../pricing/products.json";
 
+const { roles, rolesFr } = products;
 
 type Local = { fr?: boolean };
 function Decision({
@@ -24,6 +25,8 @@ function Decision({
   action,
   decide,
 }: Local & { action: Choice; decide: (choice: Choice) => void }) {
+  const replacement = action === "replace";
+  const amount = replacement ? 85 : 280;
   return (
     <section className="ly-decision" id="decisions">
       <div className="ly-width ly-split">
@@ -69,19 +72,21 @@ function Decision({
             </strong>
             <span>Simulation · 804</span>
           </div>
-          <h3>
-            {fr ? "Visite pour le lave-vaisselle" : "Dishwasher visit quote"}
-          </h3>
-          <div className="ly-cost">
-            {fr ? "280 $ CA" : "CAD $280"}{" "}
-            <span>{fr ? "Limite de 150 $" : "$150 limit"}</span>
-          </div>
-          <div aria-live="polite">
+          <div aria-live="polite" aria-atomic="true">
+            <h3>
+              {replacement
+                ? fr ? "Nouveau devis pour le lave-vaisselle" : "New dishwasher visit quote"
+                : fr ? "Visite pour le lave-vaisselle" : "Dishwasher visit quote"}
+            </h3>
+            <div className="ly-cost">
+              {fr ? amount + " $ CA" : "CAD $" + amount}{" "}
+              <span>{fr ? "Limite de 150 $" : "$150 limit"}</span>
+            </div>
             <p>
-              {action === "replace"
+              {replacement
                 ? fr
-                  ? "Lya obtient un devis de 85 $ d’un autre fournisseur approuvé et propose deux créneaux au locataire."
-                  : "Lya gets an $85 quote from another approved vendor and offers the resident two visit times."
+                  ? "Le nouveau devis respecte la limite. Lya propose au locataire deux créneaux avec l’autre fournisseur approuvé."
+                  : "The new quote is within the limit. Lya offers the resident two visit times with the other approved vendor."
                 : action === "approve"
                   ? fr
                     ? "Le siège social approuve 280 $ pour cette visite seulement. La limite reste à 150 $. Lya propose deux créneaux et le locataire choisit mardi à 10 h."
@@ -140,8 +145,8 @@ export function HomePage({ fr = false }: Local) {
         <section className="vilar-front" id="top">
           <h1 className="sr-only" style={{ margin: 0 }}>
             {fr
-              ? "Chaque immeuble. Une plateforme."
-              : "Every building. One platform."}
+              ? "De l’appel à la réparation."
+              : "From first call to repair."}
           </h1>
           <Scene
             mode="building"
