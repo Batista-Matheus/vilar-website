@@ -8,9 +8,10 @@ import { navLabel, solutionNav, leadingNav, primaryNav, productNav } from "@/lib
 type FooterLink = { href: string; label: string; external?: boolean };
 
 const productLinks: FooterLink[] = [
-  leadingNav[0],
+  ...leadingNav,
   ...solutionNav,
   ...productNav.map(({ href, label }) => ({ href, label })),
+  { href: "/finance", label: "Rent reminders" },
   ...primaryNav,
 ];
 

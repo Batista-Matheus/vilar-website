@@ -1,5 +1,5 @@
 "use client";
-import { essentialsBase } from "@/components/essentials/model";
+import { essentialsBase, price as essentialsPrice } from "@/components/essentials/model";
 import { useState } from "react";
 import {
   ArrowDown,
@@ -8,6 +8,7 @@ import {
   Check,
   Plus,
   Building2,
+  House,
   Headset,
   MessagesSquare,
   Workflow,
@@ -98,6 +99,189 @@ export function ProductComparison({ fr = false }: { fr?: boolean }) {
   function toggle(slug: string) {
     setSelected((prev) => (prev.includes(slug) ? prev.filter((s) => s !== slug) : [...prev, slug]));
   }
+  const lyaPlans = planOrder.filter((i) => i !== 2);
+  const [rentals, setRentals] = useState(3);
+  const controls = (
+    <div className={styles.controls}>
+      <div>
+        <label className={styles.counter}>
+          {t("Units per building", "Logements par immeuble")}
+          <input
+            type="text"
+            inputMode="numeric"
+            maxLength={5}
+            value={units}
+            aria-invalid={!count}
+            onChange={(e) => setUnits(e.target.value)}
+          />
+        </label>
+        {!count && (
+          <p role="alert">
+            {t("Enter 1 to 10,000 whole units.", "Entrez un nombre entier de 1 à 10 000.")}
+          </p>
+        )}
+      </div>
+      <BillingSwitch annual={annual} setAnnual={setAnnual} fr={fr} />
+    </div>
+  );
+  function planCard(i: number) {
+    const { name, path, min } = tiers[i];
+    const available = eligible(count, i);
+    const Icon = [Headset, Workflow, Building2, MessagesSquare][i];
+    const details = [
+      fr ? products.coreFr : products.core,
+      fr ? products.proFr : products.pro,
+      fr ? products.osFr : products.os,
+      connectFeatures,
+    ][i];
+    const price = invoice(i);
+    return (
+      <article key={name} id={"plan-" + i} className={i === 1 ? styles.featured : undefined}>
+        <div>
+          <div className={styles.icon}>
+            <Icon size={22} />
+            {i === 1 && <em>{t("Featured", "En vedette")}</em>}
+          </div>
+          <h2>{name}</h2>
+          <p className={styles.role}>{(fr ? products.rolesFr : products.roles)[i]}</p>
+        </div>
+        <div className={styles.price} aria-live="polite" aria-atomic="true">
+          <strong className={price >= 10000000 ? styles.large : undefined}>
+            {available ? short(price) : "—"}
+          </strong>
+          <span>
+            {annual
+              ? t("CAD / building / year", "CA / immeuble / an")
+              : t("CAD / building / month", "CA / immeuble / mois")}
+          </span>
+          <p>
+            {i === 3
+              ? (fr ? option.fr : option.en) +
+                t(" · Flat rate per building", " · Tarif fixe par immeuble")
+              : allowance(i, fr, annual)}
+          </p>
+          {available &&
+            i !== 3 &&
+            (count > tiers[i].included || (selected.length > 0 && i === 1)) && (
+              <small>
+                {t("Base ", "Base ")}
+                {short(min * multiplier)}
+                {i === 1 && selected.length > 0 ? t(" + chosen modules", " + modules choisis") : ""}
+              </small>
+            )}
+          {i === 3 && (
+            <small>
+              {t("Plans from ", "À partir de ")}
+              {short(min * multiplier)}
+              {period}
+            </small>
+          )}
+          {available && i !== 3 && (
+            <small>
+              ≈ {fmt(price / (count * (annual ? 12 : 1)))} {term}
+            </small>
+          )}
+        </div>
+        <MonthlyInclusions
+          plan={i}
+          count={count}
+          channel={channel}
+          fr={fr}
+          onSelect={() => setUsagePlan(i)}
+        />
+        <div className={styles.included}>
+          {i === 3 ? (
+            <fieldset>
+              <legend>{t("Choose your channels", "Choisissez vos canaux")}</legend>
+              {channels.map((c) => (
+                <label key={c.id}>
+                  <input
+                    type="radio"
+                    name="channel"
+                    checked={channel === c.id}
+                    onChange={() => setChannel(c.id)}
+                  />
+                  <span>{fr ? c.fr : c.en}</span>
+                  <b>{short(c.cents * multiplier)}</b>
+                </label>
+              ))}
+              {channel === "both" && (
+                <small>
+                  {t(
+                    "Save " +
+                      short(connectSaving * multiplier) +
+                      period +
+                      " vs. buying both separately.",
+                    "Économisez " +
+                      short(connectSaving * multiplier) +
+                      period +
+                      " par rapport aux achats séparés.",
+                  )}
+                </small>
+              )}
+            </fieldset>
+          ) : (
+            <h3>{titles[i]}</h3>
+          )}
+          <ul>
+            {details.map((x, j) => (
+              <li key={x}>
+                <Check size={16} aria-hidden />
+                {i === 2 && j === 3 ? (
+                  <Link className={styles.followUp} href={fr ? "/fr/finance" : "/finance"}>
+                    {x}
+                  </Link>
+                ) : (
+                  <span>{x}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+          {i !== 3 && (
+            <p className={styles.example}>
+              {
+                [
+                  t(
+                    "“The heat is off.” Lya briefs the on-call manager and records the request.",
+                    "« Je n’ai plus de chauffage. » Lya prévient le gestionnaire de garde et consigne la demande.",
+                  ),
+                  t(
+                    "A quote exceeds your limit. Lya waits for approval before booking the repair.",
+                    "Le devis dépasse votre limite. Lya attend votre approbation avant de réserver la visite.",
+                  ),
+                  t(
+                    "Head Office sees which vacant units need work before the next move-in.",
+                    "Le siège social voit quels logements vacants nécessitent des travaux avant l’emménagement.",
+                  ),
+                ][i]
+              }
+            </p>
+          )}
+        </div>
+        <div className={styles.ctas}>
+          {i === 1 ? (
+            <a className={styles.quote} href="#modules">
+              {t("Configure Lya Pro", "Configurer Lya Pro")} <ArrowDown size={16} />
+            </a>
+          ) : (
+            <button
+              disabled={!available}
+              type="button"
+              className={styles.quote}
+              aria-label={t("Request a quote for ", "Demander un devis pour ") + name}
+              onClick={() => request(i)}
+            >
+              {t("Request a quote", "Demander un devis")} <ArrowRight size={16} />
+            </button>
+          )}
+          <Link href={(fr ? "/fr" : "") + path}>
+            {t("Explore ", "Découvrir ")}
+            {name} <ArrowUpRight size={14} />
+          </Link>
+        </div>
+      </article>
+    );
+  }
   return (
     <>
       <section id="plans" className={styles.wrap} lang={fr ? "fr-CA" : "en-CA"}>
@@ -105,17 +289,14 @@ export function ProductComparison({ fr = false }: { fr?: boolean }) {
           <div className={styles.intro}>
             <div>
               <small>{t("PLANS & PRICING", "FORFAITS ET TARIFS")}</small>
-              <h1>{t("Choose Lya’s role.", "Choisissez le rôle de Lya.")}</h1>
+              <h1>{t("Find your plan.", "Trouvez votre forfait.")}</h1>
               <p>
                 {t(
-                  "Start with leasing questions or let Lya coordinate repairs across your buildings.",
-                  "Commencez par les questions de location ou confiez à Lya la coordination des travaux dans vos immeubles.",
+                  "Compare plans for independent landlords, building teams and property managers. All prices are in Canadian dollars.",
+                  "Comparez les forfaits pour propriétaires et gestionnaires d’immeubles. Tous les tarifs sont en dollars canadiens.",
                 )}
               </p>
               <div className={styles.jumps}>
-                <Link href={fr ? "/fr/landlords" : "/landlords"}>
-                  {t(`1–25 units? Essentials from ${essentialsBase.en}`, `1 à 25 logements? Essentials dès ${essentialsBase.fr}`)} <ArrowUpRight size={14} />
-                </Link>
                 <a href="#usage">
                   {t("Estimate overages", "Estimer les dépassements")} <ArrowDown size={14} />
                 </a>
@@ -135,203 +316,110 @@ export function ProductComparison({ fr = false }: { fr?: boolean }) {
             </div>
             <BuildingScene fr={fr} />
           </div>
-          <div className={styles.controls} id="configure">
-            <div>
-              <label className={styles.counter}>
-                {t("Units per building", "Logements par immeuble")}
-                <input
-                  type="text"
-                  inputMode="numeric"
-                  maxLength={5}
-                  value={units}
-                  aria-invalid={!count}
-                  onChange={(e) => setUnits(e.target.value)}
-                />
-              </label>
-              {!count && (
-                <p role="alert">
-                  {t("Enter 1 to 10,000 whole units.", "Entrez un nombre entier de 1 à 10 000.")}
-                </p>
-              )}
-            </div>
-            <BillingSwitch annual={annual} setAnnual={setAnnual} fr={fr} />
-          </div>
-          <div className={styles.quick} aria-label={t("Jump to a plan", "Aller à un forfait")}>
-            {planOrder.map((i) => (
-              <a key={i} href={"#plan-" + i}>
-                {tiers[i].name.replace("Lya ", "")}
+          <nav
+            className={styles.families}
+            aria-label={t("Pricing by product", "Tarifs par produit")}
+          >
+            {[
+              { name: "Lya AI", id: "lya-ai", Icon: Headset, base: short(tiers[3].min) },
+              { name: "Vilar OS", id: "vilar-os", Icon: Building2, base: short(tiers[2].min) },
+              {
+                name: "Vilar Essentials",
+                id: "essentials",
+                Icon: House,
+                base: fr ? essentialsBase.fr : essentialsBase.en,
+              },
+            ].map(({ id, name, Icon, base }) => (
+              <a key={id} href={"#" + id}>
+                <Icon size={22} aria-hidden />
+                <span>
+                  <strong>{name}</strong>
+                  <small>
+                    {t("From ", "Dès ")}
+                    {base}
+                    {month}
+                  </small>
+                </span>
+                <ArrowDown size={18} aria-hidden />
               </a>
             ))}
-          </div>
-          <div className={styles.grid}>
-            {planOrder.map((i) => {
-              const { name, path, min } = tiers[i];
-              const available = eligible(count, i);
-              const Icon = [Headset, Workflow, Building2, MessagesSquare][i];
-              const details = [
-                fr ? products.coreFr : products.core,
-                fr ? products.proFr : products.pro,
-                fr ? products.osFr : products.os,
-                connectFeatures,
-              ][i];
-              const price = invoice(i);
-              return (
-                <article
-                  key={name}
-                  id={"plan-" + i}
-                  className={i === 1 ? styles.featured : undefined}
-                >
-                  <div>
-                    <div className={styles.icon}>
-                      <Icon size={22} />
-                      {i === 1 && <em>{t("Featured", "En vedette")}</em>}
-                    </div>
-                    <h2>{name}</h2>
-                    <p className={styles.role}>{(fr ? products.rolesFr : products.roles)[i]}</p>
-                  </div>
-                  <div className={styles.price} aria-live="polite" aria-atomic="true">
-                    <strong className={price >= 10000000 ? styles.large : undefined}>
-                      {available ? short(price) : "—"}
-                    </strong>
-                    <span>
-                      {annual
-                        ? t("CAD / building / year", "CA / immeuble / an")
-                        : t("CAD / building / month", "CA / immeuble / mois")}
-                    </span>
-                    <p>
-                      {i === 3
-                        ? (fr ? option.fr : option.en) +
-                          t(" · Flat rate per building", " · Tarif fixe par immeuble")
-                        : allowance(i, fr, annual)}
-                    </p>
-                    {available &&
-                      i !== 3 &&
-                      (count > tiers[i].included || (selected.length > 0 && i === 1)) && (
-                        <small>
-                          {t("Base ", "Base ")}
-                          {short(min * multiplier)}
-                          {i === 1 && selected.length > 0
-                            ? t(" + chosen modules", " + modules choisis")
-                            : ""}
-                        </small>
-                      )}
-                    {i === 3 && (
-                      <small>
-                        {t("Plans from ", "À partir de ")}
-                        {short(min * multiplier)}
-                        {period}
-                      </small>
-                    )}
-                    {available && i !== 3 && (
-                      <small>
-                        ≈ {fmt(price / (count * (annual ? 12 : 1)))} {term}
-                      </small>
-                    )}
-                  </div>
-                  <MonthlyInclusions
-                    plan={i}
-                    count={count}
-                    channel={channel}
-                    fr={fr}
-                    onSelect={() => setUsagePlan(i)}
-                  />
-                  <div className={styles.included}>
-                    {i === 3 ? (
-                      <fieldset>
-                        <legend>{t("Choose your channels", "Choisissez vos canaux")}</legend>
-                        {channels.map((c) => (
-                          <label key={c.id}>
-                            <input
-                              type="radio"
-                              name="channel"
-                              checked={channel === c.id}
-                              onChange={() => setChannel(c.id)}
-                            />
-                            <span>{fr ? c.fr : c.en}</span>
-                            <b>{short(c.cents * multiplier)}</b>
-                          </label>
-                        ))}
-                        {channel === "both" && (
-                          <small>
-                            {t(
-                              "Save " +
-                                short(connectSaving * multiplier) +
-                                period +
-                                " vs. buying both separately.",
-                              "Économisez " +
-                                short(connectSaving * multiplier) +
-                                period +
-                                " par rapport aux achats séparés.",
-                            )}
-                          </small>
-                        )}
-                      </fieldset>
-                    ) : (
-                      <h3>{titles[i]}</h3>
-                    )}
-                    <ul>
-                      {details.map((x, j) => (
-                        <li key={x}>
-                          <Check size={16} aria-hidden />
-                          {i === 2 && j === 3 ? (
-                            <Link
-                              className={styles.followUp}
-                              href={fr ? "/fr/finance" : "/finance"}
-                            >
-                              {x}
-                            </Link>
-                          ) : (
-                            <span>{x}</span>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
-                    {i !== 3 && (
-                      <p className={styles.example}>
-                        {
-                          [
-                            t(
-                              "“The heat is off.” Lya briefs the on-call manager and records the request.",
-                              "« Je n’ai plus de chauffage. » Lya prévient le gestionnaire de garde et consigne la demande.",
-                            ),
-                            t(
-                              "A quote exceeds your limit. Lya waits for approval before booking the repair.",
-                              "Le devis dépasse votre limite. Lya attend votre approbation avant de réserver la visite.",
-                            ),
-                            t(
-                              "Head Office sees which vacant units need work before the next move-in.",
-                              "Le siège social voit quels logements vacants nécessitent des travaux avant l’emménagement.",
-                            ),
-                          ][i]
-                        }
-                      </p>
-                    )}
-                  </div>
-                  <div className={styles.ctas}>
-                    {i === 1 ? (
-                      <a className={styles.quote} href="#modules">
-                        {t("Configure Lya Pro", "Configurer Lya Pro")} <ArrowDown size={16} />
-                      </a>
-                    ) : (
-                      <button
-                        disabled={!available}
-                        type="button"
-                        className={styles.quote}
-                        aria-label={t("Request a quote for ", "Demander un devis pour ") + name}
-                        onClick={() => request(i)}
-                      >
-                        {t("Request a quote", "Demander un devis")} <ArrowRight size={16} />
-                      </button>
-                    )}
-                    <Link href={(fr ? "/fr" : "") + path}>
-                      {t("Explore ", "Découvrir ")}
-                      {name} <ArrowUpRight size={14} />
-                    </Link>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+          </nav>
+          <section className={styles.family} id="lya-ai">
+            <h2>Lya AI</h2>
+            <p>
+              {t(
+                "Choose how Lya handles calls, resident questions and maintenance requests.",
+                "Choisissez comment Lya gère les appels, les questions des résidents et les demandes d’entretien.",
+              )}
+            </p>
+            <div id="configure">{controls}</div>
+            <div className={styles.quick} aria-label={t("Jump to a plan", "Aller à un forfait")}>
+              {lyaPlans.map((i) => (
+                <a key={i} href={"#plan-" + i}>
+                  {tiers[i].name.replace("Lya ", "")}
+                </a>
+              ))}
+            </div>
+
+            <div className={styles.grid}>{lyaPlans.map(planCard)}</div>
+          </section>
+          <section className={styles.family} id="vilar-os">
+            <h2>Vilar OS</h2>
+            <p>
+              {t(
+                "Manage building operations and reporting across your portfolio. Lya Pro is included.",
+                "Gérez les opérations et les rapports pour tout votre parc immobilier. Lya Pro est inclus.",
+              )}
+            </p>
+            {controls}
+            <div className={styles.osGrid + " " + styles.grid}>{planCard(2)}</div>
+          </section>
+          <section className={styles.family + " " + styles.essentials} id="essentials">
+            <div>
+              <h2>Vilar Essentials</h2>
+              <p>
+                {t(
+                  "Track rent, repairs and tenant messages for 1–25 units across all your properties.",
+                  "Gérez les loyers, les réparations et les messages des locataires pour 1 à 25 logements, tous immeubles confondus.",
+                )}
+              </p>
+              <p>
+                {t(
+                  "The first 3 units are included. Each additional unit is $2 a month. Lya is optional.",
+                  "Les 3 premiers logements sont inclus. Chaque logement supplémentaire coûte 2 $ par mois. Lya est en option.",
+                )}
+              </p>
+              <div className={styles.ctas}>
+                <Link className={styles.quote} href={fr ? "/fr/landlords" : "/landlords"}>
+                  {t("Explore Essentials", "Découvrir Essentials")} <ArrowRight size={16} />
+                </Link>
+                <Link href="/essentials?demo=1">
+                  {t("Try the demo", "Essayer la démo en anglais")} <ArrowUpRight size={14} />
+                </Link>
+              </div>
+            </div>
+            <div className={styles.estimate}>
+              <label htmlFor="essentials-units">
+                {t("Units per account", "Logements par compte")} <b>{rentals}</b>
+              </label>
+              <input
+                id="essentials-units"
+                type="range"
+                min={1}
+                max={25}
+                value={rentals}
+                onChange={(e) => setRentals(Number(e.target.value))}
+              />
+              <output htmlFor="essentials-units">{short(essentialsPrice(rentals))}</output>{" "}
+              {t("CAD / month", "CA / mois")}
+              <Link href={(fr ? "/fr" : "") + `/landlords?units=${rentals}#essentials-price`}>
+                {t("See Lya options", "Voir les options Lya")} <ArrowUpRight size={14} />
+              </Link>
+            </div>
+          </section>
+          <h2 className={styles.more}>
+            {t("Lya AI & Vilar OS details", "Détails de Lya AI et Vilar OS")}
+          </h2>
           <UsageEstimator
             plan={usagePlan}
             setPlan={setUsagePlan}

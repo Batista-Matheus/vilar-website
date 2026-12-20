@@ -80,7 +80,7 @@ export function FrenchSection({
       </section>
       {slug === "ask-lya" && <><SolutionLinks fr/><PhoneStudio fr /></>}
       {slug === "residents" && <ResidentStory fr detail />}
-      {slug === "platform" && <BuildingMonitor fr detail />}
+      {slug === "platform" && <div id="work-orders"><BuildingMonitor fr detail /></div>}
       <section id="example" className="g-piece g-paper scroll-mt-16">
         <div className="g-wrap g-grid">
           <div>

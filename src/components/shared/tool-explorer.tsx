@@ -74,7 +74,13 @@ export function ToolExplorer({
                 key={href}
                 aria-pressed={i === active}
                 aria-controls="tool-sample"
-                onClick={() => show(i)}
+                onClick={() => {
+                  show(i);
+                  // Keep existing deep links in sync when switching tools on the same page.
+                  if (local.some((tool) => tool.href === location.hash)) {
+                    window.history.replaceState(null, "", href);
+                  }
+                }}
               >
                 {label}
               </button>
