@@ -1,8 +1,8 @@
 // CAD cents per building. Preserve the original tier indices for saved estimates.
 export const channels = [
-  { id: "chat", en: "Chat only", fr: "Clavardage", cents: 7700 },
+  { id: "chat", en: "Chat only", fr: "Clavardage", cents: 6700 },
   { id: "voice", en: "Voice only", fr: "Téléphone", cents: 9700 },
-  { id: "both", en: "Chat + Voice", fr: "Clavardage + voix", cents: 13700 },
+  { id: "both", en: "Chat + Voice", fr: "Clavardage + voix", cents: 11700 },
 ] as const;
 export type Channel = (typeof channels)[number]["id"];
 export const connectSaving = channels[0].cents + channels[1].cents - channels[2].cents;
@@ -16,6 +16,7 @@ export const tiers = [
     rate: 200,
     min: 24700,
     included: 100,
+    perUnit: { minutes: 1.5, sms: 12 },
     features: "Add maintenance intake, urgent handoffs and two-way updates to Chat + Voice.",
     fr: "Ajoutez les demandes d’entretien, le transfert des urgences et le suivi aux deux canaux de Connect.",
   },
@@ -23,8 +24,9 @@ export const tiers = [
     name: "Lya Pro",
     path: "/automations",
     rate: 350,
-    min: 32700,
+    min: 29700,
     included: 100,
+    perUnit: { minutes: 2.5, sms: 15 },
     features:
       "Get everything in Assist, plus the Resident App, vendor scheduling, approvals and repair follow-up.",
     fr: "Tout Assist, avec l’appli des résidents, la coordination des fournisseurs, les approbations et le suivi des travaux.",
@@ -33,8 +35,9 @@ export const tiers = [
     name: "Vilar OS",
     path: "/platform",
     rate: 500,
-    min: 44700,
+    min: 39700,
     included: 100,
+    perUnit: { minutes: 3.5, sms: 18 },
     features:
       "Bring Lya Pro, all four building modules and Head Office reporting together across your portfolio.",
     fr: "Réunissez Lya Pro, les quatre modules et les rapports du siège social pour tout le parc.",
@@ -45,12 +48,45 @@ export const tiers = [
     rate: 0,
     min: channels[0].cents,
     included: 0,
+    perUnit: null,
     features:
       "Answer leasing and resident questions on your website, by phone or both. Offer tours and requested callbacks.",
     fr: "Répondez aux questions des candidats et des locataires en ligne ou par téléphone. Proposez des visites et des rappels sur demande.",
   },
 ] as const;
 export const planOrder = [3, 0, 1, 2] as const;
+export const overageCents = { minutes: 20, sms: 6, chats: 4 } as const;
+export type Usage = Record<keyof typeof overageCents, number>;
+// A null channel is unavailable. Only Connect meters website conversations.
+export function monthlyUsage(units: number, tier: number, channel: Channel = "chat") {
+  if (!eligible(units, tier)) throw new RangeError("Unit count outside plan coverage");
+  const { included, perUnit } = tiers[tier];
+  if (!perUnit) {
+    return {
+      minutes: channel === "chat" ? null : 150,
+      sms: null,
+      chats: channel === "voice" ? null : 500,
+    };
+  }
+  const covered = Math.max(included, units);
+  return {
+    minutes: perUnit.minutes * covered,
+    sms: perUnit.sms * covered,
+    chats: "unlimited" as const,
+  };
+}
+export type Allowances = ReturnType<typeof monthlyUsage>;
+export function monthlyOverages(limits: Allowances, usage: Usage) {
+  const charge = (key: keyof Usage) => {
+    const limit = limits[key];
+    if (typeof limit !== "number") return 0;
+    return Math.round(Math.max(0, usage[key] - limit) * overageCents[key]);
+  };
+  const minutes = charge("minutes"),
+    sms = charge("sms"),
+    chats = charge("chats");
+  return { minutes, sms, chats, total: minutes + sms + chats };
+}
 export const extras = [
   ["Turnovers", 85, "Remise en état"],
   ["Compliance", 60, "Conformité"],
@@ -92,8 +128,8 @@ export function modular(units: number, picks: number[], annual = false) {
 export function allowance(i: number, fr = false, annual = false) {
   if (i === 3)
     return fr
-      ? "Prix fixe par immeuble selon le canal. Volumes précisés au devis."
-      : "Flat rate per building by channel. Usage limits confirmed in your quote.";
+      ? "Tarif et volumes mensuels fixes par immeuble selon les canaux choisis."
+      : "Flat price and monthly allowances per building for your selected channels.";
   const { included, rate } = tiers[i];
   const add = ((rate * (annual ? subscriptionMonths : 1)) / 100).toFixed(2);
   return fr

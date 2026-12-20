@@ -42,6 +42,6 @@ mail=false;assert.equal((await POST(request({...data,intent:"licence"}))).status
 db=true;assert.equal((await POST(request({...data,intent:"quote"}))).status,200);
 for(const [event,code] of [["demo",204],["personal@example.invalid",400]])assert.equal((await measure(new Request(origin+"/api/interest",{method:"POST",headers:{origin},body:event}))).status,code);
 // Per-building estimates around the unit allowance.
-assert.deepEqual([total(200,0),total(200,1),total(200,2),total(80,2)],[447,677,947,447]);
+assert.deepEqual([total(200,0),total(200,1),total(200,2),total(80,2)],[447,647,897,397]);
 console.log("PASS · lead handling, failure paths, duplicate submissions, interest events and CAD pricing");
 
