@@ -8,7 +8,7 @@ import {
   PhoneCall,
   TicketCheck,
 } from "lucide-react";
-import { tiers, planOrder, channels, connectSaving, allowance } from "@/lib/rates";
+import { tiers, planOrder, channels, connectSaving, allowance, monthlyUsage } from "@/lib/rates";
 import { WorkflowPreview } from "../pricing/workflow-preview";
 import { BuildingScene } from "./building-scene";
 import s from "./solution.module.css";
@@ -38,6 +38,7 @@ export function Solution({ connect = false, fr = false }: { connect?: boolean; f
   const plan = tiers[connect ? 3 : 0],
     prefix = fr ? "/fr" : "";
   const money = (cents: number) => (fr ? cents / 100 + " $ CA" : "CAD $" + cents / 100);
+  const limits = monthlyUsage(100, connect ? 3 : 0, "both");
   const cards = connect
     ? [
         {
@@ -159,13 +160,16 @@ export function Solution({ connect = false, fr = false }: { connect?: boolean; f
           <p className={s.terms}>
             {connect
               ? t(
-                  "Example monthly usage for both channels is 500 chats and 50 calls totalling up to 150 minutes, including requested callbacks. Your quote confirms limits, overages and calendar access. Private account questions go to your secure channel.",
-                  "Exemple mensuel pour les deux canaux. 500 conversations et 50 appels pour un maximum de 150 minutes, rappels compris. Le devis confirme les volumes, les dépassements et l’accès au calendrier. Les questions personnelles passent par votre canal sécurisé.",
+                  `Chat includes ${limits.chats} website conversations per month. Voice includes ${limits.minutes} minutes. Chat + Voice includes both allowances, with callbacks counted as voice minutes. Private questions go to your secure channel.`,
+                  `Le clavardage comprend ${limits.chats} conversations Web par mois et le téléphone, ${limits.minutes} minutes. Le forfait combiné inclut les deux volumes. Les rappels comptent dans les minutes. Les questions personnelles passent par votre canal sécurisé.`,
                 )
               : t(
-                  "Your pilot confirms phone routing, identity checks, supported integrations and usage limits. Prices exclude tax.",
-                  "L’essai permet de confirmer le transfert des appels, la vérification d’identité, les intégrations et les volumes. Prix avant taxes.",
-                )}
+                  `Up to 100 units, Assist includes ${limits.minutes} Lya minutes, ${limits.sms} SMS segments and unlimited website chat under fair use each month. Allowances grow with each additional unit. Prices exclude tax.`,
+                  `Jusqu’à 100 logements, Assist inclut chaque mois ${limits.minutes} minutes avec Lya, ${limits.sms} segments SMS et le clavardage Web illimité selon un usage raisonnable. Les volumes augmentent avec chaque logement supplémentaire. Prix avant taxes.`,
+                )}{" "}
+            <Link href={prefix + "/pricing#usage"} className="underline">
+              {t("See overage rates", "Voir les frais de dépassement")}
+            </Link>
           </p>
         </section>
         <WorkflowPreview fr={fr} plan={plan.name} />

@@ -1,4 +1,4 @@
-import { tiers,channels,allowance,extras,modular,total,lyaStartingPrice } from "./rates";
+import { tiers,channels,allowance,extras,modular,total,lyaStartingPrice,monthlyUsage,overageCents } from "./rates";
 import { licence,servicePlans,selfHosted,estimate } from "./permanent";
 
 const dollars=(n:number)=>"CAD $"+n.toFixed(2);
@@ -29,6 +29,7 @@ export function publicFacts(question:string,previous:string){
  const prices=tiers.flatMap((t,i)=>(i===3?channels:[channels[0]]).map(c=>[
    t.name+(i===3?" · "+c.en:""),i===3?"Flat per building":allowance(i),i===3?"":t.features,
    "Base per building "+dollars(total(1,i,false,c.id))+" monthly or "+dollars(total(1,i,true,c.id))+" prepaid annually",
+   monthlyUsage(n||100,i,c.id),
    !n?"":dollars(total(n,i,false,c.id))+" for "+n+" units monthly or "+dollars(total(n,i,true,c.id))+" prepaid annually"
  ]));
  const modules=extras.map(([name,rate])=>[name,dollars(rate/100),n?dollars(rate*n/100)+" monthly":""]);
@@ -39,7 +40,8 @@ export function publicFacts(question:string,previous:string){
  const service=servicePlans.map((v,i)=>[v.name,dollars(v.rate/100)+" per unit monthly, minimum "+dollars(v.min/100)+"/mo",n?dollars(estimate(n,false,i===0?0:1,1).monthly/100)+" per month for "+n+" units or "+dollars(estimate(n,false,i===0?0:1,1).yearly/100)+" prepaid annually":""]);
  return [...products,
  lyaStartingPrice(),
- "Subscription catalogue, Canadian dollars before tax, hardware and usage. Subscriptions include two free months when prepaid annually (10x monthly including add-ons). Price each building separately. Only extra units incur additional charges. Do not combine building allowances. Pro modules are per unit on all units. Use exact totals below, do not invent discounts. "+JSON.stringify(prices),
+ "Subscriptions in CAD before tax, hardware and overages. Prepay 10 months for 12 including add-ons. Pro add-ons apply to every unit. Price each building separately. Use exact totals below. "+JSON.stringify(prices),
+ "Monthly allowances per building at "+(n||100)+" units, also for annual plans. Null means unavailable. Unlimited chat subject to fair use. Above 100 units, each additional unit adds minutes/SMS for Assist, Pro and OS respectively "+JSON.stringify(tiers.slice(0,3).map(t=>t.perUnit))+". Monthly overages in CAD cents per Lya minute, SMS segment sent or received, or extra Connect website conversation "+JSON.stringify(overageCents)+". Include callbacks. No fee for emergency transfers, direct manager calls, human time after transfer or in-app messages.",
  "Only Lya Pro offers optional modules at these additional monthly rates per unit. All four are included in Vilar OS. "+JSON.stringify(modules),
  n?"For "+n+" units, Lya Pro with all four add-ons costs "+dollars(modular(n,[0,1,2,3]))+" monthly. "+(picks.length?"Lya Pro including "+picks.map(i=>extras[i][0]).join(" + ")+" costs "+dollars(modular(n,picks))+" monthly or "+dollars(modular(n,picks,true))+" prepaid annually.":""):"",
  "Perpetual options are separate. Permanent and Permanent Pro each cost "+dollars(licence.standard/100)+" per unit once with "+dollars(licence.floor/100)+" building minimum. Includes first 12 months of service. Pay in full or 3 or 6 instalments. Annual managed prepayment covers 12 months for the cost of 9 from month 13. Founding Partner applies only to these two managed licences, CAD $44.95 per unit for first 3 approved companies, same building minimum. "+(n?"Standard licence for "+n+" units costs "+dollars(estimate(n,false,0,1).upfront/100)+". ":"")+"Services from month 13: "+JSON.stringify(service),

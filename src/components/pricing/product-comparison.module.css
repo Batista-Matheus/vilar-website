@@ -133,7 +133,7 @@
 }
 .grid article {
   display: grid;
-  grid-template-rows: auto auto 1fr auto;
+  grid-template-rows: auto auto auto 1fr auto;
   gap: 17px;
   padding: clamp(17px, 1.6vw, 26px);
   scroll-margin-top: 96px;
@@ -144,7 +144,7 @@
 }
 @supports (grid-template-rows: subgrid) {
   .grid article {
-    grid-row: span 4;
+    grid-row: span 5;
     grid-template-rows: subgrid;
   }
 }
@@ -654,7 +654,7 @@
     color: #0e5042;
   }
   .grid article {
-    grid-template-rows: auto auto 1fr auto;
+    grid-template-rows: auto auto auto 1fr auto;
     grid-row: auto;
     padding: 22px;
   }

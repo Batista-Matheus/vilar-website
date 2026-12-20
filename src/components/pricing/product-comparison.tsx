@@ -36,6 +36,7 @@ import styles from "./product-comparison.module.css";
 
 import { BuildingScene } from "../solutions/building-scene";
 import { Inclusions } from "./inclusions";
+import { MonthlyInclusions, UsageEstimator } from "./usage";
 
 export function ProductComparison({ fr = false }: { fr?: boolean }) {
   const { openBooking } = useBooking();
@@ -46,6 +47,7 @@ export function ProductComparison({ fr = false }: { fr?: boolean }) {
   const fmt = (n: number) => cad(n, fr);
   const [annual, setAnnual] = useState(false);
   const [channel, setChannel] = useState<Channel>("both");
+  const [usagePlan, setUsagePlan] = useState(1);
   const option = connectOption(channel);
   const short = (cents: number) => {
     const amount = (cents / 100).toLocaleString(fr ? "fr-CA" : "en-CA", {
@@ -110,6 +112,9 @@ export function ProductComparison({ fr = false }: { fr?: boolean }) {
                 )}
               </p>
               <div className={styles.jumps}>
+                <a href="#usage">
+                  {t("Estimate overages", "Estimer les dépassements")} <ArrowDown size={14} />
+                </a>
                 <a
                   href="#features"
                   onClick={() => {
@@ -219,6 +224,13 @@ export function ProductComparison({ fr = false }: { fr?: boolean }) {
                       </small>
                     )}
                   </div>
+                  <MonthlyInclusions
+                    plan={i}
+                    count={count}
+                    channel={channel}
+                    fr={fr}
+                    onSelect={() => setUsagePlan(i)}
+                  />
                   <div className={styles.included}>
                     {i === 3 ? (
                       <fieldset>
@@ -316,6 +328,19 @@ export function ProductComparison({ fr = false }: { fr?: boolean }) {
               );
             })}
           </div>
+          <UsageEstimator
+            plan={usagePlan}
+            setPlan={setUsagePlan}
+            channel={channel}
+            setChannel={setChannel}
+            units={units}
+            setUnits={setUnits}
+            count={count}
+            annual={annual}
+            price={invoice(usagePlan)}
+            hasExtras={usagePlan === 1 && selected.length > 0}
+            fr={fr}
+          />
           <Inclusions fr={fr} channel={channel} />
           <div className={styles.builder} id="modules">
             <div>
