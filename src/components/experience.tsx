@@ -68,7 +68,7 @@ export function Scene({ mode, dark = false, fr = false, skipIntro = false, onTou
       ref={ref}
       title={
         mode === "building"
-          ? fr ? "Chaque immeuble. Une plateforme. Explorez les demandes en 3D." : "Every building. One platform. Explore requests in 3D"
+          ? fr ? "De l’appel à la réparation. Explorez les demandes en 3D." : "From first call to repair. Explore requests in 3D"
           : "Try a sample briefing with Lya"
       }
       src={mode === "building" ? "/experience/building.html?v=lya1" : "/experience/voice.html" + (dark ? "?theme=dark" : "")}

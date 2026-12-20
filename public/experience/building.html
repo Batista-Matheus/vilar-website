@@ -26,8 +26,8 @@ if (french) document.documentElement.lang = 'fr-CA';
 <div class="shade"></div><div class="glow"></div>
 <div class="wrap intro">
 <div class="eyebrow"><svg><use href="#leaf"/></svg> Built in Canada</div>
-<h1><span>Every building.</span><span>One platform.</span></h1>
-<p>Lya answers website chats and calls 24/7, from leasing questions to repair requests. Lya Pro schedules the work and follows up.</p>
+<h1><span>From first call</span><span>to repair.</span></h1>
+<p>Lya answers leasing questions by phone or chat and logs repair requests. Lya Pro helps building managers schedule visits and follow up with residents.</p>
 <div class="cta"><button class="btn" data-request="pilot">Start a 30-day pilot</button><button class="btn outline" id="play-tour"><svg><use href="#play"/></svg>See how it works</button></div>
 </div>
 <div class="signals" role="group" aria-label="Explore three sample requests in 3D">
@@ -58,9 +58,9 @@ $('#play-tour').onclick=()=>parent.postMessage({action:'tour'},location.origin);
 $('[data-request="pilot"]').onclick=()=>parent.postMessage({action:'pilot'},location.origin);
 if (french) {
   $('.eyebrow').lastChild.nodeValue = ' Conçu au Canada';
-  $('.intro h1 span').textContent = 'Chaque immeuble.';
-  $('.intro h1 span + span').textContent = 'Une plateforme.';
-  $('.intro p').textContent = 'Lya répond en ligne et au téléphone 24 h sur 24, de la location à l’entretien. Lya Pro planifie les travaux et en assure le suivi.';
+  $('.intro h1 span').textContent = 'De l’appel à';
+  $('.intro h1 span + span').textContent = 'la réparation.';
+  $('.intro p').textContent = 'Lya répond aux questions de location par téléphone ou clavardage et consigne les demandes d’entretien. Lya Pro aide les gestionnaires à planifier les visites et à faire le suivi auprès des locataires.';
   $('[data-request="pilot"]').textContent = 'Essai de 30 jours';
   $('#play-tour').lastChild.nodeValue = 'Voir la visite';
   signals.setAttribute('aria-label', 'Explorer trois demandes en 3D');
