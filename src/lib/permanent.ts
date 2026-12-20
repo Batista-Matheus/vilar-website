@@ -1,7 +1,7 @@
 import { bill, subscriptionMonths } from "./rates";
 
 // New managed estimates follow the OS price for the same building, in CAD cents.
-export const licence = { months: 14, servicePercent: 40 } as const;
+export const licence = { months: 14, servicePercent: 55 } as const;
 export const selfHosted = { standard: 11995, floor: 1199500 };
 export const serviceMonths = subscriptionMonths;
 export function estimate(units: number, plan: "permanent" | "self", count: 1 | 3 | 6, annual = false) {

@@ -15,23 +15,23 @@ for (const units of [1, 30, 50, 99, 100, 101, 133, 134, 150, 169, 290, 2000, 250
       const base = 39700 + Math.max(0, units - 100) * 500;
       const expected = plan === "self" ? Math.max(1199500, units * 11995) : 14 * base;
       assert.equal(q.upfront, expected);
-      assert.equal(q.monthly, plan === "self" ? 0 : (base * 40) / 100);
+      assert.equal(q.monthly, plan === "self" ? 0 : (base * 55) / 100);
       assert.equal(q.fiveYears, q.upfront + 48 * q.monthly);
       assert.equal(q.payment * (count - 1) + q.last, q.upfront);
       const annual = estimate(units, plan, count, true);
       assert.equal(annual.yearly, 10 * q.monthly);
       assert.equal(annual.fiveYears, expected + 4 * annual.yearly);
       if (plan === "permanent") {
-        assert.equal(annual.fiveYears, 30 * base);
-        assert.equal(annual.upfront + 9 * annual.yearly, 50 * base);
+        assert.equal(annual.fiveYears, 36 * base);
+        assert.equal(annual.upfront + 9 * annual.yearly, 63.5 * base);
       }
     }
 }
 assert.equal(estimate(100, "permanent", 1).upfront, 555800);
-assert.equal(estimate(100, "permanent", 1).monthly, 15880);
-assert.equal(estimate(100, "permanent", 1, true).fiveYears, 1191000);
-assert.match(managedPricing(), /40%/);
-assert.match(managedPricing(true), /40 %/);
+assert.equal(estimate(100, "permanent", 1).monthly, 21835);
+assert.equal(estimate(100, "permanent", 1, true).fiveYears, 1429200);
+assert.match(managedPricing(), /55%/);
+assert.match(managedPricing(true), /55 %/);
 const price = estimate(282, "self", 1).upfront;
 const sub = Math.round(total(282, 2) * 100);
 assert.equal(price, 3382590);
