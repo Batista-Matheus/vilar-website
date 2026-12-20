@@ -38,34 +38,36 @@ export function MonthlyInclusions({
     <div className={s.included}>
       <h3>{fr ? "Inclus chaque mois" : "Included each month"}</h3>
       <dl aria-live="polite" aria-atomic="true">
-        {metrics.map((key) => {
-          const Icon = icons[key];
-          const value = limits?.[key];
-          return (
-            <div key={key}>
-              <dt>
-                <Icon size={14} aria-hidden />
-                {names[key]}
-              </dt>
-              <dd>
-                {value === "unlimited" ? (
-                  fr ? (
-                    "Illimité*"
+        {metrics
+          .filter((key) => plan !== 2 || key !== "chats")
+          .map((key) => {
+            const Icon = icons[key];
+            const value = limits?.[key];
+            return (
+              <div key={key}>
+                <dt>
+                  <Icon size={14} aria-hidden />
+                  {names[key]}
+                </dt>
+                <dd>
+                  {value === "unlimited" ? (
+                    fr ? (
+                      "Illimité*"
+                    ) : (
+                      "Unlimited*"
+                    )
+                  ) : value == null ? (
+                    <>
+                      <span aria-hidden>—</span>
+                      <span className="sr-only">{fr ? "Non inclus" : "Not included"}</span>
+                    </>
                   ) : (
-                    "Unlimited*"
-                  )
-                ) : value == null ? (
-                  <>
-                    <span aria-hidden>—</span>
-                    <span className="sr-only">{fr ? "Non inclus" : "Not included"}</span>
-                  </>
-                ) : (
-                  format(value, fr)
-                )}
-              </dd>
-            </div>
-          );
-        })}
+                    format(value, fr)
+                  )}
+                </dd>
+              </div>
+            );
+          })}
       </dl>
       <p>
         {perUnit
@@ -138,43 +140,51 @@ export function UsageEstimator({
         )}
       </p>
       <div className={s.rates}>
-        {metrics.map((key) => {
-          const Icon = icons[key];
-          return (
-            <div key={key}>
-              <Icon size={17} aria-hidden />
-              <b>{money(overageCents[key])}</b> {rates[key]}
-            </div>
-          );
-        })}
+        {metrics
+          .filter((key) => plan !== 2 || key !== "chats")
+          .map((key) => {
+            const Icon = icons[key];
+            return (
+              <div key={key}>
+                <Icon size={17} aria-hidden />
+                <b>{money(overageCents[key])}</b> {rates[key]}
+              </div>
+            );
+          })}
       </div>
       <div className={s.layout}>
         <div>
           <div className={s.controls}>
             <label>
               {t("Plan", "Forfait")}
-              <select
-                value={plan === 3 ? channel : plan}
-                onChange={(e) => {
-                  const chosen = channels.find((c) => c.id === e.target.value);
-                  if (chosen) setChannel(chosen.id);
-                  setPlan(chosen ? 3 : Number(e.target.value));
-                }}
-              >
-                {planOrder.map((i) =>
-                  i === 3 ? (
-                    channels.map((c) => (
-                      <option key={c.id} value={c.id}>
-                        Connect · {fr ? c.fr : c.en}
-                      </option>
-                    ))
-                  ) : (
-                    <option key={i} value={i}>
-                      {tiers[i].name}
-                    </option>
-                  ),
-                )}
-              </select>
+              {plan === 2 ? (
+                <strong>Vilar OS</strong>
+              ) : (
+                <select
+                  value={plan === 3 ? channel : plan}
+                  onChange={(e) => {
+                    const chosen = channels.find((c) => c.id === e.target.value);
+                    if (chosen) setChannel(chosen.id);
+                    setPlan(chosen ? 3 : Number(e.target.value));
+                  }}
+                >
+                  {planOrder
+                    .filter((i) => i !== 2)
+                    .map((i) =>
+                      i === 3 ? (
+                        channels.map((c) => (
+                          <option key={c.id} value={c.id}>
+                            Connect · {fr ? c.fr : c.en}
+                          </option>
+                        ))
+                      ) : (
+                        <option key={i} value={i}>
+                          {tiers[i].name}
+                        </option>
+                      ),
+                    )}
+                </select>
+              )}
             </label>
             <label>
               {t("Units", "Logements")}

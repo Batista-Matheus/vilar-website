@@ -1,59 +1,8 @@
 import * as T from "three";
 import { workshop } from "./model";
 
-const tau = 2 * Math.PI;
 const green = 0xb1ff42;
 const curve = (n: number) => n * n * (3 - 2 * n);
-
-function voice() {
-  const group = new T.Group();
-  const phase = { value: 0 };
-  const surface = new T.ShaderMaterial({
-    uniforms: { phase },
-    vertexShader: `varying vec3 v; varying vec3 n; uniform float phase;
- void main(){
- v=position; n=normalMatrix*normal;
- float wobble=.035*sin(4.*v.x+phase)*cos(5.*v.z+phase)+.035*sin(6.*v.y-phase);
- gl_Position=projectionMatrix*modelViewMatrix*vec4(position*(1.+wobble),1.);
- }`,
-    fragmentShader: `varying vec3 v; varying vec3 n; uniform float phase;
- void main(){
- float w= v.y+.4*cos(2.3*v.x+phase)+.25*sin(3.*v.z-phase);
- vec3 light=mix(vec3(.02,.09,.37), vec3(.05,.92,.93), smoothstep(-.85,.2,w));
- light=mix(light,vec3(.73,1.,.14),smoothstep(.1,1.,w));
- float edge=pow(1.-max(0.,normalize(n).z),2.);
- float wave=.5+.5*sin(26.*w+phase);
- gl_FragColor=vec4(light*(.58+.42*max(0.,n.z))+.15*pow(wave,6.)+edge*vec3(.4,.96,.87),1.);
- }`,
-  });
-  const core = new T.Mesh(new T.SphereGeometry(1.4, 64, 48), surface);
-  core.position.y = 1.95;
-  group.add(core);
-  const bars = new T.InstancedMesh(
-    new T.CylinderGeometry(0.035, 0.035, 1, 8),
-    new T.MeshBasicMaterial(),
-    96,
-  );
-  const unit = new T.Object3D();
-  for (let i = 0; i < bars.count; i++)
-    bars.setColorAt(i, new T.Color().setHSL(0.22 + 0.29 * (i / bars.count), 0.85, 0.65));
-  group.add(bars);
-  function update(t: number) {
-    phase.value = t * 1.22;
-    for (let i = 0; i < bars.count; i++) {
-      const a = (i / bars.count) * tau,
-        h =
-          0.11 +
-          0.8 * Math.pow(0.5 + 0.25 * Math.sin(8 * a + t * 2.8) + 0.25 * Math.cos(13 * a - t * 3.6), 2);
-      unit.position.set(2.62 * Math.sin(a), 0.34 + h / 2, 1.87 * Math.cos(a));
-      unit.scale.y = h;
-      unit.updateMatrix();
-      bars.setMatrixAt(i, unit.matrix);
-    }
-    bars.instanceMatrix.needsUpdate = true;
-  }
-  return { group, update };
-}
 
 export function mount(
   canvas: HTMLCanvasElement,
@@ -118,7 +67,6 @@ export function mount(
   );
   scene.add(dots);
   const orbit = new T.Object3D();
-  let talk: ReturnType<typeof voice> | undefined;
   if (pricing) {
     for (let i = 0; i < 3; i++) {
       const plate = new T.Group();
@@ -154,8 +102,7 @@ export function mount(
       for (let j = 0; j < 4; j++) tree(x, 0.05, j * 0.94 - 1.56, 0.68 + (j % 2) * 0.27);
     finish();
     world.homes(homes);
-    talk = voice();
-    views.push(campus, homes, talk.group);
+    views.push(campus, homes);
     model.add(...views);
   } else {
     world.lot(model);
@@ -189,12 +136,11 @@ export function mount(
       v.traverse((obj) => {
         if (!(obj instanceof T.Mesh)) return;
         // The deck and the architecture share materials. Only clip the exhibits.
-        if (!(obj.material instanceof T.ShaderMaterial)) {
-          if (!clipped.has(obj.material)) clipped.set(obj.material, obj.material.clone());
-          obj.material = clipped.get(obj.material)!;
-          obj.material.clippingPlanes = [horizon];
-          obj.material.clipShadows = true;
-        }
+
+        if (!clipped.has(obj.material)) clipped.set(obj.material, obj.material.clone());
+        obj.material = clipped.get(obj.material)!;
+        obj.material.clippingPlanes = [horizon];
+        obj.material.clipShadows = true;
       });
   }
   const scanner = new T.Group();
@@ -209,7 +155,12 @@ export function mount(
     finish();
     const panel = new T.Mesh(
       new T.BoxGeometry(5.84, 0.025, 4.36),
-      new T.MeshBasicMaterial({ color: 0x7effbc, transparent: true, opacity: 0.14, depthWrite: false }),
+      new T.MeshBasicMaterial({
+        color: 0x7effbc,
+        transparent: true,
+        opacity: 0.14,
+        depthWrite: false,
+      }),
     );
     scanner.add(panel);
     model.add(scanner);
@@ -264,11 +215,6 @@ export function mount(
         if (!v.visible) return;
         horizon.constant = -bob;
         v.position.y = bob - (1 - show) * (i === 0 ? 5 : 3.6);
-        if (i === 2) {
-          v.position.y = bob;
-          v.scale.setScalar(Math.max(0.001, show));
-          talk?.update(t);
-        }
       });
     } else {
       const lift = (i: number, level: number) => (i > level ? 0.59 : i === level ? 0.16 : 0);
@@ -347,7 +293,7 @@ export function mount(
         change = 0;
         fromLevel = currentLevel;
         currentLevel = levels[active];
-        const heading = (pricing ? [-0.58, -0.37, -0.72] : [-0.58, 0.29, -0.31])[active];
+        const heading = (pricing ? [-0.58, -0.37] : [-0.58, 0.29, -0.31])[active];
         goal = angle + Math.atan2(Math.sin(heading - angle), Math.cos(heading - angle));
       }
       start();

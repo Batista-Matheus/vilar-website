@@ -186,3 +186,39 @@
     height: 36px;
   }
 }
+.plans .viewport {
+  aspect-ratio: 1.95;
+}
+.plans .dial {
+  margin-top: -3%;
+  font-size: 12px;
+}
+.plans .dial button {
+  height: 34px;
+  width: 34px;
+}
+@media (max-width: 740px) {
+  .plans {
+    max-width: 233px;
+  }
+  .plans .viewport {
+    aspect-ratio: 1.38;
+  }
+  .plans .dial {
+    gap: 4px;
+    padding: 2px 3px;
+    margin-top: -3%;
+    border: none;
+  }
+  .plans .dial span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .plans .dial button {
+    width: 34px;
+    height: 34px;
+  }
+}
