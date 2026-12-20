@@ -1,0 +1,466 @@
+.ve-landing {
+  --v: #b1f33d;
+  --ink: #0b1718;
+  font-family: "Inter Variable", Inter, Arial, sans-serif;
+  color: white;
+  background: #071516;
+  overflow: hidden;
+  letter-spacing: -0.018em;
+}
+.ve-landing * {
+  box-sizing: border-box;
+}
+.ve-landing :is(h1, h2, h3, p, em) {
+  margin: 0;
+  text-wrap: pretty;
+  font-style: normal;
+}
+.ve-landing a {
+  text-decoration: none;
+  color: inherit;
+}
+.ve-landing button {
+  cursor: pointer;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  background: none;
+  padding: 0;
+}
+.ve-landing button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+.ve-landing :is(button, a, input):focus-visible {
+  outline: 3px solid #31bbc4;
+  outline-offset: 4px;
+}
+.ve-inner {
+  width: min(1160px, 89%);
+  margin: auto;
+  position: relative;
+}
+.ve-hero {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 74% 46%, #21574f 0, transparent 47%),
+    linear-gradient(118deg, #071012 10%, #09201f 78%, #061215);
+}
+.ve-hero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #9ddacd16 1px, transparent 1px),
+    linear-gradient(#9ddacd16 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: radial-gradient(ellipse at 77% 45%, black, transparent 68%);
+}
+.ve-hero .ve-inner {
+  display: grid;
+  grid-template-columns: 46% 54%;
+  align-items: center;
+  min-height: clamp(655px, 80vh, 850px);
+}
+.ve-copy {
+  position: relative;
+  z-index: 2;
+  padding: 68px 0;
+}
+.ve-tag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 11px;
+  font-weight: 660;
+  color: var(--v);
+}
+.ve-tag span {
+  width: 8px;
+  height: 8px;
+  background: var(--v);
+  box-shadow: 0 0 16px #aff33d77;
+  border-radius: 50%;
+}
+.ve-landing h1 {
+  font-size: clamp(54px, 5.85vw, 86px);
+  letter-spacing: -0.072em;
+  font-weight: 610;
+  line-height: 1.02;
+  color: white;
+  margin: 25px 0;
+}
+.ve-landing:lang(fr) h1 {
+  font-size: clamp(46px, 4.7vw, 69px);
+}
+.ve-landing h1 em {
+  color: var(--v);
+  font-weight: inherit;
+}
+.ve-landing p {
+  color: #c0d1cf;
+  line-height: 1.62;
+  font-size: clamp(16px, 1.35vw, 19px);
+  max-width: 425px;
+}
+.ve-actions {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  font-size: 15px;
+  font-weight: 580;
+  margin: 31px 0 18px;
+}
+.ve-landing .ve-cta {
+  display: inline-flex;
+  gap: 24px;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 23px;
+  border-radius: 40px;
+  color: var(--ink);
+  font-weight: 650;
+  background: var(--v);
+  transition: transform 0.25s;
+}
+.ve-landing .ve-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 23px #b1f33d26;
+}
+.ve-sub,
+.ve-hint {
+  color: #a6bcb8;
+  font-size: 13px;
+}
+.ve-model {
+  position: relative;
+  height: clamp(640px, 47vw, 750px);
+  width: 111%;
+  margin-left: -4%;
+  display: grid;
+  place-items: center;
+  align-self: center;
+}
+.ve-model:before {
+  content: "";
+  position: absolute;
+  width: 92%;
+  height: 30%;
+  bottom: 11%;
+  background: radial-gradient(ellipse, #001010e0, transparent 66%);
+  transform: rotate(5deg);
+}
+.ve-scene {
+  position: absolute;
+  inset: -3% -4% 8%;
+}
+.ve-scene :is(img, canvas) {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.ve-scene canvas:active {
+  cursor: grabbing;
+}
+.ve-float {
+  position: absolute;
+  top: 17%;
+  right: 1%;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  background: #0b2022de;
+  border: 1px solid #c5fff639;
+  backdrop-filter: blur(18px);
+  border-radius: 16px;
+  padding: 15px 19px;
+  color: var(--v);
+  box-shadow: 0 20px 40px #01121840;
+  pointer-events: none;
+  animation: ve-in 0.6s ease both;
+}
+.ve-float b,
+.ve-float small {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+}
+.ve-float small {
+  color: #bdcfce;
+  font-size: 12px;
+  font-weight: 440;
+  margin-top: 3px;
+}
+.ve-controls,
+.ve-hint {
+  position: absolute;
+  bottom: 7%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.ve-controls {
+  padding: 5px;
+  background: #081616ce;
+  border: 1px solid #e6fffa38;
+  border-radius: 38px;
+  backdrop-filter: blur(10px);
+}
+.ve-controls button,
+.ve-calc button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 28px;
+  font-size: 13px;
+  font-weight: 550;
+  color: #deebe7;
+  height: 38px;
+  padding: 0 17px;
+}
+.ve-controls button[aria-pressed="true"] {
+  background: #ddf5ed;
+  color: #0b2722;
+}
+.ve-controls button:hover,
+.ve-calc button:hover {
+  background: #274b43;
+  color: #fff;
+}
+.ve-controls .ve-pause {
+  width: 38px;
+  padding: 0;
+}
+.ve-hint {
+  bottom: 2.5%;
+  font-size: 11px;
+  gap: 7px;
+}
+.ve-body {
+  background: #f3f6f3;
+  color: var(--ink);
+  padding: 100px 0;
+}
+.ve-body .ve-tag {
+  color: #41675b;
+}
+.ve-body h2 {
+  font-weight: 590;
+  letter-spacing: -0.055em;
+  font-size: clamp(35px, 3.7vw, 54px);
+  max-width: 705px;
+  line-height: 1.1;
+  margin: 22px 0 34px;
+}
+.ve-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.ve-cards a {
+  background: white;
+  padding: 30px;
+  border: 1px solid #dce6df;
+  border-radius: 20px;
+  transition: transform 0.25s;
+}
+.ve-cards a:hover {
+  transform: translateY(-4px);
+  border-color: #6b937e;
+}
+.ve-cards svg {
+  display: inline;
+  color: #225e50;
+}
+.ve-cards svg:nth-child(2) {
+  float: right;
+}
+.ve-cards h3 {
+  font-size: 23px;
+  letter-spacing: -0.04em;
+  font-weight: 625;
+  margin: 38px 0 10px;
+}
+.ve-cards p {
+  color: #49625c;
+  font-size: 15px;
+}
+.ve-price {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 10%;
+  background: linear-gradient(112deg, #071718, #153c37);
+  padding: 6%;
+  border-radius: 28px;
+  color: white;
+  scroll-margin-top: 88px;
+  margin-top: 72px;
+  align-items: center;
+}
+.ve-price .ve-tag {
+  color: var(--v);
+}
+.ve-calc {
+  padding: 28px;
+  border-radius: 24px;
+  border: 1px solid #ffffff20;
+  background: #06181880;
+}
+.ve-calc > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ve-calc b {
+  margin-right: auto;
+  font-size: 20px;
+}
+.ve-calc button {
+  width: 38px;
+  border: 1px solid #ffffff44;
+  padding: 9px;
+}
+.ve-calc input {
+  width: 100%;
+  accent-color: var(--v);
+  cursor: pointer;
+  margin: 24px 0;
+}
+.ve-calc output {
+  font-size: 42px;
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  display: block;
+  margin-bottom: 20px;
+}
+.ve-calc small {
+  font-size: 13px;
+  font-weight: 450;
+  letter-spacing: 0;
+  color: #c7d7d2;
+}
+.ve-calc a {
+  width: 100%;
+}
+@keyframes ve-in {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+}
+@media (max-width: 900px) {
+  .ve-hero .ve-inner,
+  .ve-price,
+  .ve-cards {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .ve-hero .ve-inner {
+    max-width: 620px;
+  }
+  .ve-model {
+    height: clamp(395px, 109vw, 620px);
+    width: 108%;
+    margin: -15px -4% 19px;
+  }
+  .ve-copy {
+    padding: 54px 0 0;
+  }
+  .ve-copy p {
+    max-width: 510px;
+  }
+  .ve-float {
+    top: 9%;
+    right: 0;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .ve-float b,
+  .ve-float small {
+    font-size: 11px;
+  }
+  .ve-controls {
+    bottom: 5%;
+  }
+  .ve-hint {
+    bottom: -1%;
+  }
+  .ve-controls button {
+    padding: 0 13px;
+    height: 35px;
+  }
+  .ve-body {
+    padding: 64px 0;
+  }
+  .ve-scene {
+    inset: -5% -4% 9%;
+  }
+  .ve-price {
+    margin-top: 34px;
+  }
+  .ve-calc {
+    padding: 18px;
+  }
+  .ve-calc output {
+    font-size: 35px;
+  }
+  .ve-landing h1 {
+    font-size: clamp(47px, 11vw, 67px);
+    margin: 16px 0;
+  }
+  .ve-actions {
+    margin: 23px 0 13px;
+    gap: 18px;
+    font-size: 14px;
+  }
+  .ve-landing .ve-cta {
+    padding: 14px 18px;
+    gap: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ve-landing * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.ve-options {
+  font-size: 14px;
+  margin: 0 0 18px;
+  border-bottom: 1px solid #ffffff24;
+  padding: 0 0 18px;
+  color: #dcebe6;
+}
+.ve-options summary {
+  cursor: pointer;
+}
+.ve-options label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.ve-options input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+.ve-options select {
+  background: #132e2b;
+  border: 1px solid #618681;
+  color: white;
+  padding: 7px;
+  border-radius: 8px;
+}
+.ve-options p {
+  font-size: 12px;
+  margin-top: 10px;
+}

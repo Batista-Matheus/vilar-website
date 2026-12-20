@@ -59,6 +59,7 @@ export const leadingNav: { href: string; label: string }[] = [
   { href: "/platform", label: "Vilar OS" },
 ];
 export const solutionNav:NavItem[]=[
+  {href:"/landlords",label:"Vilar Essentials",description:"Manage rent, repairs and messages for 1 to 25 units."},
   {href:"/lya-connect",label:"Lya Connect",description:"Answer leasing and building questions by chat or phone."},
   {href:"/lya-assist",label:"Lya Assist",description:"Open maintenance tickets and route urgent calls."},
   {href:"/automations",label:"Lya Pro",badge:"Featured",description:"Schedule repairs, get approvals and follow up."},
@@ -82,6 +83,7 @@ const frenchLabels:Record<string,string>={
  "/terms":"Conditions", "/security":"Sécurité", "mailto:support@vilar.ca":"Nous joindre"
 };
 const frenchDescriptions:Record<string,string>={
+ "/landlords":"Gérez les loyers, les travaux et les messages de 1 à 25 logements.",
  "/lya-connect":"Répondez aux questions en ligne ou par téléphone.",
  "/lya-assist":"Créez des demandes d’entretien et transférez les urgences.",
  "/automations":"Planifiez les travaux, les approbations et le suivi.",
