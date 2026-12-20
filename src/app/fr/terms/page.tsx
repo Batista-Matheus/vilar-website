@@ -9,7 +9,7 @@ export default function Page(){return <article lang="fr-CA" className="growth fr
 <p>Tarifs mensuels par immeuble avant taxes et options.</p>
 <ul>{planOrder.map(i=><li key={tiers[i].name}>{tiers[i].name} · {tiers[i].min/100} $ CA par mois. {allowance(i,true)}</li>)}<li>Enterprise · Sur devis</li></ul>
 <p>{billingTerms(true)} Le bon de commande précise les services, le renouvellement, les minutes incluses et les frais de dépassement.</p>
-<p>{managedPricing(true)} Le tarif Founding Partner de 44,95 $ par logement est réservé aux trois premières entreprises approuvées, avec le même minimum.</p>
+<p>{managedPricing(true)}</p>
 <p>{selfPricing(true)} {optionalServices(true)} Les ententes existantes conservent leurs conditions. Tout changement de licence doit être confirmé par devis écrit.</p>
 <p>Les <Link href="/fr/pricing#licence">estimations</Link> sont indicatives et soumises à une vérification technique. Une entente signée précise la version, les versements, l’hébergement, la migration et les services facultatifs. Le devis précise les quotas et dépassements, les ajustements annuels, les logements supplémentaires, le matériel, l’installation et les travaux sur mesure.</p>
 <h2>Essai de 30 jours</h2>

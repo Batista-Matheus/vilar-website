@@ -188,7 +188,7 @@ export function HomePage({ fr = false }: Local) {
                 <ArrowRight size={16} />
               </Link>
               <Link className="v15-text" href={pricing + "#licence"}>
-                {fr ? "Licences Permanent et Permanent Pro" : "Permanent and Permanent Pro licences"}
+                {fr ? "Licence Vilar Permanent" : "Vilar Permanent licence"}
               </Link>
               </div>
             </div>

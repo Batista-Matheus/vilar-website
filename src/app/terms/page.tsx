@@ -28,7 +28,7 @@ const sections = [
           {billingTerms()} All subscriptions are subject to applicable provincial and federal taxes (HST/GST). Exact
           fees, unit counts, and term length are set in the Order Form or
           Customer Agreement.
-        </p><p>The perpetual licence calculator is an indicative proposal for one property. {managedPricing()} The Founding Partner rate of $44.95 per unit is for the first three approved companies, with the same building minimum.</p><p>{selfPricing()} {optionalServices()} Existing agreements retain their terms. Confirm any change of licence by written quote.</p><p>Service allowances, overages, annual adjustments, extra units and any equipment, installation or custom work are confirmed by quote. Availability depends on technical validation. A separate signed agreement defines the licensed version, payment schedule, hosting, migration and any optional services.
+        </p><p>The perpetual licence calculator is an indicative proposal for one property. {managedPricing()}</p><p>{selfPricing()} {optionalServices()} Existing agreements retain their terms. Confirm any change of licence by written quote.</p><p>Service allowances, overages, annual adjustments, extra units and any equipment, installation or custom work are confirmed by quote. Availability depends on technical validation. A separate signed agreement defines the licensed version, payment schedule, hosting, migration and any optional services.
         </p>
       </>
     ),
