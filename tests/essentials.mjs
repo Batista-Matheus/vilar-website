@@ -1,15 +1,17 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  essentialsBase,
   price,
   sample,
   ledger,
   today,
 } from "../src/components/essentials/model.ts";
 test("Essentials charges once across all buildings", () => {
+  assert.deepEqual(essentialsBase, { en: "$13.95", fr: "13,95 $" });
   assert.deepEqual(
     [1, 3, 5, 10, 15, 20, 25].map(price),
-    [995, 995, 1395, 2395, 3395, 4395, 5395],
+    [1395, 1395, 1795, 2795, 3795, 4795, 5795],
   );
   for (const n of [0, 26, 2.2, NaN]) assert.throws(() => price(n));
 });

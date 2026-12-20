@@ -14,7 +14,7 @@ import {
   Wrench,
   MessagesSquare,
 } from "lucide-react";
-import { cash, price } from "./model";
+import { cash, essentialsBase, price } from "./model";
 import "./landing.css";
 import type { mount } from "./triplex";
 export function Landing({ fr = false }: { fr?: boolean }) {
@@ -143,8 +143,8 @@ export function Landing({ fr = false }: { fr?: boolean }) {
             </div>
             <div className="ve-sub">
               {t(
-                "From $9.95 CAD/month for up to 3 units.",
-                "À partir de 9,95 $ CA par mois pour 3 logements.",
+                `From ${essentialsBase.en} CAD/month for up to 3 units.`,
+                `À partir de ${essentialsBase.fr} CA par mois pour 3 logements.`,
               )}
             </div>
           </div>
@@ -239,8 +239,8 @@ export function Landing({ fr = false }: { fr?: boolean }) {
               </h2>
               <p>
                 {t(
-                  "$9.95 for the first 3 units, then $2 per additional unit. Up to 25 units per account.",
-                  "9,95 $ pour les 3 premiers logements, puis 2 $ par logement supplémentaire. Maximum de 25 par compte.",
+                  `${essentialsBase.en} for the first 3 units, then $2 per additional unit. Up to 25 units per account.`,
+                  `${essentialsBase.fr} pour les 3 premiers logements, puis 2 $ par logement supplémentaire. Maximum de 25 par compte.`,
                 )}
               </p>
             </div>

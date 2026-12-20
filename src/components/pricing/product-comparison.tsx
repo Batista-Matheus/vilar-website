@@ -1,4 +1,5 @@
 "use client";
+import { essentialsBase } from "@/components/essentials/model";
 import { useState } from "react";
 import {
   ArrowDown,
@@ -113,7 +114,7 @@ export function ProductComparison({ fr = false }: { fr?: boolean }) {
               </p>
               <div className={styles.jumps}>
                 <Link href={fr ? "/fr/landlords" : "/landlords"}>
-                  {t("1–25 units? Essentials from $9.95", "1 à 25 logements? Essentials dès 9,95 $")} <ArrowUpRight size={14} />
+                  {t(`1–25 units? Essentials from ${essentialsBase.en}`, `1 à 25 logements? Essentials dès ${essentialsBase.fr}`)} <ArrowUpRight size={14} />
                 </Link>
                 <a href="#usage">
                   {t("Estimate overages", "Estimer les dépassements")} <ArrowDown size={14} />

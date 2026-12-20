@@ -28,7 +28,7 @@ export type Data = { units: Unit[]; entries: Entry[] };
 export const price = (n: number) => {
   if (!Number.isInteger(n) || n < 1 || n > 25)
     throw Error("Choose 1 to 25 units.");
-  return 995 + Math.max(n - 3, 0) * 200;
+  return 1395 + Math.max(n - 3, 0) * 200;
 };
 export const cash = (c: number) =>
   "$" +
@@ -36,6 +36,10 @@ export const cash = (c: number) =>
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
+export const essentialsBase = {
+  en: cash(price(1)),
+  fr: (price(1) / 100).toFixed(2).replace(".", ",") + " $",
+};
 export const today = () =>
   new Intl.DateTimeFormat("en-CA", {
     timeZone: "America/Toronto",
