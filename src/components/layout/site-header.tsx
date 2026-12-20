@@ -1,381 +1,426 @@
 "use client";
 
-import { LyaOrb } from "@/components/brand/lya-orb";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
-import { ChevronDown, LogIn, Menu, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  Building2,
+  ChevronDown,
+  ClipboardCheck,
+  DoorOpen,
+  FileCheck2,
+  HardHat,
+  Headset,
+  House,
+  KeyRound,
+  LogIn,
+  Menu,
+  MessagesSquare,
+  ParkingSquare,
+  PhoneForwarded,
+  Play,
+  ReceiptText,
+  Siren,
+  Smartphone,
+  Workflow,
+  X,
+} from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import { Logo } from "@/components/brand/logo";
+import { LyaOrb } from "@/components/brand/lya-orb";
 import { useBooking } from "@/components/booking/booking-context";
-import { Button } from "@/components/ui/button";
 import { APP_URL, DEMO_URL } from "@/lib/links";
-import { navLabel, navDescription, isProductPath, solutionNav, leadingNav, primaryNav, productNav } from "@/lib/nav";
-import { cn } from "@/lib/utils";
-
+import {
+  navLabel,
+  navDescription,
+  solutionNav,
+  leadingNav,
+  primaryNav,
+  productNav,
+  type NavItem,
+} from "@/lib/nav";
 import { localPath, LanguageLink, useFrench } from "./language";
 
-function useCompanyLinks() {
-  const fr = useFrench();
-  return [
-    { href: "/security", label: navLabel("/security", "Security", fr) },
-    { href: "/about", label: fr ? "À propos" : "About Vilar" },
-    { href: "/pilot", label: fr ? "Essai de 30 jours" : "30-day pilot" },
-    { href: "/faq", label: "FAQ" },
-  ];
-}
-const EASE = [0.2, 0.8, 0.2, 1] as const;
+const icons: Record<string, typeof House> = {
+  "/lya-connect": MessagesSquare,
+  "/lya-assist": Headset,
+  "/automations": Workflow,
+  "/ai-triage": Siren,
+  "/ask-lya#phone-routing": PhoneForwarded,
+  "/platform#work-orders": ClipboardCheck,
+  "/landlords#rent-ledger": ReceiptText,
+  "/vilar-access": DoorOpen,
+  "/compliance": FileCheck2,
+  "/parking-lockers": ParkingSquare,
+  "/residents": Smartphone,
+  "/turnovers": KeyRound,
+  "/vendors": HardHat,
+  "/landlords": House,
+  "/platform": Building2,
+};
 
-function NavBadge({ label }: { label: string }) {
+const company = [
+  ["/security", "Security"],
+  ["/about", "About Vilar"],
+  ["/pilot", "30-day pilot"],
+  ["/faq", "FAQ"],
+];
+
+function Badge({ label, fr }: { label?: string; fr: boolean }) {
+  if (!label) return null;
   return (
-    <span className="rounded-full bg-[#84CC16]/15 px-1.5 py-0.5 text-[10px] font-medium leading-none text-[#84CC16] ring-1 ring-inset ring-[#84CC16]/30">
-      {label}
-    </span>
+    <span className="vn-badge">{fr ? (label === "New" ? "Nouveau" : "En vedette") : label}</span>
   );
 }
 
-function Underline({ reduce }: { reduce: boolean | null }) {
-  return (
-    <motion.span
-      layoutId="nav-underline"
-      className="absolute inset-x-0 -bottom-0.5 h-0.5 bg-[#84CC16]"
-      transition={
-        reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 34 }
-      }
-    />
-  );
-}
-
-function ProductMenu({ pathname, reduce, solutions=false }: { pathname: string; reduce: boolean | null; solutions?: boolean }) {
-  const links=solutions?solutionNav:productNav;
-  const id=solutions?"solutions-menu":"product-menu";
-  const company = useCompanyLinks();
-  const fr = useFrench();
-  const [open, setOpen] = useState(false);
-  const wrapper = useRef<HTMLDivElement>(null);
-  const active = solutions
-    ? links.some(l=>l.href===pathname) && !leadingNav.some(l=>l.href===pathname)
-    : isProductPath(pathname);
-
-  useEffect(() => {
-    if (!open) return;
-    const onPointer = (event: PointerEvent) => {
-      if (!wrapper.current?.contains(event.target as Node)) setOpen(false);
-    };
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-        wrapper.current?.querySelector("button")?.focus();
-      }
-    };
-    const small = matchMedia("(max-width: 1023px)");
-    const close = () => setOpen(false);
-    small.addEventListener("change",close);
-    document.addEventListener("pointerdown", onPointer);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      small.removeEventListener("change",close);
-      document.removeEventListener("pointerdown", onPointer);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
-
-  return (
-    <div ref={wrapper} className="relative" onBlur={e => {
-      if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false);
-    }}>
-      {open && createPortal(<div aria-hidden="true" className="product-shade" onClick={() => setOpen(false)} />,document.body)}
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls={id}
-        onClick={() => setOpen((value) => !value)}
-        className={cn(
-          "relative flex items-center gap-1 whitespace-nowrap pb-1 text-sm transition-colors duration-150",
-          active || open ? "text-[#FAFAFA]" : "text-[#A1A1AA] hover:text-[#FAFAFA]",
-        )}
-      >
-        {solutions?"Solutions":fr?"Outils":"Tools"}
-        <ChevronDown
-          className={cn("size-3.5 transition-transform duration-150", open && "rotate-180")}
-          strokeWidth={1.75}
-        />
-        {active ? <Underline reduce={reduce} /> : null}
-      </button>
-      <AnimatePresence>
-        {open ? (
-          <motion.div
-            id={id}
-            className="absolute left-1/2 top-full z-50 mt-4 w-[34rem] -translate-x-1/2 rounded-2xl border border-white/[0.08] bg-[#111114] p-2 shadow-[0_24px_48px_rgba(0,0,0,0.45)]"
-            initial={reduce ? { opacity: 0 } : { opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, y: -4 }}
-            transition={{ duration: 0.16, ease: EASE }}
-          >
-            <ul className="grid grid-cols-2 gap-1">
-              {links.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={localPath(item.href,fr)}
-                    onClick={() => setOpen(false)}
-                    aria-current={pathname === item.href ? "page" : undefined}
-                    className={cn(
-                      "block rounded-xl p-3 transition-colors duration-150 hover:bg-white/[0.05]",
-                      pathname === item.href && "bg-white/[0.04]",
-                    )}
-                  >
-                    <span className="flex items-center gap-2 text-sm font-medium text-[#FAFAFA]">
-                      {navLabel(item.href,item.label,fr)}
-                      {item.badge ? <NavBadge label={fr?"En vedette":item.badge} /> : null}
-                    </span>
-                    <span className="mt-1 block text-xs leading-relaxed text-[#A1A1AA]">
-                      {navDescription(item,fr)}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            {solutions?<div className="company-bar"><Link href={localPath("/pricing",fr)} onClick={()=>setOpen(false)}>{fr?"Comparer les forfaits":"Compare all plans"} →</Link></div>:<div className="company-bar">
-              {company.map(({href, label}) => (
-                <Link key={href} href={localPath(href,fr)} aria-current={pathname === href ? "page" : undefined}
-                  onClick={() => setOpen(false)}>{label}</Link>
-              ))}
-            </div>}
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
-    </div>
-  );
-}
-
-function TopLink({
-  link,
+function MenuItems({
+  links,
+  fr,
   pathname,
-  reduce,
+  close,
 }: {
-  link: { href: string; label: string };
+  links: NavItem[];
+  fr: boolean;
   pathname: string;
-  reduce: boolean | null;
+  close: () => void;
 }) {
-  const fr=useFrench();
-  const active = pathname === link.href;
   return (
-    <Link
-      href={localPath(link.href,fr)}
-      aria-current={active ? "page" : undefined}
-      className={cn(
-        "relative whitespace-nowrap pb-1 text-sm transition-colors duration-150 ease-[cubic-bezier(0.2,0.8,0.2,1)]",
-        active ? "text-[#FAFAFA]" : "text-[#A1A1AA] hover:text-[#FAFAFA]",
-      )}
-    >
-      {link.href.startsWith("/ask-lya") && <LyaOrb decorative size={17} className="mr-1.5" />}
-      {navLabel(link.href,link.label,fr)}
-      {active ? <Underline reduce={reduce} /> : null}
-    </Link>
+    <ul className="vn-items">
+      {links.map((item) => {
+        const Icon = icons[item.href];
+        // Native fragment navigation also triggers the platform explorer's hashchange handler.
+        const ItemLink = item.href.startsWith(pathname + "#") ? "a" : Link;
+        return (
+          <li key={item.href}>
+            <ItemLink
+              href={localPath(item.href, fr)}
+              onClick={close}
+              aria-current={pathname === item.href ? "page" : undefined}
+            >
+              <i aria-hidden="true">
+                <Icon size={19} strokeWidth={1.75} />
+              </i>
+              <div>
+                <strong>
+                  {navLabel(item.href, item.label, fr)}
+                  <Badge label={item.badge} fr={fr} />
+                </strong>
+                <small>{navDescription(item, fr)}</small>
+              </div>
+            </ItemLink>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
+type Panel = "solutions" | "tools";
+type Overlay = "demo" | "login" | "mobile";
 export function SiteHeader() {
-  const route = usePathname();
-  // A new page or language always starts with both menus closed.
-  return <PageHeader key={route} route={route} />;
+  const path = usePathname();
+  return (
+    <Header key={path} pathname={path.replace(/^\/fr(?=\/|$)/, "").replace(/\/$/, "") || "/"} />
+  );
 }
-
-function PageHeader({route}: {route: string}) {
-  const pathname = route.replace(/^\/fr(?=\/|$)/,"").replace(/\/$/,"") || "/";
-  const { openWalkthrough } = useBooking();
-  const company = useCompanyLinks();
+function Header({ pathname }: { pathname: string }) {
   const fr = useFrench();
-  const [open, setOpen] = useState(false);
-  const reduce = useReducedMotion();
+  const t = (en: string, frText: string) => (fr ? frText : en);
+  const { openWalkthrough } = useBooking();
+  const [panel, setPanel] = useState<Panel | null>(null);
+  const [overlay, setOverlay] = useState<Overlay | null>(null);
+  const dlg = useRef<HTMLDialogElement>(null);
+  const header = useRef<HTMLElement>(null);
+  const close = () => {
+    setPanel(null);
+    setOverlay(null);
+  };
+  const launch = (kind: Overlay) => {
+    setPanel(null);
+    setOverlay(kind);
+  };
+  const drawer = overlay === "mobile",
+    demo = overlay === "demo";
+  const names = { solutions: "Solutions", tools: t("Tools", "Outils") };
+  const demoLabel = t("Try demo", "Démo");
+  const login = t("Log in", "Connexion");
+  const menuLabel = "Menu";
+  const closeLabel = t("Close", "Fermer");
 
   useEffect(() => {
-    if (!open) return;
-    const closeMobile = (event: KeyboardEvent) => {if(event.key==="Escape")setOpen(false)};
-    document.addEventListener("keydown",closeMobile);
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown",closeMobile);
-      document.body.style.overflow = previous;
+    if (!overlay) return;
+    const dialog = dlg.current!;
+    const before = document.body.style.overflow;
+    const wide = matchMedia("(min-width: 1120px)");
+    const resize = () => {
+      if (wide.matches && overlay === "mobile") setOverlay(null);
     };
-  }, [open]);
+    dialog.showModal();
+    document.body.style.overflow = "hidden";
+    wide.addEventListener("change", resize);
+    return () => {
+      wide.removeEventListener("change", resize);
+      dialog.close();
+      document.body.style.overflow = before;
+    };
+  }, [overlay]);
 
-  const mobileLink = (href: string, label: string, badge?: string) => (
-    <Link
-      key={href}
-      href={localPath(href,fr)}
-      aria-current={pathname === href ? "page" : undefined}
-      className={cn(
-        "flex items-center gap-2 rounded-lg px-3 py-3 text-sm transition-colors duration-150",
-        pathname === href ? "text-[#FAFAFA]" : "text-[#A1A1AA] hover:text-[#FAFAFA]",
-      )}
-      onClick={() => setOpen(false)}
-    >
-      {href.startsWith("/ask-lya") && <LyaOrb decorative size={19} />}
-      {navLabel(href,label,fr)}
-      {badge ? <NavBadge label={fr?"En vedette":badge} /> : null}
-    </Link>
-  );
+  useEffect(() => {
+    if (!panel) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        header.current?.querySelector<HTMLButtonElement>('[data-panel="' + panel + '"]')?.focus();
+        setPanel(null);
+      }
+    };
+    const outside = (e: Event) => {
+      if (!header.current?.querySelector('[data-menu="' + panel + '"]')?.contains(e.target as Node))
+        setPanel(null);
+    };
+    const narrow = matchMedia("(max-width: 1119px)");
+    const resize = () => setPanel(null);
+    narrow.addEventListener("change", resize);
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    return () => {
+      narrow.removeEventListener("change", resize);
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+    };
+  }, [panel]);
 
-  const drawer = typeof document !== "undefined"
-    ? createPortal(
-        <AnimatePresence>
-          {open ? (
-            <div
-              key="mobile-drawer"
-              className="fixed inset-0 z-50 overflow-hidden lg:hidden"
-            >
-              <motion.button
-                type="button"
-                className="mobile-shade absolute inset-0 bg-black/60"
-                aria-label={fr?"Fermer le menu":"Close menu"}
-                onClick={() => setOpen(false)}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.18, ease: EASE }}
-              />
-              <motion.div
-                id="mobile-nav"
-                className="absolute inset-y-0 right-0 flex h-dvh w-[min(100%,20rem)] origin-top-right flex-col border-l border-white/[0.08] bg-obsidian shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)]"
-                initial={reduce ? { opacity: 0 } : { opacity: 0, x: 16 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={reduce ? { opacity: 0 } : { opacity: 0, x: 12 }}
-                transition={{ duration: reduce ? 0.15 : 0.22, ease: EASE }}
-              >
-                <div className="flex h-14 items-center justify-between border-b border-white/[0.08] px-5">
-                  <Logo />
-                  <LanguageLink compact />
-                  <Button
-                    type="button"
-                    variant="ghost-dark"
-                    size="icon"
-                    aria-label={fr?"Fermer le menu":"Close menu"}
-                    onClick={() => setOpen(false)}
-                  >
-                    <X className="size-5" strokeWidth={1.75} />
-                  </Button>
-                </div>
-                <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-3 py-4">
-                  {mobileLink(leadingNav[0].href,leadingNav[0].label)}
-                  <p className="tech-label px-3 pb-1 pt-2 text-zinc-500">Solutions</p>
-                  {solutionNav.map(item=>mobileLink(item.href,item.label,item.badge))}
-                  {primaryNav.map(item=>mobileLink(item.href,item.label))}
-                  <p className="tech-label px-3 pb-1 pt-2 text-zinc-500">{fr?"Outils":"Tools"}</p>
-                  {productNav.map((item) => mobileLink(item.href, item.label, item.badge))}
-                  <div className="my-2 border-t border-white/[0.08]" />
-                  {company
-                    .filter((link) => !isProductPath(link.href))
-                    .map((link) => mobileLink(link.href, link.label))}
-                </nav>
-                <div className="grid gap-2 border-t border-white/[0.08] p-4">
-                  <Button
-                    nativeButton={false}
-                    render={<a href={APP_URL} />}
-                    variant="ghost-dark"
-                    className="w-full"
-                  >
-                    <LogIn className="size-4" strokeWidth={1.75} />
-                    {fr?"Connexion":"Log in"}
-                  </Button>
-                  <Button
-                    nativeButton={false}
-                    render={
-                      <a href={localPath(DEMO_URL,fr)}  />
-                    }
-                    variant="outline-dark"
-                    className="w-full"
-                  >
-                    {fr?"Démo":"Try demo"}
-                  </Button>
-                  <Button
-                    className="w-full"
-                    onClick={() => {
-                      setOpen(false);
-                      openWalkthrough();
-                    }}
-                  >
-                    {fr?"Visite guidée":"Walkthrough"}
-                  </Button>
-                </div>
-              </motion.div>
+  function direct({ href, label, badge }: (typeof leadingNav)[number], mobile = false) {
+    const Icon = icons[href];
+    return (
+      <Link
+        key={href}
+        className="vn-direct"
+        href={localPath(href, fr)}
+        onClick={close}
+        aria-current={pathname === href ? "page" : undefined}
+      >
+        {href === "/ask-lya" ? (
+          <LyaOrb decorative size={18} />
+        ) : mobile && Icon ? (
+          <Icon size={18} aria-hidden />
+        ) : null}
+        {navLabel(href, label, fr)}
+        <Badge label={badge} fr={fr} />
+      </Link>
+    );
+  }
+  function items(key: Panel) {
+    return (
+      <MenuItems
+        links={key === "solutions" ? solutionNav : productNav}
+        fr={fr}
+        pathname={pathname}
+        close={close}
+      />
+    );
+  }
+  function dropdown(key: Panel) {
+    const expanded = panel === key,
+      solutions = key === "solutions";
+    const id = solutions ? "solutions-menu" : "product-menu";
+    const current = (solutions ? solutionNav : productNav).some((x) => x.href === pathname);
+    return (
+      <div data-menu={key}>
+        <button
+          type="button"
+          data-panel={key}
+          data-current={current}
+          aria-expanded={expanded}
+          aria-controls={id}
+          onClick={() => setPanel(expanded ? null : key)}
+        >
+          {names[key]} <ChevronDown size={15} aria-hidden />
+        </button>
+        {expanded && (
+          <div id={id} className="vn-fly">
+            {items(key)}
+            <div className="company-bar">
+              {solutions ? (
+                <Link onClick={close} href={localPath("/pricing#lya-ai", fr)}>
+                  {t("Compare Lya plans", "Comparer les forfaits Lya")} →
+                </Link>
+              ) : (
+                <>
+                  <Link onClick={close} href={localPath("/pricing#vilar-os", fr)}>
+                    {t("Vilar OS pricing", "Tarifs Vilar OS")} →
+                  </Link>
+                  <Link onClick={close} href={localPath("/pricing#essentials", fr)}>
+                    {t("Essentials pricing", "Tarifs Essentials")} →
+                  </Link>
+                </>
+              )}
             </div>
-          ) : null}
-        </AnimatePresence>,
-        document.body,
-      )
-    : null;
-
+          </div>
+        )}
+      </div>
+    );
+  }
+  const loginButton = (
+    <button
+      type="button"
+      className="vn-login"
+      aria-haspopup="dialog"
+      onClick={() => launch("login")}
+    >
+      <LogIn size={16} aria-hidden />
+      {login}
+    </button>
+  );
+  const demoButton = (
+    <button type="button" className="vn-demo" aria-haspopup="dialog" onClick={() => launch("demo")}>
+      <Play size={14} aria-hidden />
+      {demoLabel}
+    </button>
+  );
+  const walkthrough = (
+    <button
+      type="button"
+      className="vn-walk"
+      onClick={() => {
+        close();
+        openWalkthrough();
+      }}
+    >
+      {t("Walkthrough", "Visite guidée")}
+    </button>
+  );
   return (
     <>
-      <header lang={fr?"fr-CA":"en-CA"} className="sticky top-0 z-40 border-b border-white/[0.08] bg-obsidian">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-5 lg:h-16 lg:px-8">
-          <div className="shrink-0">
-            <Logo />
-          </div>
-
-          <LayoutGroup id="site-nav">
-            <nav className="hidden min-w-0 items-center justify-center gap-5 lg:flex">
-              <TopLink link={leadingNav[0]} pathname={pathname} reduce={reduce} />
-              <ProductMenu solutions pathname={pathname} reduce={reduce} />
-              <TopLink link={leadingNav[1]} pathname={pathname} reduce={reduce} />
-              <ProductMenu pathname={pathname} reduce={reduce} />
-              {primaryNav.map((link) => (
-                <TopLink key={link.href} link={link} pathname={pathname} reduce={reduce} />
-              ))}
-            </nav>
-          </LayoutGroup>
-
-          <div className="header-tools flex shrink-0 items-center gap-3">
+      <header
+        className="vn-head sticky top-0 z-40 border-b border-white/[0.08]"
+        ref={header}
+        lang={fr ? "fr-CA" : "en-CA"}
+      >
+        <div className="vn-inner">
+          <Logo />
+          <nav className="vn-wide" aria-label={t("Main navigation", "Navigation principale")}>
+            {direct(leadingNav[0])}
+            {dropdown("solutions")}
+            {direct(leadingNav[1])}
+            {direct(leadingNav[2])}
+            {dropdown("tools")}
+            {direct(primaryNav[0])}
+          </nav>
+          <div className="vn-actions">
             <LanguageLink compact />
-            <a
-              href={APP_URL}
-              className="flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 text-sm text-[#A1A1AA] transition-colors duration-150 hover:text-[#FAFAFA]"
-            >
-              <LogIn className="size-4" strokeWidth={1.75} />
-              {fr?"Connexion":"Log in"}
-            </a>
-            <span aria-hidden className="hidden h-5 w-px bg-white/[0.12] lg:block" />
-            <Button
-              nativeButton={false}
-              render={
-                <a href={localPath(DEMO_URL,fr)}  />
-              }
-              variant="ghost-dark"
-              size="sm"
-              className="hidden whitespace-nowrap lg:inline-flex header-demo"
-            >
-              {fr?"Démo":"Try demo"}
-            </Button>
-            <Button
-              size="sm"
-              className="hidden whitespace-nowrap lg:inline-flex"
-              onClick={openWalkthrough}
-            >
-              {fr?"Visite guidée":"Walkthrough"}
-            </Button>
-            <Button
+            {loginButton}
+            {demoButton}
+            {walkthrough}
+            <button
+              className="vn-menu"
+              aria-label={menuLabel}
+              aria-expanded={drawer}
+              aria-haspopup="dialog"
               type="button"
-              variant="ghost-dark"
-              size="icon"
-              className="lg:hidden"
-              aria-expanded={open}
-              aria-controls="mobile-nav"
-              aria-label={fr?(open?"Fermer le menu":"Ouvrir le menu"):open ? "Close menu" : "Open menu"}
-              onClick={() => setOpen((value) => !value)}
+              onClick={() => launch("mobile")}
             >
-              {open ? (
-                <X className="size-5" strokeWidth={1.75} />
-              ) : (
-                <Menu className="size-5" strokeWidth={1.75} />
-              )}
-            </Button>
+              <Menu size={23} />
+            </button>
           </div>
         </div>
       </header>
-      {drawer}
+      {panel && <div aria-hidden className="product-shade" onClick={close} />}
+      {overlay && (
+        <dialog
+          ref={dlg}
+          key={overlay}
+          id={drawer ? "mobile-nav" : "vn-choice"}
+          className="vn-dialog"
+          lang={fr ? "fr-CA" : "en-CA"}
+          aria-label={drawer ? menuLabel : demo ? demoLabel : login}
+          onCancel={close}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) close();
+          }}
+        >
+          {drawer ? (
+            <div className="vn-drawer">
+              <div className="vn-drawer-top">
+                <div onClickCapture={close}>
+                  <Logo />
+                </div>
+                <LanguageLink compact />
+                <button type="button" onClick={close} aria-label={closeLabel}>
+                  <X />
+                </button>
+              </div>
+              <nav aria-label={menuLabel}>
+                {leadingNav.slice(1).map((link) => direct(link, true))}
+                {direct(leadingNav[0], true)}
+                {(["solutions", "tools"] as const).map((k) => (
+                  <details key={k} name="vn-category">
+                    <summary>
+                      {names[k]} <ChevronDown size={18} />
+                    </summary>
+                    {items(k)}
+                  </details>
+                ))}
+                {direct(primaryNav[0])}
+                <div className="vn-company">
+                  {company.map(([href, label]) => direct({ href, label }))}
+                </div>
+              </nav>
+              <div className="vn-drawer-foot">
+                {loginButton}
+                {demoButton}
+                {walkthrough}
+              </div>
+            </div>
+          ) : (
+            <div className="vn-options">
+              <div>
+                <h2>
+                  {demo
+                    ? t("Choose a demo", "Choisir une démo")
+                    : t("Log in to your workspace", "Accéder à votre espace")}
+                </h2>
+                <button aria-label={closeLabel} onClick={close} type="button">
+                  <X size={21} />
+                </button>
+              </div>
+              <a href={demo ? localPath(DEMO_URL, fr) : APP_URL} onClick={close}>
+                <i>
+                  <Building2 />
+                </i>
+                <div>
+                  <strong>Vilar OS</strong>
+                  <small>
+                    {t(
+                      "For building teams and head office",
+                      "Pour les équipes de gestion et le siège social",
+                    )}
+                  </small>
+                </div>
+                <ArrowUpRight size={17} />
+              </a>
+              <a href={demo ? "/essentials?demo=1" : "/essentials"} onClick={close}>
+                <i>
+                  <House />
+                </i>
+                <div>
+                  <strong>
+                    Vilar Essentials <Badge label="New" fr={fr} />
+                  </strong>
+                  <small>
+                    {t(
+                      "For landlords with 1–25 units",
+                      "Pour les propriétaires de 1 à 25 logements · en anglais",
+                    )}
+                  </small>
+                </div>
+                <ArrowUpRight size={17} />
+              </a>
+            </div>
+          )}
+        </dialog>
+      )}
     </>
   );
 }

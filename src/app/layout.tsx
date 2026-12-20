@@ -12,6 +12,7 @@ import "./lya-site.css";
 import "./building-ride.css";
 import "./showcase.css";
 import "./vilar-theme.css";
+import "../components/layout/navigation.css";
 
 
 /** Browser extensions (e.g. Bitdefender) inject bis_skin_checked before React hydrates. */

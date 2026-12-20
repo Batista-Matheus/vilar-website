@@ -38,6 +38,10 @@ export function Landing({ fr = false }: { fr?: boolean }) {
     pause(true);
   }
   useEffect(() => {
+    const requestedUnits = Number(new URLSearchParams(location.search).get("units"));
+    if (Number.isInteger(requestedUnits) && requestedUnits >= 1 && requestedUnits <= 25) {
+      setN(requestedUnits);
+    }
     let live = true;
     const pref = matchMedia("(prefers-reduced-motion: reduce)");
     reduced.current = pref.matches;
@@ -89,7 +93,7 @@ export function Landing({ fr = false }: { fr?: boolean }) {
   const cards = [
     [
       ReceiptText,
-      t("Follow every payment", "Suivez chaque paiement"),
+      t("Rent & Ledger", "Loyers et registre"),
       t(
         "Apply a partial payment to the right month. See what’s still owed and print a receipt or a full statement.",
         "Affectez un paiement partiel au bon mois. Consultez le solde et imprimez un reçu ou un relevé complet.",
@@ -214,6 +218,7 @@ export function Landing({ fr = false }: { fr?: boolean }) {
             {cards.map(([Icon, title, body], i) => (
               <a
                 key={title}
+                id={i === 0 ? "rent-ledger" : undefined}
                 href={
                   "/essentials?demo=1&view=" +
                   ["rent", "repairs", "messages"][i]

@@ -464,3 +464,11 @@
   font-size: 12px;
   margin-top: 10px;
 }
+
+.ve-cards #rent-ledger {
+  scroll-margin-top: 105px;
+}
+.ve-cards #rent-ledger:target {
+  outline: 3px solid #6d9b24;
+  outline-offset: 3px;
+}
