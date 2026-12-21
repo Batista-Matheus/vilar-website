@@ -39,13 +39,14 @@ export function Landing({ fr = false }: { fr?: boolean }) {
   }
   useEffect(() => {
     const requestedUnits = Number(new URLSearchParams(location.search).get("units"));
-    if (Number.isInteger(requestedUnits) && requestedUnits >= 1 && requestedUnits <= 25) {
-      setN(requestedUnits);
-    }
     let live = true;
     const pref = matchMedia("(prefers-reduced-motion: reduce)");
     reduced.current = pref.matches;
-    if (pref.matches) pause(true);
+    const hydrate = requestAnimationFrame(() => {
+      if (Number.isInteger(requestedUnits) && requestedUnits >= 1 && requestedUnits <= 25)
+        setN(requestedUnits);
+      if (pref.matches) pause(true);
+    });
     import("./triplex")
       .then(({ mount }) => {
         if (live && host.current && poster.current) {
@@ -57,6 +58,7 @@ export function Landing({ fr = false }: { fr?: boolean }) {
         if (poster.current) poster.current.hidden = false;
       });
     return () => {
+      cancelAnimationFrame(hydrate);
       live = false;
       engine.current?.dispose();
     };
@@ -161,6 +163,8 @@ export function Landing({ fr = false }: { fr?: boolean }) {
             )}
           >
             <div className="ve-scene" ref={host}>
+              {/* WebGL uses this same-size local image until the scene mounts. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 alt=""
                 ref={poster}
@@ -248,6 +252,10 @@ export function Landing({ fr = false }: { fr?: boolean }) {
                   `${essentialsBase.fr} pour les 3 premiers logements, puis 2 $ par logement supplémentaire. Maximum de 25 par compte.`,
                 )}
               </p>
+              <p>{t("Ask Lya can check rent balances, list open repairs and draft messages for you to review.", "Lya peut vérifier les soldes de loyer, lister les réparations en cours et rédiger des messages à réviser.")}</p>
+              <a className="ve-cta" href="/essentials?demo=1&view=lya">
+                {t("Try Ask Lya with sample data","Essayer Lya en anglais")} <ArrowUpRight size={16}/>
+              </a>
             </div>
             <div className="ve-calc">
               <div>
@@ -283,7 +291,7 @@ export function Landing({ fr = false }: { fr?: boolean }) {
               />
               <details className="ve-options">
                 <summary>
-                  {t("Estimate optional AI services", "Estimer les options IA")}
+                  {t("Ask Lya & phone options", "Lya et options téléphoniques")}
                 </summary>
                 <label>
                   <input
@@ -306,8 +314,8 @@ export function Landing({ fr = false }: { fr?: boolean }) {
                 </label>
                 <p>
                   {t(
-                    "Proposed rates for planning only. AI services are not active in Essentials.",
-                    "Tarifs proposés à titre indicatif. Services IA non activés dans Essentials.",
+                    "Ask Lya requires account activation. Phone estimates require a separate line and setup. Selecting options here does not start service or billing.",
+                    "Lya doit être activée sur votre compte. La réception téléphonique nécessite une ligne et une configuration distinctes. Ces choix ne déclenchent ni activation ni facturation.",
                   )}
                 </p>
               </details>
@@ -315,7 +323,7 @@ export function Landing({ fr = false }: { fr?: boolean }) {
                 {money(total)}{" "}
                 <small>{t("CAD / month + tax", "CA / mois + taxes")}</small>
               </output>
-              <a className="ve-cta" href="/essentials">
+              <a className="ve-cta" href={lya || minutes ? "/essentials?view=lya" : "/essentials"}>
                 {t("Open Essentials", "Ouvrir Essentials (anglais)")}{" "}
                 <ArrowRight size={18} />
               </a>

@@ -1,7 +1,9 @@
 "use client";
+import { Ask } from "./ask";
 import { useState, useRef, useEffect, type FormEvent } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import {
+  Sparkles,
   House,
   LayoutDashboard,
   Wallet,
@@ -30,7 +32,6 @@ import {
 import {
   type Entry,
   type Unit,
-  type Kind,
   type Data,
   cash,
   ledger,
@@ -41,6 +42,7 @@ import {
 } from "./model";
 const views = [
   ["overview", "Overview", LayoutDashboard],
+  ["lya", "Ask Lya", Sparkles],
   ["units", "Units", House],
   ["rent", "Rent ledger", Wallet],
   ["repairs", "Repairs", Wrench],
@@ -77,7 +79,7 @@ const titles = {
   inspection: "Inspection",
 };
 type Action = keyof typeof actions;
-type Dialog = { action: Action; unit?: Unit };
+type Dialog = { action: Action; unit?: Unit; draft?: string };
 type Props = {
   db?: SupabaseClient;
   uid: string;
@@ -122,6 +124,7 @@ export function Desk({ db, uid, initial, view, refresh }: Props) {
     [page, go] = useState(view),
     [month, change] = useState(today().slice(0, 7)),
     [filter, select] = useState(""),
+    [revision, bump] = useState(0),
     [modal, show] = useState<Dialog>(),
     [error, warn] = useState(""),
     [busy, lock] = useState(false),
@@ -426,7 +429,7 @@ export function Desk({ db, uid, initial, view, refresh }: Props) {
                 ? "expense"
                 : "payment";
   const m = modal?.action;
-  const showPeriod = ["overview", "rent", "expenses", "reports"].includes(tab);
+  const showPeriod = ["overview", "rent", "expenses", "reports", "lya"].includes(tab);
   const signedIn = asTenant ? "Tenant portal" : "Landlord workspace";
   const actionButton = (kind: Action, u?: Unit) => (
     <button
@@ -670,6 +673,7 @@ export function Desk({ db, uid, initial, view, refresh }: Props) {
               onClick={() =>
                 run(async () => {
                   setData(await refresh());
+                  bump((v) => v + 1);
                   select("");
                 })
               }
@@ -681,7 +685,7 @@ export function Desk({ db, uid, initial, view, refresh }: Props) {
         <div className="vd-body">
           <div className="vd-title">
             <h1>{current[1]}</h1>
-            {active.length > 0 && actionButton(primary)}
+            {active.length > 0 && tab !== "lya" && actionButton(primary)}
           </div>
           {error && !modal && <p role="alert">{error}</p>}
           {demo && (
@@ -721,6 +725,16 @@ export function Desk({ db, uid, initial, view, refresh }: Props) {
               </div>
             )}
           </div>
+          {tab === "lya" && !asTenant && active.length > 0 && (
+            <Ask
+              key={uid + ":" + month + ":" + filter + ":" + revision}
+              uid={uid}
+              db={db}
+              snapshot={{ rows, units: scoped, events, month, period: periodName(month) }}
+              navigate={navigate}
+              review={(unit, draft) => show({action:"message", unit, draft})}
+            />
+          )}
           {!active.length && !asTenant && (
             <section className="vd-panel vd-onboard">
               <House />
@@ -1063,7 +1077,7 @@ export function Desk({ db, uid, initial, view, refresh }: Props) {
                     required
                     defaultValue={modal.unit?.id || filter || active[0]?.id}
                   >
-                    {active.map((u) => (
+                    {active.filter((u) => !modal.draft || modal.unit?.id === u.id).map((u) => (
                       <option key={u.id} value={u.id}>
                         {u.label} · {u.occupant}
                       </option>
@@ -1127,6 +1141,7 @@ export function Desk({ db, uid, initial, view, refresh }: Props) {
                     required
                     rows={3}
                     name="note"
+                    defaultValue={modal.draft}
                     placeholder={m === "payment" ? "Interac e-Transfer" : ""}
                   />
                 </label>

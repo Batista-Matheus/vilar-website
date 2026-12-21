@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState, type FormEvent } from "react";
+import { useSearchParams } from "next/navigation";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { ArrowRight, ChevronLeft } from "lucide-react";
 import { type Entry, type Unit, type Data, demoId, sample } from "./model";
@@ -44,30 +45,26 @@ async function load(db: SupabaseClient) {
   return { units: data as Unit[], entries };
 }
 export function Essentials() {
+  const query = useSearchParams();
+  const view = query.get("view") || "overview";
+  if (query.get("demo") === "1")
+    return <Desk key={"demo:" + view} uid={demoId} initial={sample()} view={view} refresh={async () => sample()} />;
+  return <Account view={view === "lya" ? "lya" : "overview"} />;
+}
+function Account({ view }: { view: string }) {
   const [client, setClient] = useState<SupabaseClient>(),
     [uid, setUid] = useState(""),
     [info, setInfo] = useState(""),
     [busy, setBusy] = useState(true),
     [signup, setSignup] = useState(false),
-    [data, setData] = useState<Data>(),
-    [view, setView] = useState("overview"),
-    [demo, setDemo] = useState(false);
+    [data, setData] = useState<Data>();
   useEffect(() => {
     let live = true;
-    const query = new URLSearchParams(location.search);
-    if (query.get("demo") === "1") {
-      setDemo(true);
-      setUid(demoId);
-      setData(sample());
-      setBusy(false);
-      setView(query.get("view") || "overview");
-      return;
-    }
     const db = connect();
-    setClient(db);
     let version = 0;
     const { data: listener } = db.auth.onAuthStateChange((event, session) => {
       if (!live || event === "TOKEN_REFRESHED") return;
+      setClient(db);
       const run = ++version;
       setUid(session?.user.id || "");
       setData(undefined);
@@ -167,7 +164,7 @@ export function Essentials() {
                 autoComplete={signup ? "new-password" : "current-password"}
               />
             </label>
-            <button disabled={busy || demo} className="vd-primary">
+            <button disabled={busy || !client} className="vd-primary">
               {signup ? "Create account" : "Sign in"} <ArrowRight size={17} />
             </button>
           </form>
