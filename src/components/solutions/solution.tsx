@@ -8,7 +8,7 @@ import {
   PhoneCall,
   TicketCheck,
 } from "lucide-react";
-import { tiers, planOrder, channels, connectSaving, allowance, monthlyUsage } from "@/lib/rates";
+import { tiers, planOrder, channels, connectSaving, connectUnits, connectGrowth, connectUsage, allowance, monthlyUsage } from "@/lib/rates";
 import { WorkflowPreview } from "../pricing/workflow-preview";
 import { BuildingScene } from "./building-scene";
 import s from "./solution.module.css";
@@ -38,7 +38,7 @@ export function Solution({ connect = false, fr = false }: { connect?: boolean; f
   const plan = tiers[connect ? 3 : 0],
     prefix = fr ? "/fr" : "";
   const money = (cents: number) => (fr ? cents / 100 + " $ CA" : "CAD $" + cents / 100);
-  const limits = monthlyUsage(100, connect ? 3 : 0, "both");
+  const limits = monthlyUsage(connectUnits, connect ? 3 : 0, "both");
   const cards = connect
     ? [
         {
@@ -136,11 +136,11 @@ export function Solution({ connect = false, fr = false }: { connect?: boolean; f
           <p>
             {connect
               ? t(
-                  "Monthly prices per building. Save " +
-                    money(connectSaving) +
+                  "Monthly prices for up to " + connectUnits + " units per building. Save at least " +
+                    money(connectSaving(connectUnits)) +
                     " per month with both channels together.",
-                  "Prix mensuels par immeuble. Économisez " +
-                    money(connectSaving) +
+                  "Tarifs mensuels pour un maximum de " + connectUnits + " logements par immeuble. Économisez au moins " +
+                    money(connectSaving(connectUnits)) +
                     " par mois en combinant les deux canaux.",
                 )
               : money(plan.min) +
@@ -152,7 +152,12 @@ export function Solution({ connect = false, fr = false }: { connect?: boolean; f
               <article key={i}>
                 <Icon size={25} aria-hidden />
                 <h3>{"title" in rest ? rest.title : fr ? channels[i].fr : channels[i].en}</h3>
-                {connect && <strong>{money(channels[i].cents)}</strong>}
+                {connect && (
+                  <>
+                    <strong>{money(channels[i].cents)} · {connectUsage(connectUnits, channels[i].id, fr)}</strong>
+                    <p>{allowance(3, fr, false, channels[i].id)} {connectGrowth(channels[i].id, fr)}</p>
+                  </>
+                )}
                 <p>{body}</p>
               </article>
             ))}
@@ -160,8 +165,8 @@ export function Solution({ connect = false, fr = false }: { connect?: boolean; f
           <p className={s.terms}>
             {connect
               ? t(
-                  `Chat includes ${limits.chats} website conversations per month. Voice includes ${limits.minutes} minutes. Chat + Voice includes both allowances, with callbacks counted as voice minutes. Private questions go to your secure channel.`,
-                  `Le clavardage comprend ${limits.chats} conversations Web par mois et le téléphone, ${limits.minutes} minutes. Le forfait combiné inclut les deux volumes. Les rappels comptent dans les minutes. Les questions personnelles passent par votre canal sécurisé.`,
+                  "Chat + Voice includes both allowances. Callbacks use voice minutes. Private questions go to your secure channel.",
+                  "Le forfait combiné inclut les deux volumes. Les rappels comptent dans les minutes. Les questions personnelles passent par votre canal sécurisé.",
                 )
               : t(
                   `Up to 100 units, Assist includes ${limits.minutes} Lya minutes, ${limits.sms} SMS segments and unlimited website chat under fair use each month. Allowances grow with each additional unit. Prices exclude tax.`,

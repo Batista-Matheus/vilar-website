@@ -8,7 +8,7 @@ import {
   moduleRates,
   subscription,
 } from "@/lib/lya-pricing";
-import { bill, channels,planOrder,tiers } from "@/lib/rates";
+import { bill, channels,connectUsage,planOrder,tiers } from "@/lib/rates";
 
 import { useBooking } from "@/components/booking/booking-context";
 import Link from "next/link";
@@ -122,7 +122,7 @@ function reply(q: string) {
     const index = /vilar os/.test(t)?2:/lya pro/.test(t)?1:/lya assist/.test(t)?0:/connect|chat|voice/.test(t)?3:-1;
     const annual = /annual|yearly|per year/.test(t);
     const price=(i:number)=>tiers[i].name+" "+(i===3
-      ? channels.map(c=>c.en+" "+cad(bill(units,i,0,annual,c.id))).join(" / ")
+      ? channels.map(c=>c.en+" "+cad(bill(units,i,0,annual,c.id))+(index===3?" ("+connectUsage(units,c.id)+")":"")).join(" / ")
       : cad(bill(units,i,0,annual)));
     const prices = planOrder.map(price);
     return [

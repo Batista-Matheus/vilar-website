@@ -3,6 +3,7 @@ import { ArrowDown, MessageCircle, MessageSquareText, PhoneCall } from "lucide-r
 import { cad } from "@/lib/lya-pricing";
 import {
   channels,
+  connectGrowth,
   monthlyUsage,
   monthlyOverages,
   overageCents,
@@ -74,9 +75,7 @@ export function MonthlyInclusions({
           ? fr
             ? `Chaque logement au-delà de ${tiers[plan].included} ajoute ${format(perUnit.minutes, fr)} min et ${perUnit.sms} segments SMS.`
             : `Each unit over ${tiers[plan].included} adds ${format(perUnit.minutes, fr)} min and ${perUnit.sms} SMS segments.`
-          : fr
-            ? "Volumes fixes, quel que soit le nombre de logements."
-            : "Allowances stay the same at any building size."}
+          : connectGrowth(channel, fr)}
       </p>
       <a href="#usage" onClick={onSelect}>
         {fr ? "Estimer les dépassements" : "Estimate overages"} <ArrowDown size={13} aria-hidden />

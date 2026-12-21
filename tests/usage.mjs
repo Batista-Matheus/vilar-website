@@ -29,16 +29,23 @@ assert.deepEqual(monthlyOverages(monthlyUsage(100, 0), usage), {
   total: 3000,
 });
 assert.equal(monthlyOverages(monthlyUsage(200, 0), usage).total, 0);
-for (const count of [1, 100, 101, 10000]) {
-  for (const [channel, minutes, chats, total] of [
-    ["chat", null, 500, 400],
-    ["voice", 150, null, 600],
-    ["both", 150, 500, 1000],
+for (const count of [1, 100, 101, 200, 300, 500, 1000, 10000]) {
+  const n = Math.max(100, count);
+  for (const [channel, minutes, chats, fee] of [
+    ["chat", null, n * 5, 4],
+    ["voice", n * 1.5, null, 10],
+    ["both", n * 1.5, n * 5, 14],
   ]) {
     const limits = monthlyUsage(count, 3, channel);
     assert.deepEqual(limits, { minutes, sms: null, chats });
-    assert.equal(monthlyOverages(limits, usage).total, total);
+    const atLimit = { minutes: n * 1.5, chats: n * 5, sms: 1600 };
+    assert.equal(monthlyOverages(limits, atLimit).total, 0);
+    assert.equal(monthlyOverages(limits, {
+      ...atLimit, minutes: atLimit.minutes + 0.5, chats: atLimit.chats + 1,
+    }).total, fee);
   }
 }
+assert.deepEqual(monthlyUsage(500, 3, "both"), { minutes: 750, sms: null, chats: 2500 });
+assert.equal(monthlyOverages(monthlyUsage(100, 3, "both"), usage).total, 1000);
 assert.throws(() => monthlyUsage(0, 0), RangeError);
 console.log("PASS monthly allowances, fractional minutes and metered channels");
