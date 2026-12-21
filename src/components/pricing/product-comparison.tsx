@@ -347,7 +347,7 @@ export function ProductComparison({ fr = false }: { fr?: boolean }) {
                   className={styles.inlineLink}
                   href={(fr ? "/fr" : "") + "/landlords?units=" + rentals + "#essentials-price"}
                 >
-                  {t("Optional Lya services", "Services Lya en option")} <ArrowUpRight size={15} />
+                  {t("Ask Lya · $9.95/mo by activation", "Lya · 9,95 $/mois sur activation")} <ArrowUpRight size={15} />
                 </Link>
                 <div className={styles.ctas}>
                   <Link

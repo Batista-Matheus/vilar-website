@@ -10,6 +10,11 @@ export const metadata: Metadata = {
 
 const sections = [
   {
+    number: "E", title: "Essentials and Ask Lya",
+    body: <><p>If you use Ask Lya in Essentials, your question goes to OpenAI to identify the task or prepare an editable draft. Do not include personal details. The app calculates figures and fills in balances in your browser. It does not attach your rental records, messages or documents to the question. Usage limits use temporary counters.</p>
+    <p>For separately configured phone reception, Twilio processes the call and spoken or keypad selection. When a caller requests a callback, the landlord can see the calling number, time and category. Essentials does not save audio or transcripts. The callback inbox is not an emergency service.</p></>
+  },
+  {
     number:"D", title:"Seven-day interactive demo",
     body:<><p>We use your contact and portfolio details to send a one-time link and register verified requests in our private CRM. Access uses essential session cookies and expires after seven days. Unverified requests are purged on the daily cleanup after 24 hours. Please use fictional data only.</p>
     <p>With your separate permission, we associate active time, visits, roles, tools, pricing visits, tour progress, language, simulated decisions, saved topics and pilot link clicks with your contact record. We can match a later pilot form by email. We do not collect messages for these metrics. Turn off collection in the demo. We clear these metrics on the daily cleanup 90 days after access ends. Contact support@vilar.ca to request access or deletion of your CRM details.</p>
