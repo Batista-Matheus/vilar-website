@@ -1,5 +1,5 @@
 import {managedPricing,selfPricing,optionalServices} from "@/lib/permanent";
-import {tiers,billingTerms,allowance,planOrder} from "@/lib/rates";
+import {tiers,billingTerms,lyaStartingPrice,allowance,planOrder} from "@/lib/rates";
 import Link from "next/link";
 export const metadata={title:"Conditions d’utilisation",alternates:{canonical:"/fr/terms"}};
 export default function Page(){return <article lang="fr-CA" className="growth fr-legal"><div className="g-wrap">
@@ -7,7 +7,7 @@ export default function Page(){return <article lang="fr-CA" className="growth fr
 <h2>Abonnements et licences</h2>
 <p>Vilar fournit des licences aux entreprises en fonction du nombre de logements prévu au contrat. Les prix sont en dollars canadiens avant les taxes applicables. La durée, le nombre de logements et les montants exacts figurent au bon de commande ou au contrat.</p>
 <p>Tarifs mensuels par immeuble avant taxes et options.</p>
-<ul>{planOrder.map(i=><li key={tiers[i].name}>{tiers[i].name} · {tiers[i].min/100} $ CA par mois. {allowance(i,true)}</li>)}<li>Enterprise · Sur devis</li></ul>
+<ul>{planOrder.map(i=><li key={tiers[i].name}>{i===3 ? lyaStartingPrice(true) : <>{tiers[i].name} · {tiers[i].min/100} $ CA par mois. {allowance(i,true)}</>}</li>)}<li>Enterprise · Sur devis</li></ul>
 <p>{billingTerms(true)} Le bon de commande précise les services, le renouvellement, les minutes incluses et les frais de dépassement.</p>
 <p>{managedPricing(true)}</p>
 <p>{selfPricing(true)} {optionalServices(true)} Les ententes existantes conservent leurs conditions. Tout changement de licence doit être confirmé par devis écrit.</p>

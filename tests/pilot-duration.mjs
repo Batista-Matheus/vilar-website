@@ -22,5 +22,6 @@ assert.equal(duration(data.leads[0]),60);
 assert.equal(price("Complete",100),649);
 assert.equal(price("Lya Pro",100),297);
 assert.equal(price("Vilar OS",100),397);
-assert.equal(price("Lya Connect",250),67);
+assert.equal(price("Lya Connect",100),67);
+assert.equal(price("Lya Connect",250),97);
 console.log("PASS new pilot, checkpoint, Toronto calendar, existing access, tracking-only pilot and legacy quotes");

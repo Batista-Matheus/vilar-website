@@ -10,11 +10,18 @@ for(const [i,limit,base,extra] of [[0,100,247,2],[1,100,297,3.5],[2,100,397,5]])
   assert.equal(total(n,i,true),expected*10);
  }
 }
-assert.equal(connectSaving,4700);
-for(const n of [1,80,81,100,2500,10000]){
- assert.equal(total(n,3),67);
- assert.deepEqual(channels.map(c=>total(n,3,false,c.id)),[67,97,117]);
- assert.deepEqual(channels.map(c=>total(n,3,true,c.id)),[670,970,1170]);
+for (const [n, chat, voice, combo] of [
+  [1,67,97,117], [80,67,97,117], [100,67,97,117], [101,67.20,97.30,117.40],
+  [200,87,127,157], [300,107,157,197], [500,147,217,277], [1000,247,367,477],
+  [10000,2047,3067,4077],
+]) {
+  const monthly=[chat,voice,combo];
+  assert.equal(total(n,3),chat);
+  assert.deepEqual(channels.map(c=>total(n,3,false,c.id)),monthly);
+  assert.deepEqual(channels.map(c=>total(n,3,true,c.id)),monthly.map(v=>v*10));
+  const saving=4700+10*Math.max(n-100,0);
+  assert.equal(connectSaving(n),saving);
+  assert.equal(connectSaving(n,true),saving*10);
 }
 for(const n of [0,-1,0.5,NaN]){
  assert.equal(eligible(n,3),false);

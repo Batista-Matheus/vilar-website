@@ -31,6 +31,7 @@ import {
   channels,
   connectOption,
   connectSaving,
+  connectUsage,
   type Channel,
 } from "@/lib/rates";
 import { BillingSwitch } from "./billing-switch";
@@ -53,7 +54,7 @@ export function ProductComparison({ fr = false }: { fr?: boolean }) {
   const [annual, setAnnual] = useState(false);
   const [channel, setChannel] = useState<Channel>("chat");
   const [vilar, setVilar] = useState(false);
-  const [chosenUsage, setUsagePlan] = useState(1);
+  const [chosenUsage, setUsagePlan] = useState(3);
   const usagePlan = vilar ? 2 : chosenUsage;
   const managed = count ? estimate(count, "permanent", 1, annual) : null;
 
@@ -170,22 +171,30 @@ export function ProductComparison({ fr = false }: { fr?: boolean }) {
               ? t("CAD / building / year", "CA / immeuble / an")
               : t("CAD / building / month", "CA / immeuble / mois")}
           </span>
-          {i === 3 ? (
+          {i === 3 && (
             <select
               aria-label={t("Connect channels", "Canaux Connect")}
               className={styles.channels}
               value={channel}
-              onChange={(e) => setChannel(e.target.value as Channel)}
+              onChange={(e) => {
+                setChannel(e.target.value as Channel);
+                setUsagePlan(3);
+              }}
             >
               {channels.map((c) => (
                 <option value={c.id} key={c.id}>
-                  {fr ? c.fr : c.en} · {short(c.cents * multiplier)}
+                  {fr ? c.fr : c.en} · {available ? short(bill(count, 3, 0, annual, c.id)) : "—"}
                 </option>
               ))}
             </select>
-          ) : (
-            <p>{allowance(i, fr, annual)}</p>
           )}
+          <p>
+            {i === 3 && count > tiers[i].included && (
+              <b>{short(option.cents * multiplier)} · </b>
+            )}
+            {allowance(i, fr, annual, channel)}
+          </p>
+          {i === 3 && available && <small>{connectUsage(count, channel, fr)}</small>}
           {available &&
             i !== 3 &&
             (count > tiers[i].included || (selected.length > 0 && i === 1)) && (
@@ -195,9 +204,9 @@ export function ProductComparison({ fr = false }: { fr?: boolean }) {
                 {i === 1 && selected.length > 0 ? t(" + chosen modules", " + modules choisis") : ""}
               </small>
             )}
-          {i === 3 && channel === "both" && (
+          {available && i === 3 && channel === "both" && (
             <small>
-              {t("Bundle savings", "Économie du forfait")} · {short(connectSaving * multiplier)}
+              {t("Bundle savings", "Économie du forfait")} · {short(connectSaving(count, annual))}
               {period}
             </small>
           )}

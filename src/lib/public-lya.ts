@@ -1,4 +1,4 @@
-import { tiers,channels,allowance,extras,modular,total,lyaStartingPrice,monthlyUsage,overageCents } from "./rates";
+import { tiers,channels,connectGrowth,allowance,extras,modular,total,lyaStartingPrice,monthlyUsage,overageCents } from "./rates";
 import { managedPricing,selfHosted,estimate } from "./permanent";
 
 const dollars=(n:number)=>"CAD $"+n.toFixed(2);
@@ -10,7 +10,7 @@ function count(q:string){
 const products=[
  "Vilar Essentials is separate for 1–25 rental units. CAD $13.95 monthly for up to 3, then $2 per extra unit. Ask Lya is optional at CAD $9.95 per account monthly after activation for balances, open repairs and draft messages. Phone requires separate setup. Selecting options does not activate or bill them.",
  "Vilar Technologies Inc. builds operations software for Canadian multifamily buildings. Lya is the AI assistant. Head office, building managers, residents and contractors have different views.",
- "Lya Connect is a flat building price per channel, independent of unit count. It answers general resident and leasing questions, without private data or emergency handoffs. Chat + Voice can arrange a requested callback and tours, subject to setup. Chat alone cannot call. Lya Assist includes both channels and adds maintenance intake, two-way SMS, email and compatible PMS ticketing. Lya Pro adds coordination. Vilar OS is the full platform including Lya Pro, decision centre, all four add-ons, portfolio and head office reporting. Enterprise is custom pricing for selected modules across one or more buildings. A subscription and a perpetual licence are distinct offers.",
+ "Lya Connect. Chat: "+connectGrowth("chat")+" Voice: "+connectGrowth("voice")+" Chat + Voice combines both increases. It answers general resident and leasing questions, without private data or emergency handoffs. Chat + Voice can arrange a requested callback and tours, subject to setup. Chat alone cannot call. Lya Assist includes both channels and adds maintenance intake, two-way SMS, email and compatible PMS ticketing. Lya Pro adds coordination. Vilar OS is the full platform including Lya Pro, decision centre, all four add-ons, portfolio and head office reporting. Enterprise is custom pricing for selected modules across one or more buildings. A subscription and a perpetual licence are distinct offers.",
  "Vilar OS rent follow-up is for reminders and repayment proposals. No rent collection or accounting ledger. Resident app reminders can be configured 3 days before a due date and 1 day after manager or PMS confirmation of arrears. A manager approves any agreement. Do not offer personal payment details or financial advice.",
  "Assist, Pro and OS support multilingual calls and urgent escalation to the building manager first, even after hours, then Head Office if unavailable. Assist and above add two-way messages. Pro and OS send over-limit quotes to Head Office for one job only. The limit stays unchanged. Confirm actual integrations and usage by quote. For routine work Lya Pro can coordinate vendors, obtain available times, schedule eligible repairs within the manager's limits, request resident confirmation, and flag repeat repairs. Actual actions depend on building settings and integrations.",
  "The decision centre shows Needs you, In progress and Resolved. Urgent issues and approvals go to managers. Work orders keep the original message with an English translation. Preventive workflows include suite equipment, warranty records and photo inspections.",
@@ -28,7 +28,7 @@ const products=[
 export function publicFacts(question:string,previous:string){
  const n=count(question)||count(previous);
  const prices=tiers.flatMap((t,i)=>(i===3?channels:[channels[0]]).map(c=>[
-   t.name+(i===3?" · "+c.en:""),i===3?"Flat per building":allowance(i),i===3?"":t.features,
+   t.name+(i===3?" · "+c.en:""),i===3?allowance(i,false,false,c.id):allowance(i),i===3?"":t.features,
    "Base per building "+dollars(total(1,i,false,c.id))+" monthly or "+dollars(total(1,i,true,c.id))+" prepaid annually",
    monthlyUsage(n||100,i,c.id),
    !n?"":dollars(total(n,i,false,c.id))+" for "+n+" units monthly or "+dollars(total(n,i,true,c.id))+" prepaid annually"

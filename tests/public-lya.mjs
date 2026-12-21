@@ -66,3 +66,10 @@ assert.doesNotMatch(publicFacts("Connect",""),/unavailable above 80|all plans su
 assert.match(publicFacts("Lya Assist for 101 units",""),/249\.00 for 101 units/);
 
 assert.match(publicFacts("Permanent for 100 units",""),/5558\.00.*218\.35.*2183\.50/);
+
+const connect500 = publicFacts("How much is Connect for 500 units?", "");
+for (const monthly of [147, 217, 277]) {
+  assert.ok(connect500.includes(monthly + ".00 for 500 units monthly or CAD $" + monthly * 10 + ".00 prepaid annually"));
+}
+assert.ok(connect500.includes('"minutes":750,"sms":null,"chats":2500'));
+assert.doesNotMatch(connect500, /flat per building|independent of unit count/i);
