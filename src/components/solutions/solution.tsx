@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { tiers, planOrder, channels, connectSaving, connectUnits, connectGrowth, connectUsage, allowance, monthlyUsage } from "@/lib/rates";
 import { WorkflowPreview } from "../pricing/workflow-preview";
-import { BuildingScene } from "./building-scene";
+import { SuiteStory } from "./suite-story";
 import s from "./solution.module.css";
 
 export function solutionMeta(connect: boolean, fr = false) {
@@ -120,7 +120,7 @@ export function Solution({ connect = false, fr = false }: { connect?: boolean; f
               </Link>
             </div>
           </div>
-          <BuildingScene view={connect ? "connect" : "assist"} fr={fr} />
+          <SuiteStory connect={connect} fr={fr} />
         </div>
       </div>
       <div className={s.inner}>
