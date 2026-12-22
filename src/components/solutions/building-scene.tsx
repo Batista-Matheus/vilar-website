@@ -1,23 +1,27 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import {
+  ArrowUpRight,
   CalendarCheck,
+  Check,
   Headset,
+  Mail,
   MessageCircle,
   Pause,
   PhoneCall,
   Play,
-  Wrench,
+  TicketCheck,
+  Thermometer,
 } from "lucide-react";
 import { LyaOrb } from "@/components/brand/lya-orb";
 import s from "./building-scene.module.css";
 
-type View = "pricing" | "connect" | "assist";
+type View = "connect" | "assist";
 type Point = [number, number];
 
 // A small orthographic model. Transform all geometry before painting the two
 // visible facades, the floor plates and the roof, from bottom to top.
-function render(ctx: CanvasRenderingContext2D, time: number, turn: number, view: View) {
+function render(ctx: CanvasRenderingContext2D, time: number, turn: number, phase: number) {
   const { width, height } = ctx.canvas;
   const scale = Math.min(width / 430, height / 246);
   ctx.setTransform(scale, 0, 0, scale, width / 2, height / 2);
@@ -64,7 +68,8 @@ function render(ctx: CanvasRenderingContext2D, time: number, turn: number, view:
   slab(79, 54, 5, 7, "#296365");
   slab(67, 44, 8, 3, "#123b41");
   const lift = (1 - Math.cos(time * 0.93)) * 0.5;
-  const active = view === "assist" ? 5 : view === "connect" ? 1 : 3;
+  const active = 5;
+  const signal = phase === 2 ? "#b1f33d" : "#ffcf83";
   for (let level = 0; level < 8; level++) {
     const z = 8 + level * 18 + (level > active ? lift * 10 : 0);
     const lit = level === active;
@@ -88,8 +93,8 @@ function render(ctx: CanvasRenderingContext2D, time: number, turn: number, view:
       for (let j = 0; j < bays; j++) {
         const glass = lit
           ? j % 3 === 0
-            ? "#dcff8a"
-            : "#90dc84"
+            ? signal
+            : "#4c9a83"
           : (j * 9 + level * 7 + (front ? 2 : 0)) % 11 < 3
             ? "#ffe1a7"
             : "#85dbd94d";
@@ -105,7 +110,7 @@ function render(ctx: CanvasRenderingContext2D, time: number, turn: number, view:
       }
       if (level > 0) path(rect(0.01, 0, 0.99, 0.32), "#d2fffeb3", "#18494880");
     }
-    slab(a + 3, b + 3, z + h + 2, 2, lit ? "#beff68" : "#79aaa7");
+    slab(a + 3, b + 3, z + h + 2, 2, lit ? signal : "#79aaa7");
     if (level === 7) {
       slab(38, 21, z + h + 3, 1, "#214b53");
       slab(22, 12, z + h + 11, 8, "#8abcb5");
@@ -121,9 +126,6 @@ function render(ctx: CanvasRenderingContext2D, time: number, turn: number, view:
   // Trace one conversation through the building.
   const anchor = project(-18, 36, 8 + active * 18 + 8 + lift * 4);
   const route: Point[] = [
-    [-147, -33],
-    [-105, -33],
-    [-105, anchor[1]],
     anchor,
     [100, anchor[1]],
     [100, 39],
@@ -140,14 +142,13 @@ function render(ctx: CanvasRenderingContext2D, time: number, turn: number, view:
     ctx.fill();
     ctx.beginPath();
     ctx.arc(px, py, 3.1, 0, 2 * Math.PI);
-    ctx.fillStyle = "#edffbb";
+    ctx.fillStyle = signal;
     ctx.fill();
   }
 }
 
-export function BuildingScene({ view = "pricing", fr = false }: { view?: View; fr?: boolean }) {
+function AssistTower({phase, paused}: {phase: number; paused: boolean}) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const [paused, setPaused] = useState(false);
   const elapsed = useRef(0);
   useEffect(() => {
     const el = canvas.current,
@@ -159,7 +160,7 @@ export function BuildingScene({ view = "pricing", fr = false }: { view?: View; f
       visible = false,
       target = 0,
       angle = 0;
-    const draw = () => render(ctx, elapsed.current, angle, view);
+    const draw = () => render(ctx, elapsed.current, angle, phase);
     function tick(now: number) {
       if (now - last >= 1000 / 30) {
         elapsed.current += Math.min((now - last) / 1000, 0.055);
@@ -207,37 +208,124 @@ export function BuildingScene({ view = "pricing", fr = false }: { view?: View; f
       document.removeEventListener("visibilitychange", sync);
       reduce.removeEventListener("change", sync);
     };
-  }, [view, paused]);
-  const Left = view === "assist" ? Wrench : MessageCircle;
-  const Right = view === "connect" ? CalendarCheck : view === "assist" ? Headset : PhoneCall;
-  const label = paused
-    ? fr
-      ? "Reprendre l’animation"
-      : "Play animation"
-    : fr
-      ? "Suspendre l’animation"
-      : "Pause animation";
+  }, [phase, paused]);
+  return <canvas ref={canvas} className={s.model} aria-hidden="true" />;
+}
+
+const local = (fr: boolean, en: string, french: string) => fr ? french : en;
+
+function ConnectVisual({phase, fr, paused}: {phase: number; fr: boolean; paused: boolean}) {
+  const t = (a: string, b: string) => local(fr, a, b);
   return (
-    <div className={s.stage}>
-      <canvas ref={canvas} className={s.model} aria-hidden="true" />
-      <div className={s.left} aria-hidden="true">
-        <Left size={23} />
+    <div className={s.connectVisual}>
+      <div className={s.photo} aria-hidden="true" />
+      <div className={s.connectHalo} aria-hidden="true" />
+      <div className={s.channelHub}>
+        <LyaOrb size={66} state={phase === 1 ? "speaking" : "idle"} decorative paused={paused} />
+        <b>Lya</b>
+        <small>{t("Leasing assistant", "Assistante location")}</small>
       </div>
-      <div className={s.orb}>
-        <LyaOrb state="speaking" size={56} decorative paused={paused || undefined} />
+      <div className={s.connector} aria-hidden="true"><i /></div>
+      <div className={s.communication} key={phase}>
+        {phase === 0 ? <>
+          <div className={s.cardHead}><MessageCircle size={17}/><b>{t("Website chat", "Clavardage Web")}</b></div>
+          <div className={s.incoming}>{t("Can I tour a two-bedroom?", "Puis-je visiter un 4 ½?")}</div>
+          <div className={s.reply}>{t("Of course. Saturday at 11 works. Want me to call you?", "Bien sûr. Samedi à 11 h. Je vous appelle?")}</div>
+          <div className={s.cardFoot}><PhoneCall size={13}/>{t("Callback requested · 6 pm", "Rappel demandé · 18 h")}</div>
+        </> : phase === 1 ? <>
+          <div className={s.cardHead}><PhoneCall size={17}/><b>{t("Requested callback", "Rappel demandé")}</b></div>
+          <div className={s.wave} aria-hidden="true">{Array.from({length: 15}, (_, i) => <i key={i} style={{animationDelay: `-${i * 90}ms`, height: `${12 + Math.sin(i * 1.7) ** 2 * 35}px`}}/>)}</div>
+          <div className={s.reply}>{t("Saturday at 11? I can book that for you.", "Samedi à 11 h? Je peux réserver pour vous.")}</div>
+          <div className={s.cardFoot}><Check size={13}/>{t("Visitor accepts", "Le visiteur accepte")}</div>
+        </> : <>
+          <div className={s.cardHead}><CalendarCheck size={17}/><b>{t("Tour confirmed", "Visite confirmée")}</b></div>
+          <div className={s.calendar}><div><small>{t("SAT", "SAM")}</small><strong>11:00</strong></div><div><b>{t("Two-bedroom", "4 ½")}</b><small>{t("Meet in the lobby", "Rendez-vous au hall")}</small></div></div>
+          <div className={s.cardFoot}><Check size={13}/>{t("Leasing team notified", "Équipe de location avisée")}</div>
+        </>}
       </div>
-      <div className={s.right} aria-hidden="true">
-        <Right size={22} />
+      <div className={s.connectCaption}><ArrowUpRight size={14}/>{t("Chat + Voice · One conversation", "Clavardage + voix · Une conversation")}</div>
+    </div>
+  );
+}
+
+function AssistVisual({phase, fr, paused}: {phase: number; fr: boolean; paused: boolean}) {
+  const t = (a: string, b: string) => local(fr, a, b);
+  return (
+    <div className={s.assistVisual}>
+      <div className={s.tower}>
+        <AssistTower phase={phase} paused={paused}/>
+        <div className={s.unitLabel}><i/>{t("Unit 604", "Logement 604")}</div>
       </div>
-      <button
-        className={s.control}
-        type="button"
-        aria-label={label}
-        title={label}
-        onClick={() => setPaused((v) => !v)}
-      >
-        {paused ? <Play size={14} /> : <Pause size={14} />}
-      </button>
+      <div className={s.incident} key={phase}>
+        <div className={s.cardHead}>
+          {phase === 0 ? <Thermometer size={18}/> : phase === 1 ? <Headset size={18}/> : <TicketCheck size={18}/>}
+          <b>{phase === 0 ? t("No heat", "Panne de chauffage") : phase === 1 ? t("Urgent handoff", "Transfert urgent") : t("Ticket created", "Billet créé")}</b>
+        </div>
+        <div className={s.incidentStatus}>
+          <i/>{phase === 2 ? t("Accepted", "Pris en charge") : t("Urgent", "Urgent")}
+        </div>
+        {phase === 0 ? <>
+          <strong className={s.temperature}>14°C</strong>
+          <small>{t("Indoor temperature", "Température intérieure")}</small>
+          <div className={s.cardFoot}><PhoneCall size={13}/>{t("Resident call received", "Appel du résident reçu")}</div>
+        </> : phase === 1 ? <>
+          <div className={s.manager}><LyaOrb size={38} state="speaking" decorative paused={paused}/><div><b>Alex</b><small>{t("On-call manager", "Gestionnaire de garde")}</small></div></div>
+          <div className={s.cardFoot}><Headset size={13}/>{t("Lya briefs the manager", "Lya informe le gestionnaire")}</div>
+        </> : <>
+          <div className={s.ticket}><b>WO-604</b><small>{t("Heating · assigned to team", "Chauffage · assigné à l’équipe")}</small></div>
+          <div className={s.cardFoot}><Check size={13}/>{t("Resident kept informed", "Résident informé")}</div>
+        </>}
+      </div>
+      <div className={s.channels}><PhoneCall size={14}/><MessageCircle size={14}/><Mail size={14}/><span>{t("Calls · SMS · Email", "Appels · SMS · Courriel")}</span></div>
+    </div>
+  );
+}
+
+export function BuildingScene({view, fr = false}: {view: View; fr?: boolean}) {
+  const stage = useRef<HTMLDivElement>(null);
+  const [phase, setPhase] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+    const mq = matchMedia("(prefers-reduced-motion: reduce)");
+    const motion = () => setReduced(mq.matches);
+    let intersecting = false;
+    const sync = () => setVisible(intersecting && !document.hidden);
+    const io = new IntersectionObserver(([entry]) => { intersecting = entry.isIntersecting; sync(); });
+    io.observe(el);
+    motion();
+    mq.addEventListener("change", motion);
+    document.addEventListener("visibilitychange", sync);
+    return () => { io.disconnect(); mq.removeEventListener("change", motion); document.removeEventListener("visibilitychange", sync); };
+  }, []);
+  const stopped = paused || reduced || !visible;
+  useEffect(() => {
+    if (stopped) return;
+    const timer = window.setInterval(() => setPhase(p => (p + 1) % 3), 4400);
+    return () => window.clearInterval(timer);
+  }, [stopped]);
+  const connect = view === "connect";
+  const names = connect
+    ? [local(fr, "Chat", "Clavardage"), local(fr, "Callback", "Rappel"), local(fr, "Tour booked", "Visite réservée")]
+    : [local(fr, "Intake", "Demande"), local(fr, "Handoff", "Transfert"), local(fr, "Ticket", "Billet")];
+  const icons = connect ? [MessageCircle, PhoneCall, CalendarCheck] : [PhoneCall, Headset, TicketCheck];
+  const label = paused ? local(fr, "Play animation", "Reprendre l’animation") : local(fr, "Pause animation", "Suspendre l’animation");
+  return (
+    <div ref={stage} className={s.stage} data-view={view} data-phase={phase} data-paused={stopped}>
+      <div className={s.header}>
+        <small>{local(fr, "Interactive preview", "Aperçu interactif")}</small>
+        {!reduced && <button className={s.control} type="button" aria-label={label} title={label} onClick={() => setPaused(p => !p)}>
+          {paused ? <Play size={14}/> : <Pause size={14}/>}
+        </button>}
+      </div>
+      {connect ? <ConnectVisual phase={phase} fr={fr} paused={stopped}/> : <AssistVisual phase={phase} fr={fr} paused={stopped}/>}
+      <div className={s.timeline} aria-label={local(fr, "Choose a step", "Choisir une étape")}>
+        {names.map((name, i) => { const Icon = icons[i]; return <button key={i} type="button" aria-pressed={phase === i} onClick={() => {setPaused(true); setPhase(i);}}><Icon size={16}/>{name}</button>; })}
+      </div>
+      <small className={s.demoHint}>{local(fr, "Example workflow · No live calls or messages", "Exemple · Aucun appel ni message réel")}</small>
     </div>
   );
 }

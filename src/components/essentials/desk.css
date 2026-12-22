@@ -6,10 +6,7 @@
   display: flex;
   min-height: 100dvh;
   color: var(--ink);
-  font:
-    14px/1.45 "Inter Variable",
-    Inter,
-    sans-serif;
+  font: 14px/1.45 var(--font-inter);
   background: #f5f7f6;
   letter-spacing: -0.016em;
 }
@@ -89,16 +86,14 @@
 .ve-desk .vd-brand {
   margin: 0 10px;
   gap: 0;
-  font-size: 29px;
-  letter-spacing: -0.075em;
-  font-weight: 730;
+  font-weight: 620;
 }
-.vd-brand span,
-.vd-brand svg {
-  color: var(--accent);
-}
-.vd-brand svg {
-  margin-right: 7px;
+.vd-brand .vd-wordmark {
+  width: auto;
+  height: 32px;
+  max-width: 106px;
+  object-fit: contain;
+  flex: none;
 }
 .ve-desk .vd-brand small {
   font-size: 12px;

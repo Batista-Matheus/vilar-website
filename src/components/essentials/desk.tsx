@@ -1,5 +1,6 @@
 "use client";
 import { Ask } from "./ask";
+import Image from "next/image";
 import { useState, useRef, useEffect, type FormEvent } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import {
@@ -27,7 +28,6 @@ import {
   ClipboardCheck,
   Mail,
   ArrowRight,
-  Building2,
 } from "lucide-react";
 import {
   type Entry,
@@ -593,7 +593,7 @@ export function Desk({ db, uid, initial, view, refresh }: Props) {
     <main className={"ve-desk" + (receipt ? " vd-printing" : "")}>
       <aside className={open ? "vd-open" : ""}>
         <a className="vd-brand" href="/landlords">
-          <Building2 size={28} /> vilar<span>.</span>
+          <Image src="/vilar-logo.png" alt="Vilar" width={611} height={200} className="vd-wordmark" priority />
           <small>Essentials</small>
         </a>
         <div className="vd-identity">{signedIn}</div>
