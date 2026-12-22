@@ -13,6 +13,7 @@ import {
 import { useBooking } from "@/components/booking/booking-context";
 import { BuildingRide, type Choice } from "./building-ride";
 import { tiers, planOrder, allowance } from "@/lib/rates";
+import { essentialsBase, price, cash } from "../essentials/model";
 import { ResidentStory } from "./resident-story";
 import { BuildingMonitor } from "./building-monitor";
 import products from "../pricing/products.json";
@@ -166,7 +167,7 @@ export function HomePage({ fr = false }: Local) {
                 {fr ? "Abonnements" : "Subscriptions"}
               </div>
               <h2>
-                {fr ? "Choisissez le rôle de Lya." : "Choose Lya’s role."}
+                {fr ? "Trouvez le forfait adapté à vos immeubles." : "Find the right plan for your rentals."}
               </h2>
               <div className="ly-tiers">
                 {planOrder.map(i => {
@@ -179,6 +180,13 @@ export function HomePage({ fr = false }: Local) {
                     <small>{allowance(i,!!fr)}</small>
                   </Link>;
                 })}
+                <Link className="is-essentials" href={(fr ? "/fr" : "") + "/landlords"}>
+                  <h3>Vilar Essentials<em>{fr ? "Nouveau" : "New"}</em></h3>
+                  <strong>{fr ? "Propriétaires indépendants" : "Independent landlords"}</strong>
+                  <p>{fr ? "Gérez les loyers, les réparations, les documents et les communications pour 1 à 25 logements." : "Manage rent, repairs, documents and tenant communication for 1–25 units."}</p>
+                  <span><b>{fr ? "Dès " + essentialsBase.fr + " CA" : "From CAD " + essentialsBase.en}</b> {fr ? "par mois" : "per month"}</span>
+                  <small>{fr ? "3 logements inclus, puis " + ((price(4) - price(3)) / 100).toFixed(2).replace(".", ",") + " $ par logement supplémentaire." : "3 units included, then " + cash(price(4) - price(3)) + " per extra unit."}</small>
+                </Link>
               </div>
               <div className="ly-actions">
               <Link className="ly-btn" href={pricing}>
