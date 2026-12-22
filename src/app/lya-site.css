@@ -516,5 +516,3 @@
   .ly-overview .ly-tiers p{font-size:14px}
   .ly-overview .ly-tiers small{min-height:6em}
 }
-.ly-overview .ly-tiers .is-essentials{background:#e6f2e8;border-color:#a5c7b3}
-.ly-overview .ly-tiers .is-essentials:hover,.ly-overview .ly-tiers .is-essentials:focus-visible{border-color:#135f51}

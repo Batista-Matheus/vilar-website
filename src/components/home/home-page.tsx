@@ -181,7 +181,7 @@ export function HomePage({ fr = false }: Local) {
                   </Link>;
                 })}
                 <Link className="is-essentials" href={(fr ? "/fr" : "") + "/landlords"}>
-                  <h3>Vilar Essentials</h3>
+                  <h3>Vilar Essentials<em>{fr ? "Nouveau" : "New"}</em></h3>
                   <strong>{fr ? "Propriétaires indépendants" : "Independent landlords"}</strong>
                   <p>{fr ? "Gérez les loyers, les réparations, les documents et les communications pour 1 à 25 logements." : "Manage rent, repairs, documents and tenant communication for 1–25 units."}</p>
                   <span><b>{fr ? "Dès " + essentialsBase.fr + " CA" : "From CAD " + essentialsBase.en}</b> {fr ? "par mois" : "per month"}</span>
